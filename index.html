@@ -1138,14 +1138,22 @@
         }
         var found = {}, m, i;
 
-        /* Cake message — cue phrase first, then a quoted phrase */
-        m = work.match(/(?:message on the cake|message on cake|write on the cake|write on cake|cake message|message|on the cake)\s*[:\-–—]?\s*([^\n;,]+)/i);
+        /* Cake message — "write <text> on the cake" first, then the cue
+           phrases, then a quoted phrase */
+        m = work.match(/\bwrite\s+([^\n;,]+?)\s+on\s+(?:the\s+)?cake\b/i);
         if (m && m[1].trim()) {
           found.message = m[1].trim().replace(/^["“”']+|["“”']+$/g, "");
           blank(m);
-        } else {
-          m = work.match(/["“]([^"”\n]{2,80})["”]/);
-          if (m) { found.message = m[1].trim(); blank(m); }
+        }
+        if (!found.message) {
+          m = work.match(/(?:message on the cake|message on cake|write on the cake|write on cake|cake message|message|on the cake)\s*[:\-–—]?\s*([^\n;,]+)/i);
+          if (m && m[1].trim()) {
+            found.message = m[1].trim().replace(/^["“”']+|["“”']+$/g, "");
+            blank(m);
+          } else {
+            m = work.match(/["“]([^"”\n]{2,80})["”]/);
+            if (m) { found.message = m[1].trim(); blank(m); }
+          }
         }
 
         /* Phone — any 10-digit pattern */
@@ -1272,6 +1280,30 @@
             nameWords.push(words[i]);
           }
           if (nameWords.length) { found.name = nameWords.join(" "); blank(m); }
+        }
+
+        /* Customer name — "for <Name>": a capitalized name right after
+           "for". Date, time, size and flavor words have already been
+           blanked out above; the block list below guards what is left
+           ("for pickup", "for tomorrow", "for the bakery" are not names). */
+        if (!found.name) {
+          m = work.match(/\bfor\s+([A-Z][A-Za-z']+(?:\s+[A-Z][A-Za-z']+)?)/);
+          if (m) {
+            var notName = { pickup: 1, pick: 1, today: 1, tomorrow: 1, yesterday: 1, bakery: 1, store: 1, cake: 1, the: 1, a: 1, an: 1, eggless: 1, regular: 1, noon: 1, inch: 1, inches: 1, sheet: 1, tiered: 1,
+              sunday: 1, monday: 1, tuesday: 1, wednesday: 1, thursday: 1, friday: 1, saturday: 1,
+              jan: 1, feb: 1, mar: 1, apr: 1, may: 1, jun: 1, jul: 1, aug: 1, sep: 1, sept: 1, oct: 1, nov: 1, dec: 1,
+              january: 1, february: 1, march: 1, april: 1, june: 1, july: 1, august: 1, september: 1, october: 1, november: 1, december: 1 };
+            var candWords = m[1].split(/\s+/);
+            var firstIsFlavor = false;
+            for (i = 0; i < FLAVORS.length; i++) {
+              if (FLAVORS[i].toLowerCase() === candWords[0].toLowerCase()) { firstIsFlavor = true; break; }
+            }
+            if (!notName[candWords[0].toLowerCase()] && !firstIsFlavor) {
+              if (candWords.length > 1 && notName[candWords[1].toLowerCase()]) candWords = [candWords[0]];
+              found.name = candWords.join(" ");
+              blank(m);
+            }
+          }
         }
 
         /* Whatever is left over goes to notes — nothing from the paste is lost */
