@@ -156,6 +156,13 @@
       }
       .status-tag.st-shipped { background: var(--accent); color: #fff; }
       .status-tag.st-on_shelf { background: var(--berry); color: #fff; }
+      .status-tag.st-cancelled { background: #4f4a44; color: #fff; }
+      .pickup.is-cancelled { background: #ddd9d2; }
+      .pickup.is-cancelled .dot { background: #8a8175; }
+      .pickup.is-cancelled .main, .pickup.is-cancelled .sub { color: var(--dim); }
+      .order-card.is-cancelled { background: #ddd9d2; }
+      .order-card.is-cancelled .cake, .order-card.is-cancelled .cust { color: var(--dim); }
+      .status-choices .status-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
       /* ---------- Sub-screen header ---------- */
       .screen-header { padding: 1.5rem 0 1.25rem; }
@@ -684,7 +691,7 @@
       var MONTH_NUM = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
       /* Status from CakeBook (fetched orders only; embedded fallback
          records carry no status and render with no tag). */
-      var STATUS_LABELS = { ready_bakery: "Ready", shipped: "Shipped", on_shelf: "On shelf" };
+      var STATUS_LABELS = { ready_bakery: "Ready", shipped: "Shipped", on_shelf: "On shelf", cancelled: "Cancelled" };
       function statusLabel(p) { return (p && p.status) ? (STATUS_LABELS[p.status] || "") : ""; }
       function statusTagHtml(p) {
         var label = statusLabel(p);
@@ -763,13 +770,14 @@
       }
 
       function pickupRow(p, dt, now) {
+        var cancelled = p.status === "cancelled";
         var urg = "", pill = "";
-        if (dt && now) {
+        if (!cancelled && dt && now) {
           if (dt < now) { urg = " urg-red"; pill = '<span class="urg-pill">Overdue</span>'; }
           else if (dt - now <= 60 * 60 * 1000) { urg = " urg-berry"; pill = '<span class="urg-pill">Due within the hour</span>'; }
           else { urg = " urg-gold"; pill = '<span class="urg-pill">Today</span>'; }
         }
-        return '<div class="pickup' + urg + '">' + thumbFor(p) +
+        return '<div class="pickup' + urg + (cancelled ? " is-cancelled" : "") + '">' + thumbFor(p) +
           '<span class="dot" aria-hidden="true"></span><span class="body">' +
           '<span class="main">' + esc(cakeLine(p)) + pill + statusTagHtml(p) + '</span>' +
           '<span class="sub">' + esc(p.date + " · " + p.time + " · " + p.place) + '</span></span>' +
@@ -777,7 +785,7 @@
       }
       function orderCard(p) {
         var cust = p.customer ? esc(p.customer) : (p.theme ? esc(p.theme) : "");
-        return '<article class="order-card"><div class="top"><div>' +
+        return '<article class="order-card' + (p.status === "cancelled" ? " is-cancelled" : "") + '"><div class="top"><div>' +
           '<div class="cake">' + esc(p.flavor) + ' · ' + esc(p.size) + statusTagHtml(p) + '</div>' +
           (cust ? '<div class="cust">' + cust + '</div>' : '') +
           '</div><div class="when">' + esc(p.time) + '<span>' + esc(p.date) + '</span></div></div>' +
@@ -794,8 +802,11 @@
           .sort(function (a, b) { return a.dt - b.dt; });
         var earlier = items.filter(function (x) { return dayDiff(x.dt, now) < 0; });
         var todays = items.filter(function (x) { return sameDay(x.dt, now); });
-        var overdue = items.filter(function (x) { return x.dt < now; });
-        var soon = items.filter(function (x) { return x.dt >= now && x.dt - now <= 2 * 60 * 60 * 1000; });
+        /* Cancelled orders stay listed everywhere, but they never raise
+           an alert and never count toward the tile badges. */
+        var active = items.filter(function (x) { return x.p.status !== "cancelled"; });
+        var overdue = active.filter(function (x) { return x.dt < now; });
+        var soon = active.filter(function (x) { return x.dt >= now && x.dt - now <= 2 * 60 * 60 * 1000; });
 
         /* Alert banner — same real clock as the groupings below */
         var banner = document.getElementById("alert-banner");
@@ -809,7 +820,7 @@
             }).join("");
         } else {
           var next = null;
-          for (var i = 0; i < items.length; i++) { if (items[i].dt >= now) { next = items[i]; break; } }
+          for (var i = 0; i < active.length; i++) { if (active[i].dt >= now) { next = active[i]; break; } }
           banner.className = "alert-banner";
           if (next) {
             banner.innerHTML = '<span class="lead">Next pickup: ' + esc(dayWord(next.dt, now, next.p)) + " " + esc(next.p.time) + " — " +
@@ -858,9 +869,12 @@
           }
         }
 
-        /* Tile badges — today's pickups; if today has none but earlier
-           pickups are still open, show that count in berry instead */
-        var badgeCount = todays.length || earlier.length;
+        /* Tile badges — today's pickups, cancelled orders excluded; if
+           today has none but earlier pickups are still open, show that
+           count in berry instead */
+        var todaysActive = active.filter(function (x) { return sameDay(x.dt, now); });
+        var earlierActive = active.filter(function (x) { return dayDiff(x.dt, now) < 0; });
+        var badgeCount = todaysActive.length || earlierActive.length;
         ["badge-board", "badge-cal"].forEach(function (id) {
           var el = document.getElementById(id);
           if (!el) return;
@@ -1162,7 +1176,7 @@
       /* =============== In-page ticket forms =============== */
       var SIZES = ["6 inch", "8 inch", "10 inch", "12 inch", "Quarter Sheet", "Half Sheet", "Full Sheet", "Tiered", "Other"];
       var FLAVORS = ["Mango", "Pineapple", "Vanilla", "Chocolate", "Tiramisu", "Butterscotch", "Strawberry", "Tres Leches", "Black Forest", "Coffee", "Strawberry Pistachio", "Mixed Fruit", "Rasmalai", "Falooda", "Gulab Jamun"];
-      var STATUSES = ["Ready (Bakery)", "Shipped", "On shelf", "Picked up"];
+      var STATUSES = ["Ready (Bakery)", "Shipped", "On shelf", "Picked up", "Cancelled"];
 
       var orderState = { size: "", flavor: "", place: "Bakery", egg: "Regular" };
       var statusState = { status: "" };
@@ -1256,6 +1270,7 @@
       /* ----- New cake order: submit ----- */
       function resetOrderForm() {
         $("order-form").reset();
+        $("of-error").hidden = true;
         orderState.size = ""; orderState.flavor = ""; orderState.place = "Bakery"; orderState.egg = "Regular";
         var n = savedStaffName();
         if (n) $("of-staff").value = n;
@@ -1335,6 +1350,7 @@
       /* ----- Cake status update: submit ----- */
       function resetStatusForm() {
         $("status-form").reset();
+        $("sf-error").hidden = true;
         statusState.status = "";
         var n = savedStaffName();
         if (n) $("sf-staff").value = n;
@@ -1658,6 +1674,21 @@
       /* Screen navigation — mirrors the app's menu / sub-screen flow */
       var SCREENS = ["home", "order", "status", "calendar", "catalog", "board"];
       function go(name) {
+        /* Freshness rule: the status form always opens completely fresh —
+           no confirmation, error, or leftover values from a previous
+           update. The order form opens fresh once a previous order has
+           been sent (its confirmation is still showing); the remembered
+           staff name is kept by the reset in both cases. */
+        if (name === "status") {
+          resetStatusForm();
+          $("sf-sent").hidden = true;
+          $("status-form").hidden = false;
+        }
+        if (name === "order" && !$("of-sent").hidden) {
+          resetOrderForm();
+          $("of-sent").hidden = true;
+          $("order-form").hidden = false;
+        }
         SCREENS.forEach(function (s) {
           document.getElementById("screen-" + s).hidden = s !== name;
         });
@@ -1677,15 +1708,16 @@
         });
       }
 
-      /* "Update status" on any pickup row — opens the status form pre-filled
-         with that order's customer name and pickup date. */
+      /* "Update status" on any pickup row — opens the status form fresh
+         (go() resets it, clearing any earlier confirmation), then
+         pre-fills it with this order's customer name and pickup date. */
       document.addEventListener("click", function (ev) {
         var b = ev.target && ev.target.closest ? ev.target.closest("[data-update]") : null;
         if (!b) return;
+        go("status");
         $("sf-name").value = b.getAttribute("data-customer") || "";
         $("sf-date").value = b.getAttribute("data-date") || "";
         markValid("sf-name-field"); markValid("sf-date-field");
-        go("status");
         var first = document.querySelector("#sf-statuses .status-choice");
         if (first) first.focus({ preventScroll: true });
       });
