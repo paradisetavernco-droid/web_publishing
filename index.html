@@ -321,18 +321,31 @@
       }
       .status-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       .status-choice {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem;
         min-height: 3.5rem; padding: 0.75rem 0.5rem;
         border: 1px solid var(--border); border-radius: var(--radius);
         background: rgba(255,255,255,0.6); color: var(--text);
         font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
       }
       .status-choice[aria-pressed="true"] { border-color: var(--berry); background: var(--berry); color: #fff; }
+      /* The order's current status — highlighted, but never pre-selected:
+         the staffer still has to tap a status to send an update. */
+      .status-choice.is-current { border: 2px solid var(--accent); background: #f6e7c3; }
+      .status-choice .current-badge {
+        display: inline-block; padding: 0.0625rem 0.5rem;
+        border-radius: 9999px; background: var(--accent); color: #fff;
+        font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.03em;
+      }
+      .status-choice[aria-pressed="true"] .current-badge { background: #fff; color: var(--berry); }
+      .current-status-line { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--accent); }
 
       /* ---------- Sent confirmation (in-page, no navigation) ---------- */
       .sent-box { padding: 0.5rem 0; text-align: center; }
       .sent-title { margin: 0; font-size: 1.375rem; font-weight: 700; }
       .sent-summary { margin: 0.5rem 0 0; font-size: 1rem; font-weight: 600; color: var(--dim); }
       .sent-box .submit-btn { margin-top: 1.25rem; }
+      .sent-box .submit-btn + .submit-btn { margin-top: 0.625rem; }
+      .submit-btn.outline { background: transparent; border: 2px solid var(--dim); color: var(--text); box-shadow: none; }
       .form-hint a { color: var(--berry); font-weight: 700; }
     </style>
   </head>
@@ -510,6 +523,7 @@
             <p class="sent-title">Sent to CakeBook ✓</p>
             <p class="sent-summary" id="of-sent-summary"></p>
             <button type="button" class="submit-btn gold" id="of-again">Add another order</button>
+            <button type="button" class="submit-btn outline" id="of-done">Done</button>
           </div>
           <p class="form-hint">If sending doesn't go through, <a href="https://docs.google.com/forms/d/e/1FAIpQLSehFZfITAi9EHzcJCDocCNgsMT1DJr_BgXRtWJcAW-Kji1k8w/viewform" target="_blank" rel="noopener">open the form instead</a>.</p>
         </div>
@@ -542,6 +556,7 @@
 
             <div class="field" id="sf-status-field">
               <span class="field-label" id="sf-status-label">New status <span class="req" aria-hidden="true">*</span></span>
+              <p class="current-status-line" id="sf-current-line" hidden></p>
               <div class="status-choices" role="group" aria-labelledby="sf-status-label" id="sf-statuses"></div>
               <p class="field-error">Pick the new status.</p>
             </div>
@@ -559,6 +574,7 @@
             <p class="sent-title">Sent to CakeBook ✓</p>
             <p class="sent-summary" id="sf-sent-summary"></p>
             <button type="button" class="submit-btn berry" id="sf-again">Send another update</button>
+            <button type="button" class="submit-btn outline" id="sf-done">Done</button>
           </div>
           <p class="form-hint">If sending doesn't go through, <a href="https://docs.google.com/forms/d/e/1FAIpQLSehFZfITAi9EHzcJCDocCNgsMT1DJr_BgXRtWJcAW-Kji1k8w/viewform" target="_blank" rel="noopener">open the form instead</a>.</p>
         </div>
@@ -750,7 +766,7 @@
       function updateBtn(p) {
         var dt = pickupDateTime(p);
         return '<button type="button" class="update-btn" data-update data-customer="' + esc(p.customer) +
-          '" data-date="' + (dt ? isoOf(dt) : "") + '">Update status</button>';
+          '" data-date="' + (dt ? isoOf(dt) : "") + '" data-status="' + esc(p.status || "") + '">Update status</button>';
       }
 
       /* Catalogue photo for a pickup whose theme matches a catalogue cake. */
@@ -1180,6 +1196,16 @@
 
       var orderState = { size: "", flavor: "", place: "Bakery", egg: "Regular" };
       var statusState = { status: "" };
+      /* The current status of the order the status form was opened for
+         (a live pickup status key: new, ready_bakery, shipped, on_shelf,
+         picked_up, cancelled), or "" when it isn't known. Display only —
+         it highlights a choice but never selects one. */
+      var statusCurrent = "";
+      /* Live status key -> the form choice it corresponds to. "new" has
+         no choice (nothing has been sent for the order yet), so it is
+         shown in the current-status line only. */
+      var STATUS_FORM_LABEL = { ready_bakery: "Ready (Bakery)", shipped: "Shipped", on_shelf: "On shelf", picked_up: "Picked up", cancelled: "Cancelled" };
+      var CURRENT_STATUS_LABEL = { new: "New", ready_bakery: "Ready (Bakery)", shipped: "Shipped", on_shelf: "On shelf", picked_up: "Picked up", cancelled: "Cancelled" };
 
       function $(id) { return document.getElementById(id); }
 
@@ -1199,9 +1225,19 @@
         makeChips($("of-egg"), ["Regular", "Eggless"], orderState.egg, function (v) { orderState.egg = v; renderOrderChips(); });
       }
       function renderStatusChoices() {
+        var currentLabel = STATUS_FORM_LABEL[statusCurrent] || "";
         $("sf-statuses").innerHTML = STATUSES.map(function (s) {
-          return '<button type="button" class="status-choice" data-status="' + esc(s) + '" aria-pressed="' + (statusState.status === s) + '">' + esc(s) + '</button>';
+          var isCur = s === currentLabel;
+          return '<button type="button" class="status-choice' + (isCur ? " is-current" : "") + '" data-status="' + esc(s) + '" aria-pressed="' + (statusState.status === s) + '">' +
+            '<span>' + esc(s) + '</span>' + (isCur ? '<span class="current-badge">Current</span>' : '') + '</button>';
         }).join("");
+        var line = $("sf-current-line");
+        if (line) {
+          if (statusCurrent && CURRENT_STATUS_LABEL[statusCurrent]) {
+            line.textContent = "Current status: " + CURRENT_STATUS_LABEL[statusCurrent];
+            line.hidden = false;
+          } else { line.hidden = true; }
+        }
         var btns = $("sf-statuses").querySelectorAll("[data-status]");
         for (var i = 0; i < btns.length; i++) {
           btns[i].addEventListener("click", function () {
@@ -1282,6 +1318,8 @@
         $("order-form").hidden = false;
         $("of-paste").focus({ preventScroll: true });
       });
+      $("of-done").addEventListener("click", function () { go("home"); });
+      $("sf-done").addEventListener("click", function () { go("home"); });
       $("order-form").addEventListener("submit", function (ev) {
         ev.preventDefault();
         var missing = [];
@@ -1352,6 +1390,7 @@
         $("status-form").reset();
         $("sf-error").hidden = true;
         statusState.status = "";
+        statusCurrent = "";
         var n = savedStaffName();
         if (n) $("sf-staff").value = n;
         ["sf-name-field", "sf-date-field", "sf-status-field", "sf-staff-field"].forEach(markValid);
@@ -1361,6 +1400,28 @@
         $("sf-sent").hidden = true;
         $("status-form").hidden = false;
         $("sf-name").focus({ preventScroll: true });
+      });
+      /* Tile path: once the entered customer name + pickup date match
+         exactly one order in the current pickup list, highlight that
+         order's current status the same way a row-opened form does.
+         No match (or more than one) — no highlight. */
+      function matchCurrentStatus() {
+        var name = $("sf-name").value.trim().toLowerCase();
+        var date = $("sf-date").value;
+        var found = [];
+        if (name && date) {
+          PICKUPS.forEach(function (p) {
+            if (!p.customer || p.customer.trim().toLowerCase() !== name) return;
+            var dt = pickupDateTime(p);
+            if (dt && isoOf(dt) === date) found.push(p);
+          });
+        }
+        statusCurrent = found.length === 1 ? (found[0].status || "") : "";
+        renderStatusChoices();
+      }
+      ["input", "change"].forEach(function (evt) {
+        $("sf-name").addEventListener(evt, matchCurrentStatus);
+        $("sf-date").addEventListener(evt, matchCurrentStatus);
       });
       $("status-form").addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -1717,6 +1778,10 @@
         go("status");
         $("sf-name").value = b.getAttribute("data-customer") || "";
         $("sf-date").value = b.getAttribute("data-date") || "";
+        /* Highlight this order's current status among the choices —
+           display only; the staffer still picks the new status. */
+        statusCurrent = b.getAttribute("data-status") || "";
+        renderStatusChoices();
         markValid("sf-name-field"); markValid("sf-date-field");
         var first = document.querySelector("#sf-statuses .status-choice");
         if (first) first.focus({ preventScroll: true });
