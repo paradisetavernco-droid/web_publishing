@@ -1160,6 +1160,7 @@
         params.append("entry.1108757823", $("of-message").value.trim());
         params.append("entry.779359995", $("of-notes").value.trim());
         params.append("entry.1097165990", $("of-staff").value.trim());
+        params.append("pageHistory", "0,1");
         var summary = name + " — " + orderState.size + " " + orderState.flavor +
           " · Pickup " + fmtDateLong(dateVal) + (timeVal ? " at " + fmtTime12(timeVal) : "") +
           " · " + orderState.place;
@@ -1224,6 +1225,7 @@
         params.append("entry.751622450_day", dp.day);
         params.append("entry.1001660084", statusState.status);
         params.append("entry.198429491", $("sf-staff").value.trim());
+        params.append("pageHistory", "0,2");
         var summary = name + " — " + statusState.status + " · Pickup " + fmtDateLong(dateVal);
         var btn = $("sf-submit");
         btn.disabled = true;
