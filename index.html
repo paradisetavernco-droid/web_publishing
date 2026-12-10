@@ -139,6 +139,24 @@
       .pickup .body { min-width: 0; flex: 1; }
       .snapshot-note { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--dim-on-bg); }
 
+      /* ---------- Live pickup list (Order Book) ---------- */
+      .board-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0 0 0.75rem; }
+      .board-updated { margin: 0; font-size: 0.8125rem; color: var(--dim-on-bg); }
+      .refresh-btn {
+        flex-shrink: 0; min-height: 2rem; padding: 0.3125rem 0.875rem;
+        border: 1px solid var(--border); border-radius: 9999px;
+        background: var(--surface); color: var(--text);
+        font: inherit; font-size: 0.8125rem; font-weight: 700; cursor: pointer;
+      }
+      .refresh-btn[disabled] { opacity: 0.6; cursor: wait; }
+      .status-tag {
+        display: inline-block; margin-left: 0.375rem; padding: 0.0625rem 0.5rem;
+        border-radius: 9999px; font-size: 0.6875rem; font-weight: 700; vertical-align: 1px;
+        background: var(--sage); color: #fff; white-space: nowrap;
+      }
+      .status-tag.st-shipped { background: var(--accent); color: #fff; }
+      .status-tag.st-on_shelf { background: var(--berry); color: #fff; }
+
       /* ---------- Sub-screen header ---------- */
       .screen-header { padding: 1.5rem 0 1.25rem; }
       .back-btn {
@@ -350,7 +368,7 @@
             </span>
             <span>
               <span class="t font-display">Order Book</span>
-              <span class="d">13 open pickups, soonest first</span>
+              <span class="d" id="board-tile-desc">13 open pickups, soonest first</span>
             </span>
             <span class="tile-badge" id="badge-board" hidden></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -557,9 +575,14 @@
           </div>
           <p class="search-count" id="board-search-count" aria-live="polite" hidden></p>
         </div>
+        <div class="board-meta">
+          <p class="board-updated" id="board-updated" hidden></p>
+          <span class="board-updated" id="board-updated-spacer" aria-hidden="true"></span>
+          <button type="button" class="refresh-btn" id="board-refresh">Refresh</button>
+        </div>
         <div id="board-list"></div>
         <button type="button" class="form-cta" data-goto="status">Send a cake status update</button>
-        <p class="snapshot-note">Snapshot — the live order book is CakeBook in Muse.</p>
+        <p class="snapshot-note" id="board-snapshot-note">Snapshot — the live order book is CakeBook in Muse.</p>
       </section>
 
       <!-- ================= BAKER'S CALENDAR ================= -->
@@ -659,7 +682,25 @@
       /* Pickup date + time from the snapshot, resolved against the visitor's
          clock (the snapshot carries no year, so the current year is used). */
       var MONTH_NUM = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+      /* Status from CakeBook (fetched orders only; embedded fallback
+         records carry no status and render with no tag). */
+      var STATUS_LABELS = { ready_bakery: "Ready", shipped: "Shipped", on_shelf: "On shelf" };
+      function statusLabel(p) { return (p && p.status) ? (STATUS_LABELS[p.status] || "") : ""; }
+      function statusTagHtml(p) {
+        var label = statusLabel(p);
+        if (!label) return "";
+        return '<span class="status-tag st-' + esc(p.status) + '">' + esc(label) + '</span>';
+      }
       function pickupDateTime(p) {
+        /* Fetched records carry an exact ISO date + 24-hour time — use
+           them directly so the real year is honoured. */
+        if (p.pickupDate) {
+          var dp = String(p.pickupDate).split("-");
+          if (dp.length === 3) {
+            var tp = String(p.pickupTime || "00:00").split(":");
+            return new Date(+dp[0], +dp[1] - 1, +dp[2], parseInt(tp[0], 10) || 0, parseInt(tp[1], 10) || 0);
+          }
+        }
         var dm = p.date.match(/([A-Za-z]{3})[a-z]*\s+(\d{1,2})/);
         var tm = p.time.match(/(\d{1,2}):(\d{2})\s*([AP]M)/i);
         if (!dm || !tm) return null;
@@ -730,14 +771,14 @@
         }
         return '<div class="pickup' + urg + '">' + thumbFor(p) +
           '<span class="dot" aria-hidden="true"></span><span class="body">' +
-          '<span class="main">' + esc(cakeLine(p)) + pill + '</span>' +
+          '<span class="main">' + esc(cakeLine(p)) + pill + statusTagHtml(p) + '</span>' +
           '<span class="sub">' + esc(p.date + " · " + p.time + " · " + p.place) + '</span></span>' +
           updateBtn(p) + '</div>';
       }
       function orderCard(p) {
         var cust = p.customer ? esc(p.customer) : (p.theme ? esc(p.theme) : "");
         return '<article class="order-card"><div class="top"><div>' +
-          '<div class="cake">' + esc(p.flavor) + ' · ' + esc(p.size) + '</div>' +
+          '<div class="cake">' + esc(p.flavor) + ' · ' + esc(p.size) + statusTagHtml(p) + '</div>' +
           (cust ? '<div class="cust">' + cust + '</div>' : '') +
           '</div><div class="when">' + esc(p.time) + '<span>' + esc(p.date) + '</span></div></div>' +
           '<div class="card-actions"><span class="place-badge"><span class="dot" aria-hidden="true"></span>' + esc(p.place) + ' pickup</span>' +
@@ -846,7 +887,7 @@
          day groups. Search results use orderCard, so every result keeps
          its "Update status" button. */
       function pickupHaystack(p) {
-        var parts = [p.customer, p.flavor, p.size, p.theme, p.place, p.time, p.date, p.dayLabel];
+        var parts = [p.customer, p.flavor, p.size, p.theme, p.cakeMessage, statusLabel(p), p.place, p.time, p.date, p.dayLabel];
         var dt = pickupDateTime(p);
         if (dt) {
           parts.push(dt.toLocaleDateString("en-US", { weekday: "long" }));
@@ -871,6 +912,10 @@
         if (!q) {
           if (countEl) countEl.hidden = true;
           if (clearBtn) clearBtn.hidden = true;
+          if (!PICKUPS.length) {
+            listEl.innerHTML = '<p class="empty-note">No open pickups right now.</p>';
+            return;
+          }
           var html = "", lastDay = "";
           PICKUPS.forEach(function (p) {
             if (p.dayLabel !== lastDay) {
@@ -964,6 +1009,109 @@
       renderCalTabs(); renderCalBody();
       /* Keep the tabs anchored to the real day if the page stays open */
       setInterval(function () { renderCalTabs(); renderCalBody(); }, 60 * 1000);
+
+      /* =============== Live pickups: orders.json ===============
+         The embedded PICKUPS above are the offline fallback, rendered
+         immediately on load. Every load, every tap of the Order Book
+         Refresh button, and every return to the foreground tries to
+         fetch orders.json from this page's own directory; on success
+         its open orders replace the fallback completely, on any
+         failure whatever is already on screen stays. */
+      var liveInUse = false;
+      var liveLoading = false;
+
+      function formatTime12From24(v) {
+        var p = String(v || "").split(":");
+        if (p.length < 2) return "";
+        var h = parseInt(p[0], 10);
+        if (isNaN(h)) return "";
+        var ap = h >= 12 ? "PM" : "AM";
+        var h12 = h % 12; if (h12 === 0) h12 = 12;
+        return h12 + ":" + ("0" + (parseInt(p[1], 10) || 0)).slice(-2) + " " + ap;
+      }
+      function mapFetchedPickup(o) {
+        var dateStr = String((o && o.pickupDate) || "");
+        var dp = dateStr.split("-");
+        var d = dp.length === 3 ? new Date(+dp[0], +dp[1] - 1, +dp[2]) : null;
+        return {
+          date: d ? d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : dateStr,
+          dayLabel: d ? d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) : dateStr,
+          time: formatTime12From24(o && o.pickupTime),
+          size: String((o && o.size) || ""),
+          flavor: String((o && o.flavor) || ""),
+          theme: String((o && o.theme) || ""),
+          cakeMessage: String((o && o.cakeMessage) || ""),
+          message: String((o && o.cakeMessage) || ""),
+          customer: String((o && o.customerName) || ""),
+          place: String((o && o.pickupLocation) || "").toLowerCase() === "store" ? "Store" : "Bakery",
+          group: "upcoming",
+          status: String((o && o.status) || "new"),
+          pickupDate: dateStr,
+          pickupTime: String((o && o.pickupTime) || "")
+        };
+      }
+      function formatUpdatedLine(iso) {
+        var d = iso ? new Date(iso) : null;
+        if (!d || isNaN(d.getTime())) return "List updated just now";
+        return "List updated " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
+          ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      }
+      function applyLivePickups(mapped, generatedAt) {
+        PICKUPS = mapped;
+        liveInUse = true;
+        var upd = document.getElementById("board-updated");
+        if (upd) { upd.textContent = formatUpdatedLine(generatedAt); upd.hidden = false; }
+        var spacer = document.getElementById("board-updated-spacer");
+        if (spacer) spacer.hidden = true;
+        var note = document.getElementById("board-snapshot-note");
+        if (note) note.hidden = true;
+        var desc = document.getElementById("board-tile-desc");
+        if (desc) desc.textContent = PICKUPS.length + (PICKUPS.length === 1 ? " open pickup" : " open pickups") + ", soonest first";
+        renderDynamic();
+        renderBoard();
+        renderCalTabs();
+        renderCalBody();
+      }
+      function refreshPickups() {
+        if (liveLoading) return;
+        liveLoading = true;
+        var btn = document.getElementById("board-refresh");
+        if (btn) { btn.disabled = true; btn.textContent = "Refreshing…"; }
+        fetch("orders.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("orders.json " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.pickups)) throw new Error("orders.json shape");
+            var mapped = data.pickups.map(mapFetchedPickup);
+            mapped.sort(function (a, b) {
+              var da = pickupDateTime(a), db = pickupDateTime(b);
+              if (!da && !db) return 0;
+              if (!da) return 1;
+              if (!db) return -1;
+              return da - db;
+            });
+            applyLivePickups(mapped, data.generatedAt);
+          })
+          .catch(function () {
+            /* Fetch failed or orders.json missing — the embedded
+               fallback (or the last good live list) stays on screen. */
+          })
+          .then(function () {
+            liveLoading = false;
+            var b = document.getElementById("board-refresh");
+            if (b) { b.disabled = false; b.textContent = "Refresh"; }
+          });
+      }
+      (function () {
+        var btn = document.getElementById("board-refresh");
+        if (btn) btn.addEventListener("click", refreshPickups);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") refreshPickups();
+        });
+        refreshPickups();
+      })();
 
       /* Catalogue — occasion filter + grouped cards */
       var OCCASIONS = ["All", "Birthday", "Anniversary", "Milestone"];
