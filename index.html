@@ -302,6 +302,13 @@
         font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
       }
       .status-choice[aria-pressed="true"] { border-color: var(--berry); background: var(--berry); color: #fff; }
+
+      /* ---------- Sent confirmation (in-page, no navigation) ---------- */
+      .sent-box { padding: 0.5rem 0; text-align: center; }
+      .sent-title { margin: 0; font-size: 1.375rem; font-weight: 700; }
+      .sent-summary { margin: 0.5rem 0 0; font-size: 1rem; font-weight: 600; color: var(--dim); }
+      .sent-box .submit-btn { margin-top: 1.25rem; }
+      .form-hint a { color: var(--berry); font-weight: 700; }
     </style>
   </head>
   <body>
@@ -427,15 +434,14 @@
                   <p class="field-error">Pickup date is needed.</p>
                 </div>
                 <div class="field" id="of-time-field" style="margin-top:0">
-                  <label class="field-label" for="of-time">Pickup time <span class="req" aria-hidden="true">*</span></label>
+                  <label class="field-label" for="of-time">Pickup time</label>
                   <input type="time" id="of-time" />
-                  <p class="field-error">Pickup time is needed.</p>
                 </div>
               </div>
             </div>
 
-            <div class="field">
-              <span class="field-label" id="of-place-label">Pickup location</span>
+            <div class="field" id="of-place-field">
+              <span class="field-label" id="of-place-label">Pickup location <span class="req" aria-hidden="true">*</span></span>
               <div class="chips seg" role="group" aria-labelledby="of-place-label" id="of-place"></div>
             </div>
 
@@ -473,9 +479,14 @@
             </div>
 
             <p class="form-error" id="of-error" hidden></p>
-            <button type="submit" class="submit-btn gold" id="of-submit">Review &amp; send →</button>
+            <button type="submit" class="submit-btn gold" id="of-submit">Send order</button>
           </form>
-          <p class="form-hint">Your details open filled-in on the next screen — just tap Submit there to send.</p>
+          <div class="sent-box" id="of-sent" hidden>
+            <p class="sent-title">Sent to CakeBook ✓</p>
+            <p class="sent-summary" id="of-sent-summary"></p>
+            <button type="button" class="submit-btn gold" id="of-again">Add another order</button>
+          </div>
+          <p class="form-hint">If sending doesn't go through, <a href="https://docs.google.com/forms/d/e/1FAIpQLSehFZfITAi9EHzcJCDocCNgsMT1DJr_BgXRtWJcAW-Kji1k8w/viewform" target="_blank" rel="noopener">open the form instead</a>.</p>
         </div>
       </section>
 
@@ -517,9 +528,14 @@
             </div>
 
             <p class="form-error" id="sf-error" hidden></p>
-            <button type="submit" class="submit-btn berry" id="sf-submit">Review &amp; send →</button>
+            <button type="submit" class="submit-btn berry" id="sf-submit">Send update</button>
           </form>
-          <p class="form-hint">Your details open filled-in on the next screen — just tap Submit there to send.</p>
+          <div class="sent-box" id="sf-sent" hidden>
+            <p class="sent-title">Sent to CakeBook ✓</p>
+            <p class="sent-summary" id="sf-sent-summary"></p>
+            <button type="button" class="submit-btn berry" id="sf-again">Send another update</button>
+          </div>
+          <p class="form-hint">If sending doesn't go through, <a href="https://docs.google.com/forms/d/e/1FAIpQLSehFZfITAi9EHzcJCDocCNgsMT1DJr_BgXRtWJcAW-Kji1k8w/viewform" target="_blank" rel="noopener">open the form instead</a>.</p>
         </div>
       </section>
 
@@ -579,9 +595,12 @@
     </main>
 
     <script>
-      /* On submit, each form opens the CakeBook intake form in this same tab,
-         already filled in — staff just review it and tap Submit there. */
+      /* On submit, each form POSTs its answers straight to the CakeBook
+         intake form in the background — the page never navigates away.
+         FORM_VIEW_URL is kept only for the manual fallback link under
+         each form's send button. */
       var FORM_VIEW_URL = "https://docs.google.com/forms/d/e/1FAIpQLSehFZfITAi9EHzcJCDocCNgsMT1DJr_BgXRtWJcAW-Kji1k8w/viewform";
+      var FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSehFZfITAi9EHzcJCDocCNgsMT1DJr_BgXRtWJcAW-Kji1k8w/formResponse";
 
       /* Open pickups snapshot — soonest first. All bakery pickup. No phone numbers. */
       var PICKUPS = [
@@ -1039,20 +1058,73 @@
         });
       });
 
-      /* Opens the intake form in this same tab with every answer pre-filled;
-         staff review it there and tap Submit to send. */
-      function openPrefilledForm(params) {
-        params.append("usp", "pp_url");
-        window.location.href = FORM_VIEW_URL + "?" + params.toString();
+      /* Background POST to the CakeBook intake form. mode "no-cors" makes
+         the response opaque, so a resolved fetch means the answers were
+         sent; the page itself never navigates anywhere. */
+      function postToCakeBook(params) {
+        return fetch(FORM_RESPONSE_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
+        });
+      }
+      /* "YYYY-MM-DD" from a date input, split the way the form's date
+         question wants it: separate year / month / day parameters. */
+      function dateParts(v) {
+        var p = String(v).split("-");
+        return { year: String(parseInt(p[0], 10)), month: String(parseInt(p[1], 10)), day: String(parseInt(p[2], 10)) };
+      }
+      function fmtDateLong(v) {
+        var p = dateParts(v);
+        return new Date(+p.year, +p.month - 1, +p.day).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      }
+      function fmtTime12(v) {
+        var p = String(v).split(":");
+        var h = parseInt(p[0], 10), ap = h >= 12 ? "PM" : "AM";
+        h = h % 12; if (h === 0) h = 12;
+        return h + ":" + (p[1] || "00") + " " + ap;
       }
 
+      /* Staff name — remembered on this device so staff type it once;
+         both forms share the one remembered name. */
+      var STAFF_KEY = "cakebook-staff-name";
+      function savedStaffName() {
+        try { return localStorage.getItem(STAFF_KEY) || ""; } catch (e) { return ""; }
+      }
+      function rememberStaffName(name) {
+        try { localStorage.setItem(STAFF_KEY, name); } catch (e) {}
+        if ($("of-staff").value !== name) $("of-staff").value = name;
+        if ($("sf-staff").value !== name) $("sf-staff").value = name;
+      }
+      (function () {
+        var n = savedStaffName();
+        if (n) { $("of-staff").value = n; $("sf-staff").value = n; }
+        ["of-staff", "sf-staff"].forEach(function (id) {
+          $(id).addEventListener("change", function () { rememberStaffName(this.value.trim()); });
+        });
+      })();
+
       /* ----- New cake order: submit ----- */
+      function resetOrderForm() {
+        $("order-form").reset();
+        orderState.size = ""; orderState.flavor = ""; orderState.place = "Bakery"; orderState.egg = "Regular";
+        var n = savedStaffName();
+        if (n) $("of-staff").value = n;
+        ["of-name-field", "of-date-field", "of-time-field", "of-place-field", "of-size-field", "of-flavor-field", "of-staff-field"].forEach(markValid);
+        renderOrderChips();
+      }
+      $("of-again").addEventListener("click", function () {
+        $("of-sent").hidden = true;
+        $("order-form").hidden = false;
+        $("of-paste").focus({ preventScroll: true });
+      });
       $("order-form").addEventListener("submit", function (ev) {
         ev.preventDefault();
         var missing = [];
         if (!$("of-name").value.trim()) { markInvalid("of-name-field"); missing.push("customer name"); } else markValid("of-name-field");
         if (!$("of-date").value) { markInvalid("of-date-field"); missing.push("pickup date"); } else markValid("of-date-field");
-        if (!$("of-time").value) { markInvalid("of-time-field"); missing.push("pickup time"); } else markValid("of-time-field");
+        if (!orderState.place) { markInvalid("of-place-field"); missing.push("pickup location"); } else markValid("of-place-field");
         if (!orderState.size) { markInvalid("of-size-field"); missing.push("size"); } else markValid("of-size-field");
         if (!orderState.flavor) { markInvalid("of-flavor-field"); missing.push("flavor"); } else markValid("of-flavor-field");
         if (!$("of-staff").value.trim()) { markInvalid("of-staff-field"); missing.push("your name"); } else markValid("of-staff-field");
@@ -1064,12 +1136,23 @@
           return;
         }
         err.hidden = true;
+        rememberStaffName($("of-staff").value.trim());
+        var name = $("of-name").value.trim();
+        var dateVal = $("of-date").value;
+        var timeVal = $("of-time").value;
+        var dp = dateParts(dateVal);
         var params = new URLSearchParams();
         params.append("entry.855714767", "New cake order");
-        params.append("entry.737283866", $("of-name").value.trim());
+        params.append("entry.737283866", name);
         params.append("entry.1727423872", $("of-phone").value.trim());
-        params.append("entry.55245033", $("of-date").value);
-        params.append("entry.688669872", $("of-time").value);
+        params.append("entry.55245033_year", dp.year);
+        params.append("entry.55245033_month", dp.month);
+        params.append("entry.55245033_day", dp.day);
+        if (timeVal) {
+          var tp = timeVal.split(":");
+          params.append("entry.688669872_hour", String(parseInt(tp[0], 10)));
+          params.append("entry.688669872_minute", String(parseInt(tp[1], 10)));
+        }
         params.append("entry.1278441309", orderState.place);
         params.append("entry.848714118", orderState.size);
         params.append("entry.855335825", orderState.flavor);
@@ -1077,10 +1160,43 @@
         params.append("entry.1108757823", $("of-message").value.trim());
         params.append("entry.779359995", $("of-notes").value.trim());
         params.append("entry.1097165990", $("of-staff").value.trim());
-        openPrefilledForm(params);
+        var summary = name + " — " + orderState.size + " " + orderState.flavor +
+          " · Pickup " + fmtDateLong(dateVal) + (timeVal ? " at " + fmtTime12(timeVal) : "") +
+          " · " + orderState.place;
+        var btn = $("of-submit");
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        postToCakeBook(params).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Send order";
+          resetOrderForm();
+          $("of-sent-summary").textContent = summary;
+          $("order-form").hidden = true;
+          $("of-sent").hidden = false;
+          $("of-sent").scrollIntoView({ block: "center", behavior: "smooth" });
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Send order";
+          err.textContent = "Sending didn't go through — check the connection and tap Send order again, or open the form instead (link below).";
+          err.hidden = false;
+          err.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
       });
 
       /* ----- Cake status update: submit ----- */
+      function resetStatusForm() {
+        $("status-form").reset();
+        statusState.status = "";
+        var n = savedStaffName();
+        if (n) $("sf-staff").value = n;
+        ["sf-name-field", "sf-date-field", "sf-status-field", "sf-staff-field"].forEach(markValid);
+        renderStatusChoices();
+      }
+      $("sf-again").addEventListener("click", function () {
+        $("sf-sent").hidden = true;
+        $("status-form").hidden = false;
+        $("sf-name").focus({ preventScroll: true });
+      });
       $("status-form").addEventListener("submit", function (ev) {
         ev.preventDefault();
         var missing = [];
@@ -1096,13 +1212,37 @@
           return;
         }
         err.hidden = true;
+        rememberStaffName($("sf-staff").value.trim());
+        var name = $("sf-name").value.trim();
+        var dateVal = $("sf-date").value;
+        var dp = dateParts(dateVal);
         var params = new URLSearchParams();
         params.append("entry.855714767", "Status update");
-        params.append("entry.974078574", $("sf-name").value.trim());
-        params.append("entry.751622450", $("sf-date").value);
+        params.append("entry.974078574", name);
+        params.append("entry.751622450_year", dp.year);
+        params.append("entry.751622450_month", dp.month);
+        params.append("entry.751622450_day", dp.day);
         params.append("entry.1001660084", statusState.status);
         params.append("entry.198429491", $("sf-staff").value.trim());
-        openPrefilledForm(params);
+        var summary = name + " — " + statusState.status + " · Pickup " + fmtDateLong(dateVal);
+        var btn = $("sf-submit");
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        postToCakeBook(params).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Send update";
+          resetStatusForm();
+          $("sf-sent-summary").textContent = summary;
+          $("status-form").hidden = true;
+          $("sf-sent").hidden = false;
+          $("sf-sent").scrollIntoView({ block: "center", behavior: "smooth" });
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Send update";
+          err.textContent = "Sending didn't go through — check the connection and tap Send update again, or open the form instead (link below).";
+          err.hidden = false;
+          err.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
       });
 
       /* =============== Order text parser (order-independent) =============== */
@@ -1146,7 +1286,7 @@
           blank(m);
         }
         if (!found.message) {
-          m = work.match(/(?:message on the cake|message on cake|write on the cake|write on cake|cake message|message|on the cake)\s*[:\-–—]?\s*([^\n;,]+)/i);
+          m = work.match(/(?:message on the cake|message on cake|cake message|message|write on the cake|write on cake|on the cake)\s*[:\-–—]?\s*([^\n;,]+)/i);
           if (m && m[1].trim()) {
             found.message = m[1].trim().replace(/^["“”']+|["“”']+$/g, "");
             blank(m);
@@ -1180,7 +1320,9 @@
           if (m) { found.size = sizePatterns[i].val; blank(m); }
         }
         if (!found.size) {
-          m = work.match(/(\d{1,2})\s*(?:inch|inches|")/i);
+          /* Inches with any suffix staff actually type: 8", 8”, 8″,
+             8 in, 8 inch, 8-inch, 8inch all mean the same size. */
+          m = work.match(/(\d{1,2})(?:\s*["”″]|\s*-?\s*inch(?:es)?\b|\s+in\b)/i);
           if (m) {
             var n = parseInt(m[1], 10);
             found.size = (n === 6 || n === 8 || n === 10 || n === 12) ? n + " inch" : "Other";
@@ -1302,6 +1444,32 @@
               if (candWords.length > 1 && notName[candWords[1].toLowerCase()]) candWords = [candWords[0]];
               found.name = candWords.join(" ");
               blank(m);
+            }
+          }
+        }
+
+        /* Cake message — a bare inscription with no cue words at all.
+           A leftover line or segment that begins with an inscription
+           opener ("Happy Birthday Riswika", "Congratulations!",
+           "Welcome Baby Aarav") is the message on the cake, not a note.
+           Runs after every other rule, so it only claims what is left. */
+        if (!found.message) {
+          var OPENERS = /^(happy\s+birthday\b|happy\s+anniversary\b|happy\s+retirement\b|happy\s+\S|congratulations\b|congrats\b|welcome\s+baby\b|welcome\b)/i;
+          var rawLines = work.split("\n");
+          var claimedMsg = false;
+          for (var li = 0; li < rawLines.length && !claimedMsg; li++) {
+            var segs = rawLines[li].split(/[,;]/);
+            for (var si = 0; si < segs.length; si++) {
+              var segText = segs[si].replace(/^[\s:.\-]+/, "").replace(/\s+$/, "").trim();
+              if (segText && OPENERS.test(segText)) {
+                found.message = segText.replace(/^["“”']+|["“”']+$/g, "");
+                var segIdx = work.indexOf(segs[si]);
+                if (segIdx !== -1) {
+                  work = work.substring(0, segIdx) + segs[si].replace(/[\s\S]/g, " ") + work.substring(segIdx + segs[si].length);
+                }
+                claimedMsg = true;
+                break;
+              }
             }
           }
         }
