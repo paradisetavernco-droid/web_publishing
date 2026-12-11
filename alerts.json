@@ -1,80 +1,90 @@
 {
-  "generatedAt": "2026-12-10T20:19:05-07:00",
+  "generatedAt": "2026-12-10T20:26:06-07:00",
   "alerts": [
     {
-      "at": "2026-12-11T02:47:08.996Z",
-      "text": "Butterscotch · 8 inch — Riswika (pickup 2026-12-10) moved from New to Picked up.",
+      "at": "2026-12-11T03:23:22.900Z",
+      "text": "Other \u00b7 6 inch \u2014 Priya (pickup 2026-12-10) moved from Ready (Bakery) to On shelf.",
       "cleared": false
+    },
+    {
+      "at": "2026-12-11T03:23:21.589Z",
+      "text": "Other \u00b7 6 inch \u2014 Priya (pickup 2026-12-10) moved from New to Ready (Bakery).",
+      "cleared": false
+    },
+    {
+      "at": "2026-12-11T02:47:08.996Z",
+      "text": "Butterscotch \u00b7 8 inch \u2014 Riswika (pickup 2026-12-10) moved from New to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-11T02:47:07.176Z",
-      "text": "Rasmalai · 8\" — Mihir (pickup 2026-12-10) moved from New to Picked up.",
-      "cleared": false
+      "text": "Rasmalai \u00b7 8\" \u2014 Mihir (pickup 2026-12-10) moved from New to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-11T02:47:05.866Z",
-      "text": "Mango · 6\" — Gopi (pickup 2026-12-10) moved from New to Picked up.",
-      "cleared": false
+      "text": "Mango \u00b7 6\" \u2014 Gopi (pickup 2026-12-10) moved from New to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-11T02:47:04.672Z",
-      "text": "Rasmalai · 6\" — Ashish (pickup 2026-12-10) moved from New to Picked up.",
-      "cleared": false
+      "text": "Rasmalai \u00b7 6\" \u2014 Ashish (pickup 2026-12-10) moved from New to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-11T02:47:02.950Z",
-      "text": "Chocolate · 6\" — Payal (pickup 2026-12-09) moved from Shipped to Picked up.",
-      "cleared": false
+      "text": "Chocolate \u00b7 6\" \u2014 Payal (pickup 2026-12-09) moved from Shipped to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-11T02:47:00.223Z",
-      "text": "Black Forest · 6\" — Anisha (pickup 2026-12-09) moved from On shelf to Picked up.",
-      "cleared": false
+      "text": "Black Forest \u00b7 6\" \u2014 Anisha (pickup 2026-12-09) moved from On shelf to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-10T12:14:30.922Z",
-      "text": "Black Forest · 6\" — Anisha (pickup 2026-12-09) moved from Shipped to On shelf.",
-      "cleared": false
+      "text": "Black Forest \u00b7 6\" \u2014 Anisha (pickup 2026-12-09) moved from Shipped to On shelf.",
+      "cleared": true
     },
     {
       "at": "2026-12-10T11:27:56.623Z",
-      "text": "Butterscotch · 8 inch — TEST curl B (pickup 2026-12-11) moved from New to Picked up.",
-      "cleared": false
+      "text": "Butterscotch \u00b7 8 inch \u2014 TEST curl B (pickup 2026-12-11) moved from New to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-10T11:27:56.565Z",
-      "text": "Butterscotch · 8 inch — TEST Final2 (pickup 2026-12-10) moved from New to Picked up.",
-      "cleared": false
+      "text": "Butterscotch \u00b7 8 inch \u2014 TEST Final2 (pickup 2026-12-10) moved from New to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-10T11:26:41.259Z",
-      "text": "Mango · 6 inch — TEST Preeti (pickup 2026-12-11) moved from New to Picked up.",
-      "cleared": false
+      "text": "Mango \u00b7 6 inch \u2014 TEST Preeti (pickup 2026-12-11) moved from New to Picked up.",
+      "cleared": true
     },
     {
       "at": "2026-12-10T00:19:40.369Z",
-      "text": "Chocolate · 6\" — Payal (pickup 2026-12-09) moved from Ready (Bakery) to Shipped.",
-      "cleared": false
+      "text": "Chocolate \u00b7 6\" \u2014 Payal (pickup 2026-12-09) moved from Ready (Bakery) to Shipped.",
+      "cleared": true
     },
     {
       "at": "2026-12-10T00:19:38.947Z",
-      "text": "Chocolate · 6\" — Payal (pickup 2026-12-09) moved from New to Ready (Bakery).",
-      "cleared": false
+      "text": "Chocolate \u00b7 6\" \u2014 Payal (pickup 2026-12-09) moved from New to Ready (Bakery).",
+      "cleared": true
     },
     {
       "at": "2026-12-10T00:19:31.829Z",
-      "text": "Black Forest · 6\" — Anisha (pickup 2026-12-09) moved from Ready (Bakery) to Shipped.",
-      "cleared": false
+      "text": "Black Forest \u00b7 6\" \u2014 Anisha (pickup 2026-12-09) moved from Ready (Bakery) to Shipped.",
+      "cleared": true
     },
     {
       "at": "2026-12-10T00:19:29.585Z",
-      "text": "Black Forest · 6\" — Anisha (pickup 2026-12-09) moved from New to Ready (Bakery).",
-      "cleared": false
+      "text": "Black Forest \u00b7 6\" \u2014 Anisha (pickup 2026-12-09) moved from New to Ready (Bakery).",
+      "cleared": true
     },
     {
       "at": "2026-12-10T00:18:42.568Z",
       "text": "39 cake orders with pickup on or before Wed, Dec 9 at noon were marked Picked up.",
-      "cleared": false
+      "cleared": true
     }
   ]
 }

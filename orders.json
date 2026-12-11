@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:19:05-07:00",
+  "generatedAt": "2026-12-10T20:26:06-07:00",
   "pickups": [
     {
       "customerName": "Priya",
@@ -10,7 +10,7 @@
       "pickupLocation": "store",
       "theme": "evening",
       "cakeMessage": "Happy Birthday Vaibhav",
-      "status": "new"
+      "status": "on_shelf"
     },
     {
       "customerName": "",
@@ -18,7 +18,7 @@
       "pickupTime": "10:00",
       "size": "Full Sheet",
       "flavor": "Tiramisu",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Rolex watch theme",
       "cakeMessage": "",
       "status": "new"
@@ -29,7 +29,7 @@
       "pickupTime": "11:00",
       "size": "10\"",
       "flavor": "Pistachio + Butterscotch",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Pickleball theme / 45",
       "cakeMessage": "Happy Birthday",
       "status": "new"
@@ -40,7 +40,7 @@
       "pickupTime": "14:00",
       "size": "12\"",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Sky Blue / No decoration / Message on board",
       "cakeMessage": "Happy Birthday Ivaan",
       "status": "new"
@@ -62,7 +62,7 @@
       "pickupTime": "18:00",
       "size": "8 inch",
       "flavor": "Pineapple",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Prince\nHarshit",
       "cakeMessage": "",
       "status": "new"
@@ -73,7 +73,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Butterscotch",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Thaswika",
       "status": "new"
@@ -84,7 +84,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Pineapple",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "White + pearls / Message on board",
       "cakeMessage": "H 25th Anniversary Lalitha & Kasu",
       "status": "new"
@@ -95,7 +95,7 @@
       "pickupTime": "14:00",
       "size": "10\"",
       "flavor": "Pineapple",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Lego theme",
       "cakeMessage": "Hbd Ekamjot Singh",
       "status": "new"
@@ -128,7 +128,7 @@
       "pickupTime": "14:00",
       "size": "Quarter Sheet",
       "flavor": "Chocolate",
-      "pickupLocation": "store",
+      "pickupLocation": "bakery",
       "theme": "No glaze on fruits",
       "cakeMessage": "H 50th bd Shishir",
       "status": "new"
@@ -139,7 +139,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Tiramisu",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd",
       "status": "new"
@@ -150,7 +150,7 @@
       "pickupTime": "14:00",
       "size": "10\"",
       "flavor": "Strawberry",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Pink-purple-blue / Green grass / Small flowers",
       "cakeMessage": "Happy 5th Birthday Yashika",
       "status": "new"
@@ -163,7 +163,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "H Anniversary Arun and Harika",
       "status": "picked_up"
@@ -174,7 +174,7 @@
       "pickupTime": "17:00",
       "size": "6\"",
       "flavor": "Mixed Fruit",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Surekha",
       "status": "picked_up"
@@ -185,7 +185,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Meetu",
       "status": "picked_up"
@@ -196,7 +196,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Rasmalai",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Ketaki",
       "status": "picked_up"
@@ -207,7 +207,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Mom",
       "status": "picked_up"
@@ -218,7 +218,7 @@
       "pickupTime": "15:00",
       "size": "6\"",
       "flavor": "Mixed Fruit",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Thanksgiving",
       "status": "picked_up"
@@ -229,7 +229,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Falooda",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "H Anniversary Sonia and Sachin",
       "status": "picked_up"
@@ -240,7 +240,7 @@
       "pickupTime": "10:30",
       "size": "Half Sheet",
       "flavor": "Vanilla",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Pokemon theme",
       "cakeMessage": "Happy Birthday Nikhil",
       "status": "picked_up"
@@ -251,7 +251,7 @@
       "pickupTime": "14:00",
       "size": "Quarter Sheet",
       "flavor": "Rasmalai",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Sudha",
       "status": "picked_up"
@@ -262,7 +262,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Anniversary Sanjana and Shithil",
       "status": "picked_up"
@@ -273,7 +273,7 @@
       "pickupTime": "11:00",
       "size": "8\"",
       "flavor": "Gulab Jamun",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "",
       "status": "picked_up"
@@ -284,7 +284,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Strawberry Pistachio",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Sonic theme",
       "cakeMessage": "Happy Birthday Shrihaan",
       "status": "picked_up"
@@ -295,7 +295,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Butterscotch",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday",
       "status": "picked_up"
@@ -306,7 +306,7 @@
       "pickupTime": "15:00",
       "size": "Quarter Sheet",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Darsh",
       "status": "picked_up"
@@ -317,7 +317,7 @@
       "pickupTime": "16:00",
       "size": "6\"",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Amma",
       "status": "picked_up"
@@ -328,7 +328,7 @@
       "pickupTime": "11:00",
       "size": "8\"",
       "flavor": "Black Forest",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Vinay",
       "status": "picked_up"
@@ -339,7 +339,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Nanna",
       "status": "picked_up"
@@ -350,7 +350,7 @@
       "pickupTime": "14:00",
       "size": "Half Sheet",
       "flavor": "Gulab Jamun",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Rajesh",
       "status": "picked_up"
@@ -361,7 +361,7 @@
       "pickupTime": "15:00",
       "size": "8\"",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Ganesh and Vayu",
       "status": "picked_up"
@@ -372,7 +372,7 @@
       "pickupTime": "11:00",
       "size": "6\"",
       "flavor": "Strawberry Pistachio",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday to our Hero",
       "status": "picked_up"
@@ -383,7 +383,7 @@
       "pickupTime": "14:00",
       "size": "6\" Tall",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Ferrero Rocher / Big toppers",
       "cakeMessage": "Happy Birthday Kutti",
       "status": "picked_up"
@@ -394,7 +394,7 @@
       "pickupTime": "14:00",
       "size": "Quarter Sheet",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Sourish",
       "status": "picked_up"
@@ -405,7 +405,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Rasmalai",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "H 3rd Month Krishiv",
       "status": "picked_up"
@@ -416,7 +416,7 @@
       "pickupTime": "15:00",
       "size": "8\"",
       "flavor": "Black Forest",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Tiya",
       "status": "picked_up"
@@ -427,7 +427,7 @@
       "pickupTime": "15:00",
       "size": "8\"",
       "flavor": "Strawberry",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Rosette + strawberries / No macaroons / Hbd topper",
       "cakeMessage": "",
       "status": "picked_up"
@@ -438,7 +438,7 @@
       "pickupTime": "16:00",
       "size": "6\"",
       "flavor": "Butterscotch",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Congratulations Mumma",
       "status": "picked_up"
@@ -449,7 +449,7 @@
       "pickupTime": "12:00",
       "size": "8\"",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Blue and green / Edible image",
       "cakeMessage": "",
       "status": "picked_up"
@@ -460,7 +460,7 @@
       "pickupTime": "13:00",
       "size": "Half Sheet",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "One Piece / Edible picture / Light blue + white border",
       "cakeMessage": "",
       "status": "picked_up"
@@ -471,7 +471,7 @@
       "pickupTime": "14:00",
       "size": "Half Sheet",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "",
       "status": "picked_up"
@@ -482,7 +482,7 @@
       "pickupTime": "14:00",
       "size": "Quarter Sheet",
       "flavor": "Mixed Fruit",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Cream-gold - pretty",
       "cakeMessage": "H 50th bd Navita",
       "status": "picked_up"
@@ -493,7 +493,7 @@
       "pickupTime": "14:00",
       "size": "Quarter Sheet",
       "flavor": "Butterscotch",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "White center / Red edges",
       "cakeMessage": "Hbd Aarav",
       "status": "picked_up"
@@ -504,7 +504,7 @@
       "pickupTime": "16:30",
       "size": "8\"",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Cream / Gold balls",
       "cakeMessage": "Happy 40th",
       "status": "picked_up"
@@ -515,7 +515,7 @@
       "pickupTime": "21:00",
       "size": "Half Sheet",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Lightning McQueen / Cookie crumbs not checkers",
       "cakeMessage": "H 5th bd Advay",
       "status": "picked_up"
@@ -526,7 +526,7 @@
       "pickupTime": "13:00",
       "size": "8\"",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Mango Express",
       "cakeMessage": "Hbd Diaansh",
       "status": "picked_up"
@@ -537,7 +537,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "",
       "status": "picked_up"
@@ -548,7 +548,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Rasmalai",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "Cream",
       "cakeMessage": "Happy 40th Birthday Priyanka",
       "status": "picked_up"
@@ -559,7 +559,7 @@
       "pickupTime": "12:00",
       "size": "8\"",
       "flavor": "Mixed Fruit",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Ritu",
       "status": "picked_up"
@@ -570,7 +570,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Pineapple",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Dadu",
       "status": "picked_up"
@@ -581,7 +581,7 @@
       "pickupTime": "14:00",
       "size": "8\"",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Pappa",
       "status": "picked_up"
@@ -592,7 +592,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Black Forest",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "",
       "status": "picked_up"
@@ -603,7 +603,7 @@
       "pickupTime": "15:00",
       "size": "6\"",
       "flavor": "Chocolate",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "H 50th bd Shishir",
       "status": "picked_up"
@@ -614,7 +614,7 @@
       "pickupTime": "10:00",
       "size": "6\"",
       "flavor": "Rasmalai",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "H 8th Anniversary",
       "status": "picked_up"
@@ -625,7 +625,7 @@
       "pickupTime": "14:00",
       "size": "6\"",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Hari",
       "status": "picked_up"
@@ -636,7 +636,7 @@
       "pickupTime": "15:00",
       "size": "8\"",
       "flavor": "Rasmalai",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Hbd Shreya",
       "status": "picked_up"
@@ -647,7 +647,7 @@
       "pickupTime": "15:00",
       "size": "8 inch",
       "flavor": "Butterscotch",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Riswika",
       "status": "picked_up"
@@ -658,7 +658,7 @@
       "pickupTime": "15:00",
       "size": "8 inch",
       "flavor": "Butterscotch",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "Happy Birthday Riswika",
       "status": "picked_up"
@@ -669,8 +669,8 @@
       "pickupTime": "09:00",
       "size": "6 inch",
       "flavor": "Mango",
-      "pickupLocation": "bakery",
-      "theme": "End-to-end test from the public staff link — not a real order",
+      "pickupLocation": "store",
+      "theme": "End-to-end test from the public staff link \u2014 not a real order",
       "cakeMessage": "Test",
       "status": "picked_up"
     },
@@ -680,7 +680,7 @@
       "pickupTime": "15:00",
       "size": "8 inch",
       "flavor": "Butterscotch",
-      "pickupLocation": "bakery",
+      "pickupLocation": "store",
       "theme": "curl test B pageHistory 0,1",
       "cakeMessage": "Happy Birthday Riswika",
       "status": "picked_up"
