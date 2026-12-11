@@ -177,6 +177,30 @@
   .msg-success h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;text-transform:uppercase;letter-spacing:.03em;margin:0 0 8px;line-height:1.05}
   .msg-success p{font-size:16px;margin:0 0 18px}
   .msg-success .btn-primary{width:100%}
+
+  /* Likely needed */
+  .likely-wrap{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px 8px;box-shadow:var(--shadow);margin-top:20px}
+  .likely-wrap h2{font-family:"Barlow Condensed",sans-serif;font-size:25px;letter-spacing:.03em;text-transform:uppercase;margin:0;line-height:1.05}
+  .likely-sub{color:var(--muted);font-size:13.5px;margin:4px 0 6px}
+  .likely-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .likely-row:last-child{border-bottom:none}
+  .likely-main{flex:1;min-width:0}
+  .likely-main strong{display:block;font-size:15.5px;line-height:1.3}
+  .due-badge{display:inline-block;font-size:11px;font-weight:700;background:var(--note-bg);color:var(--note-text);border:1px solid var(--note-line);padding:1px 8px;border-radius:999px;vertical-align:1px;white-space:nowrap}
+  .likely-add{border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:42px;white-space:nowrap;flex-shrink:0}
+  .likely-add:disabled{opacity:.65;cursor:default}
+
+  /* Brand search */
+  .search-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:20px}
+  .search-card h2{font-family:"Barlow Condensed",sans-serif;font-size:25px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 4px;line-height:1.05}
+  .search-card .lede{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .cs-group h3{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
+  .cs-status{font-size:14.5px;font-weight:600;margin:12px 0 0}
+  .cs-status:empty{display:none}
+
+  /* Minimum nudge */
+  .nudge-lead{font-size:16.5px;margin:0 0 6px;line-height:1.45}
+  .nudge-h{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
 </style>
 </head>
 <body>
@@ -193,6 +217,12 @@
     <button class="msg-open" id="msgOpenBtn" type="button">Message a distributor</button>
     <div class="chips" id="distChips" role="group" aria-label="Filter by distributor"></div>
   </div>
+
+  <section class="likely-wrap hidden" id="likelyWrap" aria-live="polite">
+    <h2>Likely needed</h2>
+    <p class="likely-sub">Based on your order history — updated weekly.</p>
+    <div id="likelyList"></div>
+  </section>
 
   <div class="layout">
     <main id="catalog" aria-live="polite"></main>
@@ -229,6 +259,31 @@
       <p class="hint">Submitting sends the order for portal checks and owner approval — nothing is ordered yet. Copy order text keeps the same grouped list as plain text, if you ever need to send it the old way.</p>
     </aside>
   </div>
+
+  <section class="search-card" id="brandSearchCard">
+    <h2>Can't find an item?</h2>
+    <p class="lede">Search the distributor portals by brand for items that aren't in the list above. Results come back here in a few minutes.</p>
+    <div class="mfield">
+      <label for="csQuery">Brand to search</label>
+      <input id="csQuery" type="text" placeholder="e.g. Jameson, Woodbridge, Kona…" maxlength="80">
+    </div>
+    <div class="field-row">
+      <div class="mfield">
+        <label for="csName">Your name</label>
+        <input id="csName" type="text" autocomplete="name" placeholder="e.g. Priya" maxlength="60">
+      </div>
+      <div class="mfield">
+        <label for="csPin">Staff PIN</label>
+        <input id="csPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="PIN" maxlength="12" aria-label="Staff PIN">
+      </div>
+    </div>
+    <p class="msg-error" id="csError" role="alert"></p>
+    <div class="msg-actions">
+      <button class="btn btn-primary" id="csSearchBtn" type="button">Search distributors</button>
+    </div>
+    <p class="cs-status" id="csStatus" role="status"></p>
+    <div id="csResults"></div>
+  </section>
 
   <div class="footer">Paradise Tavern — Lone Tree, CO • Catalog from the distributor list on file • Dec 2026</div>
 </div>
@@ -287,6 +342,20 @@
       <h2>Message sent ✓</h2>
       <p>Your message has been sent.</p>
       <button class="btn btn-primary" id="msgDoneBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="msg-overlay hidden" id="nudgeModal">
+  <div class="msg-card" role="dialog" aria-modal="true" aria-labelledby="nudgeTitle">
+    <div class="msg-head">
+      <h2 id="nudgeTitle">Order minimum heads-up</h2>
+      <button class="msg-close" id="nudgeCloseBtn" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="nudgeBody"></div>
+    <div class="msg-actions">
+      <button class="btn btn-primary" id="nudgeSubmitBtn" type="button">Submit anyway</button>
+      <button class="msg-btn-secondary" id="nudgeKeepBtn" type="button">Keep editing</button>
     </div>
   </div>
 </div>
@@ -390,6 +459,7 @@ function setQty(di, pi, unit, q) {
   var k = keyFor(di, pi, unit);
   if (q <= 0) delete cart[k]; else cart[k] = q;
   renderCatalog(); renderOrder();
+  if (typeof renderLikelyNeeded === 'function') renderLikelyNeeded();
 }
 function activeUnit(di, pi, p) {
   if (!p.dual) return p.unit;
@@ -613,6 +683,7 @@ document.getElementById('clearBtn').addEventListener('click', function () {
   cart = {}; noteEl.value = '';
   setSubmitMsg('');
   renderCatalog(); renderOrder();
+  if (typeof renderLikelyNeeded === 'function') renderLikelyNeeded();
   showToast('Order cleared');
 });
 
@@ -641,6 +712,14 @@ document.getElementById('submitBtn').addEventListener('click', function () {
   }
   try { window.localStorage.setItem('pt-liquor-staff-name', name); } catch (e) {}
   try { window.localStorage.setItem('pt-liquor-staff-pin', pin); } catch (e) {}
+
+  /* Feature 2: soft minimum nudge — never blocks; "Submit anyway" in the
+     nudge card sets nudgeBypass and re-triggers this handler. */
+  if (!nudgeBypass) {
+    var nudgeInfo = (typeof checkMinimumNudge === 'function') ? checkMinimumNudge(entries) : null;
+    if (nudgeInfo) { showNudgeCard(nudgeInfo); return; }
+  }
+  nudgeBypass = false;
 
   var payload = buildPayload(name, note, pin, deviceKey, entries);
   var body = new URLSearchParams();
@@ -677,6 +756,7 @@ document.getElementById('submitBtn').addEventListener('click', function () {
       + (note ? ' • Note: ' + escapeHtml(note) : '') + '</p>';
     cart = {}; noteEl.value = '';
     renderCatalog(); renderOrder();
+    if (typeof renderLikelyNeeded === 'function') renderLikelyNeeded();
     btn.disabled = false; btn.textContent = 'Submit order';
     document.getElementById('builderView').classList.add('hidden');
     document.getElementById('bottomBar').classList.add('hidden');
@@ -811,7 +891,494 @@ msgSubmitBtn.addEventListener('click', function () {
   });
 });
 
+/* ============================================================
+   Live data features — predictions (Feature 1), submit-time
+   minimum nudge (Feature 2), brand search (Feature 3) and
+   catalog additions merge (Feature 4). The page pulls sibling
+   JSON files on load and on return to foreground; the embedded
+   snapshots below are the offline fallbacks. Prices are used
+   ONLY for the Feature 2 total math and are never displayed.
+   ============================================================ */
+var PREDICTIONS_FALLBACK = [{"product":"Jack Daniel's Old No. 7","catalogId":"53959","distributor":"Breakthru Beverage Group","suggestedQty":1,"unit":"case","avgQtyPerOrder":1.0,"avgIntervalDays":41.5,"orders":3,"lastOrdered":"2026-09-26","nextDue":"2026-11-07","overdue":true,"dueThisWeek":true},{"product":"Blue Moon Belgian White Keg: 1/2 Barrel","catalogId":"00707","distributor":"Coors — VTInfo","suggestedQty":1,"unit":"keg","avgQtyPerOrder":1.0,"avgIntervalDays":16.0,"orders":7,"lastOrdered":"2026-10-25","nextDue":"2026-11-10","overdue":true,"dueThisWeek":true},{"product":"Miller Lite 6 Pack (12oz Bottles)","catalogId":null,"distributor":"Coors — VTInfo","suggestedQty":2,"unit":"case","avgQtyPerOrder":2.0,"avgIntervalDays":37.5,"orders":3,"lastOrdered":"2026-10-04","nextDue":"2026-11-11","overdue":true,"dueThisWeek":true},{"product":"Dry Dock Apricot Blonde","catalogId":"93492","distributor":"Breakthru Beverage Group","suggestedQty":1,"unit":"keg","avgQtyPerOrder":1.0,"avgIntervalDays":51.0,"orders":3,"lastOrdered":"2026-09-21","nextDue":"2026-11-11","overdue":true,"dueThisWeek":true},{"product":"Bulleit Bourbon","catalogId":"42829","distributor":"Breakthru Beverage Group","suggestedQty":2,"unit":"bottle","avgQtyPerOrder":1.5,"avgIntervalDays":25.0,"orders":2,"lastOrdered":"2026-10-21","nextDue":"2026-11-15","overdue":true,"dueThisWeek":true},{"product":"Dark Horse Cabernet Sauvignon","catalogId":"134158","distributor":"Breakthru Beverage Group","suggestedQty":1,"unit":"case","avgQtyPerOrder":1.0,"avgIntervalDays":53.5,"orders":3,"lastOrdered":"2026-09-26","nextDue":"2026-11-19","overdue":true,"dueThisWeek":true},{"product":"Woodford Reserve Double Oaked","catalogId":"53984","distributor":"Breakthru Beverage Group","suggestedQty":2,"unit":"bottle","avgQtyPerOrder":2.0,"avgIntervalDays":30.0,"orders":2,"lastOrdered":"2026-10-21","nextDue":"2026-11-20","overdue":true,"dueThisWeek":true},{"product":"Miller Lite Keg: 1/2 Barrel","catalogId":"10092","distributor":"Coors — VTInfo","suggestedQty":1,"unit":"keg","avgQtyPerOrder":1.0,"avgIntervalDays":34.7,"orders":4,"lastOrdered":"2026-10-18","nextDue":"2026-11-22","overdue":true,"dueThisWeek":true},{"product":"Corona Extra 6 Pack (12oz Bottles)","catalogId":null,"distributor":"Coors — VTInfo","suggestedQty":3,"unit":"case","avgQtyPerOrder":2.6,"avgIntervalDays":14.7,"orders":10,"lastOrdered":"2026-11-15","nextDue":"2026-11-30","overdue":true,"dueThisWeek":true},{"product":"Guinness Draught","catalogId":null,"distributor":"Breakthru Beverage Group","suggestedQty":1,"unit":"keg","avgQtyPerOrder":1.0,"avgIntervalDays":78.0,"orders":2,"lastOrdered":"2026-09-21","nextDue":"2026-12-08","overdue":true,"dueThisWeek":true},{"product":"Modelo Especial Keg: 1/2 Barrel","catalogId":"02939","distributor":"Coors — VTInfo","suggestedQty":2,"unit":"keg","avgQtyPerOrder":1.4,"avgIntervalDays":16.2,"orders":10,"lastOrdered":"2026-11-29","nextDue":"2026-12-15","overdue":false,"dueThisWeek":true},{"product":"Angry Orchard Crisp Apple Keg: 1/2 Barrel","catalogId":"50758","distributor":"Coors — VTInfo","suggestedQty":2,"unit":"keg","avgQtyPerOrder":1.25,"avgIntervalDays":36.7,"orders":4,"lastOrdered":"2026-11-08","nextDue":"2026-12-15","overdue":false,"dueThisWeek":true},{"product":"Coors Banquet 6 Pack (12oz Bottles)","catalogId":null,"distributor":"Coors — VTInfo","suggestedQty":3,"unit":"case","avgQtyPerOrder":2.17,"avgIntervalDays":18.2,"orders":6,"lastOrdered":"2026-11-29","nextDue":"2026-12-17","overdue":false,"dueThisWeek":true},{"product":"Baileys Original Irish Cream","catalogId":"31629","distributor":"Breakthru Beverage Group","suggestedQty":1,"unit":"bottle","avgQtyPerOrder":1.0,"avgIntervalDays":83.0,"orders":2,"lastOrdered":"2026-09-26","nextDue":"2026-12-18","overdue":false,"dueThisWeek":true},{"product":"Coors Light 6 Pack (12oz Bottles)","catalogId":null,"distributor":"Coors — VTInfo","suggestedQty":3,"unit":"case","avgQtyPerOrder":2.33,"avgIntervalDays":19.6,"orders":6,"lastOrdered":"2026-11-29","nextDue":"2026-12-19","overdue":false,"dueThisWeek":false},{"product":"Avery The Maharaja","catalogId":"66103","distributor":"Breakthru Beverage Group","suggestedQty":1,"unit":"keg","avgQtyPerOrder":1.0,"avgIntervalDays":91.0,"orders":2,"lastOrdered":"2026-09-21","nextDue":"2026-12-21","overdue":false,"dueThisWeek":false},{"product":"Coors Light Keg: 1/2 Barrel","catalogId":"00155","distributor":"Coors — VTInfo","suggestedQty":2,"unit":"keg","avgQtyPerOrder":1.38,"avgIntervalDays":13.2,"orders":13,"lastOrdered":"2026-12-11","nextDue":"2026-12-24","overdue":false,"dueThisWeek":false},{"product":"Sierra Nevada Hazy Little Thing Keg: 1/2 Barrel (15.5 gal)","catalogId":"53239","distributor":"Coors — VTInfo","suggestedQty":2,"unit":"keg","avgQtyPerOrder":1.33,"avgIntervalDays":23.8,"orders":6,"lastOrdered":"2026-12-06","nextDue":"2026-12-30","overdue":false,"dueThisWeek":false}];
+var predictionsItems = PREDICTIONS_FALLBACK.slice();
+var nudgeBypass = false;
+var nudgeState = null;
+
+function cacheBustedUrl(url) { return url + (url.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now(); }
+function fetchJsonNoStore(url) {
+  return fetch(cacheBustedUrl(url), { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('fetch failed');
+    return r.json();
+  });
+}
+function loadPredictions() {
+  fetchJsonNoStore('predictions.json').then(function (d) {
+    if (d && d.items && typeof d.items.length === 'number') {
+      predictionsItems = d.items;
+      renderLikelyNeeded();
+      if (nudgeState) refreshNudgeCard();
+    }
+  }).catch(function () {});
+}
+function findCatalogProduct(catalogId) {
+  if (catalogId === null || catalogId === undefined) return null;
+  for (var di = 0; di < CATALOG.length; di++) {
+    var prods = CATALOG[di].products;
+    for (var pi = 0; pi < prods.length; pi++) {
+      if (String(prods[pi].id) === String(catalogId)) return { di: di, pi: pi, product: prods[pi], dist: CATALOG[di].dist };
+    }
+  }
+  return null;
+}
+function formatDateShort(iso) {
+  if (!iso) return '';
+  var parts = String(iso).split('-');
+  if (parts.length !== 3) return String(iso);
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var mi = parseInt(parts[1], 10) - 1, d = parseInt(parts[2], 10);
+  if (mi < 0 || mi > 11 || isNaN(d)) return String(iso);
+  return months[mi] + ' ' + d + ', ' + parts[0];
+}
+function totalQtyForProduct(di, pi, p) {
+  if (p.dual) return getQty(di, pi, 'bottle') + getQty(di, pi, 'case');
+  return getQty(di, pi, p.unit);
+}
+function addPredictedToOrder(found, predUnit, qty) {
+  var p = found.product, unit;
+  if (p.dual) {
+    unit = (predUnit === 'bottle' || predUnit === 'case') ? predUnit : p.unit;
+    selUnit[found.di + '|' + found.pi] = unit;
+  } else {
+    unit = p.unit;
+  }
+  setQty(found.di, found.pi, unit, qty);
+}
+
+/* ---------- Feature 1: Likely needed ---------- */
+function renderLikelyNeeded() {
+  var wrap = document.getElementById('likelyWrap');
+  var list = document.getElementById('likelyList');
+  if (!wrap || !list) return;
+  var rows = [];
+  (predictionsItems || []).forEach(function (it) {
+    if (!it || it.catalogId === null || it.catalogId === undefined) return;
+    var f = findCatalogProduct(it.catalogId);
+    if (!f) return;
+    rows.push({ item: it, found: f });
+  });
+  rows.sort(function (a, b) {
+    var aw = a.item.dueThisWeek ? 0 : 1, bw = b.item.dueThisWeek ? 0 : 1;
+    if (aw !== bw) return aw - bw;
+    var ad = a.item.nextDue || '9999-99-99', bd = b.item.nextDue || '9999-99-99';
+    if (ad < bd) return -1;
+    if (ad > bd) return 1;
+    return 0;
+  });
+  if (!rows.length) { wrap.classList.add('hidden'); list.innerHTML = ''; return; }
+  var html = '';
+  rows.forEach(function (r) {
+    var it = r.item, f = r.found, p = f.product;
+    var inQty = totalQtyForProduct(f.di, f.pi, p);
+    var btnLabel = inQty > 0 ? 'Add (in order: ' + inQty + ')' : 'Add';
+    html += '<div class="likely-row"><div class="likely-main"><strong>' + escapeHtml(p.n) + '</strong>'
+      + '<div class="meta">' + escapeHtml(f.dist) + ' &nbsp;•&nbsp; usually ' + it.suggestedQty + ' ' + escapeHtml(it.unit || '')
+      + ' &nbsp;•&nbsp; last ordered ' + escapeHtml(formatDateShort(it.lastOrdered))
+      + (it.overdue ? ' &nbsp;<span class="due-badge">due now</span>' : '')
+      + '</div></div>'
+      + '<button type="button" class="likely-add" data-pred-add="1" data-cid="' + escapeHtml(String(it.catalogId)) + '" data-qty="' + it.suggestedQty + '" data-unit="' + escapeHtml(it.unit || '') + '">' + btnLabel + '</button></div>';
+  });
+  list.innerHTML = html;
+  wrap.classList.remove('hidden');
+}
+
+/* ---------- Feature 2: submit-time minimum nudge ----------
+   Prices below are last-verified portal prices, used only to total an
+   order behind the scenes at submit time. They are never rendered. */
+var PRICES_FALLBACK = {"00155":{"price":133.0,"unit":"keg","verifiedAt":"2026-12-11","source":"VTInfo order history","product":"Coors Light Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"00165":{"price":31.1,"unit":"case","verifiedAt":"2026-12-06","source":"VTInfo order history","product":"Coors Light 24 Pack (12 oz Bottles)","distributor":"Coors — VTInfo"},"02905":{"price":36.15,"unit":"case","verifiedAt":"2026-12-06","source":"VTInfo order history","product":"Corona Extra 24 Pack (12 oz Bottles)","distributor":"Coors — VTInfo"},"53239":{"price":169.0,"unit":"keg","verifiedAt":"2026-12-06","source":"VTInfo order history","product":"Sierra Nevada Hazy Little Thing Keg: 1/2 Barrel (15.5 gal)","distributor":"Coors — VTInfo"},"name:coors banquet 6 pack (12oz bottles)":{"price":31.1,"unit":"case","verifiedAt":"2026-11-29","source":"VTInfo order history","product":"Coors Banquet 6 Pack (12oz Bottles)","distributor":"Coors — VTInfo"},"name:coors light 6 pack (12oz bottles)":{"price":31.1,"unit":"case","verifiedAt":"2026-11-29","source":"VTInfo order history","product":"Coors Light 6 Pack (12oz Bottles)","distributor":"Coors — VTInfo"},"02939":{"price":171.0,"unit":"keg","verifiedAt":"2026-11-29","source":"VTInfo order history","product":"Modelo Especial Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"48092":{"price":175.0,"unit":"keg","verifiedAt":"2026-11-29","source":"VTInfo order history","product":"Samuel Adams Boston Lager Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"01959":{"price":175.0,"unit":"keg","verifiedAt":"2026-11-22","source":"VTInfo order history","product":"Oskar Blues Mamas Little Yella Pils Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"name:corona extra 6 pack (12oz bottles)":{"price":36.15,"unit":"case","verifiedAt":"2026-11-15","source":"VTInfo order history","product":"Corona Extra 6 Pack (12oz Bottles)","distributor":"Coors — VTInfo"},"33296":{"price":36.25,"unit":"case","verifiedAt":"2026-11-15","source":"VTInfo order history","product":"Heineken 0.0 6 Pack (11.2 oz Bottles)","distributor":"Coors — VTInfo"},"50758":{"price":175.0,"unit":"keg","verifiedAt":"2026-11-08","source":"VTInfo order history","product":"Angry Orchard Crisp Apple Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"69016":{"price":189.0,"unit":"keg","verifiedAt":"2026-10-25","source":"VTInfo order history","product":"Bell's Two Hearted Ale Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"00707":{"price":170.0,"unit":"keg","verifiedAt":"2026-10-25","source":"VTInfo order history","product":"Blue Moon Belgian White Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"04919":{"price":195.0,"unit":"keg","verifiedAt":"2026-10-18","source":"VTInfo order history","product":"Cigar City Jai Alai Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"name:kona big wave golden ale 6 pack (12oz bottles)":{"price":23.33,"unit":"case","verifiedAt":"2026-10-18","source":"VTInfo order history","product":"Kona Big Wave Golden Ale 6 Pack (12oz Bottles)","distributor":"Coors — VTInfo"},"10092":{"price":133.0,"unit":"keg","verifiedAt":"2026-10-18","source":"VTInfo order history","product":"Miller Lite Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"name:white claw black cherry 6 pack (12oz cans)":{"price":35.3,"unit":"case","verifiedAt":"2026-10-18","source":"VTInfo order history","product":"White Claw Black Cherry 6 Pack (12oz Cans)","distributor":"Coors — VTInfo"},"name:white claw peach 6 pack (12oz cans)":{"price":35.3,"unit":"case","verifiedAt":"2026-10-18","source":"VTInfo order history","product":"White Claw Peach 6 Pack (12oz Cans)","distributor":"Coors — VTInfo"},"name:miller lite 6 pack (12oz bottles)":{"price":31.1,"unit":"case","verifiedAt":"2026-10-04","source":"VTInfo order history","product":"Miller Lite 6 Pack (12oz Bottles)","distributor":"Coors — VTInfo"},"name:coors light 12 pack (12oz bottles)":{"price":31.1,"unit":"case","verifiedAt":"2026-09-13","source":"VTInfo order history","product":"Coors Light 12 Pack (12oz Bottles)","distributor":"Coors — VTInfo"},"48292":{"price":175.0,"unit":"keg","verifiedAt":"2026-09-13","source":"VTInfo order history","product":"Samuel Adams Octoberfest Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"name:heineken 0.0 12 pack (12oz bottles)":{"price":36.25,"unit":"case","verifiedAt":"2026-08-30","source":"VTInfo order history","product":"Heineken 0.0 12 Pack (12oz Bottles)","distributor":"Coors — VTInfo"},"name:sierra nevada pils keg: 1/2 barrel":{"price":169.0,"unit":"keg","verifiedAt":"2026-07-21","source":"VTInfo order history","product":"Sierra Nevada PILS Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"name:corona non-alcoholic 6 pack (12oz bottles)":{"price":36.15,"unit":"case","verifiedAt":"2026-07-06","source":"VTInfo order history","product":"Corona Non-Alcoholic 6 Pack (12oz Bottles)","distributor":"Coors — VTInfo"},"name:oskar blues hazy blues keg: 1/2 barrel":{"price":175.0,"unit":"keg","verifiedAt":"2026-07-06","source":"VTInfo order history","product":"Oskar Blues Hazy Blues Keg: 1/2 Barrel","distributor":"Coors — VTInfo"},"53474":{"price":145.0,"unit":"keg","verifiedAt":"2026-12-07","source":"Provi order history","product":"Avery White Rascal","distributor":"Breakthru Beverage Group"},"177361":{"price":144.0,"unit":"keg","verifiedAt":"2026-12-07","source":"Provi order history","product":"Firestone Walker 805 Blonde Ale","distributor":"Breakthru Beverage Group"},"234731":{"price":147.0,"unit":"keg","verifiedAt":"2026-12-07","source":"Provi order history","product":"Melvin Killer Bees","distributor":"Breakthru Beverage Group"},"30300":{"price":45.87,"unit":"bottle","verifiedAt":"2026-12-07","source":"Provi order history","product":"Milagro Silver Tequila","distributor":"Breakthru Beverage Group"},"352903":{"price":84.05,"unit":"case","verifiedAt":"2026-10-21","source":"Provi order history","product":"Caribaya White Rum","distributor":"Breakthru Beverage Group"},"53952":{"price":110.36,"unit":"case","verifiedAt":"2026-10-21","source":"Provi order history","product":"Early Times Whiskey","distributor":"Breakthru Beverage Group"},"125709":{"price":84.05,"unit":"case","verifiedAt":"2026-10-21","source":"Provi order history","product":"Georgi Vodka","distributor":"Breakthru Beverage Group"},"301872":{"price":39.19,"unit":"bottle","verifiedAt":"2026-10-21","source":"Provi order history","product":"1800 Tequila Reposado","distributor":"Breakthru Beverage Group"},"42829":{"price":48.8,"unit":"bottle","verifiedAt":"2026-10-21","source":"Provi order history","product":"Bulleit Bourbon","distributor":"Breakthru Beverage Group"},"9594":{"price":69.05,"unit":"case","verifiedAt":"2026-10-21","source":"Provi order history","product":"Canyon Road Chardonnay","distributor":"Breakthru Beverage Group"},"28991":{"price":23.99,"unit":"bottle","verifiedAt":"2026-10-21","source":"Provi order history","product":"Captain Morgan Original Spiced Rum","distributor":"Breakthru Beverage Group"},"53984":{"price":46.0,"unit":"bottle","verifiedAt":"2026-10-21","source":"Provi order history","product":"Woodford Reserve Double Oaked","distributor":"Breakthru Beverage Group"},"53982":{"price":56.0,"unit":"bottle","verifiedAt":"2026-10-21","source":"Provi order history","product":"Woodford Reserve Bourbon","distributor":"Breakthru Beverage Group"},"31629":{"price":38.39,"unit":"bottle","verifiedAt":"2026-09-26","source":"Provi order history","product":"Baileys Original Irish Cream","distributor":"Breakthru Beverage Group"},"134158":{"price":72.0,"unit":"case","verifiedAt":"2026-09-26","source":"Provi order history","product":"Dark Horse Cabernet Sauvignon","distributor":"Breakthru Beverage Group"},"36203":{"price":194.99,"unit":"case","verifiedAt":"2026-09-26","source":"Provi order history","product":"Don Julio Blanco","distributor":"Breakthru Beverage Group"},"125663":{"price":90.0,"unit":"case","verifiedAt":"2026-09-26","source":"Provi order history","product":"Georgi Gin","distributor":"Breakthru Beverage Group"},"53959":{"price":239.94,"unit":"case","verifiedAt":"2026-09-26","source":"Provi order history","product":"Jack Daniel's Old No. 7","distributor":"Breakthru Beverage Group"},"29352":{"price":19.99,"unit":"bottle","verifiedAt":"2026-09-26","source":"Provi order history","product":"Smirnoff Raspberry","distributor":"Breakthru Beverage Group"},"66103":{"price":199.0,"unit":"keg","verifiedAt":"2026-09-21","source":"Provi order history","product":"Avery The Maharaja","distributor":"Breakthru Beverage Group"},"1034961":{"price":89.93,"unit":"case","verifiedAt":"2026-09-21","source":"Provi order history","product":"Bonterra Pinot Gris California","distributor":"Breakthru Beverage Group"},"198558":{"price":72.0,"unit":"case","verifiedAt":"2026-09-21","source":"Provi order history","product":"Dark Horse Pinot Grigio","distributor":"Breakthru Beverage Group"},"93492":{"price":143.0,"unit":"keg","verifiedAt":"2026-09-21","source":"Provi order history","product":"Dry Dock Apricot Blonde","distributor":"Breakthru Beverage Group"},"31105":{"price":5.0,"unit":"bottle","verifiedAt":"2026-09-21","source":"Provi order history","product":"Gallo Sweet Vermouth","distributor":"Breakthru Beverage Group"},"32856":{"price":119.93,"unit":"case","verifiedAt":"2026-09-21","source":"Provi order history","product":"Gordon's London Dry Gin","distributor":"Breakthru Beverage Group"},"name:guinness draught":{"price":173.5,"unit":"keg","verifiedAt":"2026-09-21","source":"Provi order history","product":"Guinness Draught","distributor":"Breakthru Beverage Group"},"name:canyon road moscato":{"price":69.05,"unit":"case","verifiedAt":"2026-07-05","source":"Provi order history","product":"Canyon Road Moscato","distributor":"Breakthru Beverage Group"},"name:dark horse chardonnay":{"price":72.0,"unit":"case","verifiedAt":"2026-07-05","source":"Provi order history","product":"Dark Horse Chardonnay","distributor":"Breakthru Beverage Group"},"name:dorado silver tequila":{"price":89.98,"unit":"case","verifiedAt":"2026-07-05","source":"Provi order history","product":"Dorado Silver Tequila","distributor":"Breakthru Beverage Group"},"name:gallo extra dry vermouth":{"price":5.0,"unit":"bottle","verifiedAt":"2026-07-05","source":"Provi order history","product":"Gallo Extra Dry Vermouth","distributor":"Breakthru Beverage Group"},"name:green river distilling 1885 kentucky straight bourbon":{"price":15.5,"unit":"bottle","verifiedAt":"2026-07-05","source":"Provi order history","product":"Green River Distilling 1885 Kentucky Straight Bourbon","distributor":"Breakthru Beverage Group"},"name:jack daniel's tennessee honey":{"price":39.99,"unit":"bottle","verifiedAt":"2026-07-05","source":"Provi order history","product":"Jack Daniel's Tennessee Honey","distributor":"Breakthru Beverage Group"},"name:kingfisher premium lager":{"price":39.07,"unit":"case","verifiedAt":"2026-06-22","source":"Provi order history","product":"Kingfisher Premium Lager","distributor":"Breakthru Beverage Group"},"name:horse soldier straight bourbon":{"price":31.0,"unit":"bottle","verifiedAt":"2026-06-22","source":"Provi order history","product":"Horse Soldier Straight Bourbon","distributor":"Breakthru Beverage Group"},"35743":{"price":177.56,"unit":"case","verifiedAt":"2026-06-22","source":"Provi order history","product":"Tito's Handmade Vodka","distributor":"Breakthru Beverage Group"},"49506":{"price":79.99,"unit":"bottle","verifiedAt":"2026-06-11","source":"Provi order history","product":"Casamigos Reposado","distributor":"Breakthru Beverage Group"},"30245":{"price":79.99,"unit":"bottle","verifiedAt":"2026-06-11","source":"Provi order history","product":"Glenfiddich 12 Year Old","distributor":"Breakthru Beverage Group"},"53962":{"price":39.99,"unit":"bottle","verifiedAt":"2026-06-11","source":"Provi order history","product":"Jack Daniel's Tennessee Fire","distributor":"Breakthru Beverage Group"},"32051":{"price":19.59,"unit":"bottle","verifiedAt":"2026-06-11","source":"Provi order history","product":"Seagram's 7 Crown","distributor":"Breakthru Beverage Group"},"323483CW":{"price":88.03,"unit":"case","verifiedAt":"2026-11-24","source":"SipMarket order history","product":"Fireball Cinnamon P6 1.75L","distributor":"RBG Spirits & Wine"},"64863":{"price":110.35,"unit":"case","verifiedAt":"2026-11-24","source":"SipMarket order history","product":"Fireball Holiday Stocking P6 1.75L","distributor":"RBG Spirits & Wine"},"126833BW":{"price":64.01,"unit":"case","verifiedAt":"2026-11-24","source":"SipMarket order history","product":"Empress 1908 Indigo Gin B6 1.75L","distributor":"RBG Spirits & Wine"},"153855":{"price":88.88,"unit":"bottle","verifiedAt":"2026-12-07","source":"SipMarket order history","product":"Aberlour A'Bunadh Scotch (A BUNADH SCOTCH 121 80PF)","distributor":"RBG Spirits & Wine"},"323455":{"price":34.81,"unit":"bottle","verifiedAt":"2026-12-07","source":"SipMarket order history","product":"Eagle Rare Bourbon 10 Year (BOURBON 10 YEAR)","distributor":"RBG Spirits & Wine"},"13503":{"price":38.18,"unit":"bottle","verifiedAt":"2026-12-07","source":"Proof order history","product":"Absolut Lemon Flavored Vodka Citron 80","distributor":"Southern Glazer's Wine & Spirits"},"name:jameson blended irish whiskey":{"price":305.96,"unit":"case","verifiedAt":"2026-11-30","source":"Proof order history","product":"Jameson Blended Irish Whiskey","distributor":"Southern Glazer's Wine & Spirits"},"79019":{"price":57.17,"unit":"bottle","verifiedAt":"2026-11-30","source":"Proof order history","product":"Grey Goose Vodka 80","distributor":"Southern Glazer's Wine & Spirits"},"701529":{"price":27.79,"unit":"bottle","verifiedAt":"2026-10-23","source":"Proof order history","product":"Bacardi Rum Superior White 80 W/ Gold","distributor":"Southern Glazer's Wine & Spirits"},"983111":{"price":90.46,"unit":"bottle","verifiedAt":"2026-10-23","source":"Proof order history","product":"The Glenlivet Single Malt Scotch 12 Yr 80 No Carton","distributor":"Southern Glazer's Wine & Spirits"},"40495":{"price":43.93,"unit":"bottle","verifiedAt":"2026-10-23","source":"Proof order history","product":"Jagermeister Herbal Liqueur 70","distributor":"Southern Glazer's Wine & Spirits"},"51498":{"price":89.6,"unit":"bottle","verifiedAt":"2026-10-23","source":"Proof order history","product":"Patron Tequila Patron Silver 80","distributor":"Southern Glazer's Wine & Spirits"},"11290":{"price":45.74,"unit":"bottle","verifiedAt":"2026-09-30","source":"Proof order history","product":"Bombay London Dry Gin Sapphire 94","distributor":"Southern Glazer's Wine & Spirits"},"974463":{"price":34.45,"unit":"bottle","verifiedAt":"2026-09-30","source":"Proof order history","product":"Jim Beam White Label 80","distributor":"Southern Glazer's Wine & Spirits"},"25214":{"price":72.0,"unit":"case","verifiedAt":"2026-09-25","source":"Proof order history","product":"Dekuyper Peach Schnapps Peachtree 30","distributor":"Southern Glazer's Wine & Spirits"},"976180":{"price":16.25,"unit":"bottle","verifiedAt":"2026-09-25","source":"Proof order history","product":"Angostura Bitters Orange","distributor":"Southern Glazer's Wine & Spirits"},"name:tres agaves mix agave nectar":{"price":13.84,"unit":"bottle","verifiedAt":"2026-08-14","source":"Proof order history","product":"Tres Agaves Mix Agave Nectar","distributor":"Southern Glazer's Wine & Spirits"},"name:kentucky deluxe blended american whiskey":{"price":92.85,"unit":"case","verifiedAt":"2026-08-14","source":"Proof order history","product":"Kentucky Deluxe Blended American Whiskey","distributor":"Southern Glazer's Wine & Spirits"},"name:maker's mark straight bourbon":{"price":383.88,"unit":"case","verifiedAt":"2026-08-14","source":"Proof order history","product":"Maker's Mark Straight Bourbon","distributor":"Southern Glazer's Wine & Spirits"},"name:christian brothers brandy amber vs":{"price":13.75,"unit":"bottle","verifiedAt":"2026-08-14","source":"Proof order history","product":"Christian Brothers Brandy Amber Vs","distributor":"Southern Glazer's Wine & Spirits"},"name:sauza hacienda tequila silver":{"price":131.93,"unit":"case","verifiedAt":"2026-07-31","source":"Proof order history","product":"Sauza Hacienda Tequila Silver","distributor":"Southern Glazer's Wine & Spirits"},"name:woodbridge chardonnay":{"price":48.0,"unit":"case","verifiedAt":"2026-07-31","source":"Proof order history","product":"Woodbridge Chardonnay","distributor":"Southern Glazer's Wine & Spirits"},"name:woodbridge merlot":{"price":48.0,"unit":"case","verifiedAt":"2026-07-31","source":"Proof order history","product":"Woodbridge Merlot","distributor":"Southern Glazer's Wine & Spirits"},"name:woodbridge moscato":{"price":48.0,"unit":"case","verifiedAt":"2026-07-31","source":"Proof order history","product":"Woodbridge Moscato","distributor":"Southern Glazer's Wine & Spirits"},"name:woodbridge pinot noir":{"price":48.0,"unit":"case","verifiedAt":"2026-07-31","source":"Proof order history","product":"Woodbridge Pinot Noir","distributor":"Southern Glazer's Wine & Spirits"},"name:elijah craig straight bourbon small batch":{"price":59.62,"unit":"bottle","verifiedAt":"2026-07-17","source":"Proof order history","product":"Elijah Craig Straight Bourbon Small Batch","distributor":"Southern Glazer's Wine & Spirits"},"name:malibu coconut flavored rum original":{"price":24.8,"unit":"bottle","verifiedAt":"2026-07-17","source":"Proof order history","product":"Malibu Coconut Flavored Rum Original","distributor":"Southern Glazer's Wine & Spirits"},"name:tribuno vermouth extra dry":{"price":5.94,"unit":"bottle","verifiedAt":"2026-07-17","source":"Proof order history","product":"Tribuno Vermouth Extra Dry","distributor":"Southern Glazer's Wine & Spirits"},"name:luxardo sambuca dei cesari":{"price":27.33,"unit":"bottle","verifiedAt":"2026-06-30","source":"Proof order history","product":"Luxardo Sambuca Dei Cesari","distributor":"Southern Glazer's Wine & Spirits"},"name:dekuyper triple sec":{"price":71.88,"unit":"case","verifiedAt":"2026-06-05","source":"Proof order history","product":"Dekuyper Triple Sec","distributor":"Southern Glazer's Wine & Spirits"},"name:woodbridge pinot grigio":{"price":48.0,"unit":"case","verifiedAt":"2026-06-05","source":"Proof order history","product":"Woodbridge Pinot Grigio","distributor":"Southern Glazer's Wine & Spirits"},"name:woodbridge sauvignon blanc":{"price":48.0,"unit":"case","verifiedAt":"2026-06-05","source":"Proof order history","product":"Woodbridge Sauvignon Blanc","distributor":"Southern Glazer's Wine & Spirits"},"name:14 hands rose":{"price":90.0,"unit":"case","verifiedAt":"2026-06-05","source":"Proof order history","product":"14 Hands Rose","distributor":"Southern Glazer's Wine & Spirits"},"name:dekuyper creme de cacao dark":{"price":6.99,"unit":"bottle","verifiedAt":"2026-06-05","source":"Proof order history","product":"Dekuyper Creme De Cacao Dark","distributor":"Southern Glazer's Wine & Spirits"}};
+var pricesMap = PRICES_FALLBACK;
+var DISTRIBUTOR_MINIMUMS = { "Breakthru Beverage Group": 250 };
+
+function loadPrices() {
+  fetchJsonNoStore('prices.json').then(function (d) {
+    if (d && d.prices) pricesMap = d.prices;
+  }).catch(function () {});
+}
+function knownPrice(catalogId, unit) {
+  if (!pricesMap) return null;
+  if (catalogId === null || catalogId === undefined) return null;
+  var key = String(catalogId);
+  if (key.indexOf('name:') === 0) return null;
+  var e = pricesMap[key];
+  if (!e || typeof e.price !== 'number') return null;
+  if (e.unit !== unit) return null;
+  return e.price;
+}
+function moneyFmt(n) { return Math.round(n).toLocaleString('en-US'); }
+function groupTotalFor(dist, entries) {
+  var total = 0;
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    var pr = knownPrice(e.product.id, e.unit);
+    if (pr === null) return null;
+    total += pr * e.qty;
+    if (e.unit === 'keg' && dist === 'Coors — VTInfo') total += 30 * e.qty;
+  }
+  return total;
+}
+function checkMinimumNudge(entries) {
+  if (!pricesMap) return null;
+  var byDist = {};
+  entries.forEach(function (e) { (byDist[e.dist] = byDist[e.dist] || []).push(e); });
+  for (var dist in DISTRIBUTOR_MINIMUMS) {
+    if (!byDist[dist]) continue;
+    var total = groupTotalFor(dist, byDist[dist]);
+    if (total === null) continue;
+    var min = DISTRIBUTOR_MINIMUMS[dist];
+    if (total < min) return { dist: dist, total: total, minimum: min, shortfall: min - total };
+  }
+  return null;
+}
+function nudgeSuggestions(dist) {
+  var inOrder = {};
+  orderEntries().forEach(function (e) { inOrder[String(e.product.id)] = true; });
+  var now = new Date(); now.setHours(0, 0, 0, 0);
+  var out = [];
+  (predictionsItems || []).forEach(function (it) {
+    if (!it || it.distributor !== dist) return;
+    if (!it.nextDue) return;
+    var nd = new Date(it.nextDue + 'T00:00:00');
+    if (isNaN(nd.getTime())) return;
+    var diffDays = Math.round((nd - now) / 86400000);
+    if (diffDays > 21) return;
+    if (it.catalogId === null || it.catalogId === undefined) return;
+    if (inOrder[String(it.catalogId)]) return;
+    if (knownPrice(it.catalogId, it.unit) === null) return;
+    var f = findCatalogProduct(it.catalogId);
+    if (!f) return;
+    out.push({ item: it, found: f });
+  });
+  out.sort(function (a, b) {
+    if (a.item.nextDue < b.item.nextDue) return -1;
+    if (a.item.nextDue > b.item.nextDue) return 1;
+    return 0;
+  });
+  return out;
+}
+function showNudgeCard(info) {
+  nudgeState = { dist: info.dist };
+  refreshNudgeCard();
+  document.getElementById('nudgeModal').classList.remove('hidden');
+}
+function closeNudgeCard() {
+  nudgeState = null;
+  document.getElementById('nudgeModal').classList.add('hidden');
+}
+function refreshNudgeCard() {
+  if (!nudgeState) return;
+  var dist = nudgeState.dist;
+  var entries = orderEntries().filter(function (e) { return e.dist === dist; });
+  var total = groupTotalFor(dist, entries);
+  var min = DISTRIBUTOR_MINIMUMS[dist];
+  var body = document.getElementById('nudgeBody');
+  var submitBtn = document.getElementById('nudgeSubmitBtn');
+  var html = '';
+  if (total !== null && total >= min) {
+    html += '<p class="nudge-lead">This ' + escapeHtml(dist) + ' order now comes to about <b>$' + moneyFmt(total) + '</b> — that meets the $' + moneyFmt(min) + ' minimum.</p>';
+    submitBtn.textContent = 'Submit order';
+  } else if (total !== null) {
+    html += '<p class="nudge-lead">This ' + escapeHtml(dist) + ' order comes to about <b>$' + moneyFmt(total) + '</b> — below the $' + moneyFmt(min) + ' minimum by about <b>$' + moneyFmt(min - total) + '</b>.</p>';
+    submitBtn.textContent = 'Submit anyway';
+  } else {
+    html += '<p class="nudge-lead">This ' + escapeHtml(dist) + ' order may be below the $' + moneyFmt(min) + ' minimum.</p>';
+    submitBtn.textContent = 'Submit anyway';
+  }
+  var sugs = nudgeSuggestions(dist);
+  if (sugs.length) {
+    html += '<h3 class="nudge-h">Coming due soon for ' + escapeHtml(dist) + ':</h3>';
+    sugs.forEach(function (s) {
+      var it = s.item;
+      html += '<div class="likely-row"><div class="likely-main"><strong>' + escapeHtml(s.found.product.n) + '</strong>'
+        + '<div class="meta">usually ' + it.suggestedQty + ' ' + escapeHtml(it.unit || '') + ' &nbsp;•&nbsp; due ' + escapeHtml(formatDateShort(it.nextDue)) + '</div></div>'
+        + '<button type="button" class="likely-add" data-nudge-add="1" data-cid="' + escapeHtml(String(it.catalogId)) + '" data-qty="' + it.suggestedQty + '" data-unit="' + escapeHtml(it.unit || '') + '">Add</button></div>';
+    });
+  }
+  html += '<p class="msg-note" style="margin-top:14px">Based on last verified prices — final prices are checked before approval.</p>';
+  body.innerHTML = html;
+}
+document.getElementById('nudgeSubmitBtn').addEventListener('click', function () {
+  closeNudgeCard();
+  nudgeBypass = true;
+  document.getElementById('submitBtn').click();
+});
+document.getElementById('nudgeKeepBtn').addEventListener('click', closeNudgeCard);
+document.getElementById('nudgeCloseBtn').addEventListener('click', closeNudgeCard);
+document.getElementById('nudgeModal').addEventListener('click', function (ev) {
+  if (ev.target === this) closeNudgeCard();
+});
+document.addEventListener('keydown', function (ev) {
+  if (ev.key === 'Escape' && !document.getElementById('nudgeModal').classList.contains('hidden')) closeNudgeCard();
+});
+
+/* ---------- Feature 4: catalog additions merge ---------- */
+function loadCatalogAdditions() {
+  fetch('catalog-additions.json', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('fetch failed');
+    return r.json();
+  }).then(function (d) {
+    if (!d || !d.additions) return;
+    var changed = false;
+    d.additions.forEach(function (a) {
+      if (!a || !a.product || !a.distributor) return;
+      var gi = -1;
+      CATALOG.forEach(function (g, i) { if (g.dist === a.distributor) gi = i; });
+      if (gi === -1) return;
+      var exists = CATALOG[gi].products.some(function (p) { return String(p.id) === String(a.product.id); });
+      if (exists) return;
+      var prod = {
+        n: a.product.n, id: a.product.id, unit: a.product.unit,
+        dual: !!a.product.dual, pack: a.product.pack,
+        t: a.product.t || 'Spirits', noun: a.product.noun || 'bottle'
+      };
+      if (a.product.sku) prod.sku = a.product.sku;
+      if (a.product.note) prod.note = a.product.note;
+      CATALOG[gi].products.push(prod);
+      changed = true;
+    });
+    if (changed) { renderChips(); renderCatalog(); renderOrder(); renderLikelyNeeded(); }
+  }).catch(function () {});
+}
+
+/* ---------- Feature 3: brand search ---------- */
+var csNameEl = document.getElementById('csName');
+var csPinEl = document.getElementById('csPin');
+var csQueryEl = document.getElementById('csQuery');
+var csErrorEl = document.getElementById('csError');
+var csStatusEl = document.getElementById('csStatus');
+var csResultsEl = document.getElementById('csResults');
+var csSearchBtn = document.getElementById('csSearchBtn');
+var currentSearchId = null;
+var csCurrentResults = [];
+var csPollTimer = null, csPollStart = 0, csSearchDone = false;
+
+try {
+  var csSavedName = window.localStorage.getItem('pt-liquor-staff-name');
+  if (csSavedName) csNameEl.value = csSavedName;
+  var csSavedPin = window.localStorage.getItem('pt-liquor-staff-pin');
+  if (csSavedPin) csPinEl.value = csSavedPin;
+  var csSavedSearch = window.localStorage.getItem('pt-liquor-last-search');
+  if (csSavedSearch) currentSearchId = csSavedSearch;
+} catch (e) {}
+
+csNameEl.addEventListener('input', function () {
+  csNameEl.classList.remove('field-error');
+  staffNameEl.value = csNameEl.value;
+  msgNameEl.value = csNameEl.value;
+  try { window.localStorage.setItem('pt-liquor-staff-name', csNameEl.value.trim()); } catch (e) {}
+});
+csPinEl.addEventListener('input', function () {
+  csPinEl.classList.remove('field-error');
+  staffPinEl.value = csPinEl.value;
+  msgPinEl.value = csPinEl.value;
+  try { window.localStorage.setItem('pt-liquor-staff-pin', csPinEl.value); } catch (e) {}
+});
+csQueryEl.addEventListener('input', function () { csQueryEl.classList.remove('field-error'); });
+staffNameEl.addEventListener('input', function () { csNameEl.value = staffNameEl.value; });
+staffPinEl.addEventListener('input', function () { csPinEl.value = staffPinEl.value; });
+
+function postFormPayload(name, note, payloadObj) {
+  var body = new URLSearchParams();
+  body.set(CONFIG.ENTRY_NAME, name);
+  body.set(CONFIG.ENTRY_NOTE, note);
+  body.set(CONFIG.ENTRY_PAYLOAD, JSON.stringify(payloadObj));
+  return fetch(CONFIG.FORM_ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body.toString()
+  });
+}
+function randomSearchId() {
+  var bytes = new Uint8Array(8), hex = '', i, h;
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(bytes);
+  } else {
+    for (i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  for (i = 0; i < bytes.length; i++) {
+    h = bytes[i].toString(16);
+    hex += (h.length === 1 ? '0' : '') + h;
+  }
+  return hex;
+}
+function setCsError(msg) { csErrorEl.textContent = msg || ''; }
+
+csSearchBtn.addEventListener('click', function () {
+  var q = csQueryEl.value.trim();
+  var name = csNameEl.value.trim();
+  var pin = csPinEl.value;
+  setCsError('');
+  if (!q) {
+    setCsError('Type a brand to search for first.');
+    csQueryEl.classList.add('field-error');
+    csQueryEl.focus();
+    return;
+  }
+  if (!name) {
+    setCsError('Add your name first — the owner needs to know who sent the search.');
+    csNameEl.classList.add('field-error');
+    csNameEl.focus();
+    return;
+  }
+  if (!pin.trim()) {
+    setCsError('Add your staff PIN first — both your name and PIN are needed to run the search.');
+    csPinEl.classList.add('field-error');
+    csPinEl.focus();
+    return;
+  }
+  try { window.localStorage.setItem('pt-liquor-staff-name', name); } catch (e) {}
+  try { window.localStorage.setItem('pt-liquor-staff-pin', pin); } catch (e) {}
+
+  var id = randomSearchId();
+  currentSearchId = id;
+  csSearchDone = false;
+  try { window.localStorage.setItem('pt-liquor-last-search', id); } catch (e) {}
+  csResultsEl.innerHTML = '';
+  csStatusEl.textContent = 'Searching VTInfo, SipMarket, Proof, then Provi — results usually take a few minutes. Keep this page open.';
+
+  csSearchBtn.disabled = true;
+  csSearchBtn.textContent = 'Searching…';
+  postFormPayload(name, 'Catalog search', {
+    type: 'catalog_search', searchId: id, query: q,
+    submittedBy: name, pin: pin, device: deviceKey
+  }).then(function () {
+    csSearchBtn.disabled = false;
+    csSearchBtn.textContent = 'Search distributors';
+    startSearchPolling(id);
+  }).catch(function () {
+    csSearchBtn.disabled = false;
+    csSearchBtn.textContent = 'Search distributors';
+    setCsError('Could not send the search — check the connection and try again.');
+  });
+});
+
+function stopSearchPolling() {
+  if (csPollTimer) { clearInterval(csPollTimer); csPollTimer = null; }
+}
+function startSearchPolling(id) {
+  stopSearchPolling();
+  csPollStart = Date.now();
+  csPollTimer = setInterval(function () {
+    checkSearchResults(id, true);
+    if (Date.now() - csPollStart > 8 * 60 * 1000) {
+      stopSearchPolling();
+      if (!csSearchDone) {
+        csStatusEl.textContent = 'Results are still being gathered — they will appear here when ready. You can leave this page; on your next visit the results will show here.';
+      }
+    }
+  }, 20000);
+}
+function checkSearchResults(id, fromPoll) {
+  if (!id) return;
+  fetchJsonNoStore('search-results.json').then(function (d) {
+    if (!d || !d.searches || !d.searches[id]) return;
+    var s = d.searches[id];
+    if (s.status === 'done') {
+      csSearchDone = true;
+      stopSearchPolling();
+      renderSearchResults(s);
+    } else if (fromPoll) {
+      csStatusEl.textContent = 'Searching VTInfo, SipMarket, Proof, then Provi — results usually take a few minutes. Keep this page open.';
+    }
+  }).catch(function () {});
+}
+function renderSearchResults(s) {
+  csCurrentResults = s.results || [];
+  csStatusEl.textContent = s.query ? 'Results for "' + s.query + '"' : 'Search results';
+  if (!csCurrentResults.length) {
+    csResultsEl.innerHTML = '<p class="msg-note" style="margin-top:10px">No matches were found on the distributor portals for this search.</p>';
+    return;
+  }
+  var html = '', lastDist = null;
+  csCurrentResults.forEach(function (r, idx) {
+    if (r.distributor !== lastDist) {
+      if (lastDist !== null) html += '</div>';
+      html += '<div class="cs-group"><h3>' + escapeHtml(r.distributor || '') + '</h3>';
+      lastDist = r.distributor;
+    }
+    html += '<div class="likely-row"><div class="likely-main"><strong>' + escapeHtml(r.name || '') + '</strong>'
+      + '<div class="meta">' + escapeHtml(r.distributor || '') + (r.pack ? ' &nbsp;•&nbsp; ' + escapeHtml(r.pack) : '') + '</div></div>'
+      + '<button type="button" class="likely-add" data-cs-req="' + idx + '">Request addition</button></div>';
+  });
+  if (lastDist !== null) html += '</div>';
+  html += '<p class="msg-note" style="margin-top:10px">Additions appear in the list only after the owner approves them.</p>';
+  csResultsEl.innerHTML = html;
+}
+
+/* ---------- Shared buttons: predictions, nudge, search results ---------- */
+document.addEventListener('click', function (ev) {
+  var btn = ev.target.closest('button');
+  if (!btn) return;
+  if (btn.dataset.predAdd) {
+    var f = findCatalogProduct(btn.dataset.cid);
+    if (!f) return;
+    addPredictedToOrder(f, btn.dataset.unit, parseInt(btn.dataset.qty, 10) || 1);
+    showToast('Added ' + f.product.n + ' to the order');
+    document.getElementById('orderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (btn.dataset.nudgeAdd) {
+    var f2 = findCatalogProduct(btn.dataset.cid);
+    if (!f2) return;
+    addPredictedToOrder(f2, btn.dataset.unit, parseInt(btn.dataset.qty, 10) || 1);
+    refreshNudgeCard();
+    showToast('Added ' + f2.product.n + ' to the order');
+    return;
+  }
+  if (btn.dataset.csReq !== undefined) {
+    var idx = parseInt(btn.dataset.csReq, 10);
+    var r = csCurrentResults[idx];
+    if (!r || btn.disabled) return;
+    var name = csNameEl.value.trim() || staffNameEl.value.trim();
+    var pin = csPinEl.value || staffPinEl.value;
+    if (!name || !pin || !String(pin).trim()) {
+      setCsError('Add your name and staff PIN above before requesting an addition.');
+      if (!name) csNameEl.focus(); else csPinEl.focus();
+      return;
+    }
+    setCsError('');
+    btn.disabled = true;
+    btn.textContent = 'Requesting…';
+    postFormPayload(name, 'Catalog addition request', {
+      type: 'catalog_request', searchId: currentSearchId,
+      submittedBy: name, pin: pin, device: deviceKey,
+      distributor: r.distributor, portal: r.portal,
+      productName: r.name, pack: r.pack, portalId: r.portalId
+    }).then(function () {
+      btn.textContent = 'Requested ✓ — waiting for owner approval';
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Request addition';
+      setCsError('Could not send the request — check the connection and try again.');
+    });
+    return;
+  }
+});
+
+/* ---------- Live refresh on return to foreground ---------- */
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) return;
+  loadPredictions();
+  loadPrices();
+  if (currentSearchId && !csSearchDone) checkSearchResults(currentSearchId, false);
+});
+
+/* ---------- Init ---------- */
 renderChips(); renderCatalog(); renderOrder();
+renderLikelyNeeded();
+loadPredictions();
+loadPrices();
+loadCatalogAdditions();
+if (currentSearchId) checkSearchResults(currentSearchId, false);
 </script>
 </body>
 </html>
