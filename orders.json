@@ -1,70 +1,15 @@
 {
-  "generatedAt": "2026-12-10T19:38:41-07:00",
+  "generatedAt": "2026-12-10T19:47:31-07:00",
   "pickups": [
     {
-      "customerName": "Anisha",
-      "pickupDate": "2026-12-09",
-      "pickupTime": "14:00",
-      "size": "6\"",
-      "flavor": "Black Forest",
-      "pickupLocation": "bakery",
-      "theme": "",
-      "cakeMessage": "",
-      "status": "on_shelf"
-    },
-    {
-      "customerName": "Payal",
-      "pickupDate": "2026-12-09",
-      "pickupTime": "15:00",
-      "size": "6\"",
-      "flavor": "Chocolate",
-      "pickupLocation": "bakery",
-      "theme": "",
-      "cakeMessage": "H 50th bd Shishir",
-      "status": "shipped"
-    },
-    {
-      "customerName": "Ashish",
+      "customerName": "Priya",
       "pickupDate": "2026-12-10",
-      "pickupTime": "10:00",
-      "size": "6\"",
-      "flavor": "Rasmalai",
-      "pickupLocation": "bakery",
-      "theme": "",
-      "cakeMessage": "H 8th Anniversary",
-      "status": "new"
-    },
-    {
-      "customerName": "Gopi",
-      "pickupDate": "2026-12-10",
-      "pickupTime": "14:00",
-      "size": "6\"",
-      "flavor": "Mango",
-      "pickupLocation": "bakery",
-      "theme": "",
-      "cakeMessage": "Hbd Hari",
-      "status": "new"
-    },
-    {
-      "customerName": "Mihir",
-      "pickupDate": "2026-12-10",
-      "pickupTime": "15:00",
-      "size": "8\"",
-      "flavor": "Rasmalai",
-      "pickupLocation": "bakery",
-      "theme": "",
-      "cakeMessage": "Hbd Shreya",
-      "status": "new"
-    },
-    {
-      "customerName": "Riswika",
-      "pickupDate": "2026-12-10",
-      "pickupTime": "15:00",
-      "size": "8 inch",
-      "flavor": "Butterscotch",
-      "pickupLocation": "bakery",
-      "theme": "",
-      "cakeMessage": "Happy Birthday Riswika",
+      "pickupTime": "18:00",
+      "size": "6 inch",
+      "flavor": "Other",
+      "pickupLocation": "store",
+      "theme": "evening",
+      "cakeMessage": "Happy Birthday Vaibhav",
       "status": "new"
     },
     {
@@ -98,6 +43,17 @@
       "pickupLocation": "bakery",
       "theme": "Sky Blue / No decoration / Message on board",
       "cakeMessage": "Happy Birthday Ivaan",
+      "status": "new"
+    },
+    {
+      "customerName": "Sukhi",
+      "pickupDate": "2026-12-11",
+      "pickupTime": "14:00",
+      "size": "Quarter Sheet",
+      "flavor": "Pineapple",
+      "pickupLocation": "store",
+      "theme": "Sukhi\nPhoto cake",
+      "cakeMessage": "",
       "status": "new"
     },
     {
@@ -153,6 +109,17 @@
       "pickupLocation": "store",
       "theme": "Under water theme\nblend picture color with extra space on cake",
       "cakeMessage": "Elenita turns 5!",
+      "status": "new"
+    },
+    {
+      "customerName": "NA",
+      "pickupDate": "2026-12-12",
+      "pickupTime": "14:00",
+      "size": "8 inch",
+      "flavor": "Mango",
+      "pickupLocation": "store",
+      "theme": "",
+      "cakeMessage": "happy 25th anniversary love birds!!!",
       "status": "new"
     },
     {
