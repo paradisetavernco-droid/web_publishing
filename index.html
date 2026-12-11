@@ -1194,7 +1194,7 @@
       var FLAVORS = ["Mango", "Pineapple", "Vanilla", "Chocolate", "Tiramisu", "Butterscotch", "Strawberry", "Tres Leches", "Black Forest", "Coffee", "Strawberry Pistachio", "Mixed Fruit", "Rasmalai", "Falooda", "Gulab Jamun"];
       var STATUSES = ["Ready (Bakery)", "Shipped", "On shelf", "Picked up", "Cancelled"];
 
-      var orderState = { size: "", flavor: "", place: "Bakery", egg: "Regular" };
+      var orderState = { size: "", flavor: "", place: "Store", egg: "Regular" };
       var statusState = { status: "" };
       /* The current status of the order the status form was opened for
          (a live pickup status key: new, ready_bakery, shipped, on_shelf,
@@ -1307,7 +1307,7 @@
       function resetOrderForm() {
         $("order-form").reset();
         $("of-error").hidden = true;
-        orderState.size = ""; orderState.flavor = ""; orderState.place = "Bakery"; orderState.egg = "Regular";
+        orderState.size = ""; orderState.flavor = ""; orderState.place = "Store"; orderState.egg = "Regular";
         var n = savedStaffName();
         if (n) $("of-staff").value = n;
         ["of-name-field", "of-date-field", "of-time-field", "of-place-field", "of-size-field", "of-flavor-field", "of-staff-field"].forEach(markValid);
