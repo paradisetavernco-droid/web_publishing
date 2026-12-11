@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T02:08:17-07:00",
+ "generatedAt": "2026-12-11T02:11:03-07:00",
  "days": {
   "2026-12-06": {
    "checks": {
@@ -71,7 +71,7 @@
   },
   "2026-12-11": {
    "checks": {
-    "pic-sign": true
+    "pic-sign": false
    },
    "fields": {},
    "signoff": null,
