@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T19:47:31-07:00",
+  "generatedAt": "2026-12-10T20:13:31-07:00",
   "pickups": [
     {
       "customerName": "Priya",
@@ -120,6 +120,17 @@
       "pickupLocation": "store",
       "theme": "",
       "cakeMessage": "happy 25th anniversary love birds!!!",
+      "status": "new"
+    },
+    {
+      "customerName": "Payal",
+      "pickupDate": "2026-12-12",
+      "pickupTime": "14:00",
+      "size": "Quarter Sheet",
+      "flavor": "Chocolate",
+      "pickupLocation": "store",
+      "theme": "No glaze on fruits",
+      "cakeMessage": "H 50th bd Shishir",
       "status": "new"
     },
     {
