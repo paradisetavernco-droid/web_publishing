@@ -618,6 +618,7 @@ document.addEventListener('click', function (ev) {
   if (btn.dataset.dist !== undefined && btn.classList.contains('chip')) {
     activeDist = btn.dataset.dist;
     renderChips(); renderCatalog();
+    if (typeof renderLikelyNeeded === 'function') renderLikelyNeeded();
     return;
   }
   if (btn.dataset.unitSel) {
@@ -966,6 +967,9 @@ function renderLikelyNeeded() {
     if (!f) return;
     rows.push({ item: it, found: f });
   });
+  if (activeDist !== 'all') {
+    rows = rows.filter(function (r) { return r.found.dist === activeDist; });
+  }
   rows.sort(function (a, b) {
     var aw = a.item.dueThisWeek ? 0 : 1, bw = b.item.dueThisWeek ? 0 : 1;
     if (aw !== bw) return aw - bw;
@@ -974,7 +978,16 @@ function renderLikelyNeeded() {
     if (ad > bd) return 1;
     return 0;
   });
-  if (!rows.length) { wrap.classList.add('hidden'); list.innerHTML = ''; return; }
+  if (!rows.length) {
+    if (activeDist !== 'all') {
+      list.innerHTML = '<p class="likely-sub" style="margin:2px 0 10px">Nothing predicted for this distributor right now.</p>';
+      wrap.classList.remove('hidden');
+    } else {
+      wrap.classList.add('hidden');
+      list.innerHTML = '';
+    }
+    return;
+  }
   var html = '';
   rows.forEach(function (r) {
     var it = r.item, f = r.found, p = f.product;
