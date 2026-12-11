@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:02:48-07:00",
+  "generatedAt": "2026-12-10T19:38:41-07:00",
   "pickups": [
     {
       "customerName": "Anisha",
@@ -101,6 +101,17 @@
       "status": "new"
     },
     {
+      "customerName": "Harshit",
+      "pickupDate": "2026-12-11",
+      "pickupTime": "18:00",
+      "size": "8 inch",
+      "flavor": "Pineapple",
+      "pickupLocation": "bakery",
+      "theme": "Prince\nHarshit",
+      "cakeMessage": "",
+      "status": "new"
+    },
+    {
       "customerName": "Raja",
       "pickupDate": "2026-12-12",
       "pickupTime": "14:00",
@@ -131,6 +142,17 @@
       "pickupLocation": "bakery",
       "theme": "Lego theme",
       "cakeMessage": "Hbd Ekamjot Singh",
+      "status": "new"
+    },
+    {
+      "customerName": "Rebeka",
+      "pickupDate": "2026-12-12",
+      "pickupTime": "14:00",
+      "size": "Half Sheet",
+      "flavor": "Rasmalai",
+      "pickupLocation": "store",
+      "theme": "Under water theme\nblend picture color with extra space on cake",
+      "cakeMessage": "Elenita turns 5!",
       "status": "new"
     },
     {
