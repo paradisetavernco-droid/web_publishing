@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Beer &amp; Liquor Ordering — Paradise Tavern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ef; --surface:#ffffff; --surface2:#fbf8f3; --line:#e6dccf;
+    --text:#1d1917; --muted:#6f6459; --accent:#9b1c1c; --accent-dark:#7c1515;
+    --gold:#b7791f; --chip:#f1e9dd; --shadow:0 8px 30px rgba(28,25,23,.08);
+    --note-bg:#fef3c7; --note-text:#92400e; --note-line:#f3d67b;
+    --inorder:#fdf1ec;
+    --panel-bg:#221e1b; --panel-text:#f7f2ea; --panel-line:rgba(247,242,234,.22);
+    --panel-input:rgba(255,255,255,.08);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131110; --surface:#1f1c1a; --surface2:#262320; --line:#3b3531;
+      --text:#f5efe6; --muted:#aaa198; --chip:#2d2926; --shadow:0 8px 30px rgba(0,0,0,.35);
+      --note-bg:#451a03; --note-text:#fcd34d; --note-line:#78350f;
+      --inorder:#2e201c;
+      --panel-bg:#f3ecdf; --panel-text:#211d1a; --panel-line:rgba(33,29,26,.22);
+      --panel-input:#ffffff;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:110px}
+  button,[role="button"],select,input,textarea{font:inherit}
+  button{min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+
+  /* Header */
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+  h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(38px,7vw,58px);line-height:.95;letter-spacing:.02em;margin:6px 0 8px;text-transform:uppercase}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);max-width:640px;font-size:16px;margin:0}
+  .headmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .headmeta span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+
+  /* Controls */
+  .controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:30;margin-top:18px}
+  .controls input[type="search"]{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-size:16px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;min-height:42px}
+  .chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .chip .cnt{opacity:.65;font-weight:700}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:1fr;gap:20px;margin-top:20px;align-items:start}
+  @media(min-width:960px){.layout{grid-template-columns:1fr 380px} .orderpanel{position:sticky;top:132px}}
+
+  /* Distributor sections */
+  .dist{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
+  .dist-head{padding:16px 18px 12px;border-bottom:1px solid var(--line);background:var(--surface2)}
+  .dist-head h2{font-family:"Barlow Condensed",sans-serif;font-size:25px;letter-spacing:.03em;text-transform:uppercase;margin:0;line-height:1.05}
+  .portal{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--chip);border:1px solid var(--line);color:var(--text);padding:5px 10px;border-radius:999px}
+  .portal.noportal{background:var(--note-bg);color:var(--note-text);border-color:var(--note-line);text-transform:none;letter-spacing:0;font-size:12.5px}
+  .dist-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+  .product{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .product:last-child{border-bottom:none}
+  .product.inorder{background:var(--inorder)}
+  .product-main{flex:1;min-width:0}
+  .product-main strong{display:block;font-size:15.5px;line-height:1.3}
+  .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .pid{font-variant-numeric:tabular-nums;font-weight:700;color:var(--text);background:var(--chip);padding:1px 7px;border-radius:6px;font-size:12px;white-space:nowrap}
+  .type{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .note-badge{display:inline-block;font-size:11.5px;font-weight:700;background:var(--note-bg);color:var(--note-text);border:1px solid var(--note-line);padding:3px 9px;border-radius:999px;margin-top:6px;line-height:1.35}
+  .qtywrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+  .unit-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .unit-toggle button{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;padding:7px 12px;min-height:38px;cursor:pointer;white-space:nowrap}
+  .unit-toggle button.active{background:var(--accent);color:#fff}
+  .qty{display:flex;align-items:center;gap:7px}
+  .qty button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  .qty button.added{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .qtyval{min-width:26px;text-align:center;font-weight:700;font-size:17px}
+  .qtyval.zero{color:var(--muted);font-weight:500}
+  .unitcap{font-size:11.5px;color:var(--muted);font-weight:600}
+  .noresults{background:var(--surface);border:1.5px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+
+  /* Order panel */
+  .orderpanel{background:var(--panel-bg);color:var(--panel-text);border-radius:18px;padding:20px 18px;box-shadow:var(--shadow)}
+  .orderpanel h2{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:27px;margin:0;display:flex;align-items:center;gap:10px}
+  .countbadge{background:var(--accent);color:#fff;font-family:"Barlow",sans-serif;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;letter-spacing:0}
+  .orderpanel .lede{opacity:.75;font-size:14px;margin:5px 0 16px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+  .field input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--panel-line);background:var(--panel-input);color:inherit;padding:0 13px;font-size:16px}
+  .field-row{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+  .field-row .field{min-width:0}
+  .field input.field-error{border-color:var(--accent);box-shadow:0 0 0 2px rgba(155,28,28,.4)}
+  .devnote{font-size:12.5px;opacity:.75;margin:12px 0 0;line-height:1.45}
+  .order-empty{border:1.5px dashed var(--panel-line);border-radius:12px;padding:18px;text-align:center;font-size:14px;opacity:.85;margin:6px 0 4px}
+  .order-group{margin-bottom:14px}
+  .order-group h3{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 2px;display:flex;justify-content:space-between;gap:10px}
+  .order-group h3 .glines{opacity:.65;letter-spacing:.02em;text-transform:none;font-weight:600;white-space:nowrap}
+  .order-group .gportal{font-size:12px;opacity:.6;margin:0 0 4px}
+  .order-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--panel-line);font-size:14.5px}
+  .order-item:last-child{border-bottom:none}
+  .order-item .iname{min-width:0}
+  .order-item .iname small{display:block;opacity:.6;font-size:12px}
+  .order-item .ictrls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .order-item .ictrls b{white-space:nowrap;font-size:14px}
+  .mini-step{display:flex;align-items:center;gap:4px}
+  .mini-step button{width:36px;height:36px;min-height:36px;border-radius:999px;border:1px solid var(--panel-line);background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  .remove{background:none;border:none;color:inherit;opacity:.55;cursor:pointer;font-size:19px;line-height:1;padding:6px;min-height:36px;min-width:36px}
+  .totalrow{display:flex;justify-content:space-between;font-weight:700;font-size:15px;padding-top:12px;border-top:1px solid var(--panel-line);margin-top:6px}
+  .submitmsg{font-size:14.5px;font-weight:600;margin:12px 0 0;min-height:0}
+  .submitmsg.error{color:#fca5a5}
+  @media (prefers-color-scheme: dark){.submitmsg.error{color:#b91c1c}}
+  .submitmsg:empty{display:none}
+  .actions{display:grid;gap:9px;margin-top:14px}
+  .btn{border:none;border-radius:12px;padding:13px 14px;font-weight:700;cursor:pointer;min-height:50px;font-size:15.5px}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-primary:disabled{opacity:.55;cursor:wait}
+  .btn-secondary{background:transparent;color:inherit;border:1px solid var(--panel-line)}
+  .btn-danger{background:transparent;color:inherit;border:1px solid var(--panel-line)}
+  .btn-danger.confirming{background:#b91c1c;border-color:#b91c1c;color:#fff}
+  .hint{font-size:12.5px;opacity:.65;margin-top:12px;line-height:1.45}
+
+  /* Confirmation */
+  .confirm{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;box-shadow:var(--shadow);margin-top:20px}
+  .confirm .check{width:56px;height:56px;border-radius:50%;background:#166534;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;margin-bottom:14px}
+  .confirm h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;text-transform:uppercase;letter-spacing:.03em;margin:0 0 8px;line-height:1.05}
+  .confirm .lead{font-size:16.5px;margin:0 0 18px;max-width:620px}
+  .confirm h3{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+  .confirm-summary{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+  .confirm-summary .cg{margin-bottom:10px}
+  .confirm-summary .cg:last-child{margin-bottom:0}
+  .confirm-summary .cg b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .confirm-summary ul{margin:0;padding-left:18px}
+  .confirm .btn-primary{margin-top:20px;width:100%}
+  @media(min-width:640px){.confirm .btn-primary{width:auto;padding-left:26px;padding-right:26px}}
+
+  /* Bottom bar (phones) */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel-bg);color:var(--panel-text);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;padding-bottom:max(12px, max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+  .bottombar .binfo{font-size:14px;line-height:1.3;min-width:0}
+  .bottombar .binfo b{font-size:16px}
+  .bottombar .binfo span{display:block;opacity:.7;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bottombar button{background:var(--accent);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:15px;padding:12px 18px;min-height:48px;cursor:pointer;white-space:nowrap}
+  @media(min-width:960px){.bottombar{display:none} body{padding-bottom:0}}
+
+  .footer{margin-top:26px;color:var(--muted);font-size:13px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;background:#1c1917;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+  @media(min-width:960px){.toast{bottom:24px}}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap" id="builderView">
+  <header>
+    <div class="eyebrow">Paradise Tavern • Lone Tree, CO</div>
+    <h1>Beer &amp; Liquor<br><span>Ordering</span></h1>
+    <p class="sub">Build the bar restock order and send it straight through. Lines are checked in the vendor portals where a portal exists — Gold Division lines are handled by the office — and the order goes to the owner for approval before anything is placed.</p>
+    <div class="headmeta"><span>97 products</span><span>8 distributors</span><span>No prices shown — checked before approval</span></div>
+  </header>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search products — e.g. Tito's, Corona, keg…" aria-label="Search products">
+    <div class="chips" id="distChips" role="group" aria-label="Filter by distributor"></div>
+  </div>
+
+  <div class="layout">
+    <main id="catalog" aria-live="polite"></main>
+
+    <aside class="orderpanel" id="orderPanel">
+      <h2>Your Order <span class="countbadge" id="orderCountBadge">0 lines</span></h2>
+      <p class="lede">Grouped by distributor — each group is ordered through that distributor's portal.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="staffName">Your name (staff)</label>
+          <input id="staffName" type="text" autocomplete="name" placeholder="e.g. Priya" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="staffPin">Staff PIN</label>
+          <input id="staffPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="PIN" maxlength="12" aria-label="Staff PIN">
+        </div>
+      </div>
+      <div class="field">
+        <label for="orderNote">Note / needed by <span style="text-transform:none;letter-spacing:0;font-weight:600">(optional)</span></label>
+        <input id="orderNote" type="text" placeholder="e.g. Needed by Friday" maxlength="120">
+      </div>
+
+      <div id="orderList"></div>
+      <div class="totalrow"><span>Total</span><span id="totalSummary">0 lines</span></div>
+
+      <p class="submitmsg" id="submitMsg" role="alert"></p>
+      <p class="devnote">New phones are approved by the owner before their first order goes through.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="submitBtn">Submit order</button>
+        <button class="btn btn-secondary" id="copyBtn">Copy order text</button>
+        <button class="btn btn-danger" id="clearBtn">Clear all</button>
+      </div>
+      <p class="hint">Submitting sends the order for portal checks and owner approval — nothing is ordered yet. Copy order text keeps the same grouped list as plain text, if you ever need to send it the old way.</p>
+    </aside>
+  </div>
+
+  <div class="footer">Paradise Tavern — Lone Tree, CO • Catalog from the distributor list on file • Dec 2026</div>
+</div>
+
+<section class="wrap hidden" id="confirmView" aria-live="polite">
+  <div class="confirm">
+    <div class="check" aria-hidden="true">✓</div>
+    <h2>Order sent</h2>
+    <p class="lead">Order sent ✓ — each line will be checked in the vendor portals and the order goes to the owner for approval before anything is placed.</p>
+    <div id="confirmMeta"></div>
+    <h3>What was sent</h3>
+    <div class="confirm-summary" id="confirmSummary"></div>
+    <button class="btn btn-primary" id="newOrderBtn">Start a new order</button>
+  </div>
+</section>
+
+<div class="bottombar" id="bottomBar">
+  <div class="binfo"><b id="barLines">0 lines</b><span id="barUnits">Nothing added yet</span></div>
+  <button id="barReview">Review &amp; send</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   CONFIG — the submit endpoint and form field names live here
+   and ONLY here. Replace the placeholder values with the real
+   form endpoint + entry IDs in the follow-up edit; all submit
+   code below reads from this object.
+   ============================================================ */
+var CONFIG = {
+  FORM_ENDPOINT: "https://docs.google.com/forms/d/e/1FAIpQLScAE8cOX_YwuksLonuG56QHskhwGruFVrilmSGOBPVDNa_QRg/formResponse",
+  ENTRY_NAME: "entry.114746942",
+  ENTRY_PAYLOAD: "entry.50986703",
+  ENTRY_NOTE: "entry.309508926"
+};
+
+/* Catalog: copied exactly from the Beer & Liquor Reordering page —
+   product names, catalog IDs, SKUs, pack sizes and stock/allocation
+   notes. No prices: portal prices are verified after submit.
+   unit = fixed unit for single-unit products (bottle | case | keg | pack);
+   dual = true means the row offers a Bottle/Case toggle. */
+var CATALOG = [{"dist":"Coors — VTInfo","portal":"VTInfo","products":[{"n":"Angry Orchard Crisp Apple Keg: 1/2 Barrel","id":"50758","t":"Seltzer & Cider","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"Blue Moon Belgian White Keg: 1/2 Barrel","id":"00707","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"Corona Extra 24 Pack (12 oz Bottles)","id":"02905","t":"Beer","pack":"24-pack bottles","dual":false,"unit":"pack","noun":"bottle"},{"n":"Heineken 24 Pack (12 oz Bottles)","id":"33225","t":"Beer","pack":"24-pack bottles","dual":false,"unit":"pack","noun":"bottle"},{"n":"Cigar City Jai Alai Keg: 1/2 Barrel","id":"04919","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"Samuel Adams Boston Lager Keg: 1/2 Barrel","id":"48092","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"Bell's Two Hearted Ale Keg: 1/2 Barrel","id":"69016","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"White Claw Black Cherry 12 Pack (12 oz Cans)","id":"04830","t":"Seltzer & Cider","pack":"12-pack cans","dual":false,"unit":"pack","noun":"can"},{"n":"Sierra Nevada Hazy Little Thing Keg: 1/2 Barrel (15.5 gal)","id":"53239","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"White Claw Mango 12 Pack (12 oz Cans)","id":"04832","t":"Seltzer & Cider","pack":"12-pack cans","dual":false,"unit":"pack","noun":"can"},{"n":"White Claw Peach 12 Pack (12 oz Cans)","id":"04886","t":"Seltzer & Cider","pack":"12-pack cans","dual":false,"unit":"pack","noun":"can"},{"n":"Coors Light Keg: 1/2 Barrel","id":"00155","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"Coors Light 24 Pack (12 oz Bottles)","id":"00165","t":"Beer","pack":"24-pack bottles","dual":false,"unit":"pack","noun":"bottle"},{"n":"Coors Banquet 24 Pack (12 oz Bottles)","id":"00006","t":"Beer","pack":"24-pack bottles","dual":false,"unit":"pack","noun":"bottle"},{"n":"Samuel Adams Octoberfest Keg: 1/2 Barrel","id":"48292","t":"Beer","pack":"1/2 barrel keg","note":"Seasonal — may not be orderable right now","dual":false,"unit":"keg","noun":"keg"},{"n":"Miller Lite Keg: 1/2 Barrel","id":"10092","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"Miller Lite 18 Pack (12 oz Bottles)","id":"10051","t":"Beer","pack":"18-pack bottles","dual":false,"unit":"pack","noun":"bottle"},{"n":"Modelo Especial Keg: 1/2 Barrel","id":"02939","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"Oskar Blues Mamas Little Yella Pils Keg: 1/2 Barrel","id":"01959","t":"Beer","pack":"1/2 barrel keg","dual":false,"unit":"keg","noun":"keg"},{"n":"Heineken 0.0 6 Pack (11.2 oz Bottles)","id":"33296","t":"Beer","pack":"6-pack bottles","dual":false,"unit":"pack","noun":"bottle"}]},{"dist":"Breakthru Beverage Group","portal":"Provi","products":[{"n":"1800 Silver Tequila","id":"1276791","t":"Spirits","pack":"750mL • 6/case","sku":"9760082","dual":true,"unit":"bottle","noun":"bottle"},{"n":"21 Seeds Cucumber Jalapeno Tequila","id":"449519","t":"Spirits","pack":"750mL • 6/case","sku":"9434410","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Avery White Rascal","id":"53474","t":"Beer","pack":"1/2 bbl keg","sku":"9160269","dual":false,"unit":"keg","noun":"keg"},{"n":"Baileys Original Irish Cream","id":"31629","t":"Spirits","pack":"1.75L • 6/case","sku":"9000374","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Bulleit Bourbon","id":"42829","t":"Spirits","pack":"1.75L • 6/case","sku":"9007134","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Captain Morgan Original Spiced Rum","id":"28991","t":"Spirits","pack":"1.75L plastic • 6/case","sku":"9086830","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Casamigos Reposado","id":"49506","t":"Spirits","pack":"1.75L • 3/case","sku":"9683877","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Crown Royal Canadian Whisky","id":"31944","t":"Spirits","pack":"1.75L • 6/case","sku":"9000319","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Don Julio Blanco","id":"36203","t":"Spirits","pack":"1.75L • 3/case","sku":"9008258","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Jack Daniel's Gentleman Jack Tennessee Whiskey","id":"87797","t":"Spirits","pack":"1.75L • 6/case","sku":"23424","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Glenfiddich 12 Year Old","id":"30245","t":"Spirits","pack":"1.75L • 6/case","sku":"9001619","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Guinness Draught","id":"1310","t":"Beer","pack":"50L keg","sku":"9031696","dual":false,"unit":"keg","noun":"keg"},{"n":"Hendrick's Gin","id":"30293","t":"Spirits","pack":"1.75L • 6/case","sku":"9070208","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Hennessy VS Cognac","id":"49737","t":"Spirits","pack":"1.75L • 6/case","sku":"9002485","dual":true,"unit":"bottle","noun":"bottle"},{"n":"High Noon Lime Tequila Seltzer","id":"955393","t":"Seltzer & Cider","pack":"12oz can • 24/case (8-packs)","sku":"9794023","dual":true,"unit":"bottle","noun":"can"},{"n":"High Noon Hard Seltzer Mango","id":"571646","t":"Seltzer & Cider","pack":"12oz can • 24/case (4-packs)","sku":"9610040","dual":true,"unit":"bottle","noun":"can"},{"n":"High Noon Hard Seltzer Passion Fruit","id":"592121","t":"Seltzer & Cider","pack":"12oz can • 24/case (4-packs)","sku":"9633210","dual":true,"unit":"bottle","noun":"can"},{"n":"Jack Daniel's Old No. 7","id":"53959","t":"Spirits","pack":"1.75L • 6/case","note":"Allocated item","sku":"22129","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Jack Daniel's Tennessee Fire","id":"53962","t":"Spirits","pack":"1.75L • 6/case","sku":"9175787","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Jose Cuervo Especial Silver","id":"49773","t":"Spirits","pack":"1.75L • 6/case","sku":"9073852","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Ketel One Vodka","id":"31146","t":"Spirits","pack":"1.75L • 6/case","sku":"9004841","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Melvin Killer Bees","id":"234731","t":"Beer","pack":"1/2 bbl keg","sku":"9264976","dual":false,"unit":"keg","noun":"keg"},{"n":"The Macallan Double Cask 18 Year Old","id":"463845","t":"Spirits","pack":"750mL • 6/case","sku":"9445786","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Avery The Maharaja","id":"66103","t":"Beer","pack":"1/2 bbl keg","sku":"9160233","dual":false,"unit":"keg","noun":"keg"},{"n":"Left Hand Brewing Milk Stout NITRO","id":"2445","t":"Beer","pack":"1/2 bbl keg","sku":"9200537","dual":false,"unit":"keg","noun":"keg"},{"n":"Oban 14 Year Old","id":"33141","t":"Spirits","pack":"750mL • 12/case","sku":"9000564","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Remy Martin VSOP","id":"54025","t":"Spirits","pack":"1.75L • 6/case","sku":"9043554","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Seagram's 7 Crown","id":"32051","t":"Spirits","pack":"1.75L plastic • 6/case","sku":"9000305","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Smirnoff Vodka","id":"29312","t":"Spirits","pack":"1.75L plastic • 6/case","sku":"9000514","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Stone Brewing IPA","id":"53795","t":"Beer","pack":"1/2 bbl keg","sku":"9100839","dual":false,"unit":"keg","noun":"keg"},{"n":"Tanqueray London Dry Gin","id":"33105","t":"Spirits","pack":"1.75L • 6/case","sku":"9000609","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Tito's Handmade Vodka","id":"35743","t":"Spirits","pack":"1.75L • 6/case","sku":"9008509","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Woodford Reserve Bourbon","id":"53982","t":"Spirits","pack":"1.75L • 6/case","sku":"9264437","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Wyoming Whiskey Bourbon","id":"38654","t":"Spirits","pack":"750mL • 6/case","sku":"9343364","dual":true,"unit":"bottle","noun":"bottle"},{"n":"1800 Tequila Reposado","id":"301872","t":"Spirits","pack":"1.75L","sku":"9039327","dual":false,"unit":"bottle","noun":"bottle"},{"n":"Bonterra Pinot Gris California","id":"1034961","t":"Wine","pack":"750mL • 12/case","sku":"9709116","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Canyon Road Chardonnay","id":"9594","t":"Wine","pack":"750mL • 12/case","sku":"9024524","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Caribaya White Rum","id":"352903","t":"Spirits","pack":"1L • 12/case","sku":"321331","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Dark Horse Cabernet Sauvignon","id":"134158","t":"Wine","pack":"750mL • 12/case","sku":"9150309","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Dark Horse Pinot Grigio","id":"198558","t":"Wine","pack":"750mL • 12/case","sku":"9251936","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Dry Dock Apricot Blonde","id":"93492","t":"Beer","pack":"1/2 bbl keg","sku":"9281955","dual":false,"unit":"keg","noun":"keg"},{"n":"Early Times Whiskey","id":"53952","t":"Spirits","pack":"1.75L plastic • 6/case","sku":"20925","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Firestone Walker 805 Blonde Ale","id":"177361","t":"Beer","pack":"50L keg","sku":"9324594","dual":false,"unit":"keg","noun":"keg"},{"n":"Gallo Sweet Vermouth","id":"31105","t":"Wine","pack":"750mL • 12/case","sku":"1226141","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Georgi Gin","id":"125663","t":"Spirits","pack":"1L • 12/case","sku":"9070559","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Georgi Vodka","id":"125709","t":"Spirits","pack":"1L • 12/case","sku":"323535","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Gordon's London Dry Gin","id":"32856","t":"Spirits","pack":"1L • 12/case","sku":"9000449","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Kingfisher Premium Lager","id":"—","t":"Beer","pack":"12oz bottle 6-pack • 24/case","note":"No portal listing — was out of stock","sku":"9376483","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Milagro Silver Tequila","id":"30300","t":"Spirits","pack":"1.75L","sku":"9008626","dual":false,"unit":"bottle","noun":"bottle"},{"n":"Smirnoff Raspberry","id":"29352","t":"Spirits","pack":"1.75L plastic","sku":"9698124","dual":false,"unit":"bottle","noun":"bottle"},{"n":"Woodford Reserve Double Oaked","id":"53984","t":"Spirits","pack":"750mL • 6/case","sku":"9146140","dual":true,"unit":"bottle","noun":"bottle"}]},{"dist":"Southern Glazer's Wine & Spirits","portal":"Proof","products":[{"n":"Absolut Lemon Flavored Vodka Citron 80","id":"13503","t":"Spirits","pack":"1.75L • 6/case","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Bombay London Dry Gin Sapphire 94","id":"11290","t":"Spirits","pack":"1.75L • 6/case","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Grey Goose Vodka 80","id":"79019","t":"Spirits","pack":"1.75L • 6/case","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Jim Beam Straight Bourbon Black 7 Yr 90","id":"618252","t":"Spirits","pack":"1.75L • 6/case","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Royal Salute Blended Scotch 21 Yr 80","id":"597389","t":"Spirits","pack":"700ML • 6/case","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Jim Beam White Label 80","id":"974463","t":"Spirits","pack":"1.75L","dual":false,"unit":"bottle","noun":"bottle"},{"n":"The Glenlivet Single Malt Scotch 12 Yr 80 No Carton","id":"983111","t":"Spirits","pack":"1.75L","dual":false,"unit":"bottle","noun":"bottle"},{"n":"Jagermeister Herbal Liqueur 70","id":"40495","t":"Spirits","pack":"1.75L","dual":false,"unit":"bottle","noun":"bottle"},{"n":"Patron Tequila Patron Silver 80","id":"51498","t":"Spirits","pack":"1.75L","dual":false,"unit":"bottle","noun":"bottle"},{"n":"Dekuyper Peach Schnapps Peachtree 30","id":"25214","t":"Spirits","pack":"750ML","dual":false,"unit":"case","noun":"bottle"},{"n":"Angostura Bitters Orange","id":"976180","t":"Spirits","pack":"6.7OZ","dual":false,"unit":"bottle","noun":"bottle"},{"n":"Bacardi Rum Superior White 80 W/ Gold","id":"701529","t":"Spirits","pack":"1.75L","dual":false,"unit":"bottle","noun":"bottle"}]},{"dist":"Beverage Company — Gold Division","portal":"No online portal — handled by the office","products":[{"n":"Bud Light","id":"90","t":"Beer","dual":false,"unit":"case","noun":"bottle"},{"n":"Fireball Cinnamon Whisky","id":"32843","t":"Spirits","dual":false,"unit":"bottle","noun":"bottle"},{"n":"Michelob Ultra","id":"51770","t":"Beer","dual":false,"unit":"case","noun":"bottle"},{"n":"Stella Artois","id":"2339","t":"Beer","dual":false,"unit":"case","noun":"bottle"}]},{"dist":"RBG Spirits & Wine","portal":"SipMarket","products":[{"n":"Aberlour A'Bunadh Scotch (A BUNADH SCOTCH 121 80PF)","id":"153855","t":"Spirits","pack":"750mL • 6/case","note":"Closest match — no exact Alba variant on SipMarket • 5 units in stock","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Blanton's Gold Single Barrel Bourbon (GOLD BOURBON)","id":"323313","t":"Spirits","pack":"750mL • 6/case","note":"Out of stock","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Eagle Rare Bourbon 10 Year (BOURBON 10 YEAR)","id":"323455","t":"Spirits","pack":"750mL • 6/case","note":"Only 1 bottle in stock, 0 cases","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Fireball Cinnamon P6 1.75L","id":"323483CW","t":"Spirits","pack":"1.75L • 6/case","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Fireball Holiday Stocking P6 1.75L","id":"64863","t":"Spirits","pack":"1.75L • 6/case","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Empress 1908 Indigo Gin B6 1.75L","id":"126833BW","t":"Spirits","pack":"1.75L • 6/case","dual":true,"unit":"bottle","noun":"bottle"},{"n":"Goslings Ginger Beer C24 12oz 12P","id":"69259","t":"Beer","pack":"12oz cans • 24/case","note":"No price — listed on invoice 5100187842 at qty 0","dual":true,"unit":"bottle","noun":"can"}]},{"dist":"Elite Brands","portal":"Provi","products":[{"n":"Signatory Glenlivet Unchillfiltered 2006","id":"138185","t":"Spirits","pack":"750mL • 6/case","note":"Out of stock in the portal","sku":"75287","dual":true,"unit":"bottle","noun":"bottle"}]},{"dist":"Estate Brands","portal":"Provi","products":[{"n":"Amrut Indian Single Malt Whisky","id":"50896","t":"Spirits","pack":"750mL","note":"No prices in Provi — pricing from sales rep","dual":false,"unit":"bottle","noun":"bottle"}]},{"dist":"European Wine & Spirits","portal":"Provi","products":[{"n":"Indri Trini Indian Single Malt Whisky","id":"874510","t":"Spirits","pack":"750mL • 6/case","note":"Pricing not shared with Provi","sku":"15782","dual":true,"unit":"bottle","noun":"bottle"}]}];
+
+var cart = {};    // key: distIdx|prodIdx|unit -> qty
+var selUnit = {}; // key: distIdx|prodIdx -> unit shown on a dual-unit row's stepper
+var activeDist = 'all';
+var staffNameEl = document.getElementById('staffName');
+var staffPinEl = document.getElementById('staffPin');
+var noteEl = document.getElementById('orderNote');
+var searchEl = document.getElementById('search');
+var catalogEl = document.getElementById('catalog');
+
+/* Remember the staff name on this device */
+try {
+  var savedName = window.localStorage.getItem('pt-liquor-staff-name');
+  if (savedName) staffNameEl.value = savedName;
+} catch (e) {}
+staffNameEl.addEventListener('input', function () {
+  staffNameEl.classList.remove('field-error');
+  try { window.localStorage.setItem('pt-liquor-staff-name', staffNameEl.value.trim()); } catch (e) {}
+});
+
+/* Remember the staff PIN on this device (collected from staff only —
+   no PIN value lives in this page) */
+try {
+  var savedPin = window.localStorage.getItem('pt-liquor-staff-pin');
+  if (savedPin) staffPinEl.value = savedPin;
+} catch (e) {}
+staffPinEl.addEventListener('input', function () {
+  staffPinEl.classList.remove('field-error');
+  try { window.localStorage.setItem('pt-liquor-staff-pin', staffPinEl.value); } catch (e) {}
+});
+
+/* Device key: generated once on first use on this device, stored on the
+   device, never shown to staff, and sent with every submission so new
+   devices can be approved by the owner. */
+function generateDeviceKey() {
+  var bytes = new Uint8Array(32), i, h, hex = '';
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(bytes);
+  } else {
+    for (i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  for (i = 0; i < bytes.length; i++) {
+    h = bytes[i].toString(16);
+    hex += (h.length === 1 ? '0' : '') + h;
+  }
+  return hex;
+}
+var deviceKey = '';
+try {
+  deviceKey = window.localStorage.getItem('pt-liquor-device-key') || '';
+  if (!deviceKey) {
+    deviceKey = generateDeviceKey();
+    window.localStorage.setItem('pt-liquor-device-key', deviceKey);
+  }
+} catch (e) {
+  if (!deviceKey) deviceKey = generateDeviceKey();
+}
+
+function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function typeColor(t) {
+  if (t === 'Beer') return '#92400e';
+  if (t === 'Spirits') return '#9b1c1c';
+  if (t === 'Wine') return '#7c2d12';
+  return '#065f46';
+}
+function unitWord(unit, noun, qty) {
+  if (unit === 'case') return qty === 1 ? 'case' : 'cases';
+  if (unit === 'keg') return qty === 1 ? 'keg' : 'kegs';
+  if (unit === 'pack') return qty === 1 ? 'pack' : 'packs';
+  return qty === 1 ? noun : noun + 's';
+}
+function keyFor(di, pi, unit) { return di + '|' + pi + '|' + unit; }
+function getQty(di, pi, unit) { return cart[keyFor(di, pi, unit)] || 0; }
+function setQty(di, pi, unit, q) {
+  var k = keyFor(di, pi, unit);
+  if (q <= 0) delete cart[k]; else cart[k] = q;
+  renderCatalog(); renderOrder();
+}
+function activeUnit(di, pi, p) {
+  if (!p.dual) return p.unit;
+  return selUnit[di + '|' + pi] || 'bottle';
+}
+function productInOrder(di, pi, p) {
+  if (p.dual) return getQty(di, pi, 'bottle') > 0 || getQty(di, pi, 'case') > 0;
+  return getQty(di, pi, p.unit) > 0;
+}
+
+/* ---------- Filter chips ---------- */
+function renderChips() {
+  var html = '<button class="chip' + (activeDist === 'all' ? ' active' : '') + '" data-dist="all">All distributors</button>';
+  CATALOG.forEach(function (g) {
+    html += '<button class="chip' + (activeDist === g.dist ? ' active' : '') + '" data-dist="' + escapeHtml(g.dist) + '">' + escapeHtml(g.dist) + ' <span class="cnt">' + g.products.length + '</span></button>';
+  });
+  document.getElementById('distChips').innerHTML = html;
+}
+
+/* ---------- Catalog ---------- */
+function matches(g, p) {
+  if (activeDist !== 'all' && g.dist !== activeDist) return false;
+  var q = searchEl.value.trim().toLowerCase();
+  if (q && p.n.toLowerCase().indexOf(q) === -1 && String(p.id).toLowerCase().indexOf(q) === -1) return false;
+  return true;
+}
+function renderCatalog() {
+  var html = '', any = false;
+  CATALOG.forEach(function (g, di) {
+    var visible = [];
+    g.products.forEach(function (p, pi) { if (matches(g, p)) visible.push([p, pi]); });
+    if (!visible.length) return;
+    any = true;
+    html += '<section class="dist"><div class="dist-head"><h2>' + escapeHtml(g.dist) + '</h2>'
+      + (g.portal.indexOf('No online portal') === 0
+          ? '<span class="portal noportal">' + escapeHtml(g.portal) + '</span>'
+          : '<span class="portal">Orders via ' + escapeHtml(g.portal) + '</span>')
+      + '<p>' + visible.length + ' of ' + g.products.length + ' products shown</p></div>';
+    visible.forEach(function (pair) {
+      var p = pair[0], pi = pair[1];
+      var unit = activeUnit(di, pi, p);
+      var qty = getQty(di, pi, unit);
+      var controls = '';
+      if (p.dual) {
+        var qb = getQty(di, pi, 'bottle'), qc = getQty(di, pi, 'case');
+        var nounCap = p.noun === 'can' ? 'Can' : 'Bottle';
+        controls += '<div class="unit-toggle" role="group" aria-label="Order by the ' + p.noun + ' or by the case">'
+          + '<button data-unit-sel="bottle" data-di="' + di + '" data-pi="' + pi + '" class="' + (unit === 'bottle' ? 'active' : '') + '" aria-pressed="' + (unit === 'bottle') + '">' + nounCap + (qb ? ' · ' + qb : '') + '</button>'
+          + '<button data-unit-sel="case" data-di="' + di + '" data-pi="' + pi + '" class="' + (unit === 'case' ? 'active' : '') + '" aria-pressed="' + (unit === 'case') + '">Case' + (qc ? ' · ' + qc : '') + '</button></div>';
+      }
+      controls += '<div class="qty"><button aria-label="Remove one" data-act="dec" data-di="' + di + '" data-pi="' + pi + '">−</button>'
+        + '<span class="qtyval' + (qty === 0 ? ' zero' : '') + '">' + qty + '</span>'
+        + '<button aria-label="Add one" class="' + (qty > 0 ? 'added' : '') + '" data-act="inc" data-di="' + di + '" data-pi="' + pi + '">+</button></div>'
+        + '<div class="unitcap">' + unitWord(unit, p.noun, 2) + '</div>';
+      html += '<div class="product' + (productInOrder(di, pi, p) ? ' inorder' : '') + '"><div class="product-main"><strong>' + escapeHtml(p.n) + '</strong>'
+        + '<div class="meta"><span class="type" style="color:' + typeColor(p.t) + '">' + escapeHtml(p.t) + '</span> &nbsp;•&nbsp; ID <span class="pid">' + escapeHtml(p.id) + '</span>'
+        + (p.sku ? ' &nbsp;•&nbsp; SKU <span class="pid">' + escapeHtml(p.sku) + '</span>' : '')
+        + (p.pack ? '<br>' + escapeHtml(p.pack) : '') + '</div>'
+        + (p.note ? '<span class="note-badge">' + escapeHtml(p.note) + '</span>' : '')
+        + '</div><div class="qtywrap">' + controls + '</div></div>';
+    });
+    html += '</section>';
+  });
+  if (!any) html = '<div class="noresults"><strong>No products match.</strong><br>Try a different search, or pick “All distributors”.</div>';
+  catalogEl.innerHTML = html;
+}
+
+/* ---------- Order ---------- */
+function orderEntries() {
+  var out = [];
+  CATALOG.forEach(function (g, di) {
+    g.products.forEach(function (p, pi) {
+      var units = p.dual ? ['bottle', 'case'] : [p.unit];
+      units.forEach(function (u) {
+        var q = getQty(di, pi, u);
+        if (q > 0) out.push({ di: di, pi: pi, dist: g.dist, portal: g.portal, product: p, qty: q, unit: u });
+      });
+    });
+  });
+  return out;
+}
+function totalUnits(entries) { return entries.reduce(function (a, e) { return a + e.qty; }, 0); }
+function renderOrder() {
+  var entries = orderEntries();
+  document.getElementById('orderCountBadge').textContent = entries.length + (entries.length === 1 ? ' line' : ' lines');
+  document.getElementById('totalSummary').textContent = entries.length + (entries.length === 1 ? ' line' : ' lines') + ' • ' + totalUnits(entries) + (totalUnits(entries) === 1 ? ' unit' : ' units');
+  document.getElementById('barLines').textContent = entries.length + (entries.length === 1 ? ' line' : ' lines');
+  document.getElementById('barUnits').textContent = entries.length ? totalUnits(entries) + ' units — tap Review & send' : 'Nothing added yet';
+  var el = document.getElementById('orderList');
+  if (!entries.length) { el.innerHTML = '<div class="order-empty">Nothing added yet.<br>Tap + on any product to start the order.</div>'; return; }
+  var html = '', lastDist = null;
+  entries.forEach(function (e) {
+    if (e.dist !== lastDist) {
+      if (lastDist !== null) html += '</div>';
+      var count = entries.filter(function (x) { return x.dist === e.dist; }).length;
+      html += '<div class="order-group"><h3>' + escapeHtml(e.dist) + ' <span class="glines">' + count + (count === 1 ? ' line' : ' lines') + '</span></h3>'
+        + '<p class="gportal">' + (e.portal.indexOf('No online portal') === 0 ? escapeHtml(e.portal) : 'Ordered via ' + escapeHtml(e.portal)) + '</p>';
+      lastDist = e.dist;
+    }
+    html += '<div class="order-item"><span class="iname">' + escapeHtml(e.product.n) + '<small>ID ' + escapeHtml(e.product.id) + (e.product.sku ? ' • SKU ' + escapeHtml(e.product.sku) : '') + '</small></span>'
+      + '<span class="ictrls"><span class="mini-step"><button data-oact="dec" data-di="' + e.di + '" data-pi="' + e.pi + '" data-unit="' + e.unit + '" aria-label="One less">−</button><button data-oact="inc" data-di="' + e.di + '" data-pi="' + e.pi + '" data-unit="' + e.unit + '" aria-label="One more">+</button></span>'
+      + '<b>× ' + e.qty + ' ' + unitWord(e.unit, e.product.noun, e.qty) + '</b>'
+      + '<button class="remove" data-oact="remove" data-di="' + e.di + '" data-pi="' + e.pi + '" data-unit="' + e.unit + '" aria-label="Remove line">×</button></span></div>';
+  });
+  if (lastDist !== null) html += '</div>';
+  el.innerHTML = html;
+}
+
+/* ---------- Plain-text order (copy fallback) ---------- */
+function buildOrderText(entries, name, note) {
+  var lines = [];
+  lines.push('PARADISE TAVERN — Beer & Liquor Order');
+  lines.push('Date: ' + new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }));
+  if (name) lines.push('From: ' + name);
+  if (!entries.length) lines.push('', '(No items added yet)');
+  var lastDist = null;
+  entries.forEach(function (e) {
+    if (e.dist !== lastDist) {
+      lines.push('');
+      lines.push('— ' + e.dist + (e.portal.indexOf('No online portal') === 0 ? ' (' + e.portal + ')' : ' (via ' + e.portal + ')') + ' —');
+      lastDist = e.dist;
+    }
+    lines.push('• ' + e.product.n + '  [ID ' + e.product.id + (e.product.sku ? ' • SKU ' + e.product.sku : '') + ']  × ' + e.qty + ' ' + unitWord(e.unit, e.product.noun, e.qty));
+  });
+  lines.push('');
+  lines.push('Total: ' + entries.length + (entries.length === 1 ? ' line' : ' lines'));
+  if (note) { lines.push(''); lines.push('Note: ' + note); }
+  return lines.join('\n');
+}
+
+/* ---------- Submit payload ---------- */
+function buildPayload(name, note, pin, device, entries) {
+  var groups = {};
+  entries.forEach(function (e) {
+    if (!groups[e.dist]) groups[e.dist] = [];
+    groups[e.dist].push({ product: e.product.n, catalogId: e.product.id, qty: e.qty, unit: e.unit });
+  });
+  return { submittedBy: name, note: note, pin: pin, device: device, groups: groups };
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+function setSubmitMsg(msg, isError) {
+  var m = document.getElementById('submitMsg');
+  m.textContent = msg || '';
+  m.className = 'submitmsg' + (isError ? ' error' : '');
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', function (ev) {
+  var btn = ev.target.closest('button');
+  if (!btn) return;
+  if (btn.dataset.dist !== undefined && btn.classList.contains('chip')) {
+    activeDist = btn.dataset.dist;
+    renderChips(); renderCatalog();
+    return;
+  }
+  if (btn.dataset.unitSel) {
+    selUnit[btn.dataset.di + '|' + btn.dataset.pi] = btn.dataset.unitSel;
+    renderCatalog();
+    return;
+  }
+  if (btn.dataset.act) {
+    var di = +btn.dataset.di, pi = +btn.dataset.pi;
+    var p = CATALOG[di].products[pi];
+    var unit = activeUnit(di, pi, p);
+    var cur = getQty(di, pi, unit);
+    setQty(di, pi, unit, btn.dataset.act === 'inc' ? cur + 1 : cur - 1);
+    return;
+  }
+  if (btn.dataset.oact) {
+    var di2 = +btn.dataset.di, pi2 = +btn.dataset.pi, u2 = btn.dataset.unit;
+    var cur2 = getQty(di2, pi2, u2);
+    if (btn.dataset.oact === 'inc') setQty(di2, pi2, u2, cur2 + 1);
+    else if (btn.dataset.oact === 'dec') setQty(di2, pi2, u2, cur2 - 1);
+    else setQty(di2, pi2, u2, 0);
+    return;
+  }
+});
+searchEl.addEventListener('input', function () { renderCatalog(); });
+
+document.getElementById('barReview').addEventListener('click', function () {
+  document.getElementById('orderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('copyBtn').addEventListener('click', function () {
+  var entries = orderEntries();
+  if (!entries.length) { showToast('Nothing added yet — tap + on a product first'); return; }
+  var text = buildOrderText(entries, staffNameEl.value.trim(), noteEl.value.trim());
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { showToast('Order copied — paste it anywhere'); }, function () { fallbackCopy(text); });
+  } else fallbackCopy(text);
+});
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('Order copied — paste it anywhere'); }
+  catch (e) { showToast('Copy did not work on this browser'); }
+  document.body.removeChild(ta);
+}
+
+var clearArmed = false, clearTimer = null;
+document.getElementById('clearBtn').addEventListener('click', function () {
+  var btn = this;
+  if (!clearArmed) {
+    clearArmed = true;
+    btn.textContent = 'Tap again to clear everything';
+    btn.classList.add('confirming');
+    clearTimer = setTimeout(function () {
+      clearArmed = false; btn.textContent = 'Clear all'; btn.classList.remove('confirming');
+    }, 3500);
+    return;
+  }
+  clearTimeout(clearTimer);
+  clearArmed = false;
+  btn.textContent = 'Clear all'; btn.classList.remove('confirming');
+  cart = {}; noteEl.value = '';
+  setSubmitMsg('');
+  renderCatalog(); renderOrder();
+  showToast('Order cleared');
+});
+
+document.getElementById('submitBtn').addEventListener('click', function () {
+  var name = staffNameEl.value.trim();
+  var pin = staffPinEl.value;
+  var note = noteEl.value.trim();
+  var entries = orderEntries();
+  if (!name) {
+    setSubmitMsg('Add your name first — the owner needs to know who sent the order.', true);
+    staffNameEl.classList.add('field-error');
+    staffNameEl.focus();
+    document.getElementById('orderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (!pin.trim()) {
+    setSubmitMsg('Add your staff PIN first — both your name and PIN are needed to send the order.', true);
+    staffPinEl.classList.add('field-error');
+    staffPinEl.focus();
+    document.getElementById('orderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (!entries.length) {
+    setSubmitMsg('Add at least one product before submitting.', true);
+    return;
+  }
+  try { window.localStorage.setItem('pt-liquor-staff-name', name); } catch (e) {}
+  try { window.localStorage.setItem('pt-liquor-staff-pin', pin); } catch (e) {}
+
+  var payload = buildPayload(name, note, pin, deviceKey, entries);
+  var body = new URLSearchParams();
+  body.set(CONFIG.ENTRY_NAME, name);
+  body.set(CONFIG.ENTRY_NOTE, note);
+  body.set(CONFIG.ENTRY_PAYLOAD, JSON.stringify(payload));
+
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  setSubmitMsg('');
+
+  fetch(CONFIG.FORM_ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body.toString()
+  }).then(function () {
+    /* Sent — show the confirmation with a summary of what went out */
+    var summaryHtml = '', lastDist = null;
+    entries.forEach(function (e) {
+      if (e.dist !== lastDist) {
+        if (lastDist !== null) summaryHtml += '</ul></div>';
+        summaryHtml += '<div class="cg"><b>' + escapeHtml(e.dist) + '</b><ul>';
+        lastDist = e.dist;
+      }
+      summaryHtml += '<li>' + escapeHtml(e.product.n) + ' — × ' + e.qty + ' ' + unitWord(e.unit, e.product.noun, e.qty) + '</li>';
+    });
+    if (lastDist !== null) summaryHtml += '</ul></div>';
+    document.getElementById('confirmSummary').innerHTML = summaryHtml;
+    document.getElementById('confirmMeta').innerHTML =
+      '<p style="margin:0;color:var(--muted)">Sent by <b style="color:var(--text)">' + escapeHtml(name) + '</b> • '
+      + entries.length + (entries.length === 1 ? ' line' : ' lines')
+      + (note ? ' • Note: ' + escapeHtml(note) : '') + '</p>';
+    cart = {}; noteEl.value = '';
+    renderCatalog(); renderOrder();
+    btn.disabled = false; btn.textContent = 'Submit order';
+    document.getElementById('builderView').classList.add('hidden');
+    document.getElementById('bottomBar').classList.add('hidden');
+    document.getElementById('confirmView').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = 'Submit order';
+    setSubmitMsg('Could not send — check the connection and try again.', true);
+  });
+});
+
+document.getElementById('newOrderBtn').addEventListener('click', function () {
+  document.getElementById('confirmView').classList.add('hidden');
+  document.getElementById('builderView').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  setSubmitMsg('');
+  window.scrollTo(0, 0);
+});
+
+renderChips(); renderCatalog(); renderOrder();
+</script>
+</body>
+</html>
