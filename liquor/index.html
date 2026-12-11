@@ -153,6 +153,30 @@
   @media(min-width:960px){.toast{bottom:24px}}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .hidden{display:none !important}
+
+  /* Message a distributor */
+  .msg-open{width:100%;margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15.5px;cursor:pointer;min-height:48px}
+  .msg-open:hover{background:var(--accent-dark)}
+  .msg-overlay{position:fixed;inset:0;background:rgba(20,16,14,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+  .msg-card{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow-y:auto;padding:22px 20px}
+  .msg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .msg-head h2{font-family:"Barlow Condensed",sans-serif;font-size:30px;text-transform:uppercase;letter-spacing:.03em;margin:0;line-height:1.05}
+  .msg-close{width:44px;height:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;flex-shrink:0}
+  .mfield{margin-bottom:12px;min-width:0}
+  .mfield label{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .mfield input,.mfield select,.mfield textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:0 13px;font-size:16px}
+  .mfield textarea{min-height:110px;padding:11px 13px;resize:vertical}
+  .mfield input.field-error,.mfield select.field-error,.mfield textarea.field-error{border-color:var(--accent);box-shadow:0 0 0 2px rgba(155,28,28,.35)}
+  .msg-note{font-size:13px;color:var(--muted);margin:2px 0 0;line-height:1.45}
+  .msg-error{font-size:14.5px;font-weight:600;color:#b91c1c;margin:12px 0 0}
+  @media (prefers-color-scheme: dark){.msg-error{color:#fca5a5}}
+  .msg-error:empty{display:none}
+  .msg-actions{display:grid;gap:9px;margin-top:14px}
+  .msg-btn-secondary{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:700;cursor:pointer;min-height:50px;font-size:15.5px;width:100%}
+  .msg-check{width:56px;height:56px;border-radius:50%;background:#166534;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;margin-bottom:14px}
+  .msg-success h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;text-transform:uppercase;letter-spacing:.03em;margin:0 0 8px;line-height:1.05}
+  .msg-success p{font-size:16px;margin:0 0 18px}
+  .msg-success .btn-primary{width:100%}
 </style>
 </head>
 <body>
@@ -166,6 +190,7 @@
 
   <div class="controls">
     <input id="search" type="search" placeholder="Search products — e.g. Tito's, Corona, keg…" aria-label="Search products">
+    <button class="msg-open" id="msgOpenBtn" type="button">Message a distributor</button>
     <div class="chips" id="distChips" role="group" aria-label="Filter by distributor"></div>
   </div>
 
@@ -224,6 +249,48 @@
   <div class="binfo"><b id="barLines">0 lines</b><span id="barUnits">Nothing added yet</span></div>
   <button id="barReview">Review &amp; send</button>
 </div>
+<div class="msg-overlay hidden" id="msgModal">
+  <div class="msg-card" role="dialog" aria-modal="true" aria-labelledby="msgTitle">
+    <div id="msgFormView">
+      <div class="msg-head">
+        <h2 id="msgTitle">Message a distributor</h2>
+        <button class="msg-close" id="msgCloseBtn" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="mfield">
+        <label for="msgDist">Distributor</label>
+        <select id="msgDist">
+          <option value="">Choose a distributor…</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="mfield">
+          <label for="msgName">Your name</label>
+          <input id="msgName" type="text" autocomplete="name" placeholder="e.g. Priya" maxlength="60">
+        </div>
+        <div class="mfield">
+          <label for="msgPin">Staff PIN</label>
+          <input id="msgPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="PIN" maxlength="12" aria-label="Staff PIN">
+        </div>
+      </div>
+      <div class="mfield">
+        <label for="msgText">Message</label>
+        <textarea id="msgText" placeholder="Write your message to the distributor…" maxlength="2000"></textarea>
+      </div>
+      <p class="msg-note">Messages are checked against your PIN and phone, same as orders.</p>
+      <p class="msg-error" id="msgError" role="alert"></p>
+      <div class="msg-actions">
+        <button class="btn btn-primary" id="msgSubmitBtn" type="button">Send message</button>
+      </div>
+    </div>
+    <div id="msgSuccessView" class="msg-success hidden">
+      <div class="msg-check" aria-hidden="true">✓</div>
+      <h2>Message sent ✓</h2>
+      <p>Your message has been sent.</p>
+      <button class="btn btn-primary" id="msgDoneBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -627,6 +694,121 @@ document.getElementById('newOrderBtn').addEventListener('click', function () {
   document.getElementById('bottomBar').classList.remove('hidden');
   setSubmitMsg('');
   window.scrollTo(0, 0);
+});
+
+/* ---------- Message a distributor ---------- */
+var msgModal = document.getElementById('msgModal');
+var msgFormView = document.getElementById('msgFormView');
+var msgSuccessView = document.getElementById('msgSuccessView');
+var msgDistEl = document.getElementById('msgDist');
+var msgNameEl = document.getElementById('msgName');
+var msgPinEl = document.getElementById('msgPin');
+var msgTextEl = document.getElementById('msgText');
+var msgErrorEl = document.getElementById('msgError');
+var msgSubmitBtn = document.getElementById('msgSubmitBtn');
+
+/* Distributor options come straight from the catalog groups, so the
+   names always match the ones shown on the page exactly. */
+CATALOG.forEach(function (g) {
+  var opt = document.createElement('option');
+  opt.value = g.dist;
+  opt.textContent = g.dist;
+  msgDistEl.appendChild(opt);
+});
+
+function setMsgError(msg) { msgErrorEl.textContent = msg || ''; }
+function openMsg() {
+  try {
+    var n = window.localStorage.getItem('pt-liquor-staff-name');
+    if (n) msgNameEl.value = n;
+    var p = window.localStorage.getItem('pt-liquor-staff-pin');
+    if (p) msgPinEl.value = p;
+  } catch (e) {}
+  msgFormView.classList.remove('hidden');
+  msgSuccessView.classList.add('hidden');
+  setMsgError('');
+  msgModal.classList.remove('hidden');
+}
+function closeMsg() { msgModal.classList.add('hidden'); }
+
+document.getElementById('msgOpenBtn').addEventListener('click', openMsg);
+document.getElementById('msgCloseBtn').addEventListener('click', closeMsg);
+document.getElementById('msgDoneBtn').addEventListener('click', closeMsg);
+msgModal.addEventListener('click', function (ev) { if (ev.target === msgModal) closeMsg(); });
+document.addEventListener('keydown', function (ev) {
+  if (ev.key === 'Escape' && !msgModal.classList.contains('hidden')) closeMsg();
+});
+msgDistEl.addEventListener('change', function () { msgDistEl.classList.remove('field-error'); });
+msgTextEl.addEventListener('input', function () { msgTextEl.classList.remove('field-error'); });
+msgNameEl.addEventListener('input', function () {
+  msgNameEl.classList.remove('field-error');
+  staffNameEl.value = msgNameEl.value;
+  try { window.localStorage.setItem('pt-liquor-staff-name', msgNameEl.value.trim()); } catch (e) {}
+});
+msgPinEl.addEventListener('input', function () {
+  msgPinEl.classList.remove('field-error');
+  staffPinEl.value = msgPinEl.value;
+  try { window.localStorage.setItem('pt-liquor-staff-pin', msgPinEl.value); } catch (e) {}
+});
+
+msgSubmitBtn.addEventListener('click', function () {
+  var name = msgNameEl.value.trim();
+  var pin = msgPinEl.value;
+  var dist = msgDistEl.value;
+  var message = msgTextEl.value.trim();
+  setMsgError('');
+  if (!dist) {
+    setMsgError('Choose a distributor first.');
+    msgDistEl.classList.add('field-error');
+    msgDistEl.focus();
+    return;
+  }
+  if (!name) {
+    setMsgError('Add your name first — the owner needs to know who sent the message.');
+    msgNameEl.classList.add('field-error');
+    msgNameEl.focus();
+    return;
+  }
+  if (!pin.trim()) {
+    setMsgError('Add your staff PIN first — both your name and PIN are needed to send the message.');
+    msgPinEl.classList.add('field-error');
+    msgPinEl.focus();
+    return;
+  }
+  if (!message) {
+    setMsgError('Write a message first.');
+    msgTextEl.classList.add('field-error');
+    msgTextEl.focus();
+    return;
+  }
+  try { window.localStorage.setItem('pt-liquor-staff-name', name); } catch (e) {}
+  try { window.localStorage.setItem('pt-liquor-staff-pin', pin); } catch (e) {}
+
+  var payload = { type: 'message', submittedBy: name, pin: pin, device: deviceKey, distributor: dist, message: message };
+  var body = new URLSearchParams();
+  body.set(CONFIG.ENTRY_NAME, name);
+  body.set(CONFIG.ENTRY_NOTE, 'Distributor message');
+  body.set(CONFIG.ENTRY_PAYLOAD, JSON.stringify(payload));
+
+  msgSubmitBtn.disabled = true;
+  msgSubmitBtn.textContent = 'Sending…';
+
+  fetch(CONFIG.FORM_ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body.toString()
+  }).then(function () {
+    msgSubmitBtn.disabled = false;
+    msgSubmitBtn.textContent = 'Send message';
+    msgTextEl.value = '';
+    msgFormView.classList.add('hidden');
+    msgSuccessView.classList.remove('hidden');
+  }).catch(function () {
+    msgSubmitBtn.disabled = false;
+    msgSubmitBtn.textContent = 'Send message';
+    setMsgError('Could not send — check connection and try again');
+  });
 });
 
 renderChips(); renderCatalog(); renderOrder();
