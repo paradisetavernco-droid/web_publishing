@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Health Team Checklist</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f4f1;
+        --card: #ffffff;
+        --ink: #1d1a16;
+        --muted: #6f6a62;
+        --line: #e2ded6;
+        --red: #a31616;
+        --red-dark: #7d1010;
+        --red-soft: #fbeeee;
+        --green: #1e7a38;
+        --green-soft: #e9f5ec;
+        --amber: #9a6206;
+        --amber-line: #d99a26;
+        --amber-bg: #fdf6e3;
+        --chip-bg: #eae8e2;
+        --input-bg: #ffffff;
+        --tag-k-bg: #eceae6; --tag-k-ink: #57534b;
+        --tag-f-bg: #e3ecf7; --tag-f-ink: #2c4f7c;
+        --tag-r-bg: #e7f2e4; --tag-r-ink: #33691e;
+        --shadow: 0 1px 3px rgba(30, 20, 10, 0.07);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16140f;
+          --card: #232019;
+          --ink: #f3efe7;
+          --muted: #aaa294;
+          --line: #3d382e;
+          --red: #e26060;
+          --red-dark: #f08383;
+          --red-soft: #3d2020;
+          --green: #5cb877;
+          --green-soft: #1e3325;
+          --amber: #e0aa4e;
+          --amber-line: #b9822e;
+          --amber-bg: #38300f;
+          --chip-bg: #2e2a22;
+          --input-bg: #1b1915;
+          --tag-k-bg: #353126; --tag-k-ink: #c9c2b2;
+          --tag-f-bg: #22344d; --tag-f-ink: #a9c6ea;
+          --tag-r-bg: #243a20; --tag-r-ink: #a9d69b;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px 120px; }
+
+      /* Header */
+      .masthead { padding: 22px 2px 6px; }
+      .brand-script {
+        font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive;
+        font-size: 30px; line-height: 1; color: var(--red); margin: 0 0 2px;
+      }
+      h1 { font-size: 27px; line-height: 1.15; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .subtitle { color: var(--muted); font-size: 15px; margin: 0; font-weight: 600; }
+      .dateline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+      .dateline .today { font-weight: 700; font-size: 15px; }
+      .badge-submitted {
+        background: var(--green-soft); color: var(--green); border: 1px solid var(--green);
+        font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px;
+      }
+      .state-line { color: var(--muted); font-size: 13px; margin: 8px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .btn-refresh {
+        min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--card); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      }
+      .progress-row { margin: 14px 0 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .progress-text { font-size: 16px; font-weight: 800; }
+      .progress-text .of { color: var(--muted); font-weight: 600; }
+      .progress-track { height: 10px; border-radius: 999px; background: var(--chip-bg); overflow: hidden; margin-top: 6px; }
+      .progress-fill { height: 100%; width: 0%; background: var(--red); border-radius: 999px; transition: width 0.25s ease; }
+      @media (prefers-reduced-motion: reduce) { .progress-fill { transition: none; } }
+
+      /* Name */
+      .name-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; margin-top: 14px; }
+      .name-card label { display: block; font-weight: 800; font-size: 15px; margin-bottom: 8px; }
+      input[type="text"], input[type="number"], input[type="time"], select, textarea {
+        width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; font-size: 16px;
+        color: var(--ink); background: var(--input-bg); border: 1.5px solid var(--line); border-radius: 10px;
+      }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+      input.field-error { border-color: var(--red); background: var(--red-soft); outline: 2px solid var(--red); }
+      .name-hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+      /* Filter chips */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+      .chip {
+        min-height: 44px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--card); color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+      }
+      .chip .chip-count { color: var(--muted); font-weight: 700; }
+      .chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+      .chip[aria-pressed="true"] .chip-count { color: #ffd9d9; }
+      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #1d1a16; } .chip[aria-pressed="true"] .chip-count { color: #5a2d2d; } }
+
+      /* Section cards */
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 6px 14px 10px; margin-top: 14px; }
+      .card-head { padding: 12px 0 4px; }
+      .card-title { font-size: 18px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .badge-critical { background: var(--red); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; }
+      @media (prefers-color-scheme: dark) { .badge-critical { color: #1d1a16; } }
+      .why { color: var(--muted); font-size: 13.5px; font-style: italic; margin: 4px 0 6px; }
+      .section-count { color: var(--muted); font-size: 13px; font-weight: 700; }
+
+      .check-row { border-top: 1px solid var(--line); border-radius: 10px; padding: 4px 6px; margin: 0 -6px; }
+      .check-row:first-of-type { border-top: none; }
+      .check-row.is-pending { background: var(--amber-bg); box-shadow: inset 0 0 0 1.5px var(--amber-line); }
+      .check-main { display: flex; align-items: flex-start; gap: 12px; min-height: 52px; padding: 10px 2px; cursor: pointer; }
+      .check-box {
+        appearance: none; -webkit-appearance: none; flex: 0 0 auto;
+        width: 28px; height: 28px; margin: 1px 0 0; border-radius: 8px;
+        border: 2.5px solid var(--muted); background: var(--input-bg); cursor: pointer; position: relative;
+      }
+      .check-box:checked { background: var(--green); border-color: var(--green); }
+      .check-box:checked::after {
+        content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 18px; font-weight: 900; line-height: 1;
+      }
+      .check-box.cb-pending { border-color: var(--amber-line); border-style: dashed; background: var(--amber-bg); }
+      .check-box.cb-pending:checked { background: var(--amber-line); border-style: solid; }
+      .check-text { flex: 1 1 auto; font-size: 15.5px; padding-top: 3px; }
+      .area-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 0.02em; border-radius: 999px; padding: 3px 8px; margin-top: 4px; white-space: nowrap; }
+      .tag-K { background: var(--tag-k-bg); color: var(--tag-k-ink); }
+      .tag-F { background: var(--tag-f-bg); color: var(--tag-f-ink); }
+      .tag-R { background: var(--tag-r-bg); color: var(--tag-r-ink); }
+
+      .reading { display: flex; align-items: center; gap: 10px; padding: 2px 2px 12px 42px; flex-wrap: wrap; }
+      .reading label { font-size: 13.5px; font-weight: 700; color: var(--muted); flex: 1 1 150px; }
+      .reading input { width: 110px; flex: 0 0 110px; min-height: 44px; text-align: center; font-weight: 700; }
+      .reading input.is-pending { border-color: var(--amber-line); background: var(--amber-bg); }
+      .flag { color: var(--red); font-size: 13px; font-weight: 800; }
+
+      /* Logs */
+      .logs-intro { color: var(--muted); font-size: 14px; margin: 16px 0 0; }
+      .log-form { padding-bottom: 14px; }
+      .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+      .field-grid .full { grid-column: 1 / -1; }
+      .f-label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+      .f-label .req { color: var(--red); }
+      .btn {
+        min-height: 48px; padding: 11px 18px; border-radius: 12px; border: 1.5px solid var(--line);
+        background: var(--card); color: var(--ink); font: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer;
+      }
+      .btn-add { margin-top: 12px; width: 100%; border-color: var(--red); color: var(--red); background: var(--red-soft); }
+      .btn-primary { background: var(--red); border-color: var(--red); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #1d1a16; } }
+      .btn[disabled] { opacity: 0.55; cursor: default; }
+
+      .entries-list { list-style: none; margin: 10px 0 0; padding: 0; }
+      .entries-list li {
+        display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 12px; margin-top: 8px; background: var(--input-bg); font-size: 14.5px;
+      }
+      .entries-list .entry-text { flex: 1 1 auto; }
+      .btn-remove {
+        flex: 0 0 auto; min-width: 44px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--card); color: var(--red); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; padding: 6px 10px;
+      }
+      .empty-note { color: var(--muted); font-size: 14px; margin: 10px 0 2px; }
+
+      /* Sign-offs */
+      .done-line { background: var(--green-soft); border: 1px solid var(--green); color: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: 14.5px; font-weight: 700; margin-top: 10px; }
+      .done-line[hidden] { display: none; }
+
+      /* To send + send */
+      .tosend-counts { font-size: 15.5px; font-weight: 700; margin: 10px 0 0; }
+      .tosend-counts .zero { color: var(--muted); font-weight: 600; }
+      .queued-list { list-style: none; margin: 8px 0 0; padding: 0; }
+      .queued-list li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; padding: 8px 0; border-top: 1px solid var(--line); }
+      .queued-list .entry-text { flex: 1 1 auto; }
+      .send-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+      @media (min-width: 560px) { .send-row { grid-template-columns: 1fr 1fr; } }
+      .btn-send { min-height: 54px; font-size: 16.5px; border-radius: 12px; }
+      .send-msg { font-size: 15px; font-weight: 700; margin: 12px 0 0; min-height: 22px; }
+      .send-msg.ok { color: var(--green); }
+      .send-msg.err { color: var(--red); }
+
+      /* Sticky bar */
+      .sticky-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        background: var(--card); border-top: 1.5px solid var(--line);
+        padding: 10px 12px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .sticky-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+      .sticky-count { flex: 1 1 auto; font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+      .sticky-inner .btn { min-height: 48px; padding: 10px 14px; font-size: 14.5px; white-space: nowrap; }
+      h2.section-h { font-size: 21px; margin: 26px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="brand-script">Paradise</p>
+        <h1>Health Dashboard</h1>
+        <p class="subtitle">Paradise Tavern — Team Checklist</p>
+        <div class="dateline">
+          <span class="today" id="todayLine"></span>
+          <span class="badge-submitted" id="submittedBadge" hidden>Submitted</span>
+        </div>
+        <p class="state-line">
+          <span id="stateLine">Loading dashboard state…</span>
+          <button type="button" class="btn-refresh" id="refreshBtn">Refresh</button>
+        </p>
+        <div class="progress-row">
+          <span class="progress-text"><span id="progressCount">0</span> <span class="of">of 61 checks done</span></span>
+          <span class="section-count" id="progressPct"></span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+      </header>
+
+      <section class="name-card" aria-label="Your name">
+        <label for="staffName">Your name</label>
+        <input type="text" id="staffName" placeholder="e.g. Venkatesh" autocomplete="name" />
+        <p class="name-hint">Your name stamps the log entries and updates you send.</p>
+      </section>
+
+      <nav class="chips" id="filterChips" aria-label="Filter by area"></nav>
+
+      <main id="checklist"></main>
+
+      <h2 class="section-h">Logs</h2>
+      <p class="logs-intro">Add a log entry, then send it with your next update. Entries wait in “Entries to send” until you send.</p>
+      <div id="logForms"></div>
+
+      <section class="card" aria-label="Entries to send">
+        <div class="card-head">
+          <h3 class="card-title">Entries to send</h3>
+        </div>
+        <p class="empty-note" id="entriesEmpty">No entries yet.</p>
+        <ul class="entries-list" id="entriesList"></ul>
+      </section>
+
+      <h2 class="section-h">Sign-offs</h2>
+      <div id="savedSignoffs">
+        <p class="done-line" id="wiDoneLine" hidden></p>
+        <p class="done-line" id="mgDoneLine" hidden></p>
+      </div>
+
+      <section class="card" aria-label="Walk-in sign-off">
+        <div class="card-head">
+          <h3 class="card-title">Walk-in sign-off</h3>
+          <p class="why">Recorded when the nightly walk-in cooler check is done.</p>
+        </div>
+        <div class="field-grid">
+          <div>
+            <label class="f-label" for="wiName">Name</label>
+            <input type="text" id="wiName" autocomplete="name" />
+          </div>
+          <div>
+            <label class="f-label" for="wiTime">Time</label>
+            <input type="time" id="wiTime" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-add" id="wiRecordBtn">Record walk-in sign-off</button>
+      </section>
+
+      <section class="card" aria-label="Manager sign-off">
+        <div class="card-head">
+          <h3 class="card-title">Manager sign-off</h3>
+          <p class="why">The manager’s sign-off for the day.</p>
+        </div>
+        <div class="field-grid">
+          <div>
+            <label class="f-label" for="mgName">Name</label>
+            <input type="text" id="mgName" autocomplete="name" />
+          </div>
+          <div>
+            <label class="f-label" for="mgTime">Time</label>
+            <input type="time" id="mgTime" />
+          </div>
+          <div class="full">
+            <label class="f-label" for="mgNotes">Notes (optional)</label>
+            <input type="text" id="mgNotes" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-add" id="mgRecordBtn">Record manager sign-off</button>
+      </section>
+
+      <section class="card" aria-label="To send">
+        <div class="card-head">
+          <h3 class="card-title">To send</h3>
+          <p class="why">Changes on this phone that have not been sent yet.</p>
+        </div>
+        <p class="tosend-counts" id="tosendCounts"></p>
+        <ul class="queued-list" id="queuedSignoffs"></ul>
+        <div class="send-row">
+          <button type="button" class="btn btn-send js-send-update">Send update</button>
+          <button type="button" class="btn btn-send btn-primary js-send-submit">Submit today’s log</button>
+        </div>
+        <p class="send-msg" id="sendMsg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div class="sticky-bar">
+      <div class="sticky-inner">
+        <span class="sticky-count" id="stickyCount">0 changes to send</span>
+        <button type="button" class="btn js-send-update">Send update</button>
+        <button type="button" class="btn btn-primary js-send-submit">Submit log</button>
+      </div>
+    </div>
+
+    <script>
+      /* ============================================================
+         CONFIG — Google Forms intake endpoint.
+         Replace the placeholder values below with the real form ID
+         and entry IDs for the "Health Dashboard — Daily Checks" form.
+         Everything else in this script reads ONLY from this object.
+         ============================================================ */
+      var CONFIG = {
+        FORM_ENDPOINT: "https://docs.google.com/forms/d/e/1FAIpQLSevRB0sLNiiqYZT7T_PVkoNGpO-cN-Uw2ab8TbBQcpnVt89YQ/formResponse",
+        ENTRY_DATE: "entry.53829288",
+        ENTRY_NAME: "entry.1685226787",
+        ENTRY_PAYLOAD: "entry.1152050573",
+        ENTRY_FINAL: "entry.169975052"
+      };
+
+      /* ---------- Checklist data (matches the live dashboard team view) ---------- */
+      var AREA_LABEL = { K: "Kitchen", F: "Front of house", R: "Food running" };
+
+      var READINGS = {
+        hsTemp:    { label: "Hottest hand sink reading °F", kind: "min", limit: 85 },
+        sanOpen:   { label: "OPEN PPM", kind: "min", limit: 50 },
+        sanMid:    { label: "Mid-shift PPM", kind: "min", limit: 50 },
+        sanClose:  { label: "CLOSE PPM", kind: "min", limit: 50 },
+        lineCooler:{ label: "Line cooler °F", kind: "max", limit: 41 }
+      };
+
+      var SECTIONS = [
+        { title: "Person-in-charge daily controls",
+          why: "The PIC verifies it, or it is assumed wrong. Cited Dec 1, 2025 and again Jun 23, 2026.",
+          items: [
+            { id: "pic-cooling", text: "Verify all cooling foods are cooling correctly", area: "K" },
+            { id: "pic-sanitizer", text: "Test and log dish machine sanitizer PPM", area: "K" },
+            { id: "pic-staging", text: "Check room-temperature food staging for time compliance", area: "K" },
+            { id: "pic-fridges", text: "Walk all refrigerators — verify at or below 41°F", area: "K" },
+            { id: "pic-sign", text: "Sign the daily food safety log", area: "K" }
+          ] },
+        { title: "Hand sinks",
+          why: "Hand sinks are for handwashing only. Cited Dec 1, 2025; Dec 11, 2025; Jun 23, 2026; Jul 8, 2026.",
+          items: [
+            { id: "hs-empty", text: "Zero storage in hand sinks — no scoops, no containers, no towels, clear of all objects", area: "K" },
+            { id: "hs-supplies", text: "Every hand sink supplied with soap and paper towels", area: "K" },
+            { id: "hs-hot", text: "Hand sinks reach 85°F hot water", area: "K", reading: "hsTemp" }
+          ] },
+        { title: "Dented / compromised cans",
+          why: "Inspect on receipt. If it is questionable, it is discarded — never set aside.",
+          items: [
+            { id: "cans-inspect", text: "Every can inspected on receipt — no dents on seams, no bulging, no rust", area: "K" },
+            { id: "cans-discard", text: "Compromised cans discarded immediately", area: "K" }
+          ] },
+        { title: "Dish machine sanitizer", critical: true,
+          why: "Verify at OPEN + mid-shift + CLOSE. No sanitizer = no dishes washed.",
+          items: [
+            { id: "san-open", text: "OPEN check — sanitizer at or above 50 PPM chlorine", area: "K", reading: "sanOpen" },
+            { id: "san-mid", text: "Mid-shift check — sanitizer at or above 50 PPM chlorine", area: "K", reading: "sanMid" },
+            { id: "san-close", text: "CLOSE check — sanitizer at or above 50 PPM chlorine", area: "K", reading: "sanClose" },
+            { id: "san-strips", text: "Test strips present at the machine", area: "K" },
+            { id: "san-bottles", text: "Soap and sanitizer containers not empty", area: "K" },
+            { id: "san-log", text: "Machine log initialed", area: "K" }
+          ] },
+        { title: "Cooling — the 6-hour rule",
+          why: "135°F to 70°F in 2 hours, then 70°F to 41°F in 4 more hours. The most-cited failure on record.",
+          items: [
+            { id: "cool-rule", text: "Cooling follows the 6-hour rule (135→70°F in 2 hrs; 70→41°F in 4 more hrs)", area: "K" },
+            { id: "cool-depth", text: "Food depth 2 inches or less", area: "K" },
+            { id: "cool-method", text: "Ice bath or ice wand used", area: "K" },
+            { id: "cool-stir", text: "Frequent stirring logged", area: "K" },
+            { id: "cool-split", text: "Large batches split into small containers", area: "K" },
+            { id: "cool-lids", text: "No lids until food is below 41°F", area: "K" }
+          ] },
+        { title: "Cold holding",
+          why: "All TCS food at or below 41°F. If it is not actively cooking, it does not sit out.",
+          items: [
+            { id: "cold-41", text: "All TCS food at or below 41°F", area: "K" },
+            { id: "cold-room", text: "No food at room temperature unless actively cooking or under time-as-control", area: "K" },
+            { id: "cold-expo", text: "Expo and dessert coolers checked every 2 hours", area: "K" }
+          ] },
+        { title: "Date marking & 7-day discard",
+          why: "If it is not dated, it is trash.",
+          items: [
+            { id: "date-labels", text: "Every item labeled: prep date, discard date (day 7), prepper initials", area: "K" },
+            { id: "date-pastry", text: "Pastry labels — every pastry labeled with prep date and discard date", area: "F" },
+            { id: "date-cookies", text: "Cookies labels — every cookie labeled with prep date and discard date", area: "F" },
+            { id: "date-foodrun", text: "Food running fridge labels — every item in the food running fridge labeled with prep date and discard date", area: "R" },
+            { id: "date-walk", text: "All coolers walked at OPEN", area: "K" },
+            { id: "date-discard", text: "Anything past 7 days discarded", area: "K" }
+          ] },
+        { title: "Chemical labeling & storage",
+          why: "Chemicals never above food. The Dec 1, 2025 label deadline was Dec 8, 2025 — that date is past.",
+          items: [
+            { id: "chem-labels", text: "Every working container labeled with the chemical name", area: "K" },
+            { id: "chem-store", text: "Chemicals stored away from food and below food level only — never above food", area: "K" }
+          ] },
+        { title: "Thawing",
+          why: "Only three approved methods. Counter thawing and overnight room-temperature thawing are never allowed.",
+          items: [
+            { id: "thaw-ok", text: "Thawing only under refrigeration, under continuous cold water, or as part of cooking", area: "K" },
+            { id: "thaw-never", text: "No counter thawing; no overnight room-temperature thawing", area: "K" }
+          ] },
+        { title: "In-use utensil storage",
+          why: "Handles never touch food. The ice scoop lives outside the ice.",
+          items: [
+            { id: "uten-handles", text: "Ladle and scoop handles above the food surface — handles never touch food", area: "K" },
+            { id: "uten-holder", text: "Utensils rest handle-up in the container, on a clean surface, or in their holder", area: "K" },
+            { id: "uten-ice", text: "Ice scoop stored outside the ice — never in the ice bin", area: "K" }
+          ] },
+        { title: "Bar checks",
+          why: "Front of the house owns the bar setup — bottle pour spouts, napkins, and soap stocked at the bar.",
+          items: [
+            { id: "bar-nipples", text: "Bar — bottle nipples (pour spouts) in place and clean", area: "F" },
+            { id: "bar-napkin", text: "Bar — napkin roll stocked at the bar", area: "F" },
+            { id: "bar-soap", text: "Bar — soap stocked at the bar hand sink", area: "F" }
+          ] },
+        { title: "Daily operations",
+          why: "Standing house rules from the daily kitchen checklist.",
+          items: [
+            { id: "op-fry", text: "No bulk frying before 2:30 PM", area: "K" },
+            { id: "op-hairnet", text: "Hair nets on at all times", area: "R" },
+            { id: "op-gloves", text: "Gloves on at all times", area: "R" },
+            { id: "op-barehand", text: "No bare-hand contact with food or food containers", area: "R" },
+            { id: "op-towels", text: "Kitchen towels near the kitchen sink", area: "K" },
+            { id: "op-hotwater", text: "Hot water running at the kitchen sink", area: "K" },
+            { id: "op-linecooler", text: "Food running line cooler temperature checked", area: "R", reading: "lineCooler" },
+            { id: "op-icespatula", text: "Ice machine spatula placed in its container after use — never left in the ice or on the counter", area: "R" },
+            { id: "op-thawbulk", text: "No bulk thawing before 2:30 PM", area: "K" },
+            { id: "op-thawsmall", text: "After 2:30 PM: thawing in small quantities only, container on the table", area: "K" },
+            { id: "op-bins", text: "Bins (flour, rice, lentils) on storage racks, covered with lids", area: "K" },
+            { id: "op-napkin", text: "Napkin roll near the sink", area: "K" },
+            { id: "op-soup", text: "Soup dispensing near the wash sink working properly", area: "K" },
+            { id: "op-walkinqty", text: "Walk-in items brought out in small quantities — enough for orders only", area: "K" },
+            { id: "op-floor", text: "No food or edible stuff on the floor at all", area: "K" }
+          ] },
+        { title: "Walk-in cooler — nightly check",
+          why: "Venkatesh checks the walk-in every night.",
+          items: [
+            { id: "wi-stack", text: "Stacking order: raw meat separated from cooked meat; meats ordered by cooking temperature", area: "K" },
+            { id: "wi-cooling", text: "Rapid cooling process followed", area: "K" },
+            { id: "wi-thawing", text: "Thawing process followed", area: "K" },
+            { id: "wi-floor", text: "No tubs on the floor", area: "K" },
+            { id: "wi-speed", text: "Speed rack rules followed — labeling times; cold storage or disposal based on time", area: "K" }
+          ] }
+      ];
+
+      var ALL_ITEMS = [];
+      SECTIONS.forEach(function (s) { s.items.forEach(function (it) { ALL_ITEMS.push(it); }); });
+      var TOTAL = ALL_ITEMS.length; /* 61 */
+
+      /* ---------- Log entry form definitions ---------- */
+      var LOG_DEFS = [
+        { type: "fridge", title: "Refrigerator temps", fields: [
+          { label: "Unit", kind: "select", options: ["Walk-in cooler", "Line cooler", "Expo cooler", "Dessert cooler", "Bar cooler", "Reach-in", "Other"] },
+          { label: "AM or PM", kind: "select", options: ["AM", "PM"] },
+          { label: "Temperature °F", kind: "number", required: true }
+        ] },
+        { type: "cooling", title: "Cooling log", fields: [
+          { label: "Food item", kind: "text", required: true, full: true },
+          { label: "Start temp °F", kind: "number" },
+          { label: "Temp at 2 hrs °F", kind: "number" },
+          { label: "Temp at 6 hrs °F", kind: "number" },
+          { label: "Method", kind: "select", full: true, options: ["Ice bath", "Ice wand", "Shallow pans (≤2 in)", "Split into small containers", "Blast / refrigerated"] }
+        ] },
+        { type: "sanitizer", title: "Dish machine sanitizer", fields: [
+          { label: "Chlorine PPM", kind: "number", required: true },
+          { label: "Check point", kind: "select", options: ["Open", "Mid-shift", "Close"] }
+        ] },
+        { type: "datemark", title: "Date-marking check", fields: [
+          { label: "Result", kind: "select", full: true, options: ["Pass — all items dated", "Issues found"] },
+          { label: "Notes", kind: "text", full: true }
+        ] },
+        { type: "chemical", title: "Chemical label check", fields: [
+          { label: "Result", kind: "select", full: true, options: ["Pass — all labeled & stored below food", "Issues found"] },
+          { label: "Notes", kind: "text", full: true }
+        ] },
+        { type: "walkthrough", title: "Manager walkthrough sign-off", fields: [
+          { label: "Walkthrough", kind: "select", full: true, options: ["Completed — kitchen walked", "Completed — issues noted"] },
+          { label: "Notes", kind: "text", full: true }
+        ] }
+      ];
+
+      /* ---------- Dashboard payload format for log entries ----------
+         Each queued entry is serialized for the payload as
+         {"type": <key>, "label": <static label>, "data": {...}} using the
+         dashboard's short keys. Every key for the type is always present
+         (blank optional values as "") and all values are strings. The
+         on-page forms and the "Entries to send" display keep the visible
+         labels; only this serialized form changes. */
+      var ENTRY_FORMAT = {
+        fridge:     { label: "Refrigerator temps",          keys: { "Unit": "unit", "AM or PM": "period", "Temperature °F": "temp" } },
+        cooling:    { label: "Cooling log",                 keys: { "Food item": "food", "Start temp °F": "start", "Temp at 2 hrs °F": "t2", "Temp at 6 hrs °F": "t6", "Method": "method" } },
+        sanitizer:  { label: "Dish machine sanitizer",      keys: { "Chlorine PPM": "ppm", "Check point": "point" } },
+        datemark:   { label: "Date-marking check",          keys: { "Result": "result", "Notes": "notes" } },
+        chemical:   { label: "Chemical label check",        keys: { "Result": "result", "Notes": "notes" } },
+        walkthrough:{ label: "Manager walkthrough sign-off", keys: { "Walkthrough": "result", "Notes": "notes" } }
+      };
+
+      function serializeEntry(entry) {
+        var fmt = ENTRY_FORMAT[entry.type];
+        var data = {};
+        Object.keys(fmt.keys).forEach(function (visibleLabel) {
+          var v = entry.data[visibleLabel];
+          data[fmt.keys[visibleLabel]] = v == null ? "" : String(v);
+        });
+        return { type: entry.type, label: fmt.label, data: data };
+      }
+
+      /* ---------- State (in memory only; only the staff name persists) ---------- */
+      var baselineChecks = {};   /* saved state from the dashboard */
+      var currentChecks = {};    /* what the boxes show now */
+      var baselineFields = {};   /* saved readings */
+      var currentFields = {};    /* readings as typed now */
+      var pendingEntries = [];   /* log entries queued to send */
+      var pendingSignoffs = [];  /* sign-offs queued to send */
+      var currentFilter = "all"; /* all | F | R | K */
+      var sending = false;
+
+      ALL_ITEMS.forEach(function (it) { baselineChecks[it.id] = false; currentChecks[it.id] = false; });
+      Object.keys(READINGS).forEach(function (k) { baselineFields[k] = ""; currentFields[k] = ""; });
+
+      function $(id) { return document.getElementById(id); }
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      function todayKey(d) {
+        d = d || new Date();
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function formatTime12(timeValue) {
+        /* "19:16" (input[type=time]) -> "7:16 PM"; passes through anything else */
+        var m = /^(\d{1,2}):(\d{2})/.exec(timeValue || "");
+        if (!m) return timeValue || "";
+        var h = parseInt(m[1], 10), min = m[2];
+        var suffix = h >= 12 ? "PM" : "AM";
+        h = h % 12; if (h === 0) h = 12;
+        return h + ":" + min + " " + suffix;
+      }
+      function nowTimeValue() {
+        var d = new Date();
+        return pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      }
+
+      /* ---------- Build the checklist DOM ---------- */
+      var rowEls = {};    /* itemId -> row element */
+      var boxEls = {};    /* itemId -> checkbox input */
+      var fieldEls = {};  /* fieldKey -> reading input */
+      var flagEls = {};   /* fieldKey -> out-of-range flag span */
+
+      function buildChecklist() {
+        var main = $("checklist");
+        SECTIONS.forEach(function (sec, si) {
+          var card = document.createElement("section");
+          card.className = "card";
+          card.setAttribute("data-section", String(si));
+          var head = document.createElement("div");
+          head.className = "card-head";
+          var title = document.createElement("h3");
+          title.className = "card-title";
+          title.textContent = sec.title;
+          if (sec.critical) {
+            var badge = document.createElement("span");
+            badge.className = "badge-critical";
+            badge.textContent = "Critical";
+            title.appendChild(badge);
+          }
+          var count = document.createElement("span");
+          count.className = "section-count";
+          count.setAttribute("data-section-count", String(si));
+          title.appendChild(count);
+          head.appendChild(title);
+          var why = document.createElement("p");
+          why.className = "why";
+          why.textContent = sec.why;
+          head.appendChild(why);
+          card.appendChild(head);
+
+          sec.items.forEach(function (it) {
+            var row = document.createElement("div");
+            row.className = "check-row";
+            row.setAttribute("data-area", it.area);
+            var label = document.createElement("label");
+            label.className = "check-main";
+            var box = document.createElement("input");
+            box.type = "checkbox";
+            box.className = "check-box";
+            box.setAttribute("data-item", it.id);
+            box.setAttribute("aria-label", it.text);
+            var text = document.createElement("span");
+            text.className = "check-text";
+            text.textContent = it.text;
+            var tag = document.createElement("span");
+            tag.className = "area-tag tag-" + it.area;
+            tag.textContent = AREA_LABEL[it.area];
+            label.appendChild(box);
+            label.appendChild(text);
+            label.appendChild(tag);
+            row.appendChild(label);
+            boxEls[it.id] = box;
+            rowEls[it.id] = row;
+
+            box.addEventListener("change", function () {
+              currentChecks[it.id] = box.checked;
+              refreshCheckUI(it.id);
+              refreshProgress();
+              refreshChips();
+              refreshPendingUI();
+            });
+
+            if (it.reading) {
+              var def = READINGS[it.reading];
+              var wrap = document.createElement("div");
+              wrap.className = "reading";
+              var lab = document.createElement("label");
+              lab.setAttribute("for", "field-" + it.reading);
+              lab.textContent = def.label;
+              var input = document.createElement("input");
+              input.type = "number";
+              input.inputMode = "decimal";
+              input.step = "any";
+              input.id = "field-" + it.reading;
+              input.setAttribute("data-field", it.reading);
+              var flag = document.createElement("span");
+              flag.className = "flag";
+              flag.textContent = "Out of range";
+              flag.hidden = true;
+              wrap.appendChild(lab);
+              wrap.appendChild(input);
+              wrap.appendChild(flag);
+              row.appendChild(wrap);
+              fieldEls[it.reading] = input;
+              flagEls[it.reading] = flag;
+              (function (key, inp) {
+                inp.addEventListener("input", function () {
+                  currentFields[key] = inp.value;
+                  refreshFieldUI(key);
+                  refreshPendingUI();
+                });
+              })(it.reading, input);
+            }
+            card.appendChild(row);
+          });
+          main.appendChild(card);
+        });
+      }
+
+      function refreshCheckUI(itemId) {
+        var box = boxEls[itemId];
+        if (!box) return;
+        box.checked = !!currentChecks[itemId];
+        var pending = !!currentChecks[itemId] !== !!baselineChecks[itemId];
+        box.classList.toggle("cb-pending", pending);
+        box.classList.toggle("cb-saved", !pending && !!currentChecks[itemId]);
+        rowEls[itemId].classList.toggle("is-pending", pending);
+      }
+
+      function refreshFieldUI(key) {
+        var inp = fieldEls[key];
+        if (!inp) return;
+        if (inp.value !== String(currentFields[key] || "")) inp.value = currentFields[key] || "";
+        var pending = String(currentFields[key] || "") !== String(baselineFields[key] || "");
+        inp.classList.toggle("is-pending", pending);
+        var def = READINGS[key];
+        var raw = String(currentFields[key] || "").trim();
+        var out = false;
+        if (raw !== "") {
+          var v = parseFloat(raw);
+          if (!isNaN(v)) out = def.kind === "min" ? v < def.limit : v > def.limit;
+        }
+        flagEls[key].hidden = !out;
+      }
+
+      function doneCount(filter) {
+        var n = 0;
+        ALL_ITEMS.forEach(function (it) {
+          if ((filter === "all" || it.area === filter) && currentChecks[it.id]) n++;
+        });
+        return n;
+      }
+      function totalCount(filter) {
+        if (filter === "all") return TOTAL;
+        var n = 0;
+        ALL_ITEMS.forEach(function (it) { if (it.area === filter) n++; });
+        return n;
+      }
+
+      function refreshProgress() {
+        var done = doneCount("all");
+        $("progressCount").textContent = String(done);
+        $("progressPct").textContent = TOTAL ? Math.round((done / TOTAL) * 100) + "%" : "";
+        $("progressFill").style.width = (TOTAL ? (done / TOTAL) * 100 : 0) + "%";
+        SECTIONS.forEach(function (sec, si) {
+          var d = 0;
+          sec.items.forEach(function (it) { if (currentChecks[it.id]) d++; });
+          var el = document.querySelector('[data-section-count="' + si + '"]');
+          if (el) el.textContent = d + "/" + sec.items.length;
+        });
+      }
+
+      /* ---------- Area filter chips ---------- */
+      var FILTERS = [
+        { key: "all", label: "All areas" },
+        { key: "F", label: "Front of house" },
+        { key: "R", label: "Food running" },
+        { key: "K", label: "Kitchen" }
+      ];
+      function buildChips() {
+        var nav = $("filterChips");
+        FILTERS.forEach(function (f) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.setAttribute("data-filter", f.key);
+          b.setAttribute("aria-pressed", f.key === currentFilter ? "true" : "false");
+          b.innerHTML = esc(f.label) + ' <span class="chip-count" data-chip-count="' + f.key + '"></span>';
+          b.addEventListener("click", function () {
+            currentFilter = f.key;
+            refreshChips();
+            applyFilter();
+          });
+          nav.appendChild(b);
+        });
+      }
+      function refreshChips() {
+        FILTERS.forEach(function (f) {
+          var c = document.querySelector('[data-chip-count="' + f.key + '"]');
+          if (c) c.textContent = doneCount(f.key) + "/" + totalCount(f.key);
+          var b = document.querySelector('[data-filter="' + f.key + '"]');
+          if (b) b.setAttribute("aria-pressed", f.key === currentFilter ? "true" : "false");
+        });
+      }
+      function applyFilter() {
+        SECTIONS.forEach(function (sec, si) {
+          var card = document.querySelector('[data-section="' + si + '"]');
+          if (!card) return;
+          var anyVisible = false;
+          sec.items.forEach(function (it) {
+            var show = currentFilter === "all" || it.area === currentFilter;
+            rowEls[it.id].style.display = show ? "" : "none";
+            if (show) anyVisible = true;
+          });
+          card.style.display = anyVisible ? "" : "none";
+        });
+      }
+
+      /* ---------- Log entry forms ---------- */
+      var logInputEls = {}; /* type -> {label -> element} */
+      function buildLogForms() {
+        var host = $("logForms");
+        LOG_DEFS.forEach(function (def) {
+          var card = document.createElement("section");
+          card.className = "card log-form";
+          var head = document.createElement("div");
+          head.className = "card-head";
+          var title = document.createElement("h3");
+          title.className = "card-title";
+          title.textContent = def.title;
+          head.appendChild(title);
+          card.appendChild(head);
+          var grid = document.createElement("div");
+          grid.className = "field-grid";
+          logInputEls[def.type] = {};
+          def.fields.forEach(function (fld, fi) {
+            var cell = document.createElement("div");
+            if (fld.full) cell.className = "full";
+            var id = "log-" + def.type + "-" + fi;
+            var lab = document.createElement("label");
+            lab.className = "f-label";
+            lab.setAttribute("for", id);
+            lab.innerHTML = esc(fld.label) + (fld.required ? ' <span class="req">*</span>' : "");
+            var inp;
+            if (fld.kind === "select") {
+              inp = document.createElement("select");
+              fld.options.forEach(function (opt) {
+                var o = document.createElement("option");
+                o.value = opt;
+                o.textContent = opt;
+                inp.appendChild(o);
+              });
+            } else {
+              inp = document.createElement("input");
+              inp.type = fld.kind === "number" ? "number" : "text";
+              if (fld.kind === "number") inp.inputMode = "decimal";
+            }
+            inp.id = id;
+            cell.appendChild(lab);
+            cell.appendChild(inp);
+            grid.appendChild(cell);
+            logInputEls[def.type][fld.label] = inp;
+          });
+          card.appendChild(grid);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-add";
+          btn.textContent = "Add entry";
+          btn.addEventListener("click", function () { addEntry(def); });
+          card.appendChild(btn);
+          host.appendChild(card);
+        });
+      }
+
+      function addEntry(def) {
+        var data = {};
+        var firstBad = null;
+        def.fields.forEach(function (fld) {
+          var el = logInputEls[def.type][fld.label];
+          var val = String(el.value == null ? "" : el.value).trim();
+          data[fld.label] = val;
+          el.classList.remove("field-error");
+          if (fld.required && val === "" && !firstBad) firstBad = el;
+        });
+        if (firstBad) {
+          firstBad.classList.add("field-error");
+          firstBad.focus();
+          return;
+        }
+        pendingEntries.push({ type: def.type, data: data });
+        /* reset the form for the next entry */
+        def.fields.forEach(function (fld) {
+          var el = logInputEls[def.type][fld.label];
+          if (el.tagName === "SELECT") el.selectedIndex = 0; else el.value = "";
+        });
+        renderEntries();
+        refreshPendingUI();
+      }
+
+      function entrySummary(entry) {
+        var def = null;
+        LOG_DEFS.forEach(function (d) { if (d.type === entry.type) def = d; });
+        var title = def ? def.title : entry.type;
+        var parts = [];
+        Object.keys(entry.data).forEach(function (k) {
+          if (entry.data[k] !== "") parts.push(k + ": " + entry.data[k]);
+        });
+        return title + (parts.length ? " — " + parts.join(" · ") : "");
+      }
+
+      function renderEntries() {
+        var list = $("entriesList");
+        list.innerHTML = "";
+        $("entriesEmpty").style.display = pendingEntries.length ? "none" : "";
+        pendingEntries.forEach(function (entry, idx) {
+          var li = document.createElement("li");
+          var span = document.createElement("span");
+          span.className = "entry-text";
+          span.textContent = entrySummary(entry);
+          var rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "btn-remove";
+          rm.textContent = "Remove";
+          rm.setAttribute("aria-label", "Remove entry: " + entrySummary(entry));
+          rm.addEventListener("click", function () {
+            pendingEntries.splice(idx, 1);
+            renderEntries();
+            refreshPendingUI();
+          });
+          li.appendChild(span);
+          li.appendChild(rm);
+          list.appendChild(li);
+        });
+      }
+
+      /* ---------- Sign-offs ---------- */
+      function recordSignoff(kind) {
+        var nameEl = kind === "walkin" ? $("wiName") : $("mgName");
+        var timeEl = kind === "walkin" ? $("wiTime") : $("mgTime");
+        var name = String(nameEl.value || "").trim();
+        nameEl.classList.remove("field-error");
+        if (!name) {
+          nameEl.classList.add("field-error");
+          nameEl.focus();
+          return;
+        }
+        var entry = {
+          kind: kind,
+          name: name,
+          time: formatTime12(timeEl.value || nowTimeValue()),
+          notes: kind === "manager" ? String($("mgNotes").value || "").trim() : ""
+        };
+        pendingSignoffs.push(entry);
+        if (kind === "manager") $("mgNotes").value = "";
+        timeEl.value = nowTimeValue();
+        renderQueuedSignoffs();
+        refreshPendingUI();
+      }
+
+      function renderQueuedSignoffs() {
+        var list = $("queuedSignoffs");
+        list.innerHTML = "";
+        pendingSignoffs.forEach(function (s, idx) {
+          var li = document.createElement("li");
+          var span = document.createElement("span");
+          span.className = "entry-text";
+          span.textContent = (s.kind === "walkin" ? "Walk-in sign-off: " : "Manager sign-off: ") +
+            s.name + " at " + s.time + (s.notes ? " — " + s.notes : "");
+          var rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "btn-remove";
+          rm.textContent = "Remove";
+          rm.setAttribute("aria-label", "Remove queued sign-off");
+          rm.addEventListener("click", function () {
+            pendingSignoffs.splice(idx, 1);
+            renderQueuedSignoffs();
+            refreshPendingUI();
+          });
+          li.appendChild(span);
+          li.appendChild(rm);
+          list.appendChild(li);
+        });
+      }
+
+      /* ---------- Pending queue ---------- */
+      function pendingChecksObj() {
+        var out = {};
+        ALL_ITEMS.forEach(function (it) {
+          if (!!currentChecks[it.id] !== !!baselineChecks[it.id]) out[it.id] = !!currentChecks[it.id];
+        });
+        return out;
+      }
+      function pendingFieldsObj() {
+        var out = {};
+        Object.keys(READINGS).forEach(function (k) {
+          if (String(currentFields[k] || "") !== String(baselineFields[k] || "")) out[k] = String(currentFields[k] || "");
+        });
+        return out;
+      }
+      function pendingTotal() {
+        return Object.keys(pendingChecksObj()).length + Object.keys(pendingFieldsObj()).length +
+          pendingEntries.length + pendingSignoffs.length;
+      }
+
+      function refreshPendingUI() {
+        var pc = Object.keys(pendingChecksObj()).length;
+        var pf = Object.keys(pendingFieldsObj()).length;
+        var total = pc + pf + pendingEntries.length + pendingSignoffs.length;
+        function part(n, word) {
+          return '<span class="' + (n ? "" : "zero") + '">' + n + " " + word + "</span>";
+        }
+        $("tosendCounts").innerHTML =
+          part(pc, pc === 1 ? "check changed" : "checks changed") + " · " +
+          part(pf, pf === 1 ? "reading" : "readings") + " · " +
+          part(pendingEntries.length, pendingEntries.length === 1 ? "entry" : "entries") + " · " +
+          part(pendingSignoffs.length, pendingSignoffs.length === 1 ? "sign-off" : "sign-offs");
+        $("stickyCount").textContent = total === 0 ? "No changes to send" :
+          total + (total === 1 ? " change" : " changes") + " to send";
+      }
+
+      function setSendMsg(text, kind) {
+        var el = $("sendMsg");
+        el.textContent = text;
+        el.className = "send-msg" + (kind ? " " + kind : "");
+      }
+
+      /* ---------- Sending ---------- */
+      function sendData(isSubmit) {
+        if (sending) return;
+        var name = String($("staffName").value || "").trim();
+        if (!name) {
+          var nameEl = $("staffName");
+          nameEl.classList.add("field-error");
+          nameEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          nameEl.focus();
+          setSendMsg("Add your name at the top before sending.", "err");
+          return;
+        }
+        if (!isSubmit && pendingTotal() === 0) {
+          setSendMsg("No changes to send yet — tick a check, add a reading or an entry first.", "err");
+          return;
+        }
+        var now = new Date();
+        var payload = {
+          day: todayKey(now),
+          checks: pendingChecksObj(),
+          fields: pendingFieldsObj(),
+          entries: pendingEntries.map(serializeEntry),
+          signoffs: pendingSignoffs.slice(),
+          submit: !!isSubmit
+        };
+        var params = new URLSearchParams();
+        params.set(CONFIG.ENTRY_NAME, name);
+        params.set(CONFIG.ENTRY_DATE + "_year", String(now.getFullYear()));
+        params.set(CONFIG.ENTRY_DATE + "_month", String(now.getMonth() + 1));
+        params.set(CONFIG.ENTRY_DATE + "_day", String(now.getDate()));
+        params.set(CONFIG.ENTRY_FINAL, isSubmit ? "Yes — submit the day" : "No — just an update");
+        params.set(CONFIG.ENTRY_PAYLOAD, JSON.stringify(payload));
+
+        sending = true;
+        setSendMsg("Sending…", "");
+        var buttons = document.querySelectorAll(".js-send-update, .js-send-submit");
+        buttons.forEach(function (b) { b.disabled = true; });
+
+        fetch(CONFIG.FORM_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
+        }).then(function () {
+          /* Success: what was just sent becomes the new saved baseline. */
+          baselineChecks = {};
+          ALL_ITEMS.forEach(function (it) { baselineChecks[it.id] = !!currentChecks[it.id]; });
+          baselineFields = {};
+          Object.keys(READINGS).forEach(function (k) { baselineFields[k] = String(currentFields[k] || ""); });
+          pendingEntries = [];
+          pendingSignoffs = [];
+          ALL_ITEMS.forEach(function (it) { refreshCheckUI(it.id); });
+          Object.keys(READINGS).forEach(function (k) { refreshFieldUI(k); });
+          renderEntries();
+          renderQueuedSignoffs();
+          refreshPendingUI();
+          if (isSubmit) $("submittedBadge").hidden = false;
+          setSendMsg("Sent ✓ — it appears on the dashboard within about 5 minutes.", "ok");
+        }).catch(function () {
+          setSendMsg("Could not send — check the connection and try again.", "err");
+        }).then(function () {
+          sending = false;
+          buttons.forEach(function (b) { b.disabled = false; });
+        });
+      }
+
+      /* ---------- Live state pull ---------- */
+      function applySavedState(state) {
+        if (!state || !state.days) return;
+        var rec = state.days[todayKey()];
+        if (state.generatedAt) {
+          var when = new Date(state.generatedAt);
+          if (!isNaN(when.getTime())) {
+            $("stateLine").textContent = "Dashboard state as of " + when.toLocaleString([], {
+              month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+            });
+          }
+        }
+        if (!rec) return;
+        var savedChecks = rec.checks || {};
+        var savedFields = rec.fields || {};
+        /* New baseline; checks/readings the user already changed locally stay on top. */
+        ALL_ITEMS.forEach(function (it) {
+          var wasPending = !!currentChecks[it.id] !== !!baselineChecks[it.id];
+          var localVal = currentChecks[it.id];
+          baselineChecks[it.id] = !!savedChecks[it.id];
+          currentChecks[it.id] = wasPending ? localVal : baselineChecks[it.id];
+          refreshCheckUI(it.id);
+        });
+        Object.keys(READINGS).forEach(function (k) {
+          var wasPending = String(currentFields[k] || "") !== String(baselineFields[k] || "");
+          var localVal = currentFields[k];
+          baselineFields[k] = savedFields[k] != null ? String(savedFields[k]) : "";
+          currentFields[k] = wasPending ? localVal : baselineFields[k];
+          refreshFieldUI(k);
+        });
+        var wi = rec.wiSignoff;
+        if (wi && wi.name) {
+          $("wiDoneLine").textContent = "Walk-in sign-off: " + wi.name + " at " + wi.time;
+          $("wiDoneLine").hidden = false;
+        }
+        var mg = rec.signoff;
+        if (mg && mg.name) {
+          $("mgDoneLine").textContent = "Manager sign-off: " + mg.name + " at " + mg.time;
+          $("mgDoneLine").hidden = false;
+        }
+        if (rec.submittedAt) $("submittedBadge").hidden = false;
+        refreshProgress();
+        refreshChips();
+        refreshPendingUI();
+      }
+
+      function loadState() {
+        fetch("state.json?_=" + Date.now(), { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("state " + res.status);
+            return res.json();
+          })
+          .then(function (state) { applySavedState(state); })
+          .catch(function () {
+            if ($("stateLine").textContent.indexOf("as of") === -1) {
+              $("stateLine").textContent = "Dashboard state unavailable — this page still works; send updates as usual.";
+            }
+          });
+      }
+
+      /* ---------- Init ---------- */
+      function init() {
+        var now = new Date();
+        $("todayLine").textContent = now.toLocaleDateString([], {
+          weekday: "long", month: "long", day: "numeric", year: "numeric"
+        });
+
+        buildChips();
+        buildChecklist();
+        buildLogForms();
+        ALL_ITEMS.forEach(function (it) { refreshCheckUI(it.id); });
+        Object.keys(READINGS).forEach(function (k) { refreshFieldUI(k); });
+        refreshProgress();
+        refreshChips();
+        applyFilter();
+        renderEntries();
+        renderQueuedSignoffs();
+        refreshPendingUI();
+
+        /* Remembered staff name (the only thing stored on the device). */
+        var savedName = "";
+        try { savedName = window.localStorage.getItem("htc_staff_name") || ""; } catch (e) {}
+        if (savedName) {
+          $("staffName").value = savedName;
+          $("wiName").value = savedName;
+          $("mgName").value = savedName;
+        }
+        $("staffName").addEventListener("input", function () {
+          var v = $("staffName").value;
+          $("staffName").classList.remove("field-error");
+          try { window.localStorage.setItem("htc_staff_name", v); } catch (e) {}
+          if (!$("wiName").value || $("wiName").dataset.synced === "1") { $("wiName").value = v; $("wiName").dataset.synced = "1"; }
+          if (!$("mgName").value || $("mgName").dataset.synced === "1") { $("mgName").value = v; $("mgName").dataset.synced = "1"; }
+        });
+        $("wiName").addEventListener("input", function () { $("wiName").dataset.synced = ""; });
+        $("mgName").addEventListener("input", function () { $("mgName").dataset.synced = ""; });
+
+        $("wiTime").value = nowTimeValue();
+        $("mgTime").value = nowTimeValue();
+
+        $("wiRecordBtn").addEventListener("click", function () { recordSignoff("walkin"); });
+        $("mgRecordBtn").addEventListener("click", function () { recordSignoff("manager"); });
+
+        document.querySelectorAll(".js-send-update").forEach(function (b) {
+          b.addEventListener("click", function () { sendData(false); });
+        });
+        document.querySelectorAll(".js-send-submit").forEach(function (b) {
+          b.addEventListener("click", function () { sendData(true); });
+        });
+        $("refreshBtn").addEventListener("click", function () { loadState(); });
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") loadState();
+        });
+
+        loadState();
+      }
+
+      init();
+    </script>
+  </body>
+</html>

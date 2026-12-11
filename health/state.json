@@ -1,0 +1,73 @@
+{
+ "generatedAt": "2026-12-11T02:06:32-07:00",
+ "days": {
+  "2026-12-06": {
+   "checks": {
+    "cans-discard": true,
+    "cans-inspect": true,
+    "chem-labels": true,
+    "chem-store": true,
+    "cold-41": true,
+    "cold-expo": true,
+    "cold-room": true,
+    "cool-depth": true,
+    "cool-lids": true,
+    "cool-method": true,
+    "cool-rule": true,
+    "cool-split": true,
+    "cool-stir": true,
+    "date-discard": true,
+    "date-labels": true,
+    "date-walk": true,
+    "hs-empty": true,
+    "hs-hot": true,
+    "hs-supplies": true,
+    "op-barehand": true,
+    "op-bins": true,
+    "op-floor": true,
+    "op-fry": false,
+    "op-gloves": true,
+    "op-hairnet": false,
+    "op-hotwater": true,
+    "op-linecooler": true,
+    "op-napkin": true,
+    "op-soup": true,
+    "op-thawbulk": true,
+    "op-thawsmall": true,
+    "op-towels": true,
+    "op-walkinqty": true,
+    "pic-cooling": true,
+    "pic-fridges": true,
+    "pic-sanitizer": true,
+    "pic-sign": true,
+    "pic-staging": true,
+    "san-bottles": true,
+    "san-close": false,
+    "san-log": true,
+    "san-mid": false,
+    "san-open": false,
+    "san-strips": false,
+    "thaw-never": true,
+    "thaw-ok": true,
+    "uten-handles": true,
+    "uten-holder": true,
+    "uten-ice": true,
+    "wi-cooling": true,
+    "wi-floor": true,
+    "wi-speed": true,
+    "wi-stack": true,
+    "wi-thawing": true
+   },
+   "fields": {},
+   "signoff": {
+    "name": "Dharam",
+    "time": "8:38 PM"
+   },
+   "wiSignoff": {
+    "name": "Dharmendra",
+    "time": "7:16 PM"
+   },
+   "submittedAt": 1796614714256
+  }
+ }
+}
