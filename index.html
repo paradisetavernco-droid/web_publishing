@@ -285,7 +285,7 @@
       }
       .field textarea { min-height: 4.5rem; resize: vertical; line-height: 1.4; }
       .field .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-      .field.invalid input, .field.invalid textarea {
+      .field.invalid input, .field.invalid textarea, .field.invalid select {
         border-color: #b3261e; box-shadow: 0 0 0 2px rgba(179,38,30,0.22);
       }
       .field.invalid .field-label { color: #b3261e; }
@@ -347,6 +347,44 @@
       .sent-box .submit-btn + .submit-btn { margin-top: 0.625rem; }
       .submit-btn.outline { background: transparent; border: 2px solid var(--dim); color: var(--text); box-shadow: none; }
       .form-hint a { color: var(--berry); font-weight: 700; }
+
+      /* ---------- Change button, alerts view, archive, new-form extras ---------- */
+      .change-btn {
+        flex-shrink: 0; min-height: 2rem; padding: 0.3125rem 0.75rem;
+        border: 1px solid var(--accent); border-radius: 9999px;
+        background: transparent; color: var(--accent);
+        font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      }
+      .row-actions { display: flex; flex-direction: column; gap: 0.375rem; flex-shrink: 0; }
+      .field select {
+        width: 100%; min-height: 2.75rem; padding: 0.625rem 0.75rem;
+        border: 1px solid var(--border); border-radius: 10px;
+        background: rgba(255,255,255,0.65); color: var(--text);
+        font: inherit; font-size: 1rem;
+      }
+      .form-note {
+        margin: 1rem 0 0; padding: 0.75rem 1rem; border-radius: 10px;
+        background: var(--surface-2); color: var(--text);
+        font-size: 0.875rem; font-weight: 600;
+      }
+      .status-tag.st-picked_up { background: #7a6248; color: #fff; }
+      .status-tag.st-cleared { background: #8a8175; color: #fff; }
+      .archived-wrap { margin-top: 2rem; }
+      .archived-summary {
+        cursor: pointer; min-height: 2rem; padding: 0.25rem 0;
+        font-size: 1.25rem; font-weight: 700; color: var(--on-bg);
+      }
+      .alerts-updated { margin: 0 0 0.25rem; font-size: 0.8125rem; color: var(--dim-on-bg); }
+      .alert-item {
+        margin-top: 0.75rem; padding: 1rem;
+        border-radius: var(--radius); background: var(--surface); color: var(--text);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      }
+      .alert-item .alert-text { display: block; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+      .alert-item .alert-meta { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.375rem; font-size: 0.75rem; font-weight: 600; color: var(--dim); }
+      .alert-item .alert-meta .status-tag { margin-left: 0; }
+      .alert-item.is-cleared { background: var(--surface-2); box-shadow: none; }
+      .alert-item.is-cleared .alert-text { font-weight: 500; color: var(--dim); }
     </style>
   </head>
   <body>
@@ -382,6 +420,16 @@
             </span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </button>
+          <button type="button" class="tile" data-goto="change">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+            </span>
+            <span>
+              <span class="t font-display">Order change</span>
+              <span class="d">Flavour, date, time, size, message — any change</span>
+            </span>
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
           <button type="button" class="tile" data-goto="board">
             <span class="ic" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
@@ -412,6 +460,27 @@
               <span class="t font-display">Cake catalogue</span>
               <span class="d">24 cakes to show customers, by occasion</span>
             </span>
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="tile" data-goto="addcake">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            </span>
+            <span>
+              <span class="t font-display">Add catalogue cake</span>
+              <span class="d">Send a new cake for the catalogue</span>
+            </span>
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="tile" data-goto="alerts">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            </span>
+            <span>
+              <span class="t font-display">Status alerts</span>
+              <span class="d">Latest status changes from CakeBook</span>
+            </span>
+            <span class="tile-badge berry" id="badge-alerts" hidden></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </nav>
@@ -637,6 +706,133 @@
         <div id="cat-body"></div>
       </section>
 
+      <!-- ================= ORDER CHANGE (in-page) ================= -->
+      <section id="screen-change" hidden aria-label="Order change">
+        <header class="screen-header">
+          <button type="button" class="back-btn" data-goto="home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            Menu
+          </button>
+          <h1 class="font-display">Order change</h1>
+          <p>Any change besides status — flavour, date, time, size, pickup place, cake message, or cancelling the order.</p>
+        </header>
+
+        <div class="ticket">
+          <form id="change-form" novalidate>
+            <div class="field" id="cf-name-field">
+              <label class="field-label" for="cf-name">Customer name on the order <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="cf-name" autocomplete="off" />
+              <p class="field-error">Customer name is needed.</p>
+            </div>
+
+            <div class="field" id="cf-date-field">
+              <label class="field-label" for="cf-date">Pickup date of the order <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="cf-date" />
+              <p class="field-error">Pickup date is needed.</p>
+            </div>
+
+            <div class="field" id="cf-text-field">
+              <label class="field-label" for="cf-text">What change do you need? <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="cf-text" rows="4" placeholder="e.g. Change flavour to mango, move pickup to 4 PM, message should read “Happy Birthday Aarav”"></textarea>
+              <p class="field-error">Say what change is needed.</p>
+            </div>
+
+            <div class="field" id="cf-staff-field">
+              <label class="field-label" for="cf-staff">Your name (staff) <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="cf-staff" autocomplete="off" />
+              <p class="field-error">Your name is needed.</p>
+            </div>
+
+            <p class="form-error" id="cf-error" hidden></p>
+            <button type="submit" class="submit-btn berry" id="cf-submit">Send change</button>
+          </form>
+          <div class="sent-box" id="cf-sent" hidden>
+            <p class="sent-title">Sent to CakeBook ✓</p>
+            <p class="sent-summary" id="cf-sent-summary"></p>
+            <button type="button" class="submit-btn berry" id="cf-again">Add another change</button>
+            <button type="button" class="submit-btn outline" id="cf-done">Done</button>
+          </div>
+          <p class="form-hint">If sending doesn't go through, <a href="https://docs.google.com/forms/d/e/1FAIpQLSehFZfITAi9EHzcJCDocCNgsMT1DJr_BgXRtWJcAW-Kji1k8w/viewform" target="_blank" rel="noopener">open the form instead</a>.</p>
+        </div>
+      </section>
+
+      <!-- ================= ADD CATALOGUE CAKE (in-page) ================= -->
+      <section id="screen-addcake" hidden aria-label="Add catalogue cake">
+        <header class="screen-header">
+          <button type="button" class="back-btn" data-goto="home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            Menu
+          </button>
+          <h1 class="font-display">Add catalogue cake</h1>
+          <p>Send a new cake for the catalogue — occasion, flavour and what it looks like.</p>
+        </header>
+
+        <div class="ticket">
+          <form id="newcake-form" novalidate>
+            <div class="field" id="nf-occasion-field">
+              <label class="field-label" for="nf-occasion">Occasion <span class="req" aria-hidden="true">*</span></label>
+              <select id="nf-occasion">
+                <option value="">Choose an occasion…</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Milestone</option>
+                <option>Other</option>
+              </select>
+              <p class="field-error">Pick the occasion.</p>
+            </div>
+
+            <div class="field" id="nf-flavour-field">
+              <label class="field-label" for="nf-flavour">Flavour <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="nf-flavour" autocomplete="off" />
+              <p class="field-error">Flavour is needed.</p>
+            </div>
+
+            <div class="field" id="nf-theme-field">
+              <label class="field-label" for="nf-theme">Theme or design description <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="nf-theme" rows="4" placeholder="e.g. Two-tier pink ombre with gold leaf, roses on top"></textarea>
+              <p class="field-error">Describe the theme or design.</p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="nf-finish">Finish</label>
+              <input type="text" id="nf-finish" autocomplete="off" placeholder="e.g. Buttercream, fondant" />
+            </div>
+
+            <p class="form-note">The photo is added in CakeBook — send the photo to the owner as usual.</p>
+
+            <div class="field" id="nf-staff-field">
+              <label class="field-label" for="nf-staff">Your name (staff) <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="nf-staff" autocomplete="off" />
+              <p class="field-error">Your name is needed.</p>
+            </div>
+
+            <p class="form-error" id="nf-error" hidden></p>
+            <button type="submit" class="submit-btn gold" id="nf-submit">Send cake</button>
+          </form>
+          <div class="sent-box" id="nf-sent" hidden>
+            <p class="sent-title">Sent to CakeBook ✓</p>
+            <p class="sent-summary" id="nf-sent-summary"></p>
+            <button type="button" class="submit-btn gold" id="nf-again">Add another cake</button>
+            <button type="button" class="submit-btn outline" id="nf-done">Done</button>
+          </div>
+          <p class="form-hint">If sending doesn't go through, <a href="https://docs.google.com/forms/d/e/1FAIpQLSehFZfITAi9EHzcJCDocCNgsMT1DJr_BgXRtWJcAW-Kji1k8w/viewform" target="_blank" rel="noopener">open the form instead</a>.</p>
+        </div>
+      </section>
+
+      <!-- ================= STATUS ALERTS ================= -->
+      <section id="screen-alerts" hidden aria-label="Status alerts">
+        <header class="screen-header">
+          <button type="button" class="back-btn" data-goto="home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            Menu
+          </button>
+          <h1 class="font-display">Status alerts</h1>
+          <p>Every status change CakeBook has flagged, newest first.</p>
+        </header>
+        <p class="alerts-updated" id="alerts-updated" hidden></p>
+        <div id="alerts-list"></div>
+      </section>
+
       <footer>CakeBook · Paradise Bakery — staff page</footer>
     </main>
 
@@ -707,7 +903,7 @@
       var MONTH_NUM = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
       /* Status from CakeBook (fetched orders only; embedded fallback
          records carry no status and render with no tag). */
-      var STATUS_LABELS = { ready_bakery: "Ready", shipped: "Shipped", on_shelf: "On shelf", cancelled: "Cancelled" };
+      var STATUS_LABELS = { ready_bakery: "Ready", shipped: "Shipped", on_shelf: "On shelf", picked_up: "Picked up", cancelled: "Cancelled" };
       function statusLabel(p) { return (p && p.status) ? (STATUS_LABELS[p.status] || "") : ""; }
       function statusTagHtml(p) {
         var label = statusLabel(p);
@@ -769,6 +965,14 @@
           '" data-date="' + (dt ? isoOf(dt) : "") + '" data-status="' + esc(p.status || "") + '">Update status</button>';
       }
 
+      /* "Change" button beside it — opens the order change form
+         pre-filled with this order's customer name and pickup date. */
+      function changeBtn(p) {
+        var dt = pickupDateTime(p);
+        return '<button type="button" class="change-btn" data-change data-customer="' + esc(p.customer) +
+          '" data-date="' + (dt ? isoOf(dt) : "") + '">Change</button>';
+      }
+
       /* Catalogue photo for a pickup whose theme matches a catalogue cake. */
       function thumbFor(p) {
         if (!p.theme) return "";
@@ -797,7 +1001,7 @@
           '<span class="dot" aria-hidden="true"></span><span class="body">' +
           '<span class="main">' + esc(cakeLine(p)) + pill + statusTagHtml(p) + '</span>' +
           '<span class="sub">' + esc(p.date + " · " + p.time + " · " + p.place) + '</span></span>' +
-          updateBtn(p) + '</div>';
+          '<span class="row-actions">' + updateBtn(p) + changeBtn(p) + '</span></div>';
       }
       function orderCard(p) {
         var cust = p.customer ? esc(p.customer) : (p.theme ? esc(p.theme) : "");
@@ -806,7 +1010,7 @@
           (cust ? '<div class="cust">' + cust + '</div>' : '') +
           '</div><div class="when">' + esc(p.time) + '<span>' + esc(p.date) + '</span></div></div>' +
           '<div class="card-actions"><span class="place-badge"><span class="dot" aria-hidden="true"></span>' + esc(p.place) + ' pickup</span>' +
-          updateBtn(p) + '</div></article>';
+          updateBtn(p) + changeBtn(p) + '</div></article>';
       }
 
       /* ----- Live home screen: alert banner, today's pickups, tile badges.
@@ -916,6 +1120,26 @@
          date — with a match count, and clearing the search restores the
          day groups. Search results use orderCard, so every result keeps
          its "Update status" button. */
+      /* Archived (picked up) orders — a separate list from the open
+         pickups, filled from orders.json's "archived" array. They never
+         join the day groups, the alert banner, or the tile badges; they
+         show in the Order Book's collapsed archive section and in
+         search results, tagged "Picked up". */
+      var ARCHIVED = [];
+      function archivedCard(p) {
+        var cust = p.customer ? esc(p.customer) : (p.theme ? esc(p.theme) : "");
+        return '<article class="order-card"><div class="top"><div>' +
+          '<div class="cake">' + esc(p.flavor) + ' · ' + esc(p.size) + statusTagHtml(p) + '</div>' +
+          (cust ? '<div class="cust">' + cust + '</div>' : '') +
+          '</div><div class="when">' + esc(p.time) + '<span>' + esc(p.date) + '</span></div></div>' +
+          '<div class="card-actions"><span class="place-badge"><span class="dot" aria-hidden="true"></span>' + esc(p.place) + ' pickup</span>' +
+          changeBtn(p) + '</div></article>';
+      }
+      function archivedSectionHtml() {
+        if (!ARCHIVED.length) return "";
+        return '<details class="archived-wrap"><summary class="archived-summary font-display">Archived — picked up orders (' + ARCHIVED.length + ')</summary>' +
+          ARCHIVED.map(archivedCard).join("") + '</details>';
+      }
       function pickupHaystack(p) {
         var parts = [p.customer, p.flavor, p.size, p.theme, p.cakeMessage, statusLabel(p), p.place, p.time, p.date, p.dayLabel];
         var dt = pickupDateTime(p);
@@ -942,7 +1166,7 @@
         if (!q) {
           if (countEl) countEl.hidden = true;
           if (clearBtn) clearBtn.hidden = true;
-          if (!PICKUPS.length) {
+          if (!PICKUPS.length && !ARCHIVED.length) {
             listEl.innerHTML = '<p class="empty-note">No open pickups right now.</p>';
             return;
           }
@@ -954,6 +1178,7 @@
             }
             html += orderCard(p);
           });
+          html += archivedSectionHtml();
           listEl.innerHTML = html;
           return;
         }
@@ -962,11 +1187,14 @@
            every word of the search must appear somewhere on the pickup
            ("mango gopi", "friday dec 18"). */
         var nq = normalizeText(q);
-        var hays = PICKUPS.map(function (p) { return normalizeText(pickupHaystack(p)); });
-        var matches = PICKUPS.filter(function (p, i) { return hays[i].indexOf(nq) !== -1; });
+        /* Search covers the archived records too — a picked-up order is
+           found the same way as an open one. */
+        var ALL = PICKUPS.concat(ARCHIVED);
+        var hays = ALL.map(function (p) { return normalizeText(pickupHaystack(p)); });
+        var matches = ALL.filter(function (p, i) { return hays[i].indexOf(nq) !== -1; });
         if (!matches.length) {
           var tokens = nq.split(" ");
-          matches = PICKUPS.filter(function (p, i) {
+          matches = ALL.filter(function (p, i) {
             return tokens.every(function (t) { return hays[i].indexOf(t) !== -1; });
           });
         }
@@ -978,7 +1206,7 @@
             : matches.length + (matches.length === 1 ? " pickup matches “" : " pickups match “") + input.value.trim() + "”.";
         }
         listEl.innerHTML = matches.length
-          ? matches.map(orderCard).join("")
+          ? matches.map(function (p) { return p.archivedFlag ? archivedCard(p) : orderCard(p); }).join("")
           : '<p class="empty-note">Try a name, flavor, size, theme, place, or a date like “Dec 12” or “Friday”.</p>';
       }
       (function () {
@@ -1086,8 +1314,9 @@
         return "List updated " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
           ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
       }
-      function applyLivePickups(mapped, generatedAt) {
+      function applyLivePickups(mapped, generatedAt, archivedMapped) {
         PICKUPS = mapped;
+        ARCHIVED = archivedMapped || [];
         liveInUse = true;
         var upd = document.getElementById("board-updated");
         if (upd) { upd.textContent = formatUpdatedLine(generatedAt); upd.hidden = false; }
@@ -1122,7 +1351,16 @@
               if (!db) return -1;
               return da - db;
             });
-            applyLivePickups(mapped, data.generatedAt);
+            var archivedMapped = Array.isArray(data.archived) ? data.archived.map(mapFetchedPickup) : [];
+            archivedMapped.forEach(function (a) { a.status = "picked_up"; a.archivedFlag = true; });
+            archivedMapped.sort(function (a, b) {
+              var da = pickupDateTime(a), db = pickupDateTime(b);
+              if (!da && !db) return 0;
+              if (!da) return 1;
+              if (!db) return -1;
+              return db - da;
+            });
+            applyLivePickups(mapped, data.generatedAt, archivedMapped);
           })
           .catch(function () {
             /* Fetch failed or orders.json missing — the embedded
@@ -1141,6 +1379,77 @@
           if (document.visibilityState === "visible") refreshPickups();
         });
         refreshPickups();
+      })();
+
+      /* =============== Status alerts: alerts.json ===============
+         Fetched from this page's own directory on the same cadence as
+         orders.json — on load, on the Order Book Refresh button, and
+         whenever the page returns to the foreground. A failed fetch or
+         a missing file leaves the alerts view at its calm empty state
+         and never affects the rest of the page. */
+      var alertsState = { generatedAt: null, alerts: [] };
+      function fmtAlertTime(iso) {
+        var d = iso ? new Date(iso) : null;
+        if (!d || isNaN(d.getTime())) return "";
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
+          ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      }
+      function renderAlerts() {
+        var outstanding = alertsState.alerts.filter(function (a) { return !a.cleared; }).length;
+        var badge = document.getElementById("badge-alerts");
+        if (badge) {
+          if (outstanding > 0) { badge.hidden = false; badge.textContent = outstanding; }
+          else { badge.hidden = true; }
+        }
+        var list = document.getElementById("alerts-list");
+        if (!list) return;
+        var upd = document.getElementById("alerts-updated");
+        if (upd) {
+          var when = fmtAlertTime(alertsState.generatedAt);
+          if (when) { upd.textContent = "Alerts updated " + when; upd.hidden = false; }
+          else { upd.hidden = true; }
+        }
+        if (!alertsState.alerts.length) {
+          list.innerHTML = '<p class="empty-note">No alerts to show</p>';
+          return;
+        }
+        var sorted = alertsState.alerts.slice().sort(function (a, b) {
+          return (new Date(b.at).getTime() || 0) - (new Date(a.at).getTime() || 0);
+        });
+        list.innerHTML = sorted.map(function (a) {
+          var t = fmtAlertTime(a.at);
+          return '<div class="alert-item' + (a.cleared ? " is-cleared" : "") + '">' +
+            '<span class="alert-text">' + esc(a.text || "") + '</span>' +
+            '<span class="alert-meta">' + (t ? esc(t) : "") +
+            (a.cleared ? '<span class="status-tag st-cleared">Cleared</span>' : "") + '</span></div>';
+        }).join("");
+      }
+      function refreshAlerts() {
+        fetch("alerts.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("alerts.json " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            if (data && Array.isArray(data.alerts)) {
+              alertsState = { generatedAt: data.generatedAt || null, alerts: data.alerts };
+            }
+            renderAlerts();
+          })
+          .catch(function () {
+            /* Fetch failed or alerts.json missing — keep whatever is
+               already shown (the empty state on first load). */
+            renderAlerts();
+          });
+      }
+      (function () {
+        renderAlerts();
+        refreshAlerts();
+        var btn = document.getElementById("board-refresh");
+        if (btn) btn.addEventListener("click", refreshAlerts);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") refreshAlerts();
+        });
       })();
 
       /* Catalogue — occasion filter + grouped cards */
@@ -1250,7 +1559,7 @@
 
       function markInvalid(fieldId) { var f = $(fieldId); if (f) f.classList.add("invalid"); }
       function markValid(fieldId) { var f = $(fieldId); if (f) f.classList.remove("invalid"); }
-      ["of-name", "of-date", "of-time", "of-staff", "sf-name", "sf-date", "sf-staff"].forEach(function (id) {
+      ["of-name", "of-date", "of-time", "of-staff", "sf-name", "sf-date", "sf-staff", "cf-name", "cf-date", "cf-text", "cf-staff", "nf-flavour", "nf-theme", "nf-finish", "nf-staff"].forEach(function (id) {
         $(id).addEventListener("input", function () {
           var f = this.closest(".field"); if (f) f.classList.remove("invalid");
         });
@@ -1292,13 +1601,15 @@
       }
       function rememberStaffName(name) {
         try { localStorage.setItem(STAFF_KEY, name); } catch (e) {}
-        if ($("of-staff").value !== name) $("of-staff").value = name;
-        if ($("sf-staff").value !== name) $("sf-staff").value = name;
+        ["of-staff", "sf-staff", "cf-staff", "nf-staff"].forEach(function (id) {
+          var el = $(id);
+          if (el && el.value !== name) el.value = name;
+        });
       }
       (function () {
         var n = savedStaffName();
-        if (n) { $("of-staff").value = n; $("sf-staff").value = n; }
-        ["of-staff", "sf-staff"].forEach(function (id) {
+        if (n) { $("of-staff").value = n; $("sf-staff").value = n; $("cf-staff").value = n; $("nf-staff").value = n; }
+        ["of-staff", "sf-staff", "cf-staff", "nf-staff"].forEach(function (id) {
           $(id).addEventListener("change", function () { rememberStaffName(this.value.trim()); });
         });
       })();
@@ -1467,6 +1778,133 @@
           btn.disabled = false;
           btn.textContent = "Send update";
           err.textContent = "Sending didn't go through — check the connection and tap Send update again, or open the form instead (link below).";
+          err.hidden = false;
+          err.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
+      });
+
+      /* ----- Order change: submit ----- */
+      function resetChangeForm() {
+        $("change-form").reset();
+        $("cf-error").hidden = true;
+        var n = savedStaffName();
+        if (n) $("cf-staff").value = n;
+        ["cf-name-field", "cf-date-field", "cf-text-field", "cf-staff-field"].forEach(markValid);
+      }
+      $("cf-again").addEventListener("click", function () {
+        $("cf-sent").hidden = true;
+        $("change-form").hidden = false;
+        $("cf-name").focus({ preventScroll: true });
+      });
+      $("cf-done").addEventListener("click", function () { go("home"); });
+      $("change-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var missing = [];
+        if (!$("cf-name").value.trim()) { markInvalid("cf-name-field"); missing.push("customer name"); } else markValid("cf-name-field");
+        if (!$("cf-date").value) { markInvalid("cf-date-field"); missing.push("pickup date"); } else markValid("cf-date-field");
+        if (!$("cf-text").value.trim()) { markInvalid("cf-text-field"); missing.push("the change needed"); } else markValid("cf-text-field");
+        if (!$("cf-staff").value.trim()) { markInvalid("cf-staff-field"); missing.push("your name"); } else markValid("cf-staff-field");
+        var err = $("cf-error");
+        if (missing.length) {
+          err.textContent = "Still needed before sending: " + missing.join(", ") + ".";
+          err.hidden = false;
+          err.scrollIntoView({ block: "center", behavior: "smooth" });
+          return;
+        }
+        err.hidden = true;
+        rememberStaffName($("cf-staff").value.trim());
+        var name = $("cf-name").value.trim();
+        var dateVal = $("cf-date").value;
+        var changeText = $("cf-text").value.trim();
+        var dp = dateParts(dateVal);
+        var params = new URLSearchParams();
+        params.append("entry.855714767", "Order change");
+        params.append("entry.918727835", name);
+        params.append("entry.152910361_year", dp.year);
+        params.append("entry.152910361_month", dp.month);
+        params.append("entry.152910361_day", dp.day);
+        params.append("entry.193730682", changeText);
+        params.append("entry.1974016675", $("cf-staff").value.trim());
+        params.append("pageHistory", "0,3");
+        var summary = name + " · Pickup " + fmtDateLong(dateVal) + " — " + changeText;
+        var btn = $("cf-submit");
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        postToCakeBook(params).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Send change";
+          resetChangeForm();
+          $("cf-sent-summary").textContent = summary;
+          $("change-form").hidden = true;
+          $("cf-sent").hidden = false;
+          $("cf-sent").scrollIntoView({ block: "center", behavior: "smooth" });
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Send change";
+          err.textContent = "Sending didn't go through — check the connection and tap Send change again, or open the form instead (link below).";
+          err.hidden = false;
+          err.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
+      });
+
+      /* ----- New catalogue cake: submit ----- */
+      function resetCakeForm() {
+        $("newcake-form").reset();
+        $("nf-error").hidden = true;
+        var n = savedStaffName();
+        if (n) $("nf-staff").value = n;
+        ["nf-occasion-field", "nf-flavour-field", "nf-theme-field", "nf-staff-field"].forEach(markValid);
+      }
+      $("nf-again").addEventListener("click", function () {
+        $("nf-sent").hidden = true;
+        $("newcake-form").hidden = false;
+        $("nf-occasion").focus({ preventScroll: true });
+      });
+      $("nf-done").addEventListener("click", function () { go("home"); });
+      $("nf-occasion").addEventListener("change", function () { markValid("nf-occasion-field"); });
+      $("newcake-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var missing = [];
+        if (!$("nf-occasion").value) { markInvalid("nf-occasion-field"); missing.push("occasion"); } else markValid("nf-occasion-field");
+        if (!$("nf-flavour").value.trim()) { markInvalid("nf-flavour-field"); missing.push("flavour"); } else markValid("nf-flavour-field");
+        if (!$("nf-theme").value.trim()) { markInvalid("nf-theme-field"); missing.push("theme or design description"); } else markValid("nf-theme-field");
+        if (!$("nf-staff").value.trim()) { markInvalid("nf-staff-field"); missing.push("your name"); } else markValid("nf-staff-field");
+        var err = $("nf-error");
+        if (missing.length) {
+          err.textContent = "Still needed before sending: " + missing.join(", ") + ".";
+          err.hidden = false;
+          err.scrollIntoView({ block: "center", behavior: "smooth" });
+          return;
+        }
+        err.hidden = true;
+        rememberStaffName($("nf-staff").value.trim());
+        var occasion = $("nf-occasion").value;
+        var flavour = $("nf-flavour").value.trim();
+        var theme = $("nf-theme").value.trim();
+        var params = new URLSearchParams();
+        params.append("entry.855714767", "New catalogue cake");
+        params.append("entry.1910717450", occasion);
+        params.append("entry.73044700", flavour);
+        params.append("entry.1167589549", theme);
+        params.append("entry.2090905329", $("nf-finish").value.trim());
+        params.append("entry.1616763532", $("nf-staff").value.trim());
+        params.append("pageHistory", "0,4");
+        var summary = occasion + " — " + flavour + " · " + theme;
+        var btn = $("nf-submit");
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        postToCakeBook(params).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Send cake";
+          resetCakeForm();
+          $("nf-sent-summary").textContent = summary;
+          $("newcake-form").hidden = true;
+          $("nf-sent").hidden = false;
+          $("nf-sent").scrollIntoView({ block: "center", behavior: "smooth" });
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Send cake";
+          err.textContent = "Sending didn't go through — check the connection and tap Send cake again, or open the form instead (link below).";
           err.hidden = false;
           err.scrollIntoView({ block: "center", behavior: "smooth" });
         });
@@ -1733,7 +2171,7 @@
       $("of-paste").addEventListener("input", function () { parseOrderText(this.value); });
 
       /* Screen navigation — mirrors the app's menu / sub-screen flow */
-      var SCREENS = ["home", "order", "status", "calendar", "catalog", "board"];
+      var SCREENS = ["home", "order", "status", "change", "calendar", "catalog", "board", "addcake", "alerts"];
       function go(name) {
         /* Freshness rule: the status form always opens completely fresh —
            no confirmation, error, or leftover values from a previous
@@ -1744,6 +2182,18 @@
           resetStatusForm();
           $("sf-sent").hidden = true;
           $("status-form").hidden = false;
+        }
+        /* The order change and catalogue cake forms follow the same
+           freshness rule — every open starts completely fresh. */
+        if (name === "change") {
+          resetChangeForm();
+          $("cf-sent").hidden = true;
+          $("change-form").hidden = false;
+        }
+        if (name === "addcake") {
+          resetCakeForm();
+          $("nf-sent").hidden = true;
+          $("newcake-form").hidden = false;
         }
         if (name === "order" && !$("of-sent").hidden) {
           resetOrderForm();
@@ -1785,6 +2235,19 @@
         markValid("sf-name-field"); markValid("sf-date-field");
         var first = document.querySelector("#sf-statuses .status-choice");
         if (first) first.focus({ preventScroll: true });
+      });
+
+      /* "Change" on any pickup row — opens the order change form fresh
+         (go() resets it, clearing any earlier confirmation), then
+         pre-fills it with this order's customer name and pickup date. */
+      document.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest("[data-change]") : null;
+        if (!b) return;
+        go("change");
+        $("cf-name").value = b.getAttribute("data-customer") || "";
+        $("cf-date").value = b.getAttribute("data-date") || "";
+        markValid("cf-name-field"); markValid("cf-date-field");
+        $("cf-text").focus({ preventScroll: true });
       });
     </script>
   </body>
