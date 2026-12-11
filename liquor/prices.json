@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-12-11",
  "prices": {
-  "00155": {
+  "00155|keg": {
    "price": 133.0,
    "unit": "keg",
    "verifiedAt": "2026-12-11",
@@ -9,7 +9,7 @@
    "product": "Coors Light Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "00165": {
+  "00165|case": {
    "price": 31.1,
    "unit": "case",
    "verifiedAt": "2026-12-06",
@@ -17,7 +17,7 @@
    "product": "Coors Light 24 Pack (12 oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "02905": {
+  "02905|case": {
    "price": 36.15,
    "unit": "case",
    "verifiedAt": "2026-12-06",
@@ -25,7 +25,7 @@
    "product": "Corona Extra 24 Pack (12 oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "53239": {
+  "53239|keg": {
    "price": 169.0,
    "unit": "keg",
    "verifiedAt": "2026-12-06",
@@ -33,7 +33,7 @@
    "product": "Sierra Nevada Hazy Little Thing Keg: 1/2 Barrel (15.5 gal)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:coors banquet 6 pack (12oz bottles)": {
+  "name:coors banquet 6 pack (12oz bottles)|case": {
    "price": 31.1,
    "unit": "case",
    "verifiedAt": "2026-11-29",
@@ -41,7 +41,7 @@
    "product": "Coors Banquet 6 Pack (12oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:coors light 6 pack (12oz bottles)": {
+  "name:coors light 6 pack (12oz bottles)|case": {
    "price": 31.1,
    "unit": "case",
    "verifiedAt": "2026-11-29",
@@ -49,7 +49,7 @@
    "product": "Coors Light 6 Pack (12oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "02939": {
+  "02939|keg": {
    "price": 171.0,
    "unit": "keg",
    "verifiedAt": "2026-11-29",
@@ -57,7 +57,7 @@
    "product": "Modelo Especial Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "48092": {
+  "48092|keg": {
    "price": 175.0,
    "unit": "keg",
    "verifiedAt": "2026-11-29",
@@ -65,7 +65,7 @@
    "product": "Samuel Adams Boston Lager Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "01959": {
+  "01959|keg": {
    "price": 175.0,
    "unit": "keg",
    "verifiedAt": "2026-11-22",
@@ -73,7 +73,7 @@
    "product": "Oskar Blues Mamas Little Yella Pils Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:corona extra 6 pack (12oz bottles)": {
+  "name:corona extra 6 pack (12oz bottles)|case": {
    "price": 36.15,
    "unit": "case",
    "verifiedAt": "2026-11-15",
@@ -81,7 +81,7 @@
    "product": "Corona Extra 6 Pack (12oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "33296": {
+  "33296|case": {
    "price": 36.25,
    "unit": "case",
    "verifiedAt": "2026-11-15",
@@ -89,7 +89,7 @@
    "product": "Heineken 0.0 6 Pack (11.2 oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "50758": {
+  "50758|keg": {
    "price": 175.0,
    "unit": "keg",
    "verifiedAt": "2026-11-08",
@@ -97,7 +97,7 @@
    "product": "Angry Orchard Crisp Apple Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "69016": {
+  "69016|keg": {
    "price": 189.0,
    "unit": "keg",
    "verifiedAt": "2026-10-25",
@@ -105,7 +105,7 @@
    "product": "Bell's Two Hearted Ale Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "00707": {
+  "00707|keg": {
    "price": 170.0,
    "unit": "keg",
    "verifiedAt": "2026-10-25",
@@ -113,7 +113,7 @@
    "product": "Blue Moon Belgian White Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "04919": {
+  "04919|keg": {
    "price": 195.0,
    "unit": "keg",
    "verifiedAt": "2026-10-18",
@@ -121,7 +121,7 @@
    "product": "Cigar City Jai Alai Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:kona big wave golden ale 6 pack (12oz bottles)": {
+  "name:kona big wave golden ale 6 pack (12oz bottles)|case": {
    "price": 23.33,
    "unit": "case",
    "verifiedAt": "2026-10-18",
@@ -129,7 +129,7 @@
    "product": "Kona Big Wave Golden Ale 6 Pack (12oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "10092": {
+  "10092|keg": {
    "price": 133.0,
    "unit": "keg",
    "verifiedAt": "2026-10-18",
@@ -137,7 +137,7 @@
    "product": "Miller Lite Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:white claw black cherry 6 pack (12oz cans)": {
+  "name:white claw black cherry 6 pack (12oz cans)|case": {
    "price": 35.3,
    "unit": "case",
    "verifiedAt": "2026-10-18",
@@ -145,7 +145,7 @@
    "product": "White Claw Black Cherry 6 Pack (12oz Cans)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:white claw peach 6 pack (12oz cans)": {
+  "name:white claw peach 6 pack (12oz cans)|case": {
    "price": 35.3,
    "unit": "case",
    "verifiedAt": "2026-10-18",
@@ -153,7 +153,7 @@
    "product": "White Claw Peach 6 Pack (12oz Cans)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:miller lite 6 pack (12oz bottles)": {
+  "name:miller lite 6 pack (12oz bottles)|case": {
    "price": 31.1,
    "unit": "case",
    "verifiedAt": "2026-10-04",
@@ -161,7 +161,7 @@
    "product": "Miller Lite 6 Pack (12oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:coors light 12 pack (12oz bottles)": {
+  "name:coors light 12 pack (12oz bottles)|case": {
    "price": 31.1,
    "unit": "case",
    "verifiedAt": "2026-09-13",
@@ -169,7 +169,7 @@
    "product": "Coors Light 12 Pack (12oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "48292": {
+  "48292|keg": {
    "price": 175.0,
    "unit": "keg",
    "verifiedAt": "2026-09-13",
@@ -177,7 +177,7 @@
    "product": "Samuel Adams Octoberfest Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:heineken 0.0 12 pack (12oz bottles)": {
+  "name:heineken 0.0 12 pack (12oz bottles)|case": {
    "price": 36.25,
    "unit": "case",
    "verifiedAt": "2026-08-30",
@@ -185,7 +185,7 @@
    "product": "Heineken 0.0 12 Pack (12oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:sierra nevada pils keg: 1/2 barrel": {
+  "name:sierra nevada pils keg: 1/2 barrel|keg": {
    "price": 169.0,
    "unit": "keg",
    "verifiedAt": "2026-07-21",
@@ -193,7 +193,7 @@
    "product": "Sierra Nevada PILS Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:corona non-alcoholic 6 pack (12oz bottles)": {
+  "name:corona non-alcoholic 6 pack (12oz bottles)|case": {
    "price": 36.15,
    "unit": "case",
    "verifiedAt": "2026-07-06",
@@ -201,7 +201,7 @@
    "product": "Corona Non-Alcoholic 6 Pack (12oz Bottles)",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "name:oskar blues hazy blues keg: 1/2 barrel": {
+  "name:oskar blues hazy blues keg: 1/2 barrel|keg": {
    "price": 175.0,
    "unit": "keg",
    "verifiedAt": "2026-07-06",
@@ -209,31 +209,31 @@
    "product": "Oskar Blues Hazy Blues Keg: 1/2 Barrel",
    "distributor": "Coors \u2014 VTInfo"
   },
-  "53474": {
+  "53474|keg": {
    "price": 145.0,
    "unit": "keg",
-   "verifiedAt": "2026-12-07",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Avery White Rascal",
    "distributor": "Breakthru Beverage Group"
   },
-  "177361": {
+  "177361|keg": {
    "price": 144.0,
    "unit": "keg",
-   "verifiedAt": "2026-12-07",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Firestone Walker 805 Blonde Ale",
    "distributor": "Breakthru Beverage Group"
   },
-  "234731": {
+  "234731|keg": {
    "price": 147.0,
    "unit": "keg",
-   "verifiedAt": "2026-12-07",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Melvin Killer Bees",
    "distributor": "Breakthru Beverage Group"
   },
-  "30300": {
+  "30300|bottle": {
    "price": 45.87,
    "unit": "bottle",
    "verifiedAt": "2026-12-07",
@@ -241,23 +241,23 @@
    "product": "Milagro Silver Tequila",
    "distributor": "Breakthru Beverage Group"
   },
-  "352903": {
+  "352903|case": {
    "price": 84.05,
    "unit": "case",
-   "verifiedAt": "2026-10-21",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Caribaya White Rum",
    "distributor": "Breakthru Beverage Group"
   },
-  "53952": {
+  "53952|case": {
    "price": 110.36,
    "unit": "case",
-   "verifiedAt": "2026-10-21",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Early Times Whiskey",
    "distributor": "Breakthru Beverage Group"
   },
-  "125709": {
+  "125709|case": {
    "price": 84.05,
    "unit": "case",
    "verifiedAt": "2026-10-21",
@@ -265,7 +265,7 @@
    "product": "Georgi Vodka",
    "distributor": "Breakthru Beverage Group"
   },
-  "301872": {
+  "301872|bottle": {
    "price": 39.19,
    "unit": "bottle",
    "verifiedAt": "2026-10-21",
@@ -273,15 +273,15 @@
    "product": "1800 Tequila Reposado",
    "distributor": "Breakthru Beverage Group"
   },
-  "42829": {
+  "42829|bottle": {
    "price": 48.8,
    "unit": "bottle",
-   "verifiedAt": "2026-10-21",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Bulleit Bourbon",
    "distributor": "Breakthru Beverage Group"
   },
-  "9594": {
+  "9594|case": {
    "price": 69.05,
    "unit": "case",
    "verifiedAt": "2026-10-21",
@@ -289,55 +289,55 @@
    "product": "Canyon Road Chardonnay",
    "distributor": "Breakthru Beverage Group"
   },
-  "28991": {
+  "28991|bottle": {
    "price": 23.99,
    "unit": "bottle",
-   "verifiedAt": "2026-10-21",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Captain Morgan Original Spiced Rum",
    "distributor": "Breakthru Beverage Group"
   },
-  "53984": {
+  "53984|bottle": {
    "price": 46.0,
    "unit": "bottle",
-   "verifiedAt": "2026-10-21",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Woodford Reserve Double Oaked",
    "distributor": "Breakthru Beverage Group"
   },
-  "53982": {
+  "53982|bottle": {
    "price": 56.0,
    "unit": "bottle",
-   "verifiedAt": "2026-10-21",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Woodford Reserve Bourbon",
    "distributor": "Breakthru Beverage Group"
   },
-  "31629": {
+  "31629|bottle": {
    "price": 38.39,
    "unit": "bottle",
-   "verifiedAt": "2026-09-26",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Baileys Original Irish Cream",
    "distributor": "Breakthru Beverage Group"
   },
-  "134158": {
+  "134158|case": {
    "price": 72.0,
    "unit": "case",
-   "verifiedAt": "2026-09-26",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Dark Horse Cabernet Sauvignon",
    "distributor": "Breakthru Beverage Group"
   },
-  "36203": {
+  "36203|case": {
    "price": 194.99,
    "unit": "case",
-   "verifiedAt": "2026-09-26",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Don Julio Blanco",
    "distributor": "Breakthru Beverage Group"
   },
-  "125663": {
+  "125663|case": {
    "price": 90.0,
    "unit": "case",
    "verifiedAt": "2026-09-26",
@@ -345,15 +345,15 @@
    "product": "Georgi Gin",
    "distributor": "Breakthru Beverage Group"
   },
-  "53959": {
+  "53959|case": {
    "price": 239.94,
    "unit": "case",
-   "verifiedAt": "2026-09-26",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Jack Daniel's Old No. 7",
    "distributor": "Breakthru Beverage Group"
   },
-  "29352": {
+  "29352|bottle": {
    "price": 19.99,
    "unit": "bottle",
    "verifiedAt": "2026-09-26",
@@ -361,15 +361,15 @@
    "product": "Smirnoff Raspberry",
    "distributor": "Breakthru Beverage Group"
   },
-  "66103": {
+  "66103|keg": {
    "price": 199.0,
    "unit": "keg",
-   "verifiedAt": "2026-09-21",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Avery The Maharaja",
    "distributor": "Breakthru Beverage Group"
   },
-  "1034961": {
+  "1034961|case": {
    "price": 89.93,
    "unit": "case",
    "verifiedAt": "2026-09-21",
@@ -377,7 +377,7 @@
    "product": "Bonterra Pinot Gris California",
    "distributor": "Breakthru Beverage Group"
   },
-  "198558": {
+  "198558|case": {
    "price": 72.0,
    "unit": "case",
    "verifiedAt": "2026-09-21",
@@ -385,15 +385,15 @@
    "product": "Dark Horse Pinot Grigio",
    "distributor": "Breakthru Beverage Group"
   },
-  "93492": {
+  "93492|keg": {
    "price": 143.0,
    "unit": "keg",
-   "verifiedAt": "2026-09-21",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Dry Dock Apricot Blonde",
    "distributor": "Breakthru Beverage Group"
   },
-  "31105": {
+  "31105|bottle": {
    "price": 5.0,
    "unit": "bottle",
    "verifiedAt": "2026-09-21",
@@ -401,7 +401,7 @@
    "product": "Gallo Sweet Vermouth",
    "distributor": "Breakthru Beverage Group"
   },
-  "32856": {
+  "32856|case": {
    "price": 119.93,
    "unit": "case",
    "verifiedAt": "2026-09-21",
@@ -409,7 +409,7 @@
    "product": "Gordon's London Dry Gin",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:guinness draught": {
+  "name:guinness draught|keg": {
    "price": 173.5,
    "unit": "keg",
    "verifiedAt": "2026-09-21",
@@ -417,7 +417,7 @@
    "product": "Guinness Draught",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:canyon road moscato": {
+  "name:canyon road moscato|case": {
    "price": 69.05,
    "unit": "case",
    "verifiedAt": "2026-07-05",
@@ -425,7 +425,7 @@
    "product": "Canyon Road Moscato",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:dark horse chardonnay": {
+  "name:dark horse chardonnay|case": {
    "price": 72.0,
    "unit": "case",
    "verifiedAt": "2026-07-05",
@@ -433,7 +433,7 @@
    "product": "Dark Horse Chardonnay",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:dorado silver tequila": {
+  "name:dorado silver tequila|case": {
    "price": 89.98,
    "unit": "case",
    "verifiedAt": "2026-07-05",
@@ -441,7 +441,7 @@
    "product": "Dorado Silver Tequila",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:gallo extra dry vermouth": {
+  "name:gallo extra dry vermouth|bottle": {
    "price": 5.0,
    "unit": "bottle",
    "verifiedAt": "2026-07-05",
@@ -449,7 +449,7 @@
    "product": "Gallo Extra Dry Vermouth",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:green river distilling 1885 kentucky straight bourbon": {
+  "name:green river distilling 1885 kentucky straight bourbon|bottle": {
    "price": 15.5,
    "unit": "bottle",
    "verifiedAt": "2026-07-05",
@@ -457,7 +457,7 @@
    "product": "Green River Distilling 1885 Kentucky Straight Bourbon",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:jack daniel's tennessee honey": {
+  "name:jack daniel's tennessee honey|bottle": {
    "price": 39.99,
    "unit": "bottle",
    "verifiedAt": "2026-07-05",
@@ -465,7 +465,7 @@
    "product": "Jack Daniel's Tennessee Honey",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:kingfisher premium lager": {
+  "name:kingfisher premium lager|case": {
    "price": 39.07,
    "unit": "case",
    "verifiedAt": "2026-06-22",
@@ -473,7 +473,7 @@
    "product": "Kingfisher Premium Lager",
    "distributor": "Breakthru Beverage Group"
   },
-  "name:horse soldier straight bourbon": {
+  "name:horse soldier straight bourbon|bottle": {
    "price": 31.0,
    "unit": "bottle",
    "verifiedAt": "2026-06-22",
@@ -481,23 +481,23 @@
    "product": "Horse Soldier Straight Bourbon",
    "distributor": "Breakthru Beverage Group"
   },
-  "35743": {
+  "35743|case": {
    "price": 177.56,
    "unit": "case",
-   "verifiedAt": "2026-06-22",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Tito's Handmade Vodka",
    "distributor": "Breakthru Beverage Group"
   },
-  "49506": {
+  "49506|bottle": {
    "price": 79.99,
    "unit": "bottle",
-   "verifiedAt": "2026-06-11",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Casamigos Reposado",
    "distributor": "Breakthru Beverage Group"
   },
-  "30245": {
+  "30245|bottle": {
    "price": 79.99,
    "unit": "bottle",
    "verifiedAt": "2026-06-11",
@@ -505,15 +505,15 @@
    "product": "Glenfiddich 12 Year Old",
    "distributor": "Breakthru Beverage Group"
   },
-  "53962": {
+  "53962|bottle": {
    "price": 39.99,
    "unit": "bottle",
-   "verifiedAt": "2026-06-11",
-   "source": "Provi order history",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
    "product": "Jack Daniel's Tennessee Fire",
    "distributor": "Breakthru Beverage Group"
   },
-  "32051": {
+  "32051|bottle": {
    "price": 19.59,
    "unit": "bottle",
    "verifiedAt": "2026-06-11",
@@ -521,7 +521,7 @@
    "product": "Seagram's 7 Crown",
    "distributor": "Breakthru Beverage Group"
   },
-  "323483CW": {
+  "323483CW|case": {
    "price": 88.03,
    "unit": "case",
    "verifiedAt": "2026-11-24",
@@ -529,7 +529,7 @@
    "product": "Fireball Cinnamon P6 1.75L",
    "distributor": "RBG Spirits & Wine"
   },
-  "64863": {
+  "64863|case": {
    "price": 110.35,
    "unit": "case",
    "verifiedAt": "2026-11-24",
@@ -537,7 +537,7 @@
    "product": "Fireball Holiday Stocking P6 1.75L",
    "distributor": "RBG Spirits & Wine"
   },
-  "126833BW": {
+  "126833BW|case": {
    "price": 64.01,
    "unit": "case",
    "verifiedAt": "2026-11-24",
@@ -545,7 +545,7 @@
    "product": "Empress 1908 Indigo Gin B6 1.75L",
    "distributor": "RBG Spirits & Wine"
   },
-  "153855": {
+  "153855|bottle": {
    "price": 88.88,
    "unit": "bottle",
    "verifiedAt": "2026-12-07",
@@ -553,7 +553,7 @@
    "product": "Aberlour A'Bunadh Scotch (A BUNADH SCOTCH 121 80PF)",
    "distributor": "RBG Spirits & Wine"
   },
-  "323455": {
+  "323455|bottle": {
    "price": 34.81,
    "unit": "bottle",
    "verifiedAt": "2026-12-07",
@@ -561,7 +561,7 @@
    "product": "Eagle Rare Bourbon 10 Year (BOURBON 10 YEAR)",
    "distributor": "RBG Spirits & Wine"
   },
-  "13503": {
+  "13503|bottle": {
    "price": 38.18,
    "unit": "bottle",
    "verifiedAt": "2026-12-07",
@@ -569,7 +569,7 @@
    "product": "Absolut Lemon Flavored Vodka Citron 80",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:jameson blended irish whiskey": {
+  "name:jameson blended irish whiskey|case": {
    "price": 305.96,
    "unit": "case",
    "verifiedAt": "2026-11-30",
@@ -577,7 +577,7 @@
    "product": "Jameson Blended Irish Whiskey",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "79019": {
+  "79019|bottle": {
    "price": 57.17,
    "unit": "bottle",
    "verifiedAt": "2026-11-30",
@@ -585,7 +585,7 @@
    "product": "Grey Goose Vodka 80",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "701529": {
+  "701529|bottle": {
    "price": 27.79,
    "unit": "bottle",
    "verifiedAt": "2026-10-23",
@@ -593,7 +593,7 @@
    "product": "Bacardi Rum Superior White 80 W/ Gold",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "983111": {
+  "983111|bottle": {
    "price": 90.46,
    "unit": "bottle",
    "verifiedAt": "2026-10-23",
@@ -601,7 +601,7 @@
    "product": "The Glenlivet Single Malt Scotch 12 Yr 80 No Carton",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "40495": {
+  "40495|bottle": {
    "price": 43.93,
    "unit": "bottle",
    "verifiedAt": "2026-10-23",
@@ -609,7 +609,7 @@
    "product": "Jagermeister Herbal Liqueur 70",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "51498": {
+  "51498|bottle": {
    "price": 89.6,
    "unit": "bottle",
    "verifiedAt": "2026-10-23",
@@ -617,7 +617,7 @@
    "product": "Patron Tequila Patron Silver 80",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "11290": {
+  "11290|bottle": {
    "price": 45.74,
    "unit": "bottle",
    "verifiedAt": "2026-09-30",
@@ -625,7 +625,7 @@
    "product": "Bombay London Dry Gin Sapphire 94",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "974463": {
+  "974463|bottle": {
    "price": 34.45,
    "unit": "bottle",
    "verifiedAt": "2026-09-30",
@@ -633,7 +633,7 @@
    "product": "Jim Beam White Label 80",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "25214": {
+  "25214|case": {
    "price": 72.0,
    "unit": "case",
    "verifiedAt": "2026-09-25",
@@ -641,7 +641,7 @@
    "product": "Dekuyper Peach Schnapps Peachtree 30",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "976180": {
+  "976180|bottle": {
    "price": 16.25,
    "unit": "bottle",
    "verifiedAt": "2026-09-25",
@@ -649,7 +649,7 @@
    "product": "Angostura Bitters Orange",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:tres agaves mix agave nectar": {
+  "name:tres agaves mix agave nectar|bottle": {
    "price": 13.84,
    "unit": "bottle",
    "verifiedAt": "2026-08-14",
@@ -657,7 +657,7 @@
    "product": "Tres Agaves Mix Agave Nectar",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:kentucky deluxe blended american whiskey": {
+  "name:kentucky deluxe blended american whiskey|case": {
    "price": 92.85,
    "unit": "case",
    "verifiedAt": "2026-08-14",
@@ -665,7 +665,7 @@
    "product": "Kentucky Deluxe Blended American Whiskey",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:maker's mark straight bourbon": {
+  "name:maker's mark straight bourbon|case": {
    "price": 383.88,
    "unit": "case",
    "verifiedAt": "2026-08-14",
@@ -673,7 +673,7 @@
    "product": "Maker's Mark Straight Bourbon",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:christian brothers brandy amber vs": {
+  "name:christian brothers brandy amber vs|bottle": {
    "price": 13.75,
    "unit": "bottle",
    "verifiedAt": "2026-08-14",
@@ -681,7 +681,7 @@
    "product": "Christian Brothers Brandy Amber Vs",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:sauza hacienda tequila silver": {
+  "name:sauza hacienda tequila silver|case": {
    "price": 131.93,
    "unit": "case",
    "verifiedAt": "2026-07-31",
@@ -689,7 +689,7 @@
    "product": "Sauza Hacienda Tequila Silver",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:woodbridge chardonnay": {
+  "name:woodbridge chardonnay|case": {
    "price": 48.0,
    "unit": "case",
    "verifiedAt": "2026-07-31",
@@ -697,7 +697,7 @@
    "product": "Woodbridge Chardonnay",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:woodbridge merlot": {
+  "name:woodbridge merlot|case": {
    "price": 48.0,
    "unit": "case",
    "verifiedAt": "2026-07-31",
@@ -705,7 +705,7 @@
    "product": "Woodbridge Merlot",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:woodbridge moscato": {
+  "name:woodbridge moscato|case": {
    "price": 48.0,
    "unit": "case",
    "verifiedAt": "2026-07-31",
@@ -713,7 +713,7 @@
    "product": "Woodbridge Moscato",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:woodbridge pinot noir": {
+  "name:woodbridge pinot noir|case": {
    "price": 48.0,
    "unit": "case",
    "verifiedAt": "2026-07-31",
@@ -721,7 +721,7 @@
    "product": "Woodbridge Pinot Noir",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:elijah craig straight bourbon small batch": {
+  "name:elijah craig straight bourbon small batch|bottle": {
    "price": 59.62,
    "unit": "bottle",
    "verifiedAt": "2026-07-17",
@@ -729,7 +729,7 @@
    "product": "Elijah Craig Straight Bourbon Small Batch",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:malibu coconut flavored rum original": {
+  "name:malibu coconut flavored rum original|bottle": {
    "price": 24.8,
    "unit": "bottle",
    "verifiedAt": "2026-07-17",
@@ -737,7 +737,7 @@
    "product": "Malibu Coconut Flavored Rum Original",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:tribuno vermouth extra dry": {
+  "name:tribuno vermouth extra dry|bottle": {
    "price": 5.94,
    "unit": "bottle",
    "verifiedAt": "2026-07-17",
@@ -745,7 +745,7 @@
    "product": "Tribuno Vermouth Extra Dry",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:luxardo sambuca dei cesari": {
+  "name:luxardo sambuca dei cesari|bottle": {
    "price": 27.33,
    "unit": "bottle",
    "verifiedAt": "2026-06-30",
@@ -753,7 +753,7 @@
    "product": "Luxardo Sambuca Dei Cesari",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:dekuyper triple sec": {
+  "name:dekuyper triple sec|case": {
    "price": 71.88,
    "unit": "case",
    "verifiedAt": "2026-06-05",
@@ -761,7 +761,7 @@
    "product": "Dekuyper Triple Sec",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:woodbridge pinot grigio": {
+  "name:woodbridge pinot grigio|case": {
    "price": 48.0,
    "unit": "case",
    "verifiedAt": "2026-06-05",
@@ -769,7 +769,7 @@
    "product": "Woodbridge Pinot Grigio",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:woodbridge sauvignon blanc": {
+  "name:woodbridge sauvignon blanc|case": {
    "price": 48.0,
    "unit": "case",
    "verifiedAt": "2026-06-05",
@@ -777,7 +777,7 @@
    "product": "Woodbridge Sauvignon Blanc",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:14 hands rose": {
+  "name:14 hands rose|case": {
    "price": 90.0,
    "unit": "case",
    "verifiedAt": "2026-06-05",
@@ -785,13 +785,197 @@
    "product": "14 Hands Rose",
    "distributor": "Southern Glazer's Wine & Spirits"
   },
-  "name:dekuyper creme de cacao dark": {
+  "name:dekuyper creme de cacao dark|bottle": {
    "price": 6.99,
    "unit": "bottle",
    "verifiedAt": "2026-06-05",
    "source": "Proof order history",
    "product": "Dekuyper Creme De Cacao Dark",
    "distributor": "Southern Glazer's Wine & Spirits"
+  },
+  "1276791|bottle": {
+   "price": 25.18,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "1276791",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "1276791|case": {
+   "price": 135.0,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "1276791",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "449519|bottle": {
+   "price": 18.04,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "449519",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "449519|case": {
+   "price": 108.27,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "449519",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "31629|case": {
+   "price": 230.35,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Baileys Original Irish Cream",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "42829|case": {
+   "price": 254.43,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Bulleit Bourbon",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "28991|case": {
+   "price": 109.6,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Captain Morgan Original Spiced Rum",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "49506|case": {
+   "price": 144.96,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Casamigos Reposado",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "31944|bottle": {
+   "price": 44.79,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "31944",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "31944|case": {
+   "price": 232.78,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "31944",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "36203|bottle": {
+   "price": 64.99,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Don Julio Blanco",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "53952|bottle": {
+   "price": 19.39,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Early Times Whiskey",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "53959|bottle": {
+   "price": 39.99,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Jack Daniel's Old No. 7",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "53962|case": {
+   "price": 239.94,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Jack Daniel's Tennessee Fire",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "33105|bottle": {
+   "price": 35.99,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "33105",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "33105|case": {
+   "price": 215.98,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "33105",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "35743|bottle": {
+   "price": 29.6,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Tito's Handmade Vodka",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "53982|case": {
+   "price": 330.06,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Woodford Reserve Bourbon",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "53984|case": {
+   "price": 276.02,
+   "unit": "case",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Woodford Reserve Double Oaked",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "352903|bottle": {
+   "price": 7.0,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Caribaya White Rum",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "134158|bottle": {
+   "price": 6.0,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Dark Horse Cabernet Sauvignon",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "198558|bottle": {
+   "price": 6.0,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Dark Horse Pinot Grigio",
+   "distributor": "Breakthru Beverage Group"
+  },
+  "125709|bottle": {
+   "price": 7.0,
+   "unit": "bottle",
+   "verifiedAt": "2026-12-11",
+   "source": "Provi price sweep",
+   "product": "Georgi Vodka",
+   "distributor": "Breakthru Beverage Group"
   }
  }
 }
