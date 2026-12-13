@@ -241,6 +241,7 @@ function itemsFor(list, area){
 }
 function isRemedy(a){
   if (!a) return false;
+  if (a.signupMode === "items") return true;
   if (a.emailTriggered === true) return true;
   var n = a.name || "";
   return String(a.id) === "4" || String(a.id) === "5" || /SMFR/i.test(n) || /City Planning/i.test(n);
@@ -323,7 +324,11 @@ function detailHtml(a){
 }
 function signupBtnHtml(a, ownerName){
   if (isRemedy(a)){
-    var n = itemsFor(DATA.capaItems, a).length;
+    /* The grayed chip counts real action items only: the standing default
+       item ("Regularize", defaultItem) is always listed below with its own
+       sign-up, but the chip keeps reading "No Action items" until an actual
+       remedy lands — the same rule the master's remedy state uses. */
+    var n = itemsFor(DATA.capaItems, a).filter(function(it){ return !it.defaultItem; }).length;
     if (!n) return '<button type="button" class="signupbtn noitems" disabled>No Action items</button>';
     return '<button type="button" class="signupbtn noitems" disabled>' + n + (n === 1 ? " action item" : " action items") + "</button>";
   }
