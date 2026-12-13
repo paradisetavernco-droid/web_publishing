@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T11:49:19-07:00",
+ "generatedAt": "2026-12-13T11:52:40-07:00",
  "tally": {
   "ok": 18,
   "dueSoon": 3,
@@ -620,7 +620,7 @@
    "nextDue": null,
    "ownerPrimary": "Kanthi",
    "ownerSecondary": "Landlord",
-   "assignee": null,
+   "assignee": "Srini",
    "impact": "high",
    "active": true,
    "status": "not_tracked",
