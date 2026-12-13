@@ -37,7 +37,7 @@
   .cardtop{display:flex; align-items:stretch;}
   .cardhead{flex:1; background:none; border:none; color:var(--text); text-align:left; padding:13px 14px; min-height:56px; cursor:pointer; display:block;}
   .signupbtn{flex:0 0 auto; align-self:center; margin-right:12px; min-height:42px; padding:8px 16px; font-size:14px; font-weight:700; background:var(--red); color:#fff; border:1px solid var(--red); border-radius:8px; cursor:pointer; white-space:nowrap;}
-  .signupbtn.signed{background:#1b1b1b; color:var(--muted); border-color:var(--line);}
+  .signupbtn.signed{background:var(--ok); color:#fff; border-color:var(--ok);}
   .card .msg{margin:0 12px 12px;}
   .signup{border-top:1px solid var(--line); background:#1b1b1b; padding:12px 14px 14px;}
   .signup label{display:block; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:0 0 4px;}
@@ -338,13 +338,12 @@ function render(){
     if (a.frequency || a.cadence) meta.push(a.frequency || CADENCE_LABEL[a.cadence] || a.cadence);
     if (a.nextDue) meta.push("Next: " + a.nextDue);
     if (a.assignee) meta.push("Assignee: " + a.assignee);
-    var me = pbGetName();
-    var signedUp = !!(a.assignee && me && String(a.assignee).trim().toLowerCase() === me.toLowerCase());
+    var ownerName = a.assignee ? String(a.assignee).trim() : "";
     html += '<div class="card" data-id="' + a.id + '"><div class="cardtop"><button class="cardhead" type="button">' +
       '<span class="nm">' + esc(a.name) + '<span class="pill ' + esc(a.status) + '">' + esc(STATUS_LABEL[a.status] || a.status) + "</span></span>" +
       (meta.length ? '<span class="meta">' + esc(meta.join(" · ")) + "</span>" : "") +
-      '</button><button type="button" class="signupbtn' + (signedUp ? " signed" : "") + '" data-signup="' + a.id + '">' +
-      (signedUp ? "You're signed up" : "Sign up") + "</button></div>" +
+      '</button><button type="button" class="signupbtn' + (ownerName ? " signed" : "") + '" data-signup="' + a.id + '">' +
+      (ownerName ? esc(ownerName) : "Sign up") + "</button></div>" +
       '<div class="msg" id="suMsg' + a.id + '"></div>' +
       '<div class="signup hidden" data-panel="' + a.id + '">' +
       '<label>Sign up as</label>' +
@@ -594,7 +593,7 @@ function confirmSignup(btn){
       panel.classList.add("hidden");
       var card = btn.closest(".card");
       var b = card.querySelector(".signupbtn");
-      b.textContent = "You're signed up";
+      b.textContent = name;
       b.classList.add("signed");
       var metaEl = card.querySelector(".cardhead .meta");
       var parts = [];
