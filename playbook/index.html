@@ -50,6 +50,9 @@
   .subbox .k{color:var(--red);}
   .note{background:#1b1b1b; border:1px dashed var(--line); border-radius:8px; padding:10px 12px; font-size:13.5px; color:var(--muted); margin-top:10px;}
   .note a{color:#fff;}
+  .qactions{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .qa{flex:1; min-width:96px; min-height:44px; font-size:14px; font-weight:700; background:#1b1b1b; color:var(--text); border:1px solid var(--line); border-radius:8px; cursor:pointer;}
+  .qa:active{background:var(--red); border-color:var(--red); color:#fff;}
   .hidden{display:none !important;}
   /* update panel */
   .tabs{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
@@ -118,8 +121,27 @@
   <div class="frm" id="formA">
     <label for="aFunc">Function</label>
     <select id="aFunc"></select>
-    <label for="aName">Your name</label>
-    <input id="aName" type="text" autocomplete="name" placeholder="e.g. Dharmendra">
+    <label for="aNameSel">Your name</label>
+    <select id="aNameSel"></select>
+    <input id="aNameOther" class="hidden" type="text" autocomplete="name" placeholder="Type your name" style="margin-top:8px">
+    <label for="aType">Update type</label>
+    <select id="aType">
+      <option value="">General update</option>
+      <option value="done">Done</option>
+      <option value="date_changed">Date changed</option>
+      <option value="owner_changed">Owner changed</option>
+    </select>
+    <div id="aDoneWrap" class="hidden">
+      <label for="aDoneDate">Completion date</label>
+      <input id="aDoneDate" type="date">
+    </div>
+    <div id="aOwnerWrap" class="hidden">
+      <label for="aNewOwner">New primary owner</label>
+      <input id="aNewOwner" type="text" list="rosterList" placeholder="Who owns this now?">
+      <label for="aNewSecondary">New secondary owner (optional)</label>
+      <input id="aNewSecondary" type="text" list="rosterList" placeholder="Optional">
+    </div>
+    <datalist id="rosterList"></datalist>
     <label for="aLast">Last occurrence (what happened, and when)</label>
     <input id="aLast" type="text" placeholder="Leave blank if unchanged">
     <label for="aNext">Next due</label>
@@ -143,8 +165,9 @@
   <div class="frm hidden" id="formB">
     <label for="bFunc">This belongs to</label>
     <select id="bFunc"></select>
-    <label for="bName">Your name</label>
-    <input id="bName" type="text" autocomplete="name" placeholder="e.g. Dharmendra">
+    <label for="bNameSel">Your name</label>
+    <select id="bNameSel"></select>
+    <input id="bNameOther" class="hidden" type="text" autocomplete="name" placeholder="Type your name" style="margin-top:8px">
     <label for="bText">Details — a finding, a new item, a quote, a problem…</label>
     <textarea id="bText" placeholder="Write it the way you would say it. Include dates and amounts when you have them."></textarea>
     <button class="sendbtn" id="sendB" type="button">Send for review</button>
@@ -258,6 +281,10 @@ function detailHtml(a){
   h += capaBox(itemsFor(DATA.capaItems, a));
   h += equipBox(itemsFor(DATA.equipmentItems, a));
   if (!h) h = '<div class="row"><div class="v" style="color:var(--muted)">Detail still to be confirmed for this function.</div></div>';
+  h += '<div class="qactions">' +
+    '<button type="button" class="qa" data-act="done" data-id="' + a.id + '">Mark done</button>' +
+    '<button type="button" class="qa" data-act="date" data-id="' + a.id + '">Due date</button>' +
+    '<button type="button" class="qa" data-act="owner" data-id="' + a.id + '">Owner</button></div>';
   return h;
 }
 function render(){
@@ -332,6 +359,8 @@ function render(){
   var opts = areas.map(function(a){ return '<option value="' + a.id + '">' + esc(a.name) + "</option>"; }).join("");
   document.getElementById("aFunc").innerHTML = opts;
   document.getElementById("bFunc").innerHTML = opts + '<option value="">New function / not listed</option>';
+
+  buildRoster();
 }
 
 /* ---------- data loading ---------- */
@@ -361,6 +390,8 @@ document.addEventListener("visibilitychange", function(){ if (!document.hidden) 
   document.getElementById(id).addEventListener("change", render);
 });
 document.getElementById("board").addEventListener("click", function(e){
+  var qa = e.target.closest(".qa");
+  if (qa){ quickAction(qa.getAttribute("data-id"), qa.getAttribute("data-act")); return; }
   var head = e.target.closest(".cardhead");
   if (head) head.parentElement.classList.toggle("open");
 });
@@ -391,6 +422,7 @@ function postToForm(typeLabel, functionName, staffName, payload, note, msgId, bt
   body.append(CONFIG.ENTRY_NOTES, note || "");
   fetch(CONFIG.FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: body })
     .then(function(){
+      pbSaveName(staffName);
       showMsg(msgId, "Sent for review — thank you. It will appear on this page once it has been checked and applied (usually within a few minutes of review).", true);
       btn.disabled = false;
     })
@@ -403,9 +435,107 @@ function selectedName(sel){
   var o = sel.options[sel.selectedIndex];
   return o ? o.textContent : "";
 }
+
+/* ---------- remembered name + roster picker ---------- */
+function pbGetName(){ try { return window.localStorage.getItem("pb_name") || ""; } catch(e){ return ""; } }
+function pbSaveName(n){ try { window.localStorage.setItem("pb_name", n); } catch(e){} }
+var ROSTER = [], rosterBuilt = false;
+function buildRoster(){
+  if (rosterBuilt || !DATA) return;
+  rosterBuilt = true;
+  var seen = {}, names = [];
+  (DATA.areas || []).forEach(function(a){
+    [a.ownerPrimary, a.ownerSecondary, a.assignee].forEach(function(v){
+      if (v && String(v).trim()){
+        var n = String(v).trim(), k = n.toLowerCase();
+        if (!seen[k]){ seen[k] = true; names.push(n); }
+      }
+    });
+  });
+  names.sort(function(x, y){ return x.toLowerCase() < y.toLowerCase() ? -1 : 1; });
+  ROSTER = names;
+  var dl = document.getElementById("rosterList");
+  if (dl) dl.innerHTML = names.map(function(n){ return '<option value="' + esc(n) + '">'; }).join("");
+  fillNameSelect("a"); fillNameSelect("b");
+  applySavedName("a"); applySavedName("b");
+}
+function fillNameSelect(prefix){
+  var sel = document.getElementById(prefix + "NameSel");
+  if (!sel) return;
+  var h = '<option value="">Choose your name…</option>';
+  ROSTER.forEach(function(n){ h += '<option value="' + esc(n) + '">' + esc(n) + "</option>"; });
+  h += '<option value="__other__">Other (type it)</option>';
+  sel.innerHTML = h;
+}
+function applySavedName(prefix){
+  var saved = pbGetName();
+  if (!saved) return;
+  var sel = document.getElementById(prefix + "NameSel");
+  if (!sel) return;
+  var found = false;
+  for (var i = 0; i < sel.options.length; i++){ if (sel.options[i].value === saved){ found = true; break; } }
+  if (found){ sel.value = saved; return; }
+  sel.value = "__other__";
+  var other = document.getElementById(prefix + "NameOther");
+  other.value = saved;
+  other.classList.remove("hidden");
+}
+function resolveName(prefix){
+  var sel = document.getElementById(prefix + "NameSel");
+  if (!sel) return "";
+  if (sel.value === "__other__") return document.getElementById(prefix + "NameOther").value.trim();
+  return sel.value;
+}
+["a", "b"].forEach(function(prefix){
+  var sel = document.getElementById(prefix + "NameSel");
+  if (!sel) return;
+  sel.addEventListener("change", function(){
+    var other = document.getElementById(prefix + "NameOther");
+    var show = sel.value === "__other__";
+    other.classList.toggle("hidden", !show);
+    if (show) other.focus();
+  });
+});
+
+/* ---------- update type + quick actions ---------- */
+var aType = document.getElementById("aType");
+function syncTypeFields(){
+  var t = aType.value;
+  document.getElementById("aDoneWrap").classList.toggle("hidden", t !== "done");
+  document.getElementById("aOwnerWrap").classList.toggle("hidden", t !== "owner_changed");
+}
+aType.addEventListener("change", syncTypeFields);
+function denverToday(){
+  try {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    var m = {};
+    parts.forEach(function(p){ m[p.type] = p.value; });
+    return m.year + "-" + m.month + "-" + m.day;
+  } catch(e){
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+function quickAction(id, act){
+  showForm("A");
+  document.getElementById("aFunc").value = String(id);
+  aType.value = act === "done" ? "done" : (act === "date" ? "date_changed" : "owner_changed");
+  syncTypeFields();
+  var focusEl;
+  if (act === "done"){
+    var d = document.getElementById("aDoneDate");
+    d.value = denverToday();
+    focusEl = d;
+  } else if (act === "date"){
+    focusEl = document.getElementById("aNext");
+  } else {
+    focusEl = document.getElementById("aNewOwner");
+  }
+  document.getElementById("formA").scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(function(){ try { focusEl.focus({ preventScroll: true }); } catch(e){ focusEl.focus(); } }, 350);
+}
 document.getElementById("sendA").addEventListener("click", function(){
-  var name = document.getElementById("aName").value.trim();
-  if (!name){ showMsg("msgA", "Please add your name so Kanthi knows who sent the update.", false); return; }
+  var name = resolveName("a");
+  if (!name){ showMsg("msgA", "Please pick your name (or choose Other and type it) so Kanthi knows who sent the update.", false); return; }
   var sel = document.getElementById("aFunc");
   var fields = {};
   var last = document.getElementById("aLast").value.trim();
@@ -416,14 +546,25 @@ document.getElementById("sendA").addEventListener("click", function(){
   if (next) fields.nextDue = next;
   if (st) fields.status = st;
   if (asg) fields.assignee = asg;
+  var type = aType.value;
+  if (type === "done"){
+    var dd = document.getElementById("aDoneDate").value;
+    if (dd) fields.lastOccurrence = fields.lastOccurrence ? (dd + " — " + fields.lastOccurrence) : dd;
+  }
+  if (type === "owner_changed"){
+    var no = document.getElementById("aNewOwner").value.trim();
+    var ns = document.getElementById("aNewSecondary").value.trim();
+    if (no) fields.newOwner = no;
+    if (ns) fields.newSecondaryOwner = ns;
+  }
   var note = document.getElementById("aNote").value.trim();
   if (!Object.keys(fields).length && !note){ showMsg("msgA", "Nothing to send yet — fill in at least one field or a note.", false); return; }
   var payload = { kind: "function_update", functionId: Number(sel.value), functionName: selectedName(sel), by: name, fields: fields, note: note, sentAt: new Date().toISOString() };
   postToForm("Function update", selectedName(sel), name, payload, note, "msgA", this);
 });
 document.getElementById("sendB").addEventListener("click", function(){
-  var name = document.getElementById("bName").value.trim();
-  if (!name){ showMsg("msgB", "Please add your name so Kanthi knows who sent this.", false); return; }
+  var name = resolveName("b");
+  if (!name){ showMsg("msgB", "Please pick your name (or choose Other and type it) so Kanthi knows who sent this.", false); return; }
   var text = document.getElementById("bText").value.trim();
   if (!text){ showMsg("msgB", "Please write the details first.", false); return; }
   var sel = document.getElementById("bFunc");
