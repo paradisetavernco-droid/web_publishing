@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T11:54:01-07:00",
+ "generatedAt": "2026-12-13T11:55:15-07:00",
  "tally": {
   "ok": 18,
   "dueSoon": 3,
@@ -1349,7 +1349,7 @@
    "nextDue": "Daily",
    "ownerPrimary": "Kanthi",
    "ownerSecondary": "Manager on duty",
-   "assignee": null,
+   "assignee": "Srini",
    "impact": "high",
    "active": true,
    "status": "not_tracked",
@@ -1376,7 +1376,7 @@
    "nextDue": "Daily",
    "ownerPrimary": "Kanthi",
    "ownerSecondary": "Manager on duty",
-   "assignee": "Opening team",
+   "assignee": "Srini",
    "impact": "medium",
    "active": true,
    "status": "ok",
