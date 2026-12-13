@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast Sports Page — Redesign Concepts</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,'Segoe UI',Arial,sans-serif;background:#ececec;color:#1d1d1d}
+  .intro{max-width:1060px;margin:0 auto;padding:28px 20px 6px}
+  .intro h1{font-size:26px;margin:0 0 8px}
+  .intro p{color:#444;max-width:820px;margin:6px 0}
+  .concept-label{max-width:1060px;margin:34px auto 10px;padding:0 20px}
+  .concept-label h2{font-size:21px;margin:0}
+  .concept-label h2 span{background:#ee1d22;color:#fff;border-radius:4px;padding:2px 9px;font-size:15px;vertical-align:2px;margin-right:8px}
+  .concept-label p{color:#444;margin:6px 0 0;max-width:820px}
+  .browser{max-width:1060px;margin:10px auto 0;background:#fff;border:1px solid #cfcfcf;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px #0002}
+  .browser .bar{background:#f3f3f3;border-bottom:1px solid #ddd;padding:7px 14px;color:#666;font-size:13px;display:flex;gap:8px;align-items:center}
+  .dot{width:10px;height:10px;border-radius:50%;background:#d5d5d5;display:inline-block}
+  .url{background:#fff;border:1px solid #ddd;border-radius:12px;padding:2px 12px;color:#555}
+  /* Toast chrome */
+  .toast-head{display:flex;align-items:center;gap:26px;padding:14px 28px;border-bottom:1px solid #e4e4e4;background:#fff}
+  .toast-head .logo{font-weight:900;font-size:21px;letter-spacing:.4px;color:#b3122e;font-family:Georgia,serif;font-style:italic}
+  .toast-head .logo small{display:block;font-style:normal;font-family:Arial;font-size:9px;letter-spacing:3px;color:#333}
+  .toast-head nav{display:flex;gap:22px;margin-left:auto;font-size:14px;color:#222}
+  .toast-head .reserve{background:#d9232e;color:#fff;font-weight:700;border-radius:4px;padding:10px 18px;font-size:14px}
+  .toast-head .signin{font-size:14px;color:#222}
+  .toast-foot{background:#fafafa;border-top:1px solid #e4e4e4;padding:26px 28px;color:#555;font-size:13px;display:flex;gap:40px;flex-wrap:wrap}
+  .toast-foot strong{color:#222;display:block;margin-bottom:5px;font-size:13px;letter-spacing:1px}
+  /* Concept A */
+  .hero{background:linear-gradient(90deg,#050505e6 0%,#05050599 55%,#05050533 100%),url('https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=1600&q=85') center/cover;color:#fff;padding:64px 28px}
+  .hero .kicker{color:#ff5a5f;letter-spacing:2px;font-weight:800;font-size:13px}
+  .hero h3{font-size:52px;margin:8px 0 10px;line-height:1;text-transform:uppercase}
+  .hero p{max-width:560px;color:#e8e8e8;font-size:17px}
+  .btn{display:inline-block;background:#d9232e;color:#fff;font-weight:800;padding:13px 26px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;font-size:15px;margin-top:10px}
+  .btn.ghost{background:transparent;border:1px solid #fff;color:#fff;margin-left:10px}
+  .sec{padding:38px 28px}
+  .sec.alt{background:#f7f7f7}
+  .sec h4{font-size:27px;margin:0 0 4px;text-transform:uppercase}
+  .sec .sub{color:#666;margin:0 0 18px}
+  .games{border:1px solid #e2e2e2;border-radius:6px;overflow:hidden}
+  .game{display:flex;gap:16px;padding:13px 18px;border-bottom:1px solid #eee;align-items:baseline}
+  .game:last-child{border-bottom:none}
+  .game .t{font-weight:800;min-width:86px}
+  .game .s{margin-left:auto;color:#888;font-size:12px;font-weight:700;letter-spacing:1px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{border:1px solid #e2e2e2;border-radius:6px;padding:20px;background:#fff}
+  .card .ic{font-size:30px}
+  .card h5{font-size:18px;margin:8px 0 6px}
+  .card p{color:#666;margin:0;font-size:14px}
+  .offer{border-left:4px solid #d9232e;background:#fff;border-top:1px solid #e2e2e2;border-right:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;border-radius:4px;padding:18px 20px}
+  .offer .tag{color:#d9232e;font-weight:800;font-size:12px;letter-spacing:1px}
+  .offer h5{font-size:20px;margin:5px 0}
+  .offer p{color:#666;margin:0}
+  /* Concept B */
+  .embed-zone{background:#f2f2f2;padding:34px 20px;display:flex;justify-content:center}
+  .embed-box{background:#101010;border-radius:8px;width:640px;max-width:100%;color:#f2f2f2;padding:26px 28px;box-shadow:0 4px 18px #0003}
+  .embed-box .kicker{color:#ff5a5f;letter-spacing:2px;font-weight:800;font-size:12px}
+  .embed-box h3{font-size:34px;margin:6px 0 4px;text-transform:uppercase;line-height:1.05}
+  .embed-box .count{color:#bbb;margin:0 0 16px}
+  .feat{border:1px solid #3a3a3a;border-left:4px solid #ee1d22;background:#181818;padding:13px 16px;border-radius:4px;margin-bottom:14px}
+  .feat .fl{color:#f2a49d;font-size:11px;letter-spacing:1px;font-weight:800}
+  .feat .fm{font-size:19px;font-weight:800;margin-top:3px}
+  .feat .fd{color:#bbb;font-size:13px}
+  .mini{display:flex;gap:14px;padding:8px 2px;border-bottom:1px solid #262626;align-items:baseline}
+  .mini:last-of-type{border-bottom:none}
+  .mini .t{font-weight:800;min-width:78px;font-size:14px}
+  .mini .n{font-size:14px}
+  .embed-box .btn{background:#ee1d22;width:100%;text-align:center;margin-top:16px}
+  .notes{max-width:1060px;margin:12px auto 0;padding:0 20px}
+  .notes ul{margin:6px 0;padding-left:20px;color:#333}
+  .notes li{margin:4px 0}
+  .rec{max-width:1060px;margin:30px auto 44px;padding:16px 20px;background:#fff;border:1px solid #ddd;border-left:4px solid #ee1d22;border-radius:6px}
+  .rec strong{color:#b3122e}
+  @media(max-width:700px){.cards{grid-template-columns:1fr}.hero h3{font-size:38px}.toast-head nav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>The sports page, redesigned for how Toast actually works</h1>
+  <p>Toast's own help docs draw the line clearly: the Code/embed block is built for <strong>small widgets</strong> (a video, a form, a beer list) and Toast says embedded code is not style-matched to the site — while <strong>buttons and navigation links can point to any external URL</strong>, and pages are meant to be built from Toast's own modules (hero, text, images, offers). Both concepts below work <em>with</em> that instead of against it. Nothing in Toast changes until you pick one. Sample content uses today's real slate (Sunday, Dec 13) — games and times only, no channels or screens, per your rule.</p>
+</div>
+
+<!-- ============ CONCEPT A ============ -->
+<div class="concept-label">
+  <h2><span>A</span>Native Toast page — no embed at all</h2>
+  <p>Built entirely from Toast modules, full width like every other page on your site. The full live schedule sits one tap away, on the subdomain, behind a proper Toast button (Toast supports external URLs on buttons and nav links).</p>
+</div>
+<div class="browser">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">paradisetavern.com/sports</span></div>
+  <div class="toast-head">
+    <div class="logo">Paradise<small>TAVERN · LONE TREE</small></div>
+    <nav><span>Location and Hours</span><span>Daily Happy Hours</span><span>More</span></nav>
+    <div class="reserve">RESERVE NOW</div><div class="signin">Sign in</div>
+  </div>
+  <div class="hero">
+    <div class="kicker">SPORTS AT PARADISE TAVERN</div>
+    <h3>Game Day at Paradise</h3>
+    <p>21 games on the screens today — Broncos, Chiefs, Sunday Night Football and more. See the full schedule with every start time.</p>
+    <a class="btn">View the Full Schedule</a><a class="btn ghost">The Experience</a>
+  </div>
+  <div class="sec">
+    <h4>Today's Headliners</h4>
+    <p class="sub">Sunday, December 13, 2026 · Mountain Time · The full schedule has every game</p>
+    <div class="games">
+      <div class="game"><span class="t">10:55 AM</span><span>Denver Broncos at New York Jets</span><span class="s">NFL</span></div>
+      <div class="game"><span class="t">10:55 AM</span><span>Kansas City Chiefs at Cincinnati Bengals</span><span class="s">NFL</span></div>
+      <div class="game"><span class="t">10:55 AM</span><span>Boston Bruins at Carolina Hurricanes</span><span class="s">NHL</span></div>
+      <div class="game"><span class="t">11:55 AM</span><span>Crystal Palace vs. Manchester United</span><span class="s">SOCCER</span></div>
+      <div class="game"><span class="t">12:55 PM</span><span>Boston Celtics at Brooklyn Nets</span><span class="s">NBA</span></div>
+      <div class="game"><span class="t">2:20 PM</span><span>Los Angeles Rams at San Francisco 49ers</span><span class="s">NFL</span></div>
+      <div class="game"><span class="t">6:15 PM</span><span>Buffalo Bills at Green Bay Packers — Sunday Night Football</span><span class="s">NFL</span></div>
+    </div>
+  </div>
+  <div class="sec alt">
+    <h4>The Experience</h4>
+    <p class="sub">Come watch with us.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">📺</div><h5>38 Screens, Every Zone</h5><p>Five projectors and 33 TVs spread across every zone, so no game is ever out of view.</p></div>
+      <div class="card"><div class="ic">🔊</div><h5>The Big Game, With Sound</h5><p>The featured matchup plays on the main projector with full sound, while the other screens keep every other game in sight.</p></div>
+      <div class="card"><div class="ic">🍽️</div><h5>Game-Day Food &amp; Drinks</h5><p>Indian fusion favourites and a full bar, with Happy Hour every day from 3:00–6:00 PM — half-priced menu.</p></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h4>Offers</h4>
+    <p class="sub">Game day</p>
+    <div class="offer"><div class="tag">HAPPY HOUR</div><h5>Happy Hour</h5><p>Every day, 3:00–6:00 PM — half-priced menu.</p></div>
+  </div>
+  <div class="toast-foot">
+    <div><strong>VISIT US</strong>9239 Park Meadows Dr<br>Lone Tree, CO 80124</div>
+    <div><strong>SPORTS</strong>Full schedule, updated daily:<br>sports.paradisetavern.com</div>
+    <div><strong>© 2026 PARADISE TAVERN</strong>Sports, food and good company in Lone Tree.</div>
+  </div>
+</div>
+<div class="notes">
+  <ul>
+    <li><strong>Always looks right</strong> — native Toast modules are full width and mobile-friendly by design; nothing to scale, strip, or break.</li>
+    <li><strong>The headliner list is the only daily content.</strong> It can be evergreen ("Every Sunday: Broncos, NFL all day, Sunday Night Football with sound") so nothing needs daily editing — or refreshed when the big games change.</li>
+    <li><strong>Even simpler variant:</strong> Toast nav links can also point to an external URL — the "Sports" item in the top navigation could take guests straight to sports.paradisetavern.com, with no in-between page at all.</li>
+    <li>Trade-off: guests leave paradisetavern.com for the full schedule (one tap, fast, full-screen — the same page they get today, minus the broken strip).</li>
+  </ul>
+</div>
+
+<!-- ============ CONCEPT B ============ -->
+<div class="concept-label">
+  <h2><span>B</span>Keep the embed — but make it a widget, the size Toast expects</h2>
+  <p>Instead of pasting the whole 8,000 px page into the box, the embed becomes a short game-day card (~650 px) that fits the box at natural size — no scale-down, no strip. It still updates itself from the same daily feed, and its button opens the full schedule full-screen.</p>
+</div>
+<div class="browser">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">paradisetavern.com/sports</span></div>
+  <div class="toast-head">
+    <div class="logo">Paradise<small>TAVERN · LONE TREE</small></div>
+    <nav><span>Location and Hours</span><span>Daily Happy Hours</span><span>More</span></nav>
+    <div class="reserve">RESERVE NOW</div><div class="signin">Sign in</div>
+  </div>
+  <div class="embed-zone">
+    <div class="embed-box">
+      <div class="kicker">SPORTS AT PARADISE TAVERN</div>
+      <h3>Game Day at Paradise</h3>
+      <p class="count">21 games on the screens today · Sunday, December 13, 2026</p>
+      <div class="feat"><div class="fl">FEATURED GAME</div><div class="fm">Denver Broncos at New York Jets</div><div class="fd">Sun · 10:55 AM · NFL · With sound on the big screen</div></div>
+      <div class="mini"><span class="t">10:55 AM</span><span class="n">Kansas City Chiefs at Cincinnati Bengals</span></div>
+      <div class="mini"><span class="t">10:55 AM</span><span class="n">Boston Bruins at Carolina Hurricanes</span></div>
+      <div class="mini"><span class="t">11:55 AM</span><span class="n">Crystal Palace vs. Manchester United</span></div>
+      <div class="mini"><span class="t">12:55 PM</span><span class="n">Boston Celtics at Brooklyn Nets</span></div>
+      <div class="mini"><span class="t">6:15 PM</span><span class="n">Buffalo Bills at Green Bay Packers — Sunday Night Football</span></div>
+      <a class="btn">Open the Full Schedule</a>
+    </div>
+  </div>
+  <div class="toast-foot">
+    <div><strong>VISIT US</strong>9239 Park Meadows Dr<br>Lone Tree, CO 80124</div>
+    <div><strong>SPORTS</strong>Full schedule, updated daily:<br>sports.paradisetavern.com</div>
+    <div><strong>© 2026 PARADISE TAVERN</strong>Sports, food and good company in Lone Tree.</div>
+  </div>
+</div>
+<div class="notes">
+  <ul>
+    <li><strong>Fits the box because it's built for the box</strong> — short content renders at natural size; the scale-down only bites tall pages.</li>
+    <li><strong>Still fully automatic</strong> — the card reads the same daily feed as the full schedule, so the 3:00 AM run keeps it current with zero Toast editing.</li>
+    <li>Keeps the dark, branded look of your designed page inside Toast's light site.</li>
+    <li>Trade-off: the box is still Toast's fixed embed width (about 445–700 px depending on the device), so the card is a compact column, not a full-bleed section — designed above at that honest size.</li>
+  </ul>
+</div>
+
+<div class="rec">
+  <strong>My recommendation:</strong> Concept B if you want the Toast page itself to carry today's games and stay hands-off — it keeps the daily automation and finally looks intentional in the box. Concept A if you'd rather the Toast site stay 100% native and let the subdomain do all the work. They also combine well: A's native page with B's live card in place of the static headliner list.
+</div>
+
+</body>
+</html>
