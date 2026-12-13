@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradise Tavern — Operations Playbook</title>
+<style>
+  :root{
+    --ink:#141414; --char:#1e1e1e; --panel:#262626; --line:#3a3a3a;
+    --text:#f2f2f2; --muted:#b9b9b9; --red:#ee1d22;
+    --ok:#3d9970; --due:#d9a441; --over:#ee1d22; --nt:#8a8a8a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--ink); color:var(--text);}
+  header{background:#000; border-bottom:3px solid var(--red); padding:14px 16px 12px;}
+  header .brand{font-size:13px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
+  header h1{margin:2px 0 0; font-size:24px; font-weight:800;}
+  header h1 .accent{color:var(--red);}
+  header .sub{margin-top:4px; font-size:13px; color:var(--muted);}
+  main{max-width:860px; margin:0 auto; padding:14px 12px 40px;}
+  .tally{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:6px 0 16px;}
+  .tally .box{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 6px; text-align:center;}
+  .tally .n{font-size:26px; font-weight:800; line-height:1;}
+  .tally .l{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:5px;}
+  .box.ok .n{color:var(--ok);} .box.due .n{color:var(--due);} .box.over .n{color:var(--over);} .box.nt .n{color:var(--nt);}
+  h2.sec{font-size:16px; text-transform:uppercase; letter-spacing:1.5px; margin:22px 0 10px; border-left:4px solid var(--red); padding-left:8px;}
+  .attn{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:10px 12px; margin-bottom:8px;}
+  .attn .t{font-weight:700; font-size:15px;}
+  .attn .d{color:var(--muted); font-size:13px; margin-top:2px;}
+  .filters{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:6px;}
+  .filters select, .filters input{width:100%; min-height:46px; font-size:15px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px;}
+  .grouptitle{font-size:14px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:20px 0 8px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:10px; margin-bottom:8px; overflow:hidden;}
+  .cardhead{width:100%; background:none; border:none; color:var(--text); text-align:left; padding:13px 14px; min-height:56px; cursor:pointer; display:block;}
+  .cardhead .nm{font-size:16px; font-weight:700; display:block; padding-right:6px;}
+  .cardhead .meta{font-size:12.5px; color:var(--muted); display:block; margin-top:3px;}
+  .pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; border-radius:20px; padding:2px 9px; margin-left:6px; vertical-align:2px; color:#fff;}
+  .pill.ok{background:var(--ok);} .pill.due_soon{background:var(--due); color:#1a1a1a;} .pill.overdue{background:var(--over);} .pill.not_tracked{background:var(--nt);}
+  .detail{display:none; border-top:1px solid var(--line); padding:12px 14px 14px; font-size:14.5px;}
+  .card.open .detail{display:block;}
+  .detail .row{margin-bottom:10px;}
+  .detail .k{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:2px;}
+  .detail .v{white-space:pre-wrap; line-height:1.45;}
+  .detail ul{margin:4px 0 0; padding-left:18px;}
+  .detail li{margin-bottom:3px; line-height:1.4;}
+  .subbox{background:#1b1b1b; border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-top:10px;}
+  .subbox .k{color:var(--red);}
+  .note{background:#1b1b1b; border:1px dashed var(--line); border-radius:8px; padding:10px 12px; font-size:13.5px; color:var(--muted); margin-top:10px;}
+  .note a{color:#fff;}
+  .hidden{display:none !important;}
+  /* update panel */
+  .tabs{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+  .tabs button{min-height:50px; font-size:15px; font-weight:700; border-radius:8px; border:1px solid var(--line); background:var(--char); color:var(--muted); cursor:pointer;}
+  .tabs button.on{background:var(--red); border-color:var(--red); color:#fff;}
+  .frm{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px;}
+  .frm label{display:block; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:12px 0 4px;}
+  .frm label:first-child{margin-top:0;}
+  .frm input, .frm select, .frm textarea{width:100%; min-height:48px; font-size:16px; background:#171717; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px;}
+  .frm textarea{min-height:96px; resize:vertical;}
+  .sendbtn{width:100%; min-height:54px; margin-top:16px; font-size:17px; font-weight:800; background:var(--red); color:#fff; border:none; border-radius:8px; cursor:pointer;}
+  .sendbtn:disabled{opacity:.5;}
+  .msg{margin-top:12px; font-size:14.5px; line-height:1.45; border-radius:8px; padding:10px 12px; display:none;}
+  .msg.show{display:block;}
+  .msg.good{background:#173527; border:1px solid var(--ok);}
+  .msg.warn{background:#3a2f14; border:1px solid var(--due);}
+  .refresh{width:100%; min-height:48px; margin:4px 0 14px; font-size:15px; font-weight:700; background:var(--char); color:var(--text); border:1px solid var(--line); border-radius:8px; cursor:pointer;}
+  footer{color:var(--muted); font-size:12.5px; text-align:center; padding:0 16px 26px;}
+  @media (max-width:520px){ .filters{grid-template-columns:1fr 1fr;} .tally .n{font-size:22px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Paradise Tavern · Lone Tree</div>
+  <h1>Operations <span class="accent">Playbook</span></h1>
+  <div class="sub" id="updatedLine">Loading the latest board…</div>
+</header>
+<main>
+  <div class="tally">
+    <div class="box ok"><div class="n" id="tOk">–</div><div class="l">OK</div></div>
+    <div class="box due"><div class="n" id="tDue">–</div><div class="l">Due soon</div></div>
+    <div class="box over"><div class="n" id="tOver">–</div><div class="l">Overdue</div></div>
+    <div class="box nt"><div class="n" id="tNt">–</div><div class="l">Not tracked</div></div>
+  </div>
+  <button class="refresh" id="refreshBtn" type="button">↻ Refresh the board</button>
+
+  <h2 class="sec">Needs attention</h2>
+  <div id="attnList"></div>
+
+  <h2 class="sec">Functions</h2>
+  <div class="filters">
+    <select id="fGroup"><option value="">All groups</option></select>
+    <select id="fStatus">
+      <option value="">All statuses</option>
+      <option value="ok">OK</option>
+      <option value="due_soon">Due soon</option>
+      <option value="overdue">Overdue</option>
+      <option value="not_tracked">Not tracked</option>
+    </select>
+    <select id="fCadence"><option value="">All rhythms</option></select>
+  </div>
+  <div id="board"></div>
+  <div id="extras"></div>
+
+  <h2 class="sec">Send an update</h2>
+  <div class="tabs">
+    <button id="tabA" class="on" type="button">Update a function</button>
+    <button id="tabB" type="button">New item / finding</button>
+  </div>
+
+  <div class="frm" id="formA">
+    <label for="aFunc">Function</label>
+    <select id="aFunc"></select>
+    <label for="aName">Your name</label>
+    <input id="aName" type="text" autocomplete="name" placeholder="e.g. Dharmendra">
+    <label for="aLast">Last occurrence (what happened, and when)</label>
+    <input id="aLast" type="text" placeholder="Leave blank if unchanged">
+    <label for="aNext">Next due</label>
+    <input id="aNext" type="text" placeholder="Leave blank if unchanged">
+    <label for="aStatus">Status</label>
+    <select id="aStatus">
+      <option value="">No change</option>
+      <option value="ok">OK</option>
+      <option value="due_soon">Due soon</option>
+      <option value="overdue">Overdue</option>
+      <option value="not_tracked">Not tracked</option>
+    </select>
+    <label for="aAssignee">Assignee</label>
+    <input id="aAssignee" type="text" placeholder="Leave blank if unchanged">
+    <label for="aNote">Note (anything else Kanthi should know)</label>
+    <textarea id="aNote" placeholder="Optional"></textarea>
+    <button class="sendbtn" id="sendA" type="button">Send update for review</button>
+    <div class="msg" id="msgA"></div>
+  </div>
+
+  <div class="frm hidden" id="formB">
+    <label for="bFunc">This belongs to</label>
+    <select id="bFunc"></select>
+    <label for="bName">Your name</label>
+    <input id="bName" type="text" autocomplete="name" placeholder="e.g. Dharmendra">
+    <label for="bText">Details — a finding, a new item, a quote, a problem…</label>
+    <textarea id="bText" placeholder="Write it the way you would say it. Include dates and amounts when you have them."></textarea>
+    <button class="sendbtn" id="sendB" type="button">Send for review</button>
+    <div class="msg" id="msgB"></div>
+  </div>
+</main>
+<footer>
+  Paradise Tavern Operations Playbook — team view. Updates you send go for review first and appear here once they are checked and applied.
+</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   FORM WIRING — PLACEHOLDERS (to be replaced once the Google Form exists)
+   Form: "Playbook — Team Updates" (to be created)
+     - Question 1 "What are you sending?"  -> ENTRY_TYPE
+         options must read exactly: "Function update" | "New item or finding"
+     - Question 2 "Your name (staff)"      -> ENTRY_NAME
+     - Question 3 "Update payload"         -> ENTRY_PAYLOAD (JSON, paragraph)
+   FORM_ENDPOINT is the form's formResponse URL.
+   Until these are wired, the Send buttons show a "not connected" notice
+   and nothing is posted.
+   ===================================================================== */
+var CONFIG = {
+  FORM_ENDPOINT: "https://docs.google.com/forms/d/e/PLACEHOLDER_FORM_ID/formResponse",
+  ENTRY_TYPE:    "entry.1111111111",   /* PLACEHOLDER */
+  ENTRY_NAME:    "entry.2222222222",   /* PLACEHOLDER */
+  ENTRY_PAYLOAD: "entry.3333333333"    /* PLACEHOLDER */
+};
+function formWired(){
+  return CONFIG.FORM_ENDPOINT.indexOf("PLACEHOLDER") === -1 &&
+         CONFIG.ENTRY_TYPE.indexOf("1111111111") === -1;
+}
+
+var STATUS_LABEL = { ok:"OK", due_soon:"Due soon", overdue:"Overdue", not_tracked:"Not tracked" };
+var CADENCE_LABEL = { daily:"Daily", weekly:"Weekly", monthly:"Monthly", quarterly:"Quarterly", seasonal:"Seasonal", annual:"Annual", as_needed:"As needed" };
+var DATA = null;
+
+function esc(s){
+  if (s === null || s === undefined) return "";
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function lines(s){
+  if (!s) return "";
+  return "<ul>" + String(s).split("\n").filter(function(x){return x.trim() !== "";})
+    .map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+}
+function row(k, v){
+  if (v === null || v === undefined || String(v).trim() === "") return "";
+  return '<div class="row"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + "</div></div>";
+}
+
+/* ---------- rendering ---------- */
+function itemsFor(list, area){
+  if (!list) return [];
+  return list.filter(function(it){
+    return it && (it.areaId === area.id || it.functionId === area.id || it.function === area.name);
+  });
+}
+function capaBox(items){
+  if (!items.length) return "";
+  var h = '<div class="subbox"><div class="k">Findings / CAPA</div>';
+  items.forEach(function(it){
+    h += '<div class="row"><div class="v"><strong>' + esc(it.finding || it.label || "Finding") + "</strong></div></div>";
+    if (it.source) h += row("Source", it.source);
+    if (it.rootCause) h += row("Root cause", it.rootCause);
+    if (it.correctiveAction) h += row("Corrective action", it.correctiveAction);
+    if (it.owner) h += row("Owner", it.owner);
+    if (it.dueDate) h += row("Due", it.dueDate);
+    if (it.evidence) h += row("Evidence of fix", it.evidence);
+    if (it.repeat) h += row("Repeat", "Yes");
+    if (it.closed || it.verifiedClosed) h += row("Status", "Verified closed");
+  });
+  return h + "</div>";
+}
+function equipBox(items){
+  if (!items.length) return "";
+  var h = '<div class="subbox"><div class="k">End of life — equipment</div>';
+  items.forEach(function(it){
+    h += '<div class="row"><div class="v"><strong>' + esc(it.name || it.equipment || "Equipment") + "</strong></div></div>";
+    if (it.ageCondition) h += row("Age / condition", it.ageCondition);
+    if (it.repairCost) h += row("Repair cost", it.repairCost);
+    if (it.replacementCost) h += row("Replacement cost", it.replacementCost);
+    if (it.maintenance2yr) h += row("Maintenance, last 2 years", it.maintenance2yr);
+    if (it.determination) h += row("Determination", it.determination);
+  });
+  return h + "</div>";
+}
+function detailHtml(a){
+  var h = "";
+  h += row("Purpose", a.purpose);
+  if (a.sopSteps) h += '<div class="row"><div class="k">SOP steps</div>' + lines(a.sopSteps) + "</div>";
+  h += row("Checklist", a.checklist);
+  h += row("Record / evidence", a.recordEvidence);
+  h += row("KPI", a.kpi);
+  h += row("Escalation", a.escalation);
+  h += row("Key facts", a.facts);
+  var owners = [];
+  if (a.ownerPrimary) owners.push("Primary: " + a.ownerPrimary);
+  if (a.ownerSecondary) owners.push("Secondary: " + a.ownerSecondary);
+  if (owners.length) h += row("Owners", owners.join(" · "));
+  h += row("Assignee", a.assignee);
+  h += row("Last occurrence", a.lastOccurrence);
+  h += row("Next due", a.nextDue);
+  h += row("Rhythm", (a.frequency || CADENCE_LABEL[a.cadence] || a.cadence || "") + (a.nature ? " · " + a.nature : ""));
+  h += row("Impact", a.impact ? (a.impact.charAt(0).toUpperCase() + a.impact.slice(1)) : null);
+  if (a.active === false) h += row("Active", "Inactive");
+  if (a.healthNote) h += '<div class="note">Daily checks for this function live on the team health checklist page — this card only points there.</div>';
+  h += capaBox(itemsFor(DATA.capaItems, a));
+  h += equipBox(itemsFor(DATA.equipmentItems, a));
+  if (!h) h = '<div class="row"><div class="v" style="color:var(--muted)">Detail still to be confirmed for this function.</div></div>';
+  return h;
+}
+function render(){
+  if (!DATA) return;
+  var areas = DATA.areas || [];
+  /* tally computed from the data */
+  var t = { ok:0, due_soon:0, overdue:0, not_tracked:0 };
+  areas.forEach(function(a){ if (t.hasOwnProperty(a.status)) t[a.status]++; });
+  document.getElementById("tOk").textContent = t.ok;
+  document.getElementById("tDue").textContent = t.due_soon;
+  document.getElementById("tOver").textContent = t.overdue;
+  document.getElementById("tNt").textContent = t.not_tracked;
+  if (DATA.generatedAt) document.getElementById("updatedLine").textContent = "Team view · Board as of " + DATA.generatedAt.replace("T", " ").slice(0, 16);
+
+  /* needs attention */
+  var attn = DATA.attentionItems || [];
+  document.getElementById("attnList").innerHTML = attn.length ? attn.map(function(it){
+    return '<div class="attn"><div class="t">' + esc(it.label) + '</div><div class="d">' +
+      esc(it.detail || "") + (it.function ? " · " + esc(it.function) : "") + "</div></div>";
+  }).join("") : '<div class="attn"><div class="t">Nothing needs attention right now.</div></div>';
+
+  /* filters */
+  var gSel = document.getElementById("fGroup"), cSel = document.getElementById("fCadence");
+  var curG = gSel.value, curC = cSel.value;
+  var groups = [], cadences = [];
+  areas.forEach(function(a){
+    if (groups.indexOf(a.group) === -1) groups.push(a.group);
+    if (a.cadence && cadences.indexOf(a.cadence) === -1) cadences.push(a.cadence);
+  });
+  gSel.innerHTML = '<option value="">All groups</option>' + groups.map(function(g){ return '<option value="' + esc(g) + '">' + esc(g) + "</option>"; }).join("");
+  cSel.innerHTML = '<option value="">All rhythms</option>' + cadences.map(function(c){ return '<option value="' + esc(c) + '">' + esc(CADENCE_LABEL[c] || c) + "</option>"; }).join("");
+  gSel.value = curG; cSel.value = curC;
+
+  var fG = gSel.value, fS = document.getElementById("fStatus").value, fC = cSel.value;
+  var html = "", lastGroup = null, shown = 0;
+  areas.forEach(function(a){
+    if (fG && a.group !== fG) return;
+    if (fS && a.status !== fS) return;
+    if (fC && a.cadence !== fC) return;
+    shown++;
+    if (a.group !== lastGroup){ html += '<div class="grouptitle">' + esc(a.group) + "</div>"; lastGroup = a.group; }
+    var meta = [];
+    if (a.frequency || a.cadence) meta.push(a.frequency || CADENCE_LABEL[a.cadence] || a.cadence);
+    if (a.nextDue) meta.push("Next: " + a.nextDue);
+    if (a.assignee) meta.push("Assignee: " + a.assignee);
+    html += '<div class="card" data-id="' + a.id + '"><button class="cardhead" type="button">' +
+      '<span class="nm">' + esc(a.name) + '<span class="pill ' + esc(a.status) + '">' + esc(STATUS_LABEL[a.status] || a.status) + "</span></span>" +
+      (meta.length ? '<span class="meta">' + esc(meta.join(" · ")) + "</span>" : "") +
+      '</button><div class="detail">' + detailHtml(a) + "</div></div>";
+  });
+  if (!shown) html = '<div class="attn"><div class="t">No functions match those filters.</div></div>';
+  document.getElementById("board").innerHTML = html;
+
+  /* orphan CAPA / equipment items (not matched to a function) */
+  var matched = {};
+  areas.forEach(function(a){ itemsFor(DATA.capaItems, a).concat(itemsFor(DATA.equipmentItems, a)).forEach(function(it){ matched[JSON.stringify(it)] = true; }); });
+  var orphans = (DATA.capaItems || []).concat(DATA.equipmentItems || []).filter(function(it){ return !matched[JSON.stringify(it)]; });
+  var pend = DATA.pendingItems || [];
+  var ex = "";
+  if (pend.length) ex += '<h2 class="sec">Waiting for review</h2>' + pend.map(function(p){
+    return '<div class="attn"><div class="t">' + esc(p.title || p.kind || "Pending item") + '</div><div class="d">' + esc(p.summary || p.text || "") + "</div></div>";
+  }).join("");
+  if (orphans.length){
+    var fake = { id:-1, name:"" };
+    ex += '<h2 class="sec">Findings & equipment</h2><div class="card open"><div class="detail" style="display:block">' +
+      capaBox(orphans.filter(function(i){ return i.finding || i.label; })) +
+      equipBox(orphans.filter(function(i){ return !(i.finding || i.label); })) + "</div></div>";
+  }
+  document.getElementById("extras").innerHTML = ex;
+
+  /* function dropdowns in the update forms */
+  var opts = areas.map(function(a){ return '<option value="' + a.id + '">' + esc(a.name) + "</option>"; }).join("");
+  document.getElementById("aFunc").innerHTML = opts;
+  document.getElementById("bFunc").innerHTML = opts + '<option value="">New function / not listed</option>';
+}
+
+/* ---------- data loading ---------- */
+function loadBoard(){
+  fetch("playbook.json?_=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(d){ DATA = d; render(); })
+    .catch(function(){
+      document.getElementById("updatedLine").textContent = "Could not load the board — check your connection and tap Refresh.";
+    });
+}
+document.getElementById("refreshBtn").addEventListener("click", loadBoard);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) loadBoard(); });
+["fGroup", "fStatus", "fCadence"].forEach(function(id){
+  document.getElementById(id).addEventListener("change", render);
+});
+document.getElementById("board").addEventListener("click", function(e){
+  var head = e.target.closest(".cardhead");
+  if (head) head.parentElement.classList.toggle("open");
+});
+
+/* ---------- update forms ---------- */
+var tabA = document.getElementById("tabA"), tabB = document.getElementById("tabB");
+function showForm(which){
+  tabA.classList.toggle("on", which === "A");
+  tabB.classList.toggle("on", which === "B");
+  document.getElementById("formA").classList.toggle("hidden", which !== "A");
+  document.getElementById("formB").classList.toggle("hidden", which !== "B");
+}
+tabA.addEventListener("click", function(){ showForm("A"); });
+tabB.addEventListener("click", function(){ showForm("B"); });
+
+function showMsg(id, text, good){
+  var m = document.getElementById(id);
+  m.textContent = text;
+  m.className = "msg show " + (good ? "good" : "warn");
+}
+function postToForm(typeLabel, staffName, payload, msgId, btn){
+  if (!formWired()){
+    showMsg(msgId, "Update sending is not switched on yet, so this was NOT sent. Please pass the update to Kanthi directly for now.", false);
+    return;
+  }
+  btn.disabled = true;
+  var body = new URLSearchParams();
+  body.append(CONFIG.ENTRY_TYPE, typeLabel);
+  body.append(CONFIG.ENTRY_NAME, staffName);
+  body.append(CONFIG.ENTRY_PAYLOAD, JSON.stringify(payload));
+  fetch(CONFIG.FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: body })
+    .then(function(){
+      showMsg(msgId, "Sent for review — thank you. It will appear on this page once it has been checked and applied (usually within a few minutes of review).", true);
+      btn.disabled = false;
+    })
+    .catch(function(){
+      showMsg(msgId, "Could not send — check your connection and try again. If it keeps failing, pass the update to Kanthi directly.", false);
+      btn.disabled = false;
+    });
+}
+function selectedName(sel){
+  var o = sel.options[sel.selectedIndex];
+  return o ? o.textContent : "";
+}
+document.getElementById("sendA").addEventListener("click", function(){
+  var name = document.getElementById("aName").value.trim();
+  if (!name){ showMsg("msgA", "Please add your name so Kanthi knows who sent the update.", false); return; }
+  var sel = document.getElementById("aFunc");
+  var fields = {};
+  var last = document.getElementById("aLast").value.trim();
+  var next = document.getElementById("aNext").value.trim();
+  var st = document.getElementById("aStatus").value;
+  var asg = document.getElementById("aAssignee").value.trim();
+  if (last) fields.lastOccurrence = last;
+  if (next) fields.nextDue = next;
+  if (st) fields.status = st;
+  if (asg) fields.assignee = asg;
+  var note = document.getElementById("aNote").value.trim();
+  if (!Object.keys(fields).length && !note){ showMsg("msgA", "Nothing to send yet — fill in at least one field or a note.", false); return; }
+  var payload = { kind: "function_update", functionId: Number(sel.value), functionName: selectedName(sel), by: name, fields: fields, note: note, sentAt: new Date().toISOString() };
+  postToForm("Function update", name, payload, "msgA", this);
+});
+document.getElementById("sendB").addEventListener("click", function(){
+  var name = document.getElementById("bName").value.trim();
+  if (!name){ showMsg("msgB", "Please add your name so Kanthi knows who sent this.", false); return; }
+  var text = document.getElementById("bText").value.trim();
+  if (!text){ showMsg("msgB", "Please write the details first.", false); return; }
+  var sel = document.getElementById("bFunc");
+  var payload = { kind: "new_item", functionId: sel.value === "" ? null : Number(sel.value), functionName: selectedName(sel), by: name, text: text, sentAt: new Date().toISOString() };
+  postToForm("New item or finding", name, payload, "msgB", this);
+});
+
+loadBoard();
+</script>
+</body>
+</html>
