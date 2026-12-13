@@ -12,7 +12,6 @@
   "sports": [
     "College Basketball",
     "College Football",
-    "Studio",
     "Soccer",
     "NHL",
     "NBA",
@@ -127,81 +126,6 @@
     },
     {
       "id": "event-20261212-7",
-      "name": "FS1 studio programming",
-      "time": "Sat • 9:55 AM",
-      "channel": "FS1 219",
-      "tag": "Studio",
-      "screens": [
-        "TV4",
-        "TV18"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-8",
-      "name": "NBA TV studio programming",
-      "time": "Sat • 9:55 AM",
-      "channel": "NBA TV 216",
-      "tag": "Studio",
-      "screens": [
-        "TV5",
-        "TV19"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-9",
-      "name": "NFL Network studio programming",
-      "time": "Sat • 9:55 AM",
-      "channel": "NFL Network 212",
-      "tag": "Studio",
-      "screens": [
-        "TV25"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-10",
-      "name": "NHL Network studio programming",
-      "time": "Sat • 9:55 AM",
-      "channel": "NHL Network 215",
-      "tag": "Studio",
-      "screens": [
-        "TV2",
-        "TV16"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-11",
-      "name": "Premier League Mornings studio programming",
-      "time": "Sat • 9:55 AM",
-      "channel": "USA Network 242",
-      "tag": "Studio",
-      "screens": [
-        "TV3",
-        "TV17",
-        "TV32"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-12",
       "name": "College Basketball: Old Dominion at George Mason",
       "time": "Sat • 10:25 AM",
       "channel": "USA Network 242",
@@ -217,7 +141,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-13",
+      "id": "event-20261212-8",
       "name": "Soccer: Manchester City vs. Chelsea (Premier League)",
       "time": "Sat • 10:25 AM",
       "channel": "NBC 9",
@@ -233,7 +157,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-14",
+      "id": "event-20261212-9",
       "name": "NHL: New Jersey Devils at Boston Bruins",
       "time": "Sat • 10:55 AM",
       "channel": "NHL Network 215",
@@ -248,23 +172,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-15",
-      "name": "CBS Sports Network studio programming",
-      "time": "Sat • 11:55 AM",
-      "channel": "CBS Sports Network 221",
-      "tag": "Studio",
-      "screens": [
-        "TV7",
-        "TV20",
-        "TV33"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-16",
+      "id": "event-20261212-10",
       "name": "College Basketball: Penn State at Illinois",
       "time": "Sat • 11:55 AM",
       "channel": "FS1 219",
@@ -282,25 +190,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-17",
-      "name": "ESPN2 studio programming",
-      "time": "Sat • 11:55 AM",
-      "channel": "ESPN2 209",
-      "tag": "Studio",
-      "screens": [
-        "TV1",
-        "TV9",
-        "TV15",
-        "TV23",
-        "TV30"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-18",
+      "id": "event-20261212-11",
       "name": "College Basketball: Oklahoma State vs. Oklahoma (Bedlam)",
       "time": "Sat • 12:25 PM",
       "channel": "ESPN2 209",
@@ -320,7 +210,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-19",
+      "id": "event-20261212-12",
       "name": "College Basketball: Tennessee Tech at Arizona",
       "time": "Sat • 12:25 PM",
       "channel": "CBS Sports Network 221",
@@ -339,21 +229,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-20",
-      "name": "NHL Network studio programming",
-      "time": "Sat • 12:25 PM",
-      "channel": "NHL Network 215",
-      "tag": "Studio",
-      "screens": [
-        "TV25"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-21",
+      "id": "event-20261212-13",
       "name": "College Football: Army vs. Navy (127th Army-Navy Game)",
       "time": "Sat • 12:55 PM",
       "channel": "CBS 4",
@@ -381,7 +257,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-22",
+      "id": "event-20261212-14",
       "name": "College Basketball: St. John's vs. Alabama",
       "time": "Sat • 1:25 PM",
       "channel": "ESPN 206",
@@ -396,7 +272,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-23",
+      "id": "event-20261212-15",
       "name": "NHL: Pittsburgh Penguins at Tampa Bay Lightning",
       "time": "Sat • 1:25 PM",
       "channel": "SportsNet Pittsburgh 659",
@@ -412,7 +288,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-24",
+      "id": "event-20261212-16",
       "name": "College Basketball: Louisville at Kentucky",
       "time": "Sat • 1:55 PM",
       "channel": "ABC 7",
@@ -428,7 +304,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-25",
+      "id": "event-20261212-17",
       "name": "College Basketball: Cal State Fullerton at BYU",
       "time": "Sat • 2:25 PM",
       "channel": "CBS Sports Network 221",
@@ -446,7 +322,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-26",
+      "id": "event-20261212-18",
       "name": "College Basketball: Clemson at TCU",
       "time": "Sat • 2:25 PM",
       "channel": "ESPN2 209",
@@ -461,7 +337,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-27",
+      "id": "event-20261212-19",
       "name": "College Basketball: Northwestern at Michigan",
       "time": "Sat • 2:25 PM",
       "channel": "FOX 31",
@@ -479,7 +355,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-28",
+      "id": "event-20261212-20",
       "name": "College Basketball: Seton Hall at Rutgers",
       "time": "Sat • 2:25 PM",
       "channel": "FS1 219",
@@ -495,7 +371,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-29",
+      "id": "event-20261212-21",
       "name": "College Basketball: Miami vs. Texas",
       "time": "Sat • 3:25 PM",
       "channel": "ESPN 206",
@@ -510,68 +386,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-30",
-      "name": "Monumental Sports Network studio programming",
-      "time": "Sat • 3:55 PM",
-      "channel": "Monumental Sports Network 642",
-      "tag": "Studio",
-      "screens": [
-        "TV2",
-        "TV16"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-31",
-      "name": "NBC Sports Bay Area studio programming",
-      "time": "Sat • 3:55 PM",
-      "channel": "NBC Sports Bay Area 696",
-      "tag": "Studio",
-      "screens": [
-        "TV25"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-32",
-      "name": "NHL Network studio programming",
-      "time": "Sat • 3:55 PM",
-      "channel": "NHL Network 215",
-      "tag": "Studio",
-      "screens": [
-        "Projector4",
-        "TV14",
-        "TV29"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-33",
-      "name": "Chicago Sports Network studio programming",
-      "time": "Sat • 4:25 PM",
-      "channel": "Chicago Sports Network 665",
-      "tag": "Studio",
-      "screens": [
-        "TV7",
-        "TV20",
-        "TV33"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-34",
+      "id": "event-20261212-22",
       "name": "College Basketball: Mississippi State at Marquette",
       "time": "Sat • 4:25 PM",
       "channel": "FS1 219",
@@ -589,7 +404,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-35",
+      "id": "event-20261212-23",
       "name": "College Basketball: Saint Mary's at New Mexico",
       "time": "Sat • 4:25 PM",
       "channel": "CBS Sports Network 221",
@@ -605,37 +420,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-36",
-      "name": "ESPN studio programming",
-      "time": "Sat • 4:25 PM",
-      "channel": "ESPN 206",
-      "tag": "Studio",
-      "screens": [
-        "TV9",
-        "TV23"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-37",
-      "name": "ESPNU studio programming",
-      "time": "Sat • 4:25 PM",
-      "channel": "ESPNU 208",
-      "tag": "Studio",
-      "screens": [
-        "TV8",
-        "TV22"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-38",
+      "id": "event-20261212-24",
       "name": "College Basketball: Missouri vs. Nebraska",
       "time": "Sat • 4:55 PM",
       "channel": "ESPNU 208",
@@ -653,7 +438,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-39",
+      "id": "event-20261212-25",
       "name": "College Football: Heisman Trophy Ceremony",
       "time": "Sat • 4:55 PM",
       "channel": "ABC 7",
@@ -676,7 +461,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-40",
+      "id": "event-20261212-26",
       "name": "NBA: Charlotte Hornets at Washington Wizards",
       "time": "Sat • 4:55 PM",
       "channel": "Monumental Sports Network 642",
@@ -691,7 +476,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-41",
+      "id": "event-20261212-27",
       "name": "NHL: Edmonton Oilers at Ottawa Senators",
       "time": "Sat • 4:55 PM",
       "channel": "NHL Network 215",
@@ -709,7 +494,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-42",
+      "id": "event-20261212-28",
       "name": "NHL: Utah Mammoth at Chicago Blackhawks",
       "time": "Sat • 4:55 PM",
       "channel": "Chicago Sports Network 665",
@@ -725,7 +510,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-43",
+      "id": "event-20261212-29",
       "name": "College Football: South Dakota at Tarleton State (FCS Playoff Quarterfinal)",
       "time": "Sat • 5:40 PM",
       "channel": "ESPN 206",
@@ -740,7 +525,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-44",
+      "id": "event-20261212-30",
       "name": "College Basketball: Kansas at UConn",
       "time": "Sat • 5:55 PM",
       "channel": "FOX 31",
@@ -763,7 +548,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-45",
+      "id": "event-20261212-31",
       "name": "NBA: Golden State Warriors at Cleveland Cavaliers",
       "time": "Sat • 5:55 PM",
       "channel": "NBC Sports Bay Area 696",
@@ -777,23 +562,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-46",
-      "name": "Altitude Sports studio / Nuggets pregame",
-      "time": "Sat • 6:25 PM",
-      "channel": "Altitude Sports 681",
-      "tag": "Studio",
-      "screens": [
-        "TV3",
-        "TV17",
-        "TV32"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-47",
+      "id": "event-20261212-32",
       "name": "NBA: New York Knicks at Miami Heat",
       "time": "Sat • 6:25 PM",
       "channel": "ABC 7",
@@ -813,7 +582,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-48",
+      "id": "event-20261212-33",
       "name": "NBA: Denver Nuggets at Utah Jazz",
       "time": "Sat • 7:25 PM",
       "channel": "Altitude Sports 681",
@@ -841,7 +610,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-49",
+      "id": "event-20261212-34",
       "name": "College Basketball: Gonzaga at Creighton",
       "time": "Sat • 7:55 PM",
       "channel": "FOX 31",
@@ -854,6 +623,7 @@
         "TV11",
         "TV12",
         "TV19",
+        "TV25",
         "TV26",
         "TV27",
         "TV31"
@@ -864,7 +634,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-50",
+      "id": "event-20261212-35",
       "name": "NHL: Vancouver Canucks at Los Angeles Kings",
       "time": "Sat • 7:55 PM",
       "channel": "Angels Broadcast Television 692",
@@ -880,88 +650,7 @@
       "day_label": "Saturday, December 12, 2026"
     },
     {
-      "id": "event-20261212-51",
-      "name": "College Basketball: Gonzaga at Creighton — joined in progress",
-      "time": "Sat • 8:25 PM",
-      "channel": "FOX 31",
-      "tag": "College Basketball",
-      "screens": [
-        "TV25"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-52",
-      "name": "ESPN late-night studio programming",
-      "time": "Sat • 8:55 PM",
-      "channel": "ESPN 206",
-      "tag": "Studio",
-      "screens": [
-        "Projector1",
-        "Projector2",
-        "Projector3",
-        "Projector4",
-        "Projector5",
-        "TV1",
-        "TV2",
-        "TV3",
-        "TV4",
-        "TV5",
-        "TV6",
-        "TV7",
-        "TV8",
-        "TV9",
-        "TV10",
-        "TV11",
-        "TV12",
-        "TV13",
-        "TV14",
-        "TV15",
-        "TV16",
-        "TV17",
-        "TV18",
-        "TV19",
-        "TV20",
-        "TV21",
-        "TV22",
-        "TV23",
-        "TV24",
-        "TV25",
-        "TV26",
-        "TV27",
-        "TV28",
-        "TV29",
-        "TV30",
-        "TV31",
-        "TV32",
-        "TV33"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
       "id": "event-20261213-1",
-      "name": "CBS Sports Network studio programming",
-      "time": "Sun • 9:55 AM",
-      "channel": "CBS Sports Network 221",
-      "tag": "Studio",
-      "screens": [
-        "TV14",
-        "TV22",
-        "TV33"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-2",
       "name": "FOX NFL Sunday — Chiefs at Bengals pregame",
       "time": "Sun • 9:55 AM",
       "channel": "FOX 31",
@@ -981,37 +670,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-3",
-      "name": "FS1 studio programming",
-      "time": "Sun • 9:55 AM",
-      "channel": "FS1 219",
-      "tag": "Studio",
-      "screens": [
-        "Projector4",
-        "TV10",
-        "TV20"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-4",
-      "name": "NBA TV studio programming",
-      "time": "Sun • 9:55 AM",
-      "channel": "NBA TV 216",
-      "tag": "Studio",
-      "screens": [
-        "TV26"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-5",
+      "id": "event-20261213-2",
       "name": "NFL GameDay Morning",
       "time": "Sun • 9:55 AM",
       "channel": "NFL Network 212",
@@ -1028,7 +687,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-6",
+      "id": "event-20261213-3",
       "name": "Soccer: Coventry City vs. Aston Villa (Premier League) — joined in progress",
       "time": "Sun • 9:55 AM",
       "channel": "USA Network 242",
@@ -1045,7 +704,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-7",
+      "id": "event-20261213-4",
       "name": "Sunday NFL Countdown",
       "time": "Sun • 9:55 AM",
       "channel": "ESPN 206",
@@ -1064,7 +723,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-8",
+      "id": "event-20261213-5",
       "name": "The NFL Today — Broncos at Jets pregame",
       "time": "Sun • 9:55 AM",
       "channel": "CBS 4",
@@ -1087,27 +746,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-9",
-      "name": "ESPN studio programming (SportsCenter)",
-      "time": "Sun • 10:55 AM",
-      "channel": "ESPN 206",
-      "tag": "Studio",
-      "screens": [
-        "TV4",
-        "TV10",
-        "TV14",
-        "TV18",
-        "TV22",
-        "TV26",
-        "TV32"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-10",
+      "id": "event-20261213-6",
       "name": "NFL Week 14: Denver Broncos at New York Jets",
       "time": "Sun • 10:55 AM",
       "channel": "CBS 4",
@@ -1138,7 +777,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-11",
+      "id": "event-20261213-7",
       "name": "NFL Week 14: Kansas City Chiefs at Cincinnati Bengals",
       "time": "Sun • 10:55 AM",
       "channel": "FOX 31",
@@ -1160,7 +799,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-12",
+      "id": "event-20261213-8",
       "name": "NHL: Boston Bruins at Carolina Hurricanes",
       "time": "Sun • 10:55 AM",
       "channel": "NHL Network 215",
@@ -1177,7 +816,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-13",
+      "id": "event-20261213-9",
       "name": "College Basketball: USC vs. Texas Tech",
       "time": "Sun • 11:55 AM",
       "channel": "ESPN2 209",
@@ -1194,7 +833,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-14",
+      "id": "event-20261213-10",
       "name": "Soccer: Crystal Palace vs. Manchester United (Premier League)",
       "time": "Sun • 11:55 AM",
       "channel": "USA Network 242",
@@ -1209,7 +848,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-15",
+      "id": "event-20261213-11",
       "name": "NBA: Boston Celtics at Brooklyn Nets",
       "time": "Sun • 12:55 PM",
       "channel": "YES Network 631",
@@ -1223,7 +862,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-16",
+      "id": "event-20261213-12",
       "name": "College Basketball: LSU vs. Houston",
       "time": "Sun • 1:30 PM",
       "channel": "ESPN 206",
@@ -1240,39 +879,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-17",
-      "name": "ESPN2 studio programming",
-      "time": "Sun • 1:55 PM",
-      "channel": "ESPN2 209",
-      "tag": "Studio",
-      "screens": [
-        "TV4",
-        "TV14",
-        "TV26",
-        "TV32"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-18",
-      "name": "USA Network studio programming (Premier League Goal Zone)",
-      "time": "Sun • 1:55 PM",
-      "channel": "USA Network 242",
-      "tag": "Studio",
-      "screens": [
-        "TV10",
-        "TV22"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-19",
+      "id": "event-20261213-13",
       "name": "FOX NFL postgame",
       "time": "Sun • 2:00 PM",
       "channel": "FOX 31",
@@ -1298,7 +905,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-20",
+      "id": "event-20261213-14",
       "name": "NFL Week 14: Los Angeles Chargers at Las Vegas Raiders",
       "time": "Sun • 2:00 PM",
       "channel": "CBS 4",
@@ -1327,7 +934,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-21",
+      "id": "event-20261213-15",
       "name": "NFL Week 14: Los Angeles Rams at San Francisco 49ers",
       "time": "Sun • 2:20 PM",
       "channel": "FOX 31",
@@ -1353,7 +960,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-22",
+      "id": "event-20261213-16",
       "name": "College Basketball: Texas State vs. North Texas",
       "time": "Sun • 2:25 PM",
       "channel": "ESPN2 209",
@@ -1370,25 +977,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-23",
-      "name": "ESPN studio programming (SportsCenter)",
-      "time": "Sun • 3:25 PM",
-      "channel": "ESPN 206",
-      "tag": "Studio",
-      "screens": [
-        "Projector4",
-        "TV8",
-        "TV15",
-        "TV18",
-        "TV27"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-24",
+      "id": "event-20261213-17",
       "name": "NBA: Houston Rockets at Chicago Bulls",
       "time": "Sun • 3:55 PM",
       "channel": "Space City Home Network 674",
@@ -1405,7 +994,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-25",
+      "id": "event-20261213-18",
       "name": "NHL: Columbus Blue Jackets at New York Rangers",
       "time": "Sun • 3:55 PM",
       "channel": "MSG 634",
@@ -1421,24 +1010,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-26",
-      "name": "ESPN studio programming (SportsCenter)",
-      "time": "Sun • 4:25 PM",
-      "channel": "ESPN 206",
-      "tag": "Studio",
-      "screens": [
-        "TV7",
-        "TV14",
-        "TV20",
-        "TV32"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-27",
+      "id": "event-20261213-19",
       "name": "Football Night in America — Sunday Night Football pregame",
       "time": "Sun • 5:10 PM",
       "channel": "NBC 9",
@@ -1478,7 +1050,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-28",
+      "id": "event-20261213-20",
       "name": "NFL Week 14: Buffalo Bills at Green Bay Packers (Sunday Night Football)",
       "time": "Sun • 6:15 PM",
       "channel": "NBC 9",
@@ -1525,7 +1097,7 @@
       "day_label": "Sunday, December 13, 2026"
     },
     {
-      "id": "event-20261213-29",
+      "id": "event-20261213-21",
       "name": "NBA: New Orleans Pelicans at Sacramento Kings",
       "time": "Sun • 6:55 PM",
       "channel": "NBC Sports California 698",
@@ -1540,77 +1112,42 @@
       "approval_scope": "daily_plan",
       "day": "2026-12-13",
       "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-30",
-      "name": "ESPN late-night programming (SportsCenter)",
-      "time": "Sun • 9:25 PM",
-      "channel": "ESPN 206",
-      "tag": "Studio",
-      "screens": [
-        "Projector1",
-        "Projector2",
-        "Projector3",
-        "Projector4",
-        "Projector5",
-        "TV1",
-        "TV2",
-        "TV3",
-        "TV4",
-        "TV5",
-        "TV6",
-        "TV7",
-        "TV8",
-        "TV9",
-        "TV10",
-        "TV11",
-        "TV12",
-        "TV13",
-        "TV14",
-        "TV15",
-        "TV16",
-        "TV17",
-        "TV18",
-        "TV19",
-        "TV20",
-        "TV21",
-        "TV22",
-        "TV23",
-        "TV24",
-        "TV25",
-        "TV26",
-        "TV27",
-        "TV28",
-        "TV29",
-        "TV30",
-        "TV31",
-        "TV32",
-        "TV33"
-      ],
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
     }
   ],
   "days": [
     {
       "date": "2026-12-12",
       "label": "Saturday, December 12, 2026",
-      "events": 52
+      "events": 35
     },
     {
       "date": "2026-12-13",
       "label": "Sunday, December 13, 2026",
-      "events": 30
+      "events": 21
     }
   ],
   "featured": {
-    "id": "event-20261212-21",
+    "id": "event-20261212-13",
     "name": "College Football: Army vs. Navy (127th Army-Navy Game)",
     "detail": "Sat • 12:55 PM · CBS 4 · College Football"
   },
-  "features": [],
+  "features": [
+    {
+      "icon": "📺",
+      "title": "38 Screens, Every Zone",
+      "description": "Five projectors and 33 TVs spread across every zone, so no game is ever out of view."
+    },
+    {
+      "icon": "🔊",
+      "title": "The Big Game, With Sound",
+      "description": "The featured matchup plays on the main projector with full sound, while the other screens keep every other game in sight."
+    },
+    {
+      "icon": "🍽️",
+      "title": "Game-Day Food & Drinks",
+      "description": "Indian fusion favourites and a full bar, with Happy Hour every day from 3:00–6:00 PM — half-priced menu."
+    }
+  ],
   "offers": [
     {
       "tag": "HAPPY HOUR",
@@ -1646,7 +1183,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "52 scheduled matchups for Saturday, December 12, 2026 · 30 more for Sunday, December 13, 2026.",
+      "subtitle": "35 games on the screens for Saturday, December 12, 2026 · 21 more for Sunday, December 13, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "FEATURED GAME"
@@ -1665,7 +1202,23 @@
       "kicker": "PARADISE TAVERN",
       "title": "THE EXPERIENCE",
       "subtitle": "Come watch with us.",
-      "items": []
+      "items": [
+        {
+          "icon": "📺",
+          "title": "38 Screens, Every Zone",
+          "description": "Five projectors and 33 TVs spread across every zone, so no game is ever out of view."
+        },
+        {
+          "icon": "🔊",
+          "title": "The Big Game, With Sound",
+          "description": "The featured matchup plays on the main projector with full sound, while the other screens keep every other game in sight."
+        },
+        {
+          "icon": "🍽️",
+          "title": "Game-Day Food & Drinks",
+          "description": "Indian fusion favourites and a full bar, with Happy Hour every day from 3:00–6:00 PM — half-priced menu."
+        }
+      ]
     },
     "offers": {
       "kicker": "GAME DAY",
