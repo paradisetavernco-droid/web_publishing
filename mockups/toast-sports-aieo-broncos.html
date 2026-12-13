@@ -67,6 +67,17 @@
   .tier .tt{font-weight:800;letter-spacing:1px;font-size:13px;margin:6px 0 4px;text-transform:uppercase}
   .tier .ti{color:#dbe6f5;font-size:14px}
   .broncos .fine{color:#9fb6d4;font-size:12px;margin:14px 0 0}
+
+  .tier ul{list-style:none;margin:6px 0 10px;padding:0}
+  .tier ul li{color:#e8eef7;font-size:14px;padding:2px 0}
+  .tier .cat{color:#ffb59d;font-weight:800;font-size:12px;letter-spacing:1px;margin-top:8px}
+  .side{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  .scard{background:#fff;color:#1d1d1d;border-radius:8px;padding:14px 16px}
+  .scard h5{margin:0 0 5px;font-size:15px;color:#002244}
+  .scard h5 span{color:#d35400}
+  .scard p{margin:0;color:#444;font-size:13px}
+  .drive{background:#FB4F14;color:#fff;font-weight:800;text-align:center;border-radius:6px;padding:10px 14px;margin-top:14px;letter-spacing:.4px}
+  @media(max-width:700px){.side{grid-template-columns:1fr}}
   @media(max-width:700px){.tiers{grid-template-columns:1fr}}
   @media(max-width:700px){.cards{grid-template-columns:1fr}.hero h2{font-size:36px}.toast-head nav{display:none}}
 </style>
@@ -83,7 +94,7 @@
     <li><strong>Freshness</strong> — today's headliner games as text give engines a reason to surface the page for "today" queries.</li>
     <li>On the real page, the browser title would read <em>"Watch Sports in Lone Tree, CO | Paradise Tavern — 38 Screens, Broncos, NFL, NBA, NHL"</em> with a matching description — Toast exposes both in its page settings.</li>
   </ul>
-  <p><strong>New in this copy:</strong> the Broncos game-day banner sits at the very top, above the hero — and it appears <strong>only on days the Broncos play</strong> (today is one: Broncos at Jets, 10:55 AM). The $3 / $6 / $9 tiers are in; the item names under each tier are placeholders until your offer flyer reaches me — the attachment didn't come through with your message, so send it again and I'll set the exact items.</p>
+  <p><strong>New in this copy:</strong> the Broncos game-day banner sits at the very top, above the hero — and it appears <strong>only on days the Broncos play</strong> (today is one: Broncos at Jets, 10:55 AM). Every item is taken word-for-word from your Broncos 3-6-9 flyer — the three tiers, the Broncos-win pint and pool perks, the Throwback dry rub wings, and the $29.99 Orange Crush bundle.</p>
   <p>Your actual logo is used in the header, as requested. Sample content uses today's real slate (Sunday, Dec 13) — games and times only. Nothing in Toast has been changed.</p>
 </div>
 
@@ -98,15 +109,28 @@
 
 
   <div class="broncos">
-    <div class="bk">BRONCOS GAME DAY &middot; TODAY ONLY</div>
-    <h3>Broncos Game-Day Specials</h3>
+    <div class="bk">BRONCOS GAME DAY &middot; TODAY &middot; BIG SCREENS &middot; GAME AUDIO &middot; POOL</div>
+    <h3>Broncos 3-6-9</h3>
     <p class="bg">Denver Broncos at New York Jets &middot; Today, 10:55 AM &middot; On the big screen, with sound</p>
     <div class="tiers">
-      <div class="tier"><div class="tp">$3</div><div class="tt">$3 Tier</div><div class="ti">Items from your offer flyer &mdash; to be set exactly</div></div>
-      <div class="tier"><div class="tp">$6</div><div class="tt">$6 Tier</div><div class="ti">Items from your offer flyer &mdash; to be set exactly</div></div>
-      <div class="tier"><div class="tp">$9</div><div class="tt">$9 Tier</div><div class="ti">Items from your offer flyer &mdash; to be set exactly</div></div>
+      <div class="tier"><div class="tp">$3</div><div class="tt">First Down</div>
+        <div class="cat">BITES</div><ul><li>Regular Fries</li><li>Masala Peanuts</li><li>Masala Papad</li></ul>
+        <div class="cat">PINTS</div><ul><li>Coors Light</li><li>Miller Lite</li><li>Bud Light</li><li>Michelob Ultra</li></ul></div>
+      <div class="tier"><div class="tp">$6</div><div class="tt">Red Zone</div>
+        <div class="cat">BITES</div><ul><li>Mozzarella Sticks</li><li>Onion Rings</li><li>Onion Pakora</li></ul>
+        <div class="cat">HIGHBALLS</div><ul><li>Jack &amp; Coke</li><li>House Vodka &amp; Soda</li><li>House Gin &amp; Tonic</li><li>House Tequila &amp; Soda</li><li>House Rum &amp; Coke</li><li>Seagrams &amp; Ginger Ale</li></ul></div>
+      <div class="tier"><div class="tp">$9</div><div class="tt">Touch Down</div>
+        <div class="cat">GAME DAY BITES</div><ul><li>6 Wings</li><li>Egg Bonda</li><li>Street Style Chicken</li><li>Chicken 65</li><li>Gobi Manchurian</li><li>Babycorn 65</li><li>Chilli Paneer</li></ul>
+        <div class="cat">COCKTAILS</div><ul><li>Mojito</li><li>Margarita</li><li>Martini</li></ul></div>
     </div>
-    <p class="fine">Specials run on Broncos game days only, while the game is on. Dine-in.</p>
+    <div class="side">
+      <div class="scard"><h5>BRONCOS WIN &mdash; <span>YOUR NEXT PINT&rsquo;S ON US*</span></h5><p>Valid Sun&ndash;Wed with $20 food purchase. Present your Broncos Happy Hour receipt from the previous game to claim this.</p></div>
+      <div class="scard"><h5>BRONCOS WIN &mdash; <span>1 HOUR POOL ON US</span></h5><p>With $30 F&amp;B purchase per table. Valid Sun&ndash;Wed following a Broncos win.</p></div>
+      <div class="scard"><h5>THE THROWBACK &mdash; <span>DRY RUB WINGS ARE BACK</span></h5><p>Limited time: Cajun &middot; Nashville Hot &middot; Garlic Herb &middot; Peri Peri &middot; NEW! Hyderabadi Avakaya (Mango Pickle) Dry Rub.</p></div>
+      <div class="scard"><h5>THE ORANGE CRUSH &mdash; <span>GAME-DAY BUNDLE $29.99</span></h5><p>Choose one: 6 bone-in chicken wings or cauliflower wings, plus French fries, jalape&ntilde;o poppers and a pitcher of beer.</p></div>
+    </div>
+    <div class="drive">99&cent; PINTS DURING THE BRONCOS&rsquo; FIRST DRIVE</div>
+    <p class="fine">Available all Broncos season games. Shown on this page only on Broncos game days.</p>
   </div>
 
   <div class="hero">
@@ -149,7 +173,7 @@
       <div class="q"><h4>Can I watch my team if they're not a Colorado team?</h4><p>Usually, yes. With games on DirecTV across 38 screens we carry many matchups at once. Call us at (303) 247-9264 before the game and the team will do its best to put your game on a screen near your table.</p></div>
       <div class="q"><h4>Can I reserve a table for game day?</h4><p>Yes — reserve online with the Reserve Now button, or call (303) 247-9264. For big games like the Super Bowl and Broncos playoff games, booking ahead is recommended.</p></div>
       <div class="q"><h4>Is there a happy hour during games?</h4><p>Happy Hour runs every day from 3:00–6:00 PM with a half-priced menu, alongside our full Indian fusion menu and full bar.</p></div>
-      <div class="q"><h4>What are the Broncos game-day specials at Paradise Tavern?</h4><p>On days the Denver Broncos play, Paradise Tavern runs Broncos game-day specials in $3, $6 and $9 tiers during the game — ask the team for today's items, and see the banner at the top of this page on game days.</p></div>
+      <div class="q"><h4>What are the Broncos game-day specials at Paradise Tavern?</h4><p>On days the Denver Broncos play, Paradise Tavern runs its Broncos 3-6-9 specials: $3 First Down bites and pints, $6 Red Zone bites and highballs, and $9 Touch Down game-day bites and cocktails — plus Broncos-win perks like a free next pint and an hour of pool. See the banner at the top of this page on game days.</p></div>
       <div class="q"><h4>Where is Paradise Tavern located?</h4><p>9239 Park Meadows Dr, Lone Tree, CO 80124 — by Park Meadows, minutes from Highlands Ranch, Centennial, Parker and the Denver Tech Center.</p></div>
     </div>
   </div>
