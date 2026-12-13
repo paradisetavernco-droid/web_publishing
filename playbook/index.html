@@ -13,6 +13,9 @@
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--ink); color:var(--text);}
   header{background:#000; border-bottom:3px solid var(--red); padding:14px 16px 12px;}
+  .doodleWrap{background:#fff; padding:10px 12px 6px; text-align:center;}
+  .doodleWrap img{width:100%; max-width:860px; height:auto; display:block; margin:0 auto;}
+  .doodleCap{color:#444; font-size:12.5px; padding:4px 0 6px;}
   header .brand{font-size:13px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
   header h1{margin:2px 0 0; font-size:24px; font-weight:800;}
   header h1 .accent{color:var(--red);}
@@ -75,6 +78,10 @@
   <div class="sub">Paradise Action items Needing Tracking &amp; Syncronization</div>
   <div class="sub" id="updatedLine">Loading the latest board…</div>
 </header>
+<section class="doodleWrap" id="doodleWrap" style="display:none">
+  <img id="doodleImg" alt="Smarty PANTS doodle of the week">
+  <div class="doodleCap" id="doodleCap"></div>
+</section>
 <main>
   <div class="tally">
     <div class="box ok"><div class="n" id="tOk">–</div><div class="l">OK</div></div>
@@ -328,7 +335,19 @@ function render(){
 }
 
 /* ---------- data loading ---------- */
+function loadDoodle(){
+  fetch("doodle.json?_=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || !d.src) return;
+      document.getElementById("doodleImg").src = d.src;
+      document.getElementById("doodleCap").textContent = d.caption || "";
+      document.getElementById("doodleWrap").style.display = "block";
+    })
+    .catch(function(){});
+}
 function loadBoard(){
+  loadDoodle();
   fetch("playbook.json?_=" + Date.now(), { cache: "no-store" })
     .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function(d){ DATA = d; render(); })
