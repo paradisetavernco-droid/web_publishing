@@ -1,41 +1,41 @@
 {
- "generatedAt": "2026-12-13T12:06:00-07:00",
+ "generatedAt": "2026-12-13T12:07:53-07:00",
  "tally": {
-  "ok": 18,
   "dueSoon": 3,
-  "overdue": 0,
-  "notTracked": 29
+  "notTracked": 29,
+  "ok": 18,
+  "overdue": 0
  },
  "attentionItems": [
   {
-   "label": "Douglas County health permit expires",
    "detail": "Dec 31, 2026",
-   "function": "Record Keeping: Business Licenses"
+   "function": "Record Keeping: Business Licenses",
+   "label": "Douglas County health permit expires"
   },
   {
-   "label": "Biotech grease-trap invoice $615.25 due",
    "detail": "Dec 27, 2026",
-   "function": "Greese trap: Scheduling"
+   "function": "Greese trap: Scheduling",
+   "label": "Biotech grease-trap invoice $615.25 due"
   },
   {
-   "label": "Biotech jetting quote $1,769.50",
    "detail": "Unsigned",
-   "function": "Special Treatments: Jetting"
+   "function": "Special Treatments: Jetting",
+   "label": "Biotech jetting quote $1,769.50"
   },
   {
-   "label": "Comcast $379.92 due",
    "detail": "Dec 31, 2026",
-   "function": null
+   "function": null,
+   "label": "Comcast $379.92 due"
   },
   {
-   "label": "Liquor license expires Jul 29, 2027",
    "detail": "Renewal due Jun 14, 2027",
-   "function": "Record Keeping: Liquor permits"
+   "function": "Record Keeping: Liquor permits",
+   "label": "Liquor license expires Jul 29, 2027"
   },
   {
-   "label": "Coors order A|2976082 delivering",
    "detail": "Dec 8, 2026",
-   "function": "Liquor Reordering"
+   "function": "Liquor Reordering",
+   "label": "Coors order A|2976082 delivering"
   }
  ],
  "capaItems": [],
@@ -140,10 +140,10 @@
    "status": "not_tracked",
    "attention": false,
    "facts": "South Metro Fire reports exist in Gmail, not reviewed",
-   "purpose": null,
-   "sopSteps": null,
+   "purpose": "Remedy what South Metro Fire Rescue cites — this function sits at No Actions until an SMFR inspection report email arrives, and each item the report cites becomes an Active remedy on this card.",
+   "sopSteps": "Stays at No Actions until an SMFR inspection report email arrives (the reports are in Gmail, not reviewed)\nWhen a report arrives: use \"Check email for new reports\" on this card, or paste the report email under \"Import an inspection report email\"\nEach cited item lands in Pending review as a remedy for this function — approve it there to make it Active here\nWork each Active remedy: fill in root cause, owner, and due date, record the evidence of the fix, and mark it verified closed when the fix is accepted",
    "checklist": null,
-   "recordEvidence": null,
+   "recordEvidence": "SMFR inspection report emails in Gmail — the Active remedies on this card are created from those reports, imported and approved through Pending review.",
    "kpi": null,
    "escalation": null,
    "healthNote": false,
@@ -167,10 +167,10 @@
    "status": "not_tracked",
    "attention": false,
    "facts": null,
-   "purpose": null,
-   "sopSteps": null,
+   "purpose": "Remedy what City Planning / property maintenance cites — this function sits at No Actions until a City Planning inspection report or notice email arrives, and each item it cites becomes an Active remedy on this card.",
+   "sopSteps": "Stays at No Actions until a City Planning inspection report or notice email arrives\nWhen a report arrives: use \"Check email for new reports\" on this card, or paste the report email under \"Import an inspection report email\"\nEach cited item lands in Pending review as a remedy for this function — approve it there to make it Active here\nWork each Active remedy: fill in root cause, owner, and due date, record the evidence of the fix, and mark it verified closed when the fix is accepted\nThe Full_Plans.pdf building plan set on file (see Record / evidence) supports any construction-related remedy",
    "checklist": null,
-   "recordEvidence": "Complete original construction plan set on file: Full_Plans.pdf — 69 sheets, the 2002 Fox and Hound Smokehouse & Tavern build-out of 9239 Park Meadows Drive, Lone Tree; architect Kip A. Moore & Assoc., dated August 2002; 11,605 sq ft, 505-person occupancy. Stored at ~/workspace/user/files/Full_Plans.pdf. The set includes the sheet index, including K-1 and KP-1 kitchen equipment, H-1 and H-2 hood, and HVAC, plumbing, and electrical schedules — available for the End of life equipment work when needed.",
+   "recordEvidence": "Complete original construction plan set on file: Full_Plans.pdf — 69 sheets, the 2002 Fox and Hound Smokehouse & Tavern build-out of 9239 Park Meadows Drive, Lone Tree; architect Kip A. Moore & Assoc., dated August 2002; 11,605 sq ft, 505-person occupancy. Stored at ~/workspace/user/files/Full_Plans.pdf. The set includes the sheet index, including K-1 and KP-1 kitchen equipment, H-1 and H-2 hood, and HVAC, plumbing, and electrical schedules — available for the End of life equipment work when needed. Remedies on this card are triggered by City Planning inspection report / notice emails: No Actions until a report arrives; each cited item becomes an Active remedy here once imported and approved.",
    "kpi": null,
    "escalation": null,
    "healthNote": false,
