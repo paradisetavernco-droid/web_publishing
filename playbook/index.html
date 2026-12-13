@@ -38,6 +38,8 @@
   .cardhead{flex:1; background:none; border:none; color:var(--text); text-align:left; padding:13px 14px; min-height:56px; cursor:pointer; display:block;}
   .signupbtn{flex:0 0 auto; align-self:center; margin-right:12px; min-height:42px; padding:8px 16px; font-size:14px; font-weight:700; background:var(--red); color:#fff; border:1px solid var(--red); border-radius:8px; cursor:pointer; white-space:nowrap;}
   .signupbtn.signed{background:var(--ok); color:#fff; border-color:var(--ok);}
+  .signupbtn.noitems{background:#333; color:#999; border-color:#333; cursor:default;}
+  .signupbtn.item{margin:6px 0 10px;}
   .card .msg{margin:0 12px 12px;}
   .signup{border-top:1px solid var(--line); background:#1b1b1b; padding:12px 14px 14px;}
   .signup label{display:block; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:0 0 4px;}
@@ -237,11 +239,22 @@ function itemsFor(list, area){
     return it && (it.areaId === area.id || it.functionId === area.id || it.function === area.name);
   });
 }
-function capaBox(items){
+function isRemedy(a){
+  if (!a) return false;
+  if (a.emailTriggered === true) return true;
+  var n = a.name || "";
+  return String(a.id) === "4" || String(a.id) === "5" || /SMFR/i.test(n) || /City Planning/i.test(n);
+}
+function itemKey(it){
+  return it.id != null ? String(it.id) : String(it.finding || it.label || "");
+}
+function capaBox(items, area){
   if (!items.length) return "";
-  var h = '<div class="subbox"><div class="k">Findings / CAPA</div>';
-  items.forEach(function(it){
-    h += '<div class="row"><div class="v"><strong>' + esc(it.finding || it.label || "Finding") + "</strong></div></div>";
+  var remedy = isRemedy(area);
+  var h = '<div class="subbox"><div class="k">' + (remedy ? "Action items" : "Findings / CAPA") + "</div>";
+  items.forEach(function(it, idx){
+    var title = it.finding || it.label || "Finding";
+    h += '<div class="row"><div class="v"><strong>' + esc(title) + "</strong></div></div>";
     if (it.source) h += row("Source", it.source);
     if (it.rootCause) h += row("Root cause", it.rootCause);
     if (it.correctiveAction) h += row("Corrective action", it.correctiveAction);
@@ -250,6 +263,19 @@ function capaBox(items){
     if (it.evidence) h += row("Evidence of fix", it.evidence);
     if (it.repeat) h += row("Repeat", "Yes");
     if (it.closed || it.verifiedClosed) h += row("Status", "Verified closed");
+    if (remedy){
+      var key = itemKey(it);
+      var owner = it.owner ? String(it.owner).trim() : "";
+      h += '<button type="button" class="signupbtn item' + (owner ? " signed" : "") + '" data-itemsignup="' + esc(key) + '" data-area="' + area.id + '">' + (owner ? esc(owner) : "Sign up") + "</button>";
+      h += '<div class="msg" id="suItem' + area.id + "_" + idx + '"></div>';
+      h += '<div class="signup hidden" data-itempanel="' + esc(key) + '" data-area="' + area.id + '" data-idx="' + idx + '">' +
+        "<label>Sign up as</label>" +
+        '<select class="signup-name"></select>' +
+        '<div class="reassign hidden"></div>' +
+        '<div class="qactions">' +
+        '<button type="button" class="qa item-signup-confirm" data-area="' + area.id + '" data-item="' + esc(key) + '" data-idx="' + idx + '">Confirm sign up</button>' +
+        '<button type="button" class="qa item-signup-cancel">Cancel</button></div></div>';
+    }
   });
   return h + "</div>";
 }
@@ -286,7 +312,7 @@ function detailHtml(a){
   h += row("Impact", a.impact ? (a.impact.charAt(0).toUpperCase() + a.impact.slice(1)) : null);
   if (a.active === false) h += row("Active", "Inactive");
   if (a.healthNote) h += '<div class="note">Daily checks for this function live on the team health checklist page — this card only points there.</div>';
-  h += capaBox(itemsFor(DATA.capaItems, a));
+  h += capaBox(itemsFor(DATA.capaItems, a), a);
   h += equipBox(itemsFor(DATA.equipmentItems, a));
   if (!h) h = '<div class="row"><div class="v" style="color:var(--muted)">Detail still to be confirmed for this function.</div></div>';
   h += '<div class="qactions">' +
@@ -294,6 +320,24 @@ function detailHtml(a){
     '<button type="button" class="qa" data-act="date" data-id="' + a.id + '">Due date</button>' +
     '<button type="button" class="qa" data-act="owner" data-id="' + a.id + '">Owner</button></div>';
   return h;
+}
+function signupBtnHtml(a, ownerName){
+  if (isRemedy(a)){
+    var n = itemsFor(DATA.capaItems, a).length;
+    if (!n) return '<button type="button" class="signupbtn noitems" disabled>No Action items</button>';
+    return '<button type="button" class="signupbtn noitems" disabled>' + n + (n === 1 ? " action item" : " action items") + "</button>";
+  }
+  return '<button type="button" class="signupbtn' + (ownerName ? " signed" : "") + '" data-signup="' + a.id + '">' + (ownerName ? esc(ownerName) : "Sign up") + "</button>";
+}
+function signupPanelHtml(a){
+  if (isRemedy(a)) return "";
+  return '<div class="signup hidden" data-panel="' + a.id + '">' +
+    "<label>Sign up as</label>" +
+    '<select class="signup-name"></select>' +
+    '<div class="reassign hidden"></div>' +
+    '<div class="qactions">' +
+    '<button type="button" class="qa signup-confirm" data-id="' + a.id + '">Confirm sign up</button>' +
+    '<button type="button" class="qa signup-cancel">Cancel</button></div></div>';
 }
 function render(){
   if (!DATA) return;
@@ -342,16 +386,9 @@ function render(){
     html += '<div class="card" data-id="' + a.id + '"><div class="cardtop"><button class="cardhead" type="button">' +
       '<span class="nm">' + esc(a.name) + '<span class="pill ' + esc(a.status) + '">' + esc(STATUS_LABEL[a.status] || a.status) + "</span></span>" +
       (meta.length ? '<span class="meta">' + esc(meta.join(" · ")) + "</span>" : "") +
-      '</button><button type="button" class="signupbtn' + (ownerName ? " signed" : "") + '" data-signup="' + a.id + '">' +
-      (ownerName ? esc(ownerName) : "Sign up") + "</button></div>" +
+      '</button>' + signupBtnHtml(a, ownerName) + "</div>" +
       '<div class="msg" id="suMsg' + a.id + '"></div>' +
-      '<div class="signup hidden" data-panel="' + a.id + '">' +
-      '<label>Sign up as</label>' +
-      '<select class="signup-name"></select>' +
-      '<div class="reassign hidden"></div>' +
-      '<div class="qactions">' +
-      '<button type="button" class="qa signup-confirm" data-id="' + a.id + '">Confirm sign up</button>' +
-      '<button type="button" class="qa signup-cancel">Cancel</button></div></div>' +
+      signupPanelHtml(a) +
       '<div class="detail">' + detailHtml(a) + "</div></div>";
   });
   if (!shown) html = '<div class="attn"><div class="t">No functions match those filters.</div></div>';
@@ -418,6 +455,12 @@ document.getElementById("board").addEventListener("click", function(e){
   if (sx){ sx.closest(".signup").classList.add("hidden"); return; }
   var su = e.target.closest("[data-signup]");
   if (su){ toggleSignupPanel(su); return; }
+  var ic = e.target.closest(".item-signup-confirm");
+  if (ic){ confirmItemSignup(ic); return; }
+  var ix = e.target.closest(".item-signup-cancel");
+  if (ix){ ix.closest(".signup").classList.add("hidden"); return; }
+  var iu = e.target.closest("[data-itemsignup]");
+  if (iu){ toggleItemPanel(iu); return; }
   var qa = e.target.closest(".qa");
   if (qa){ quickAction(qa.getAttribute("data-id"), qa.getAttribute("data-act")); return; }
   var head = e.target.closest(".cardhead");
@@ -425,7 +468,8 @@ document.getElementById("board").addEventListener("click", function(e){
 });
 document.getElementById("board").addEventListener("change", function(e){
   if (!e.target.classList || !e.target.classList.contains("signup-name")) return;
-  signupNote(e.target.closest(".signup"));
+  var sp = e.target.closest(".signup");
+  if (sp && sp.getAttribute("data-itempanel") != null) itemSignupNote(sp); else signupNote(sp);
 });
 
 /* ---------- update forms ---------- */
@@ -601,6 +645,63 @@ function confirmSignup(btn){
       if (area.nextDue) parts.push("Next: " + area.nextDue);
       parts.push("Assignee: " + name);
       if (metaEl) metaEl.textContent = parts.join(" · ");
+    });
+}
+
+/* ---------- action-item sign-up (remedy functions) ---------- */
+function itemByKey(area, key){
+  var items = itemsFor(DATA.capaItems, area);
+  for (var i = 0; i < items.length; i++){ if (itemKey(items[i]) === String(key)) return items[i]; }
+  return null;
+}
+function itemSignupNote(panel){
+  var area = areaById(panel.getAttribute("data-area"));
+  var noteEl = panel.querySelector(".reassign");
+  if (!area || !noteEl) return;
+  var it = itemByKey(area, panel.getAttribute("data-itempanel"));
+  var name = resolveSignupName(panel);
+  var cur = it && it.owner ? String(it.owner).trim() : "";
+  if (cur && name && cur.toLowerCase() !== name.toLowerCase()){
+    noteEl.textContent = "Currently assigned to " + cur + " \u2014 signing up reassigns it to you.";
+    noteEl.classList.remove("hidden");
+  } else if (cur && name && cur.toLowerCase() === name.toLowerCase()){
+    noteEl.textContent = "You're signed up for this one.";
+    noteEl.classList.remove("hidden");
+  } else {
+    noteEl.classList.add("hidden");
+  }
+}
+function toggleItemPanel(btn){
+  var card = btn.closest(".card");
+  if (!card) return;
+  var panel = card.querySelector('[data-itempanel="' + btn.getAttribute("data-itemsignup") + '"][data-area="' + btn.getAttribute("data-area") + '"]');
+  if (!panel) return;
+  var wasHidden = panel.classList.contains("hidden");
+  document.querySelectorAll(".signup").forEach(function(p){ p.classList.add("hidden"); });
+  if (wasHidden){
+    panel.classList.remove("hidden");
+    itemSignupNote(panel);
+  }
+}
+function confirmItemSignup(btn){
+  var panel = btn.closest(".signup");
+  var area = areaById(btn.getAttribute("data-area"));
+  if (!area) return;
+  var it = itemByKey(area, btn.getAttribute("data-item"));
+  if (!it) return;
+  var name = resolveSignupName(panel);
+  var msgId = "suItem" + area.id + "_" + btn.getAttribute("data-idx");
+  if (!name){ showMsg(msgId, "Please pick your name to sign up.", false); return; }
+  var title = it.finding || it.label || "Action item";
+  var payload = { kind: "action_item_signup", functionId: Number(area.id), functionName: area.name, itemId: (it.id != null ? it.id : null), itemTitle: title, by: name, fields: { owner: name }, note: "Signed up for action item: " + title, signup: true, sentAt: new Date().toISOString() };
+  postToForm("Function update", area.name, name, payload, "Sign up - action item", msgId, btn,
+    "Signed up as " + name + " \u2014 appears on the board once synced",
+    function(){
+      it.owner = name;
+      panel.classList.add("hidden");
+      var card = btn.closest(".card");
+      var b = card ? card.querySelector('[data-itemsignup="' + btn.getAttribute("data-item") + '"][data-area="' + area.id + '"]') : null;
+      if (b){ b.textContent = name; b.classList.add("signed"); }
     });
 }
 
