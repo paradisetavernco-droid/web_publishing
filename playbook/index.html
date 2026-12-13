@@ -349,7 +349,6 @@ function render(){
       '<div class="signup hidden" data-panel="' + a.id + '">' +
       '<label>Sign up as</label>' +
       '<select class="signup-name"></select>' +
-      '<input class="signup-other hidden" type="text" autocomplete="name" placeholder="Type your name" style="margin-top:8px">' +
       '<div class="reassign hidden"></div>' +
       '<div class="qactions">' +
       '<button type="button" class="qa signup-confirm" data-id="' + a.id + '">Confirm sign up</button>' +
@@ -406,7 +405,9 @@ function loadBoard(){
       document.getElementById("updatedLine").textContent = "Could not load the board — check your connection and tap Refresh.";
     });
 }
-document.getElementById("refreshBtn").addEventListener("click", loadBoard);
+document.getElementById("refreshBtn").addEventListener("click", function(){
+  location.replace(location.pathname + "?v=" + Date.now());
+});
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) loadBoard(); });
 ["fGroup", "fStatus", "fCadence"].forEach(function(id){
   document.getElementById(id).addEventListener("change", render);
@@ -425,12 +426,7 @@ document.getElementById("board").addEventListener("click", function(e){
 });
 document.getElementById("board").addEventListener("change", function(e){
   if (!e.target.classList || !e.target.classList.contains("signup-name")) return;
-  var panel = e.target.closest(".signup");
-  var other = panel.querySelector(".signup-other");
-  var show = e.target.value === "__other__";
-  other.classList.toggle("hidden", !show);
-  if (show) other.focus();
-  signupNote(panel);
+  signupNote(e.target.closest(".signup"));
 });
 
 /* ---------- update forms ---------- */
@@ -542,31 +538,20 @@ function areaById(id){
   for (var i = 0; i < list.length; i++){ if (String(list[i].id) === String(id)) return list[i]; }
   return null;
 }
+var SIGNUP_NAMES = ["Kanthi", "Krishna", "Parsi", "Shilpa", "Srilatha", "Srini"];
 function fillSignupSelects(){
   var saved = pbGetName();
   document.querySelectorAll(".signup-name").forEach(function(sel){
     if (sel.options.length) return;
-    var h = '<option value="">Choose your name…</option>';
-    ROSTER.forEach(function(n){ h += '<option value="' + esc(n) + '">' + esc(n) + "</option>"; });
-    h += '<option value="__other__">Other (type it)</option>';
+    var h = "";
+    SIGNUP_NAMES.forEach(function(n){ h += '<option value="' + esc(n) + '">' + esc(n) + "</option>"; });
     sel.innerHTML = h;
-    if (!saved) return;
-    var found = false;
-    for (var i = 0; i < sel.options.length; i++){ if (sel.options[i].value === saved){ found = true; break; } }
-    var panel = sel.closest(".signup");
-    var other = panel ? panel.querySelector(".signup-other") : null;
-    if (found){ sel.value = saved; }
-    else {
-      sel.value = "__other__";
-      if (other){ other.value = saved; other.classList.remove("hidden"); }
-    }
+    sel.value = SIGNUP_NAMES.indexOf(saved) !== -1 ? saved : SIGNUP_NAMES[0];
   });
 }
 function resolveSignupName(panel){
   var sel = panel.querySelector(".signup-name");
-  if (!sel) return "";
-  if (sel.value === "__other__") return panel.querySelector(".signup-other").value.trim();
-  return sel.value;
+  return sel ? sel.value : "";
 }
 function signupNote(panel){
   var area = areaById(panel.getAttribute("data-panel"));
@@ -600,7 +585,7 @@ function confirmSignup(btn){
   if (!area) return;
   var name = resolveSignupName(panel);
   var msgId = "suMsg" + area.id;
-  if (!name){ showMsg(msgId, "Please pick your name (or choose Other and type it) to sign up.", false); return; }
+  if (!name){ showMsg(msgId, "Please pick your name to sign up.", false); return; }
   var payload = { kind: "function_update", functionId: Number(area.id), functionName: area.name, by: name, fields: { assignee: name }, note: "Signed up from the team page", signup: true, sentAt: new Date().toISOString() };
   postToForm("Function update", area.name, name, payload, "Sign up", msgId, btn,
     "Signed up as " + name + " — appears on the board once synced",
