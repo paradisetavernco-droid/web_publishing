@@ -1295,4 +1295,26 @@ async function load(){
  const offers=Array.isArray(p.offers)?p.offers:[];if(!offers.length){$('offersList').append(elt('div','empty',copy.offers?.empty||'No offers currently available.'))}else for(const o of offers){const card=elt('article','offer');card.append(elt('div','tag',o.tag||'SPECIAL'));card.append(elt('h3','',o.title||o.name||'Offer'));card.append(elt('p','',o.description||''));if(o.price)card.append(elt('strong','',String(o.price)));$('offersList').append(card)}
 }
 load().catch(err=>{console.error(err);set('featuredMatch','Schedule unavailable');$('sportsGrid').append(elt('div','error','Unable to load the schedule.'));$('scheduleList').append(elt('div','error',err.message));});
+</script><script>
+/* Height reporter: when this page is embedded in an iframe, tell the parent
+   how tall the content is so the frame can auto-fit. No-op when viewed directly. */
+(function(){
+  if(window.parent===window)return;
+  var last=-1;
+  function measure(){
+    var h=document.documentElement.scrollHeight;
+    if(h&&h!==last){last=h;try{window.parent.postMessage({type:'pt-sports-height',height:h},'*');}catch(e){}}
+  }
+  window.addEventListener('resize',measure);
+  window.addEventListener('load',function(){measure();setTimeout(measure,300);setTimeout(measure,1000);});
+  [100,400,900,1800,3000].forEach(function(t){setTimeout(measure,t);});
+  if(window.MutationObserver&&document.body){
+    var pending=false;
+    new MutationObserver(function(){
+      if(pending)return;pending=true;
+      requestAnimationFrame(function(){pending=false;measure();});
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  measure();
+})();
 </script></body></html>
