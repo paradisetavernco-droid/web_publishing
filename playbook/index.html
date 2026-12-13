@@ -150,26 +150,26 @@
 <script>
 "use strict";
 /* =====================================================================
-   FORM WIRING — PLACEHOLDERS (to be replaced once the Google Form exists)
-   Form: "Playbook — Team Updates" (to be created)
-     - Question 1 "What are you sending?"  -> ENTRY_TYPE
-         options must read exactly: "Function update" | "New item or finding"
-     - Question 2 "Your name (staff)"      -> ENTRY_NAME
-     - Question 3 "Update payload"         -> ENTRY_PAYLOAD (JSON, paragraph)
+   FORM WIRING — live (wired Dec 13, 2026)
+   Form: "Playbook — Team Updates" (account paradisetavern.co@gmail.com)
+     - Question 1 "What are you sending?" -> ENTRY_TYPE
+         options read exactly: "Function update" | "New item or finding"
+     - Question 2 "Function name"         -> ENTRY_FUNCTION
+     - Question 3 "Your name"             -> ENTRY_NAME
+     - Question 4 "Update details"        -> ENTRY_PAYLOAD (JSON, paragraph)
+     - Question 5 "Notes"                 -> ENTRY_NOTES (free-text note)
    FORM_ENDPOINT is the form's formResponse URL.
-   Until these are wired, the Send buttons show a "not connected" notice
-   and nothing is posted.
+   Response sheet: "Playbook — Team Updates (Responses)"
+     1PZTroIF9HNKrJ0G2rnDV9nkfDLT8br0Rudr7-52GB-0, tab "Form Responses 1".
    ===================================================================== */
 var CONFIG = {
-  FORM_ENDPOINT: "https://docs.google.com/forms/d/e/PLACEHOLDER_FORM_ID/formResponse",
-  ENTRY_TYPE:    "entry.1111111111",   /* PLACEHOLDER */
-  ENTRY_NAME:    "entry.2222222222",   /* PLACEHOLDER */
-  ENTRY_PAYLOAD: "entry.3333333333"    /* PLACEHOLDER */
+  FORM_ENDPOINT:  "https://docs.google.com/forms/d/e/1FAIpQLSeQqxEOv0YU1oOLybhXzoO2sKINGX-oTm5GyzdZ6qInTFE4zw/formResponse",
+  ENTRY_TYPE:     "entry.39143555",
+  ENTRY_FUNCTION: "entry.1815995192",
+  ENTRY_NAME:     "entry.1441396664",
+  ENTRY_PAYLOAD:  "entry.1297108586",
+  ENTRY_NOTES:    "entry.2126778566"
 };
-function formWired(){
-  return CONFIG.FORM_ENDPOINT.indexOf("PLACEHOLDER") === -1 &&
-         CONFIG.ENTRY_TYPE.indexOf("1111111111") === -1;
-}
 
 var STATUS_LABEL = { ok:"OK", due_soon:"Due soon", overdue:"Overdue", not_tracked:"Not tracked" };
 var CADENCE_LABEL = { daily:"Daily", weekly:"Weekly", monthly:"Monthly", quarterly:"Quarterly", seasonal:"Seasonal", annual:"Annual", as_needed:"As needed" };
@@ -361,16 +361,14 @@ function showMsg(id, text, good){
   m.textContent = text;
   m.className = "msg show " + (good ? "good" : "warn");
 }
-function postToForm(typeLabel, staffName, payload, msgId, btn){
-  if (!formWired()){
-    showMsg(msgId, "Update sending is not switched on yet, so this was NOT sent. Please pass the update to Kanthi directly for now.", false);
-    return;
-  }
+function postToForm(typeLabel, functionName, staffName, payload, note, msgId, btn){
   btn.disabled = true;
   var body = new URLSearchParams();
   body.append(CONFIG.ENTRY_TYPE, typeLabel);
+  body.append(CONFIG.ENTRY_FUNCTION, functionName);
   body.append(CONFIG.ENTRY_NAME, staffName);
   body.append(CONFIG.ENTRY_PAYLOAD, JSON.stringify(payload));
+  body.append(CONFIG.ENTRY_NOTES, note || "");
   fetch(CONFIG.FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: body })
     .then(function(){
       showMsg(msgId, "Sent for review — thank you. It will appear on this page once it has been checked and applied (usually within a few minutes of review).", true);
@@ -401,7 +399,7 @@ document.getElementById("sendA").addEventListener("click", function(){
   var note = document.getElementById("aNote").value.trim();
   if (!Object.keys(fields).length && !note){ showMsg("msgA", "Nothing to send yet — fill in at least one field or a note.", false); return; }
   var payload = { kind: "function_update", functionId: Number(sel.value), functionName: selectedName(sel), by: name, fields: fields, note: note, sentAt: new Date().toISOString() };
-  postToForm("Function update", name, payload, "msgA", this);
+  postToForm("Function update", selectedName(sel), name, payload, note, "msgA", this);
 });
 document.getElementById("sendB").addEventListener("click", function(){
   var name = document.getElementById("bName").value.trim();
@@ -410,7 +408,7 @@ document.getElementById("sendB").addEventListener("click", function(){
   if (!text){ showMsg("msgB", "Please write the details first.", false); return; }
   var sel = document.getElementById("bFunc");
   var payload = { kind: "new_item", functionId: sel.value === "" ? null : Number(sel.value), functionName: selectedName(sel), by: name, text: text, sentAt: new Date().toISOString() };
-  postToForm("New item or finding", name, payload, "msgB", this);
+  postToForm("New item or finding", selectedName(sel), name, payload, text, "msgB", this);
 });
 
 loadBoard();
