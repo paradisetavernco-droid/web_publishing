@@ -18,20 +18,8 @@
         "start_at": "2026-12-12T09:55:00-07:00",
         "end_at": "2026-12-12T12:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPNU",
-        "channel_number": 208,
-        "screens": [
-          "Projector4",
-          "TV9",
-          "TV14",
-          "TV23",
-          "TV29"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-2",
@@ -40,18 +28,8 @@
         "start_at": "2026-12-12T09:55:00-07:00",
         "end_at": "2026-12-12T12:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FS1",
-        "channel_number": 219,
-        "screens": [
-          "TV7",
-          "TV20",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-3",
@@ -60,20 +38,8 @@
         "start_at": "2026-12-12T09:55:00-07:00",
         "end_at": "2026-12-12T12:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FOX",
-        "channel_number": 31,
-        "screens": [
-          "TV1",
-          "TV8",
-          "TV15",
-          "TV22",
-          "TV30"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-4",
@@ -82,22 +48,8 @@
         "start_at": "2026-12-12T09:55:00-07:00",
         "end_at": "2026-12-12T13:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "CBS Sports Network",
-        "channel_number": 221,
-        "screens": [
-          "Projector1",
-          "Projector5",
-          "TV10",
-          "TV11",
-          "TV24",
-          "TV26",
-          "TV31"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 7,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-5",
@@ -106,20 +58,8 @@
         "start_at": "2026-12-12T09:55:00-07:00",
         "end_at": "2026-12-12T13:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ABC",
-        "channel_number": 7,
-        "screens": [
-          "Projector2",
-          "TV6",
-          "TV12",
-          "TV21",
-          "TV27"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-6",
@@ -128,18 +68,8 @@
         "start_at": "2026-12-12T09:55:00-07:00",
         "end_at": "2026-12-12T13:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN",
-        "channel_number": 206,
-        "screens": [
-          "Projector3",
-          "TV13",
-          "TV28"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-7",
@@ -148,18 +78,8 @@
         "start_at": "2026-12-12T10:25:00-07:00",
         "end_at": "2026-12-12T12:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "USA Network",
-        "channel_number": 242,
-        "screens": [
-          "TV4",
-          "TV18",
-          "TV25"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-8",
@@ -168,18 +88,8 @@
         "start_at": "2026-12-12T10:25:00-07:00",
         "end_at": "2026-12-12T12:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NBC",
-        "channel_number": 9,
-        "screens": [
-          "TV3",
-          "TV17",
-          "TV32"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-9",
@@ -188,17 +98,8 @@
         "start_at": "2026-12-12T10:55:00-07:00",
         "end_at": "2026-12-12T13:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NHL Network",
-        "channel_number": 215,
-        "screens": [
-          "TV2",
-          "TV16"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 2,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-10",
@@ -207,20 +108,8 @@
         "start_at": "2026-12-12T11:55:00-07:00",
         "end_at": "2026-12-12T14:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FS1",
-        "channel_number": 219,
-        "screens": [
-          "Projector4",
-          "TV8",
-          "TV14",
-          "TV22",
-          "TV29"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-11",
@@ -229,22 +118,8 @@
         "start_at": "2026-12-12T12:25:00-07:00",
         "end_at": "2026-12-12T14:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN2",
-        "channel_number": 209,
-        "screens": [
-          "TV1",
-          "TV4",
-          "TV9",
-          "TV15",
-          "TV18",
-          "TV23",
-          "TV30"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 7,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-12",
@@ -253,21 +128,8 @@
         "start_at": "2026-12-12T12:25:00-07:00",
         "end_at": "2026-12-12T14:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "CBS Sports Network",
-        "channel_number": 221,
-        "screens": [
-          "TV3",
-          "TV7",
-          "TV17",
-          "TV20",
-          "TV32",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 6,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-13",
@@ -276,30 +138,8 @@
         "start_at": "2026-12-12T12:55:00-07:00",
         "end_at": "2026-12-12T16:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "CBS",
-        "channel_number": 4,
-        "screens": [
-          "Projector1",
-          "Projector2",
-          "Projector3",
-          "Projector5",
-          "TV6",
-          "TV10",
-          "TV11",
-          "TV12",
-          "TV13",
-          "TV21",
-          "TV24",
-          "TV26",
-          "TV27",
-          "TV28",
-          "TV31"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 15,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-14",
@@ -308,17 +148,8 @@
         "start_at": "2026-12-12T13:25:00-07:00",
         "end_at": "2026-12-12T15:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN",
-        "channel_number": 206,
-        "screens": [
-          "TV5",
-          "TV19"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 2,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-15",
@@ -327,18 +158,8 @@
         "start_at": "2026-12-12T13:25:00-07:00",
         "end_at": "2026-12-12T16:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "SportsNet Pittsburgh",
-        "channel_number": 659,
-        "screens": [
-          "TV2",
-          "TV16",
-          "TV25"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-16",
@@ -347,18 +168,8 @@
         "start_at": "2026-12-12T13:55:00-07:00",
         "end_at": "2026-12-12T16:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ABC",
-        "channel_number": 7,
-        "screens": [
-          "Projector4",
-          "TV14",
-          "TV29"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-17",
@@ -367,20 +178,8 @@
         "start_at": "2026-12-12T14:25:00-07:00",
         "end_at": "2026-12-12T16:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "CBS Sports Network",
-        "channel_number": 221,
-        "screens": [
-          "TV3",
-          "TV9",
-          "TV17",
-          "TV23",
-          "TV32"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-18",
@@ -389,17 +188,8 @@
         "start_at": "2026-12-12T14:25:00-07:00",
         "end_at": "2026-12-12T16:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN2",
-        "channel_number": 209,
-        "screens": [
-          "TV4",
-          "TV18"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 2,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-19",
@@ -408,20 +198,8 @@
         "start_at": "2026-12-12T14:25:00-07:00",
         "end_at": "2026-12-12T16:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FOX",
-        "channel_number": 31,
-        "screens": [
-          "TV1",
-          "TV8",
-          "TV15",
-          "TV22",
-          "TV30"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-20",
@@ -430,18 +208,8 @@
         "start_at": "2026-12-12T14:25:00-07:00",
         "end_at": "2026-12-12T16:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FS1",
-        "channel_number": 219,
-        "screens": [
-          "TV7",
-          "TV20",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-21",
@@ -450,17 +218,8 @@
         "start_at": "2026-12-12T15:25:00-07:00",
         "end_at": "2026-12-12T17:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN",
-        "channel_number": 206,
-        "screens": [
-          "TV5",
-          "TV19"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 2,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-22",
@@ -469,20 +228,8 @@
         "start_at": "2026-12-12T16:25:00-07:00",
         "end_at": "2026-12-12T18:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FS1",
-        "channel_number": 219,
-        "screens": [
-          "TV3",
-          "TV4",
-          "TV17",
-          "TV18",
-          "TV32"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-23",
@@ -491,18 +238,8 @@
         "start_at": "2026-12-12T16:25:00-07:00",
         "end_at": "2026-12-12T18:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "CBS Sports Network",
-        "channel_number": 221,
-        "screens": [
-          "TV1",
-          "TV15",
-          "TV30"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-24",
@@ -511,20 +248,8 @@
         "start_at": "2026-12-12T16:55:00-07:00",
         "end_at": "2026-12-12T19:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPNU",
-        "channel_number": 208,
-        "screens": [
-          "Projector3",
-          "TV8",
-          "TV13",
-          "TV22",
-          "TV28"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-25",
@@ -533,25 +258,8 @@
         "start_at": "2026-12-12T16:55:00-07:00",
         "end_at": "2026-12-12T18:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ABC",
-        "channel_number": 7,
-        "screens": [
-          "Projector1",
-          "Projector2",
-          "Projector5",
-          "TV10",
-          "TV11",
-          "TV12",
-          "TV24",
-          "TV26",
-          "TV27",
-          "TV31"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 10,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-26",
@@ -560,17 +268,8 @@
         "start_at": "2026-12-12T16:55:00-07:00",
         "end_at": "2026-12-12T19:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "Monumental Sports Network",
-        "channel_number": 642,
-        "screens": [
-          "TV2",
-          "TV16"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 2,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-27",
@@ -579,20 +278,8 @@
         "start_at": "2026-12-12T16:55:00-07:00",
         "end_at": "2026-12-12T19:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NHL Network",
-        "channel_number": 215,
-        "screens": [
-          "Projector4",
-          "TV6",
-          "TV14",
-          "TV21",
-          "TV29"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 5,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-28",
@@ -601,18 +288,8 @@
         "start_at": "2026-12-12T16:55:00-07:00",
         "end_at": "2026-12-12T19:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "Chicago Sports Network",
-        "channel_number": 665,
-        "screens": [
-          "TV7",
-          "TV20",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-29",
@@ -621,17 +298,8 @@
         "start_at": "2026-12-12T17:40:00-07:00",
         "end_at": "2026-12-12T21:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN",
-        "channel_number": 206,
-        "screens": [
-          "TV9",
-          "TV23"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 2,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-30",
@@ -640,25 +308,8 @@
         "start_at": "2026-12-12T17:55:00-07:00",
         "end_at": "2026-12-12T20:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FOX",
-        "channel_number": 31,
-        "screens": [
-          "Projector1",
-          "Projector2",
-          "Projector5",
-          "TV5",
-          "TV11",
-          "TV12",
-          "TV19",
-          "TV26",
-          "TV27",
-          "TV31"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 10,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-31",
@@ -667,16 +318,8 @@
         "start_at": "2026-12-12T17:55:00-07:00",
         "end_at": "2026-12-12T20:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NBC Sports Bay Area",
-        "channel_number": 696,
-        "screens": [
-          "TV25"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 1,
-        "zone": "West Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-32",
@@ -685,22 +328,8 @@
         "start_at": "2026-12-12T18:25:00-07:00",
         "end_at": "2026-12-12T21:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ABC",
-        "channel_number": 7,
-        "screens": [
-          "TV1",
-          "TV4",
-          "TV10",
-          "TV15",
-          "TV18",
-          "TV24",
-          "TV30"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 7,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-33",
@@ -709,30 +338,8 @@
         "start_at": "2026-12-12T19:25:00-07:00",
         "end_at": "2026-12-12T22:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "Altitude Sports",
-        "channel_number": 681,
-        "screens": [
-          "Projector3",
-          "Projector4",
-          "TV2",
-          "TV3",
-          "TV6",
-          "TV8",
-          "TV13",
-          "TV14",
-          "TV16",
-          "TV17",
-          "TV21",
-          "TV22",
-          "TV28",
-          "TV29",
-          "TV32"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 15,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-34",
@@ -741,26 +348,8 @@
         "start_at": "2026-12-12T19:55:00-07:00",
         "end_at": "2026-12-12T22:15:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FOX",
-        "channel_number": 31,
-        "screens": [
-          "Projector1",
-          "Projector2",
-          "Projector5",
-          "TV5",
-          "TV11",
-          "TV12",
-          "TV19",
-          "TV25",
-          "TV26",
-          "TV27",
-          "TV31"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 11,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261212-35",
@@ -769,18 +358,8 @@
         "start_at": "2026-12-12T19:55:00-07:00",
         "end_at": "2026-12-12T22:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "Angels Broadcast Television",
-        "channel_number": 692,
-        "screens": [
-          "TV7",
-          "TV20",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-1",
@@ -789,22 +368,8 @@
         "start_at": "2026-12-13T09:55:00-07:00",
         "end_at": "2026-12-13T11:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FOX",
-        "channel_number": 31,
-        "screens": [
-          "Projector2",
-          "TV2",
-          "TV7",
-          "TV12",
-          "TV17",
-          "TV24",
-          "TV29"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 7,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-2",
@@ -813,19 +378,8 @@
         "start_at": "2026-12-13T09:55:00-07:00",
         "end_at": "2026-12-13T11:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NFL Network",
-        "channel_number": 212,
-        "screens": [
-          "TV4",
-          "TV9",
-          "TV19",
-          "TV27"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 4,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-3",
@@ -834,19 +388,8 @@
         "start_at": "2026-12-13T09:55:00-07:00",
         "end_at": "2026-12-13T11:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "USA Network",
-        "channel_number": 242,
-        "screens": [
-          "Projector3",
-          "TV5",
-          "TV15",
-          "TV30"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 4,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-4",
@@ -855,21 +398,8 @@
         "start_at": "2026-12-13T09:55:00-07:00",
         "end_at": "2026-12-13T11:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN",
-        "channel_number": 206,
-        "screens": [
-          "TV3",
-          "TV8",
-          "TV13",
-          "TV18",
-          "TV25",
-          "TV32"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 6,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-5",
@@ -878,25 +408,8 @@
         "start_at": "2026-12-13T09:55:00-07:00",
         "end_at": "2026-12-13T11:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "CBS",
-        "channel_number": 4,
-        "screens": [
-          "Projector1",
-          "Projector5",
-          "TV1",
-          "TV6",
-          "TV11",
-          "TV16",
-          "TV21",
-          "TV23",
-          "TV28",
-          "TV31"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 10,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-6",
@@ -905,33 +418,8 @@
         "start_at": "2026-12-13T10:55:00-07:00",
         "end_at": "2026-12-13T14:05:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "CBS",
-        "channel_number": 4,
-        "screens": [
-          "Projector1",
-          "Projector3",
-          "Projector5",
-          "TV1",
-          "TV2",
-          "TV5",
-          "TV6",
-          "TV9",
-          "TV11",
-          "TV13",
-          "TV16",
-          "TV19",
-          "TV21",
-          "TV23",
-          "TV25",
-          "TV28",
-          "TV30",
-          "TV31"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 18,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-7",
@@ -940,24 +428,8 @@
         "start_at": "2026-12-13T10:55:00-07:00",
         "end_at": "2026-12-13T14:05:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FOX",
-        "channel_number": 31,
-        "screens": [
-          "Projector2",
-          "TV3",
-          "TV7",
-          "TV12",
-          "TV17",
-          "TV20",
-          "TV24",
-          "TV29",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 9,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-8",
@@ -966,19 +438,8 @@
         "start_at": "2026-12-13T10:55:00-07:00",
         "end_at": "2026-12-13T13:35:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NHL Network",
-        "channel_number": 215,
-        "screens": [
-          "Projector4",
-          "TV8",
-          "TV15",
-          "TV27"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 4,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-9",
@@ -987,19 +448,8 @@
         "start_at": "2026-12-13T11:55:00-07:00",
         "end_at": "2026-12-13T14:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN2",
-        "channel_number": 209,
-        "screens": [
-          "TV4",
-          "TV14",
-          "TV26",
-          "TV32"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 4,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-10",
@@ -1008,17 +458,8 @@
         "start_at": "2026-12-13T11:55:00-07:00",
         "end_at": "2026-12-13T14:00:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "USA Network",
-        "channel_number": 242,
-        "screens": [
-          "TV10",
-          "TV22"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 2,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-11",
@@ -1027,16 +468,8 @@
         "start_at": "2026-12-13T12:55:00-07:00",
         "end_at": "2026-12-13T15:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "YES Network",
-        "channel_number": 631,
-        "screens": [
-          "TV18"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 1,
-        "zone": "East Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-12",
@@ -1045,19 +478,8 @@
         "start_at": "2026-12-13T13:30:00-07:00",
         "end_at": "2026-12-13T15:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN",
-        "channel_number": 206,
-        "screens": [
-          "Projector4",
-          "TV8",
-          "TV15",
-          "TV27"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 4,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-13",
@@ -1066,28 +488,8 @@
         "start_at": "2026-12-13T14:00:00-07:00",
         "end_at": "2026-12-13T14:25:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FOX",
-        "channel_number": 31,
-        "screens": [
-          "Projector2",
-          "Projector5",
-          "TV3",
-          "TV6",
-          "TV7",
-          "TV12",
-          "TV13",
-          "TV17",
-          "TV20",
-          "TV24",
-          "TV25",
-          "TV29",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 13,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-14",
@@ -1096,31 +498,8 @@
         "start_at": "2026-12-13T14:00:00-07:00",
         "end_at": "2026-12-13T17:15:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "CBS",
-        "channel_number": 4,
-        "screens": [
-          "Projector1",
-          "Projector3",
-          "TV1",
-          "TV2",
-          "TV5",
-          "TV9",
-          "TV10",
-          "TV11",
-          "TV16",
-          "TV19",
-          "TV21",
-          "TV22",
-          "TV23",
-          "TV28",
-          "TV30",
-          "TV31"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 16,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-15",
@@ -1129,28 +508,8 @@
         "start_at": "2026-12-13T14:20:00-07:00",
         "end_at": "2026-12-13T17:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "FOX",
-        "channel_number": 31,
-        "screens": [
-          "Projector2",
-          "Projector5",
-          "TV3",
-          "TV6",
-          "TV7",
-          "TV12",
-          "TV13",
-          "TV17",
-          "TV20",
-          "TV24",
-          "TV25",
-          "TV29",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 13,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-16",
@@ -1159,19 +518,8 @@
         "start_at": "2026-12-13T14:25:00-07:00",
         "end_at": "2026-12-13T16:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "ESPN2",
-        "channel_number": 209,
-        "screens": [
-          "TV4",
-          "TV14",
-          "TV26",
-          "TV32"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 4,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-17",
@@ -1180,19 +528,8 @@
         "start_at": "2026-12-13T15:55:00-07:00",
         "end_at": "2026-12-13T18:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "Space City Home Network",
-        "channel_number": 674,
-        "screens": [
-          "Projector4",
-          "TV8",
-          "TV18",
-          "TV27"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 4,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-18",
@@ -1201,18 +538,8 @@
         "start_at": "2026-12-13T15:55:00-07:00",
         "end_at": "2026-12-13T18:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "MSG",
-        "channel_number": 634,
-        "screens": [
-          "TV4",
-          "TV15",
-          "TV26"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 3,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-19",
@@ -1221,42 +548,8 @@
         "start_at": "2026-12-13T17:10:00-07:00",
         "end_at": "2026-12-13T18:20:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NBC",
-        "channel_number": 9,
-        "screens": [
-          "Projector1",
-          "Projector2",
-          "Projector3",
-          "Projector5",
-          "TV1",
-          "TV2",
-          "TV3",
-          "TV5",
-          "TV6",
-          "TV9",
-          "TV10",
-          "TV11",
-          "TV12",
-          "TV13",
-          "TV16",
-          "TV17",
-          "TV19",
-          "TV21",
-          "TV22",
-          "TV23",
-          "TV24",
-          "TV25",
-          "TV28",
-          "TV29",
-          "TV30",
-          "TV31",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 27,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-20",
@@ -1265,49 +558,8 @@
         "start_at": "2026-12-13T18:15:00-07:00",
         "end_at": "2026-12-13T21:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NBC",
-        "channel_number": 9,
-        "screens": [
-          "Projector1",
-          "Projector2",
-          "Projector3",
-          "Projector4",
-          "Projector5",
-          "TV1",
-          "TV2",
-          "TV3",
-          "TV4",
-          "TV5",
-          "TV6",
-          "TV8",
-          "TV9",
-          "TV10",
-          "TV11",
-          "TV12",
-          "TV13",
-          "TV15",
-          "TV16",
-          "TV17",
-          "TV18",
-          "TV19",
-          "TV21",
-          "TV22",
-          "TV23",
-          "TV24",
-          "TV25",
-          "TV26",
-          "TV27",
-          "TV28",
-          "TV29",
-          "TV30",
-          "TV31",
-          "TV33"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 34,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       },
       {
         "id": "event-20261213-21",
@@ -1316,19 +568,8 @@
         "start_at": "2026-12-13T18:55:00-07:00",
         "end_at": "2026-12-13T21:30:00-07:00",
         "time_kind": "scheduled_tune_time",
-        "channel": "NBC Sports California",
-        "channel_number": 698,
-        "screens": [
-          "TV7",
-          "TV14",
-          "TV20",
-          "TV32"
-        ],
         "status": "approved",
-        "approval_scope": "daily_plan",
-        "screens_planned": 4,
-        "zone": "Priority Zone",
-        "fallback_policy": "deprioritized_then_reinforce_then_206"
+        "approval_scope": "daily_plan"
       }
     ],
     "routes": [
