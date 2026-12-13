@@ -1383,9 +1383,38 @@
    "label": "Coors order A|2976082 delivering"
   }
  ],
- "capaItems": [],
+ "capaItems": [
+  {
+   "areaId": 4,
+   "correctiveAction": "Communication: stay in contact with South Metro Fire Rescue — answer inspection notices, confirm what they require, and keep them updated. Sign off: when communication is complete and nothing is outstanding, record the sign-off as the evidence on this item and mark it verified closed.",
+   "defaultItem": true,
+   "dueDate": null,
+   "evidence": null,
+   "finding": "Regularize",
+   "id": 25,
+   "owner": null,
+   "repeat": false,
+   "rootCause": null,
+   "source": "Default action item",
+   "verifiedClosed": false
+  },
+  {
+   "areaId": 5,
+   "correctiveAction": "Communication: stay in contact with City of Lone Tree planning — answer notices, confirm what they require, and keep them updated. Sign off: when communication is complete and nothing is outstanding, record the sign-off as the evidence on this item and mark it verified closed.",
+   "defaultItem": true,
+   "dueDate": null,
+   "evidence": null,
+   "finding": "Regularize",
+   "id": 26,
+   "owner": null,
+   "repeat": false,
+   "rootCause": null,
+   "source": "Default action item",
+   "verifiedClosed": false
+  }
+ ],
  "equipmentItems": [],
- "generatedAt": "2026-12-13T12:21:21-07:00",
+ "generatedAt": "2026-12-13T12:37:52-07:00",
  "pendingItems": [],
  "tally": {
   "dueSoon": 3,
