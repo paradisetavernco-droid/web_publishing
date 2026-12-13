@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T11:52:40-07:00",
+ "generatedAt": "2026-12-13T11:54:01-07:00",
  "tally": {
   "ok": 18,
   "dueSoon": 3,
@@ -317,8 +317,8 @@
    "name": "Kitchen Procurements: Indian store, Deliveries, RD, Decopac, Costco",
    "group": "Vendors & Supplies",
    "nature": "periodic",
-   "frequency": null,
-   "cadence": "as_needed",
+   "frequency": "Weekly — Sunday to Saturday",
+   "cadence": "weekly",
    "lastOccurrence": null,
    "nextDue": null,
    "ownerPrimary": "Kanthi",
