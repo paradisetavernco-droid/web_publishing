@@ -1262,11 +1262,12 @@ function set(id,v){$(id).textContent=v??''}
 function elt(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 const ICONS={NFL:'🏈',NBA:'🏀',MLB:'⚾',NHL:'🏒',SOCCER:'⚽',CRICKET:'🏏',UFC:'🥊','COLLEGE FOOTBALL':'🏈','COLLEGE BASKETBALL':'🏀',STUDIO:'📺'};
 async function load(){
- // Prefer the live projection published alongside this page; fall back to the
+ // Prefer the live projection at its absolute published URL (so the fetch
+ // works when this HTML is embedded from another origin); fall back to the
  // copy embedded at publish time if the fetch fails.
  let p=null;
  try{
-   const response=await fetch('publish-preview-projection.json?v='+Date.now(),{cache:'no-store'});
+   const response=await fetch('https://paradisetavernco-droid.github.io/web_publishing/sports/publish-preview-projection.json?v='+Date.now(),{cache:'no-store'});
    if(response.ok){p=await response.json();console.info('[Paradise Tavern] Loaded live projection JSON');}
  }catch(err){console.warn('[Paradise Tavern] Live projection fetch failed:',err.message)}
  if(!p||!Array.isArray(p.schedule)){
