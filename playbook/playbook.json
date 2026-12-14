@@ -1,75 +1,4 @@
 {
- "generatedAt": "2026-12-13T20:14:29.715548-07:00",
- "tally": {
-  "dueSoon": 3,
-  "notTracked": 32,
-  "ok": 18,
-  "overdue": 0
- },
- "attentionItems": [
-  {
-   "detail": "Dec 31, 2026",
-   "function": "Record Keeping: Business Licenses",
-   "label": "Douglas County health permit expires"
-  },
-  {
-   "detail": "Dec 27, 2026",
-   "function": "Greese trap: Scheduling",
-   "label": "Biotech grease-trap invoice $615.25 due"
-  },
-  {
-   "detail": "Unsigned",
-   "function": "Special Treatments: Jetting",
-   "label": "Biotech jetting quote $1,769.50"
-  },
-  {
-   "detail": "Dec 31, 2026",
-   "function": null,
-   "label": "Comcast $379.92 due"
-  },
-  {
-   "detail": "Renewal due Jun 14, 2027",
-   "function": "Record Keeping: Liquor permits",
-   "label": "Liquor license expires Jul 29, 2027"
-  },
-  {
-   "detail": "Dec 8, 2026",
-   "function": "Liquor Reordering",
-   "label": "Coors order A|2976082 delivering"
-  }
- ],
- "capaItems": [
-  {
-   "areaId": 4,
-   "correctiveAction": "Communication: stay in contact with South Metro Fire Rescue \u2014 answer inspection notices, confirm what they require, and keep them updated. Sign off: when communication is complete and nothing is outstanding, record the sign-off as the evidence on this item and mark it verified closed.",
-   "defaultItem": true,
-   "dueDate": null,
-   "evidence": null,
-   "finding": "Regularize",
-   "id": 25,
-   "owner": null,
-   "repeat": false,
-   "rootCause": null,
-   "source": "Default action item",
-   "verifiedClosed": false
-  },
-  {
-   "areaId": 5,
-   "correctiveAction": "Communication: stay in contact with City of Lone Tree planning \u2014 answer notices, confirm what they require, and keep them updated. Sign off: when communication is complete and nothing is outstanding, record the sign-off as the evidence on this item and mark it verified closed.",
-   "defaultItem": true,
-   "dueDate": null,
-   "evidence": null,
-   "finding": "Regularize",
-   "id": 26,
-   "owner": null,
-   "repeat": false,
-   "rootCause": null,
-   "source": "Default action item",
-   "verifiedClosed": false
-  }
- ],
- "equipmentItems": [],
- "pendingItems": [],
  "areas": [
   {
    "active": true,
@@ -139,10 +68,10 @@
    "assignee": "Srini",
    "attention": true,
    "cadence": "annual",
-   "checklist": "Submission packet (to the City of Lone Tree):\n- DR 8400 (latest revision, currently 05/05/25) completed in full and signed\n- DR 8495 Tax Check Authorization (rev. 02/16/24) signed\n- Certificate of Good Standing for Indian Fusion Foods LLC (current, Colorado Secretary of State)\n- State fees covered in full \u2014 check to Colorado Department of Revenue or online payment receipt \u2014 INCLUDING the $11.00 Takeout & Delivery Permit renewal\n- City of Lone Tree local renewal fee per the City's notice\n- DR 8442 + supporting details attached IF ownership, officers, manager or premises changed\n- Copy of current license #03-14937 for reference",
+   "checklist": "DR 8400 (rev. 05/05/25) completed from the 2026 profile and reviewed\nDR 8495 signed (FEIN / tax ID entered by Kanthi \u2014 never stored here)\nCertificate of Good Standing for Indian Fusion Foods LLC attached\nDR 8442 attached only if something changed (otherwise the no-change answers stand)\nTakeout & Delivery renewal included ($11)\nFee check covers the state total; City local fee per the City notice\nPacket submitted to the City of Lone Tree by June 14 \u2014 never to the State first\nRenewed licenses received, posted on the premises, and filed",
    "emailTriggered": false,
    "equipment": false,
-   "escalation": "Any DOR deficiency or 'fees missing' email (DOR_LiqLicensing@state.co.us, Karen, 303-205-2300) goes to Kanthi the same day \u2014 do not let it sit. City side: Ariana Neverdahl, Deputy City Clerk, 303-708-1818, or City Clerk Ahnjoulie DeBoyes. If the license is within 45 days of expiring and the renewal is not yet filed, escalate to Kanthi immediately \u2014 late filing costs $500 to the State plus $500 to the City.",
+   "escalation": "State (Colorado Liquor & Tobacco Enforcement Division): DOR_LiqLicensing@state.co.us, 303-205-2300 (2026 contact: Karen). City of Lone Tree: Deputy City Clerk Ariana Neverdahl, 303-708-1818, Ariana.Neverdahl@cityoflonetree.com; City Clerk Ahnjoulie DeBoyes. Late filing costs $500 to the State AND $500 to the City (up to 90 days after expiry) \u2014 escalate to Kanthi immediately if June 14 is at risk.",
    "facts": "License #03-14937, expires Jul 29, 2027; renewal check set Apr 15, 2027",
    "frequency": "Annual",
    "group": "Compliance & Records",
@@ -150,18 +79,18 @@
    "id": 3,
    "impact": "high",
    "inspection": false,
-   "kpi": "Renewal filed with the City by Jun 14 (45 days before expiration) with zero State deficiency or missing-fee follow-ups. The 2026 cycle drew two: the $761.00 fee flagged while the City's check was in transit, and the $11.00 Takeout & Delivery fee missed and paid Jul 23, 2026.",
+   "kpi": "Renewal packet filed with the City by June 14 with zero State follow-ups outstanding; Takeout & Delivery included first time, every time.",
    "lastOccurrence": "2026-2027 renewal completed Jul 24, 2026 (licenses issued; Takeout & Delivery Permit Jul 29, 2026)",
    "name": "Record Keeping: Liquor permits",
    "nature": "periodic",
    "nextDue": "1 May 2027",
    "ownerPrimary": "Kanthi",
    "ownerSecondary": "Ariana Neverdahl (City of Lone Tree)",
-   "purpose": "Keep the liquor license in force \u2014 no license, no alcohol sales. Renew the Hotel & Restaurant license #03-14937 (Indian Fusion Foods LLC; malt, vinous and spirituous) every year through the City of Lone Tree and the Colorado Liquor & Tobacco Enforcement Division, filing 45 days before the July 29 expiration.",
-   "recordEvidence": "The renewed State and City license PDFs and the Takeout & Delivery Permit emailed by the City Clerk's office (2026 cycle: licenses Jul 24, 2026; permit Jul 29, 2026), the physical licenses posted on the premises, DOR online payment confirmations, and the renewal email thread with the City (Ariana Neverdahl, Deputy City Clerk, 303-708-1818). Current license #03-14937 on file, expires Jul 29, 2027.",
+   "purpose": "Keep the Hotel & Restaurant liquor license #03-14937 in force \u2014 no license, no alcohol sales. Renewal is annual through the City of Lone Tree (never the State first), due 45 days before the July 29 expiry \u2014 June 14 for the 2027\u20132028 cycle.",
+   "recordEvidence": "Liquor license #03-14937 on file (expires Jul 29, 2027); the generated DR 8400 drafts on this card (each keeps the form revision it was made on and the full field map, so a new revision retrofits by updating the map and re-generating); filed renewal packet and payment records each cycle.",
    "remedyState": null,
    "signupMode": "function",
-   "sopSteps": "1. Watch for the renewal packet \u2014 the City of Lone Tree emails the renewal in April (Apr 9, 2026 last cycle) and the State mails the DR 8400 about 90 days before expiration. Preeti checks Gmail on Apr 15 and starts the draft for Kanthi's review.\n2. Always use the LATEST form versions from the Colorado SBG forms list (sbg.colorado.gov): DR 8400 Retail Liquor License Renewal Application, current revision 05/05/25, with DR 8495 Tax Check Authorization (rev. 02/16/24) bundled as its last page. Never reuse last year's blank form.\n3. Complete the entire DR 8400 \u2014 verify licensee (Indian Fusion Foods LLC), DBA Paradise Tavern, premises and mailing address; answer questions 4-7 and attach details for any change in ownership, officers, manager or premises (changes also need form DR 8442, Permit Application and Report of Changes). Decide the two-year renewal option \u2014 the 2026 renewal was annual.\n4. Sign the DR 8495 tax check waiver (licensee or duly authorized representative \u2014 Kanthi signs; Preeti prepares only).\n5. Pull a current Certificate of Good Standing for Indian Fusion Foods LLC from the Colorado Secretary of State.\n6. Fees \u2014 State: per the current DR 8400 fee schedule: $250 annual renewal application fee + the Hotel & Restaurant renewal fee + $11.00 Takeout & Delivery Permit renewal (in 2026 the State flagged $761.00 and the $11.00 was paid separately; confirm the exact total from the new form). City of Lone Tree local renewal fee: amount from the City's renewal notice each year \u2014 do not assume last year's. Pay the State by check payable to the Colorado Department of Revenue (mailed by the City with the application, 'Paid by Check' box) or online at secure.colorado.gov/payment/liquor; the Division does not accept cash.\n7. Submit to the LOCAL authority first \u2014 City of Lone Tree, Attn: Liquor Licensing, 9220 Kimmer Drive, Suite 100, Lone Tree, CO 80124, or by email to the Deputy City Clerk \u2014 at least 45 days before expiration (due Jun 14, 2027). Do NOT submit to the State first; the City forwards the application.\n8. Work any State follow-up the same day: in 2026 DOR emailed Jul 22 that $761.00 was 'missing' while the City's check was in the mail (City Clerk Ahnjoulie DeBoyes confirmed it to the State), then Jul 23 flagged the $11 takeout fee \u2014 Krishna paid it online that evening and emailed the confirmation. Keep every payment confirmation.\n9. Receive the renewed licenses: the City emails the State + City license PDFs and mails physical copies (Jul 24, 2026); the Takeout & Delivery Permit arrives separately once the State confirms 'You are all set' (Jul 29, 2026).\n10. Post the new licenses conspicuously on the licensed premises (Colorado Liquor Code requirement), take down the expired ones, and file the PDFs and receipts as this function's record.\n11. Late filing (after expiration, up to 90 days) costs a $500 late fee to EACH of the State and the City \u2014 treat Jun 14 as a hard deadline.",
+   "sopSteps": "1. In April the City emails the renewal packet. Work from the current forms: DR 8400 Retail Liquor License Renewal Application (rev. 05/05/25), DR 8495 Tax Check Authorization (rev. 02/16/24, last page of the DR 8400 packet), DR 8442 only if ownership, officers, manager, or premises changed, plus a current Certificate of Good Standing for Indian Fusion Foods LLC.\n2. On this card, open DR 8400 automation, confirm the five cycle checks (changes, takeout & delivery, two-year option, mailing address, fee amounts), and click Generate DR 8400 draft. The draft is pre-filled from the 2026 submission \u2014 Indian Fusion Foods LLC, Paradise Tavern, 9239 Park Meadows Dr, Lone Tree, CO 80124, (303) 247-9264, license #03-14937, Hotel & Restaurant, sales tax #94640071 \u2014 and lists everything left blank for Kanthi (signature, operating manager, lease, Q8, FEIN on DR 8495).\n3. Kanthi reviews the draft, completes the blanks, and signs the Affirmation & Consent and DR 8495. Preeti never signs.\n4. Submit the packet with the fee check to the City of Lone Tree first (Attn: Liquor Licensing, 9220 Kimmer Drive, Suite #100, Lone Tree, CO 80124, or email the Deputy City Clerk) by June 14. State fees from the 2026 actuals: $250 application fee + $500 Hotel & Restaurant renewal + $11 Takeout & Delivery = $761 total; the City local fee is separate, per the City notice. Include the $11 Takeout & Delivery renewal up front \u2014 it was missed in 2026 and paid separately on Jul 23.\n5. The City forwards the packet to the State. Work any State follow-up the same day. If the State emails that fees are missing while the City check is in transit (it flagged $761 that way in July 2026), the City Clerk confirms it to them \u2014 do not pay twice.\n6. When the City emails the renewed licenses, post them conspicuously on the premises and file them here as the record.",
    "status": "ok"
   },
   {
@@ -325,10 +254,10 @@
    "assignee": null,
    "attention": false,
    "cadence": "monthly",
-   "checklist": "Required information and documents (the prompts \u2014 the summary cannot be completed without these):\n- Toast monthly sales report for the month (Preeti pulls it \u2014 Toast is the POS source of truth)\n- Wells Fargo bank statement for the month (from Kanthi \u2014 the Misc column: Zelle, PayPal, cheques lives in the bank records, NOT in email; the bank also verifies delivery-platform payouts)\n- Delivery-platform totals for the month: Grubhub, Uber Eats, DoorDash (reconciled to bank payouts)\n- Any catering or off-platform payments not rung in Toast\n- The prior month's filed return, for reference\nIf the bank statement or a platform total is missing, the summary stays incomplete and the missing item is flagged \u2014 never guessed.",
+   "checklist": "Toast POS net sales entered from the Toast Sales summary\nUber figure from Uber Eats Manager (Earnings, full month)\nGrubhub statement total (Park Meadows Dr location)\nDoorDash statement Net Total\nChowNow / Owner figure or confirmed $0\nFoodA & FoodWorx figure or confirmed $0\nSharebite total from order emails\nMisc split entered: Zelle, PayPal, Cheque (bank records), Giftcard (Toast)\nGoDaddy figure or confirmed $0\nToo Good To Go gross entered (TGTG remits its own tax \u2014 excluded from Taxable)\nEvery bank credit classified revenue vs non-revenue\nFiling summary generated and reviewed by Kanthi\nState and City returns filed and paid; confirmations kept",
    "emailTriggered": false,
    "equipment": false,
-   "escalation": "If the Wells Fargo statement or a platform total is still missing by the 15th, escalate to Kanthi \u2014 the return is due around the 20th and an incomplete summary cannot be filed. Any Toast-vs-bank discrepancy goes to Kanthi unresolved; never plug a number to make it balance.",
+   "escalation": "A channel figure that cannot be sourced (portal access, expired statement link) goes to Kanthi as an explicit gap before the summary is generated \u2014 never estimated. If the 20th is at risk, escalate to Kanthi immediately.",
    "facts": "Monthly sales-tax summary cron, first run Jan 2, 2027 covering December; City of Lone Tree Oct 2026 return $4,168.18 paid Nov 20",
    "frequency": "Monthly",
    "group": "Compliance & Records",
@@ -336,18 +265,18 @@
    "id": 9,
    "impact": "high",
    "inspection": false,
-   "kpi": "Prepared summary in Kanthi's hands by the 10th of the month, every source reconciled, zero guessed figures. November 2026 (prepared Dec 7): gross $193,069.17, taxable $185,318.35, Toast POS net $167,125.78, $18,737.36 left unclassified rather than guessed.",
+   "kpi": "Return filed and paid by the 20th with every channel figure sourced \u2014 no gaps carried into the filing.",
    "lastOccurrence": "November 2026 summary prepared Dec 7, 2026 (figures only, for Kanthi's review)",
    "name": "Monthly Tax Filing",
    "nature": "periodic",
    "nextDue": "Nov 2026 return due ~Dec 20, 2026",
    "ownerPrimary": "Kanthi",
    "ownerSecondary": null,
-   "purpose": "Prepare Paradise Tavern's monthly Colorado sales tax return figures (monthly returns account 94640071-003-SLS) in the standard format for Kanthi's review. Preeti prepares figures only \u2014 Kanthi files in Revenue Online. Nothing is ever filed on his behalf.",
-   "recordEvidence": "The prepared monthly summary in the standard format (November 2026 example prepared Dec 7, 2026), the Toast monthly sales report, the Wells Fargo statement used for the Misc column, and DOR's emailed acknowledgements of the monthly returns (acknowledged through Oct 31, 2026).",
+   "purpose": "File the monthly sales-tax return in the example format Kanthi approved (November 2026 reconciliation) and pay what is owed, on time \u2014 due around the 20th of the following month. Muse prepares figures only, for Kanthi's review; Muse does not file.",
+   "recordEvidence": "Filed returns and payment records (City of Lone Tree Oct 2026 return $4,168.18, paid Nov 20, 2026); the monthly filing summaries generated on this card, each with every figure's source document noted.",
    "remedyState": null,
    "signupMode": "function",
-   "sopSteps": "1. On the 2nd of the month the monthly summary run starts (cron) \u2014 pull the month's Toast sales first: net sales, orders, and any catering orders. Toast is the source of truth for POS.\n2. Prompt for the required documents (see the checklist on this card): the Wells Fargo statement is the gating item \u2014 without it the Misc column (Zelle, PayPal, cheques) cannot be built and platform payouts cannot be verified.\n3. Pull the delivery-platform totals for the month (Grubhub, Uber Eats, DoorDash) and reconcile each to the bank payouts; differences are flagged, not adjusted away.\n4. Build the summary in the standard format from the November 2026 example: gross sales, taxable sales, and the per-source breakdown (Toast POS, Grubhub, Uber Eats, DoorDash, Misc/bank). November 2026: gross $193,069.17, taxable $185,318.35 (Grubhub included unless Kanthi decides otherwise).\n5. Leave anything unclassifiable as unclassified and say so \u2014 November's P&L carried $18,737.36 unclassified and it was NOT guessed into a category.\n6. Deliver the figures to Kanthi for review well before the due date (returns due around the 20th). Kanthi files in Revenue Online \u2014 Preeti never files.\n7. Keep the two Colorado items separate: from Jan 1, 2027, HB 26-1223 taxes the restaurant's SaaS/software PURCHASES \u2014 that is tax on what Paradise buys, not sales tax it collects, and it never enters these return figures.",
+   "sopSteps": "1. On this card, start the filing for the month. The panel lists every channel in the example format with the document to pull it from \u2014 nothing carries over from last month.\n2. Gather each figure from its source document and enter it with its source noted: Toast POS net sales (Toast Sales summary for the month; POS = net, confirmed Dec 7, 2026 \u2014 discounts and $0 estimate orders stay out), Uber (Uber Eats Manager, Earnings for the month), Grubhub (Grubhub statement for Park Meadows Dr, account #2924704 \u2014 not the Vallejo St location), DoorDash (DoorDash Merchant financials statement, Net Total, store 124705), ChowNow / Owner (Stripe dashboard), FoodA & FoodWorx (portal statements), Sharebite (order emails), Misc \u2014 Zelle / PayPal / Cheque from Wells Fargo bank records and Giftcard from Toast, GoDaddy, and Too Good To Go (invoice email). Confirm $0 explicitly where a channel had no sales \u2014 never leave a gap silent.\n3. Classify every Wells Fargo bank credit for the month: revenue vs non-revenue (owner transfers, loan draws, purchase returns, and interest are NOT revenue \u2014 the Falkner Trust $3,575 tree payment was eliminated on this rule in November 2026).\n4. Click Generate filing summary: the panel totals Gross (all channels) and Taxable (Gross minus the marketplace facilitators that remit tax themselves \u2014 Uber, DoorDash, and Too Good To Go), flags every missing figure, and writes the summary in the example format for Kanthi's review.\n5. Kanthi reviews the summary and the flags, then files and pays the State (Revenue Online, account 94640071-003-SLS) and City of Lone Tree (account 10815) returns. Mark the filing Filed on this card and keep the confirmations as the record.",
    "status": "ok"
   },
   {
@@ -1714,5 +1643,76 @@
    "sopSteps": null,
    "status": "ok"
   }
- ]
+ ],
+ "attentionItems": [
+  {
+   "detail": "Dec 31, 2026",
+   "function": "Record Keeping: Business Licenses",
+   "label": "Douglas County health permit expires"
+  },
+  {
+   "detail": "Dec 27, 2026",
+   "function": "Greese trap: Scheduling",
+   "label": "Biotech grease-trap invoice $615.25 due"
+  },
+  {
+   "detail": "Unsigned",
+   "function": "Special Treatments: Jetting",
+   "label": "Biotech jetting quote $1,769.50"
+  },
+  {
+   "detail": "Dec 31, 2026",
+   "function": null,
+   "label": "Comcast $379.92 due"
+  },
+  {
+   "detail": "Renewal due Jun 14, 2027",
+   "function": "Record Keeping: Liquor permits",
+   "label": "Liquor license expires Jul 29, 2027"
+  },
+  {
+   "detail": "Dec 8, 2026",
+   "function": "Liquor Reordering",
+   "label": "Coors order A|2976082 delivering"
+  }
+ ],
+ "capaItems": [
+  {
+   "areaId": 4,
+   "correctiveAction": "Communication: stay in contact with South Metro Fire Rescue \u2014 answer inspection notices, confirm what they require, and keep them updated. Sign off: when communication is complete and nothing is outstanding, record the sign-off as the evidence on this item and mark it verified closed.",
+   "defaultItem": true,
+   "dueDate": null,
+   "evidence": null,
+   "finding": "Regularize",
+   "id": 25,
+   "owner": null,
+   "repeat": false,
+   "rootCause": null,
+   "source": "Default action item",
+   "verifiedClosed": false
+  },
+  {
+   "areaId": 5,
+   "correctiveAction": "Communication: stay in contact with City of Lone Tree planning \u2014 answer notices, confirm what they require, and keep them updated. Sign off: when communication is complete and nothing is outstanding, record the sign-off as the evidence on this item and mark it verified closed.",
+   "defaultItem": true,
+   "dueDate": null,
+   "evidence": null,
+   "finding": "Regularize",
+   "id": 26,
+   "owner": null,
+   "repeat": false,
+   "rootCause": null,
+   "source": "Default action item",
+   "verifiedClosed": false
+  }
+ ],
+ "equipmentItems": [],
+ "generatedAt": "2026-12-13T20:25:15.600010-07:00",
+ "pendingItems": [],
+ "tally": {
+  "dueSoon": 3,
+  "notTracked": 32,
+  "ok": 18,
+  "overdue": 0
+ }
 }
