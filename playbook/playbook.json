@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T20:31:36.114081-07:00",
+  "generatedAt": "2026-12-14T07:26:42.542356-07:00",
   "tally": {
     "dueSoon": 3,
     "notTracked": 32,
@@ -65,6 +65,76 @@
       "repeat": false,
       "rootCause": null,
       "source": "Default action item",
+      "verifiedClosed": false
+    },
+    {
+      "areaId": 5,
+      "correctiveAction": "Remove all outdoor storage of materials from the site as listed in the finding.",
+      "defaultItem": false,
+      "dueDate": "2026-07-15",
+      "evidence": null,
+      "finding": "Remove all outdoor storage of materials: gas can and tires are considered hazardous materials and cannot be stored on site; remove all cinder blocks, ladders, tables, chairs, shelving, kitchen appliances, kegs, plywood, wood, buckets, baskets, etc.",
+      "id": 27,
+      "owner": null,
+      "repeat": false,
+      "rootCause": null,
+      "source": "City of Lone Tree (Sam Waggener, Code Compliance Supervisor & City Forester) — Zoning violations report, inspection 2026-06-26, email 2026-06-29; follow-up 2026-07-07; forwarded 2026-07-09",
+      "verifiedClosed": false
+    },
+    {
+      "areaId": 5,
+      "correctiveAction": "Remove the 4 dead trees outlined in the inspector's pictures and replant replacements by 2026-09-25; ensure irrigation is working and marked where planting will occur (per inspector follow-up, via Garden Fairy / TGF Landscapes contact).",
+      "defaultItem": false,
+      "dueDate": "2026-07-15 (removal); 2026-09-25 (replanting)",
+      "evidence": null,
+      "finding": "Dead trees: remove and replace 4 trees outlined in the inspector's pictures; two ash trees needing removal since they have insect borers. Per 2026-07-07 follow-up: trees to be removed by the stated deadline, planting allowed until 2026-09-25; re-inspection set for 2026-07-16",
+      "id": 28,
+      "owner": null,
+      "repeat": false,
+      "rootCause": null,
+      "source": "City of Lone Tree (Sam Waggener, Code Compliance Supervisor & City Forester) — Zoning violations report, inspection 2026-06-26, email 2026-06-29; follow-up 2026-07-07; forwarded 2026-07-09",
+      "verifiedClosed": false
+    },
+    {
+      "areaId": 5,
+      "correctiveAction": "Remove debris, including sediment and trash, from the parking lot.",
+      "defaultItem": false,
+      "dueDate": "2026-07-15",
+      "evidence": null,
+      "finding": "Debris removal from parking lot: including sediment and trash",
+      "id": 29,
+      "owner": null,
+      "repeat": false,
+      "rootCause": null,
+      "source": "City of Lone Tree (Sam Waggener, Code Compliance Supervisor & City Forester) — Zoning violations report, inspection 2026-06-26, email 2026-06-29; follow-up 2026-07-07; forwarded 2026-07-09",
+      "verifiedClosed": false
+    },
+    {
+      "areaId": 5,
+      "correctiveAction": "Remove all trash from the site, including inside the trash enclosures.",
+      "defaultItem": false,
+      "dueDate": "2026-07-15",
+      "evidence": null,
+      "finding": "Remove all trash from site, including the trash enclosures",
+      "id": 30,
+      "owner": null,
+      "repeat": false,
+      "rootCause": null,
+      "source": "City of Lone Tree (Sam Waggener, Code Compliance Supervisor & City Forester) — Zoning violations report, inspection 2026-06-26, email 2026-06-29; follow-up 2026-07-07; forwarded 2026-07-09",
+      "verifiedClosed": false
+    },
+    {
+      "areaId": 5,
+      "correctiveAction": "Ensure trash bins have lids, kept closed at all times, and keep trash enclosure doors closed at all times.",
+      "defaultItem": false,
+      "dueDate": "2026-07-15",
+      "evidence": null,
+      "finding": "Trash enclosures: trash bins need to have lids and lids closed at all times; trash enclosure doors need to be closed at all times",
+      "id": 31,
+      "owner": null,
+      "repeat": false,
+      "rootCause": null,
+      "source": "City of Lone Tree (Sam Waggener, Code Compliance Supervisor & City Forester) — Zoning violations report, inspection 2026-06-26, email 2026-06-29; follow-up 2026-07-07; forwarded 2026-07-09",
       "verifiedClosed": false
     }
   ],
@@ -221,7 +291,7 @@
       "ownerSecondary": null,
       "purpose": "Remedy what City Planning / property maintenance cites — this function sits at No Actions until a City Planning inspection report or notice email arrives, and each item it cites becomes an Active remedy on this card.",
       "recordEvidence": "Complete original construction plan set on file: Full_Plans.pdf — 69 sheets, the 2002 Fox and Hound Smokehouse & Tavern build-out of 9239 Park Meadows Drive, Lone Tree; architect Kip A. Moore & Assoc., dated August 2002; 11,605 sq ft, 505-person occupancy. Stored at ~/workspace/user/files/Full_Plans.pdf. The set includes the sheet index, including K-1 and KP-1 kitchen equipment, H-1 and H-2 hood, and HVAC, plumbing, and electrical schedules — available for the End of life equipment work when needed. Remedies on this card are triggered by City Planning inspection report / notice emails: No Actions until a report arrives; each cited item becomes an Active remedy here once imported and approved.",
-      "remedyState": "no_actions",
+      "remedyState": "active",
       "signupMode": "items",
       "sopSteps": "Stays at No Actions until a City Planning inspection report or notice email arrives\nWhen a report arrives: use \"Check email for new reports\" on this card, or paste the report email under \"Import an inspection report email\"\nEach cited item lands in Pending review as a remedy for this function — approve it there to make it Active here\nWork each Active remedy: fill in root cause, owner, and due date, record the evidence of the fix, and mark it verified closed when the fix is accepted\nThe Full_Plans.pdf building plan set on file (see Record / evidence) supports any construction-related remedy",
       "status": "not_tracked"
