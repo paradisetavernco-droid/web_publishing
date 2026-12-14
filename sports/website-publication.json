@@ -4,7 +4,8 @@
   "approval_scope": "daily_plan",
   "target_date": "2026-12-14",
   "target_dates": [
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
   ],
   "timezone": "America/Denver",
   "source_file": "approved_schedule.json",
@@ -199,6 +200,186 @@
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-1",
+        "title": "College Basketball: Regis at Stonehill",
+        "sport": "College Basketball",
+        "start_at": "2026-12-15T09:55:00-07:00",
+        "end_at": "2026-12-15T12:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-2",
+        "title": "Soccer: Manchester City vs. Bradford City (Carabao Cup quarter-final)",
+        "sport": "Soccer",
+        "start_at": "2026-12-15T12:55:00-07:00",
+        "end_at": "2026-12-15T15:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-3",
+        "title": "College Football: IS4S Salute to Veterans Bowl — Kennesaw State vs. Tulsa",
+        "sport": "College Football",
+        "start_at": "2026-12-15T14:55:00-07:00",
+        "end_at": "2026-12-15T18:15:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-4",
+        "title": "College Basketball: Central Connecticut at VCU",
+        "sport": "College Basketball",
+        "start_at": "2026-12-15T16:55:00-07:00",
+        "end_at": "2026-12-15T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-5",
+        "title": "College Basketball: North Carolina vs. NC State",
+        "sport": "College Basketball",
+        "start_at": "2026-12-15T16:55:00-07:00",
+        "end_at": "2026-12-15T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-6",
+        "title": "NHL: Florida Panthers at Boston Bruins",
+        "sport": "NHL",
+        "start_at": "2026-12-15T16:55:00-07:00",
+        "end_at": "2026-12-15T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-7",
+        "title": "NHL: Florida Panthers at Boston Bruins",
+        "sport": "NHL",
+        "start_at": "2026-12-15T16:55:00-07:00",
+        "end_at": "2026-12-15T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-8",
+        "title": "NHL: New York Rangers at New Jersey Devils",
+        "sport": "NHL",
+        "start_at": "2026-12-15T16:55:00-07:00",
+        "end_at": "2026-12-15T18:15:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-9",
+        "title": "NHL: New York Rangers at New Jersey Devils",
+        "sport": "NHL",
+        "start_at": "2026-12-15T16:55:00-07:00",
+        "end_at": "2026-12-15T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-10",
+        "title": "NHL: Tampa Bay Lightning at Pittsburgh Penguins",
+        "sport": "NHL",
+        "start_at": "2026-12-15T16:55:00-07:00",
+        "end_at": "2026-12-15T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-11",
+        "title": "College Football: Frisco Football Classic — North Texas vs. Buffalo",
+        "sport": "College Football",
+        "start_at": "2026-12-15T18:10:00-07:00",
+        "end_at": "2026-12-15T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-12",
+        "title": "NHL: New York Islanders at Utah Mammoth",
+        "sport": "NHL",
+        "start_at": "2026-12-15T18:10:00-07:00",
+        "end_at": "2026-12-15T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-13",
+        "title": "NHL: Seattle Kraken at Nashville Predators",
+        "sport": "NHL",
+        "start_at": "2026-12-15T18:10:00-07:00",
+        "end_at": "2026-12-15T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-14",
+        "title": "NHL: Washington Capitals at Dallas Stars",
+        "sport": "NHL",
+        "start_at": "2026-12-15T18:10:00-07:00",
+        "end_at": "2026-12-15T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-15",
+        "title": "College Basketball: Clemson at South Carolina",
+        "sport": "College Basketball",
+        "start_at": "2026-12-15T19:55:00-07:00",
+        "end_at": "2026-12-15T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-16",
+        "title": "NBA: Denver Nuggets at Portland Trail Blazers",
+        "sport": "NBA",
+        "start_at": "2026-12-15T19:55:00-07:00",
+        "end_at": "2026-12-15T23:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-17",
+        "title": "NBA: Denver Nuggets at Portland Trail Blazers",
+        "sport": "NBA",
+        "start_at": "2026-12-15T19:55:00-07:00",
+        "end_at": "2026-12-15T23:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261215-18",
+        "title": "NHL: Washington Capitals at Dallas Stars",
+        "sport": "NHL",
+        "start_at": "2026-12-15T19:55:00-07:00",
+        "end_at": "2026-12-15T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
       }
     ],
     "routes": [
@@ -223,7 +404,25 @@
           "event-20261214-16",
           "event-20261214-17",
           "event-20261214-18",
-          "event-20261214-19"
+          "event-20261214-19",
+          "event-20261215-1",
+          "event-20261215-2",
+          "event-20261215-3",
+          "event-20261215-4",
+          "event-20261215-5",
+          "event-20261215-6",
+          "event-20261215-7",
+          "event-20261215-8",
+          "event-20261215-9",
+          "event-20261215-10",
+          "event-20261215-11",
+          "event-20261215-12",
+          "event-20261215-13",
+          "event-20261215-14",
+          "event-20261215-15",
+          "event-20261215-16",
+          "event-20261215-17",
+          "event-20261215-18"
         ]
       }
     ]

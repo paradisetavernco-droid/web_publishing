@@ -2,7 +2,8 @@
   "schema_version": "1.0",
   "date": "2026-12-14",
   "dates": [
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
   ],
   "timezone": "America/Denver",
   "status": "approved",
@@ -13,7 +14,8 @@
     "Soccer",
     "NFL",
     "NBA",
-    "College Basketball"
+    "College Basketball",
+    "College Football"
   ],
   "schedule": [
     {
@@ -205,6 +207,186 @@
       "approval_scope": "daily_plan",
       "day": "2026-12-14",
       "day_label": "Monday, December 14, 2026"
+    },
+    {
+      "id": "event-20261215-1",
+      "name": "College Basketball: Regis at Stonehill",
+      "time": "Tue • 9:55 AM",
+      "tag": "College Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-2",
+      "name": "Soccer: Manchester City vs. Bradford City (Carabao Cup quarter-final)",
+      "time": "Tue • 12:55 PM",
+      "tag": "Soccer",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-3",
+      "name": "College Football: IS4S Salute to Veterans Bowl — Kennesaw State vs. Tulsa",
+      "time": "Tue • 2:55 PM",
+      "tag": "College Football",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-4",
+      "name": "College Basketball: Central Connecticut at VCU",
+      "time": "Tue • 4:55 PM",
+      "tag": "College Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-5",
+      "name": "College Basketball: North Carolina vs. NC State",
+      "time": "Tue • 4:55 PM",
+      "tag": "College Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-6",
+      "name": "NHL: Florida Panthers at Boston Bruins",
+      "time": "Tue • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-7",
+      "name": "NHL: Florida Panthers at Boston Bruins",
+      "time": "Tue • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-8",
+      "name": "NHL: New York Rangers at New Jersey Devils",
+      "time": "Tue • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-9",
+      "name": "NHL: New York Rangers at New Jersey Devils",
+      "time": "Tue • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-10",
+      "name": "NHL: Tampa Bay Lightning at Pittsburgh Penguins",
+      "time": "Tue • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-11",
+      "name": "College Football: Frisco Football Classic — North Texas vs. Buffalo",
+      "time": "Tue • 6:10 PM",
+      "tag": "College Football",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-12",
+      "name": "NHL: New York Islanders at Utah Mammoth",
+      "time": "Tue • 6:10 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-13",
+      "name": "NHL: Seattle Kraken at Nashville Predators",
+      "time": "Tue • 6:10 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-14",
+      "name": "NHL: Washington Capitals at Dallas Stars",
+      "time": "Tue • 6:10 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-15",
+      "name": "College Basketball: Clemson at South Carolina",
+      "time": "Tue • 7:55 PM",
+      "tag": "College Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-16",
+      "name": "NBA: Denver Nuggets at Portland Trail Blazers",
+      "time": "Tue • 7:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-17",
+      "name": "NBA: Denver Nuggets at Portland Trail Blazers",
+      "time": "Tue • 7:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261215-18",
+      "name": "NHL: Washington Capitals at Dallas Stars",
+      "time": "Tue • 7:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-15",
+      "day_label": "Tuesday, December 15, 2026"
     }
   ],
   "days": [
@@ -212,6 +394,11 @@
       "date": "2026-12-14",
       "label": "Monday, December 14, 2026",
       "events": 19
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Tuesday, December 15, 2026",
+      "events": 18
     }
   ],
   "featured": {
@@ -271,7 +458,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "19 games on the screens for Monday, December 14, 2026.",
+      "subtitle": "19 games on the screens for Monday, December 14, 2026 · 18 more for Tuesday, December 15, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "FEATURED GAME"
@@ -284,7 +471,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Monday, December 14, 2026 · Mountain Time"
+      "subtitle": "Monday, December 14, 2026 · Tuesday, December 15, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",
