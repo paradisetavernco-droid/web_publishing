@@ -70,6 +70,14 @@ h2{font-size:36px;line-height:1.15;font-weight:900}
 .srow:last-child{border-bottom:none}
 .srow .lab{font-size:16px;font-weight:700;color:#f2f2f4}
 .srow .val{font-size:16px;font-weight:600;color:var(--grey);text-align:right}
+/* league week grid */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:16px}
+.wd{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center}
+.wd .d{font-size:11.5px;font-weight:800;letter-spacing:1px;color:var(--grey2);text-transform:uppercase}
+.wd .l{font-size:14px;font-weight:800;margin-top:4px;white-space:nowrap}
+.wd.off{opacity:.5}
+.wd .l.none{color:var(--grey2);font-weight:600;font-size:12.5px}
+.weeklab{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);margin-top:20px}
 /* to-confirm marker */
 .tbc{display:inline-block;border:2px dashed var(--red);color:#ff6b6f;background:rgba(238,29,34,.12);border-radius:8px;padding:6px 12px;font-weight:800;font-size:14px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
 /* perk band */
@@ -109,6 +117,7 @@ footer.site .hours{max-width:860px;margin:10px auto 0;text-align:center;font-siz
  .scard,.lcard{padding:24px 20px}
  .srow{flex-direction:column;align-items:flex-start;gap:6px}
  .srow .val{text-align:left}
+ .week{grid-template-columns:repeat(4,1fr)}
  .cta .btns .btn{width:100%;text-align:center}
 }
 </style>
@@ -124,7 +133,7 @@ footer.site .hours{max-width:860px;margin:10px auto 0;text-align:center;font-siz
     </div>
   </div>
 </header>
-<div class="draftbar">DRAFT &mdash; league nights and table rates are being confirmed and will be updated here.</div>
+<div class="draftbar">DRAFT &mdash; table rates and league-night specials are being confirmed and will be updated here.</div>
 
 <main>
 <div class="hero">
@@ -161,7 +170,7 @@ footer.site .hours{max-width:860px;margin:10px auto 0;text-align:center;font-siz
   <div class="wrap">
     <div class="sec-head">
       <h2>League Play &amp; Tournaments</h2>
-      <p>APA and BCA leagues play at Paradise Tavern, and our tournaments are listed on Digital Pool. League nights and table rates are being confirmed &mdash; call <a href="tel:+13032479264" style="color:#fff;font-weight:700">(303) 247-9264</a> for the latest.</p>
+      <p>APA and BCA leagues play at Paradise Tavern six nights a week, and tournaments run Fridays, Saturdays and Sundays. Table rates are being confirmed &mdash; call <a href="tel:+13032479264" style="color:#fff;font-weight:700">(303) 247-9264</a> for the latest.</p>
     </div>
     <div class="spec-grid">
       <div class="scard">
@@ -169,14 +178,23 @@ footer.site .hours{max-width:860px;margin:10px auto 0;text-align:center;font-siz
         <div class="rule"></div>
         <div class="srow"><span class="lab">Tables</span><span class="val">18 Diamond tables, blue felt</span></div>
         <div class="srow"><span class="lab">Leagues</span><span class="val">APA &amp; BCA league play</span></div>
-        <div class="srow"><span class="lab">League Nights</span><span class="tbc">To Confirm: league nights</span></div>
         <div class="srow"><span class="lab">League-Night Specials</span><span class="tbc">To Confirm: league-night specials</span></div>
         <div class="srow"><span class="lab">Joining</span><span class="val">Call <a href="tel:+13032479264" style="color:#fff;font-weight:700">(303) 247-9264</a></span></div>
+        <div class="weeklab">League Nights</div>
+        <div class="week">
+          <div class="wd"><div class="d">Mon</div><div class="l">APA</div></div>
+          <div class="wd"><div class="d">Tue</div><div class="l">APA &middot; BCA</div></div>
+          <div class="wd"><div class="d">Wed</div><div class="l">APA</div></div>
+          <div class="wd"><div class="d">Thu</div><div class="l">APA</div></div>
+          <div class="wd"><div class="d">Fri</div><div class="l">APA</div></div>
+          <div class="wd off"><div class="d">Sat</div><div class="l none">No league</div></div>
+          <div class="wd"><div class="d">Sun</div><div class="l">APA &middot; BCA</div></div>
+        </div>
       </div>
       <div class="scard">
         <h3>TOURNA<span class="accent">MENTS</span></h3>
         <div class="rule"></div>
-        <p style="color:var(--grey);font-size:16.5px;margin:14px 0 22px">Paradise Tavern hosts pool tournaments on our 18 Diamond tables. Tournament listings &mdash; dates, formats and sign-ups &mdash; are posted on Digital Pool.</p>
+        <p style="color:var(--grey);font-size:16.5px;margin:14px 0 22px">Paradise Tavern hosts pool tournaments on our 18 Diamond tables every <strong style="color:#fff">Friday, Saturday and Sunday</strong>. Times, formats and entry details are posted on Digital Pool.</p>
         <a class="btn btn-red" href="https://digitalpool.com/tournaments?q=Paradise+tavern" target="_blank" rel="noopener">See Tournaments on Digital Pool</a>
       </div>
     </div>
