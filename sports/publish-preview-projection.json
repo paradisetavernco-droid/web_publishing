@@ -1,600 +1,223 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "dates": [
-    "2026-12-12",
-    "2026-12-13"
+    "2026-12-14"
   ],
   "timezone": "America/Denver",
   "status": "approved",
   "approval_scope": "daily_plan",
   "source_file": "approved_schedule.json",
   "sports": [
-    "College Basketball",
-    "College Football",
-    "Soccer",
     "NHL",
+    "Soccer",
+    "NFL",
     "NBA",
-    "NFL"
+    "College Basketball"
   ],
   "schedule": [
     {
-      "id": "event-20261212-1",
-      "name": "College Basketball: Georgia Tech vs. Florida",
-      "time": "Sat • 9:55 AM",
-      "tag": "College Basketball",
+      "id": "event-20261214-1",
+      "name": "NHL: Buffalo Sabres at Ottawa Senators",
+      "time": "Mon • 11:55 AM",
+      "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261212-2",
-      "name": "College Basketball: UCF at Indiana",
-      "time": "Sat • 9:55 AM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-3",
-      "name": "College Basketball: Wisconsin vs. Villanova",
-      "time": "Sat • 9:55 AM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-4",
-      "name": "College Football: Army-Navy March-On and pregame (CBS Sports Network)",
-      "time": "Sat • 9:55 AM",
-      "tag": "College Football",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-5",
-      "name": "College Football: Prairie View A&M vs. South Carolina State (Celebration Bowl)",
-      "time": "Sat • 9:55 AM",
-      "tag": "College Football",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-6",
-      "name": "College Football: Youngstown State at South Dakota State (FCS Playoff Quarterfinal)",
-      "time": "Sat • 9:55 AM",
-      "tag": "College Football",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-7",
-      "name": "College Basketball: Old Dominion at George Mason",
-      "time": "Sat • 10:25 AM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-8",
-      "name": "Soccer: Manchester City vs. Chelsea (Premier League)",
-      "time": "Sat • 10:25 AM",
+      "id": "event-20261214-2",
+      "name": "Soccer: Hull City vs. Tottenham Hotspur (Premier League)",
+      "time": "Mon • 12:55 PM",
       "tag": "Soccer",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261212-9",
-      "name": "NHL: New Jersey Devils at Boston Bruins",
-      "time": "Sat • 10:55 AM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-10",
-      "name": "College Basketball: Penn State at Illinois",
-      "time": "Sat • 11:55 AM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-11",
-      "name": "College Basketball: Oklahoma State vs. Oklahoma (Bedlam)",
-      "time": "Sat • 12:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-12",
-      "name": "College Basketball: Tennessee Tech at Arizona",
-      "time": "Sat • 12:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-13",
-      "name": "College Football: Army vs. Navy (127th Army-Navy Game)",
-      "time": "Sat • 12:55 PM",
-      "tag": "College Football",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-14",
-      "name": "College Basketball: St. John's vs. Alabama",
-      "time": "Sat • 1:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-15",
-      "name": "NHL: Pittsburgh Penguins at Tampa Bay Lightning",
-      "time": "Sat • 1:25 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-16",
-      "name": "College Basketball: Louisville at Kentucky",
-      "time": "Sat • 1:55 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-17",
-      "name": "College Basketball: Cal State Fullerton at BYU",
-      "time": "Sat • 2:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-18",
-      "name": "College Basketball: Clemson at TCU",
-      "time": "Sat • 2:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-19",
-      "name": "College Basketball: Northwestern at Michigan",
-      "time": "Sat • 2:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-20",
-      "name": "College Basketball: Seton Hall at Rutgers",
-      "time": "Sat • 2:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-21",
-      "name": "College Basketball: Miami vs. Texas",
-      "time": "Sat • 3:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-22",
-      "name": "College Basketball: Mississippi State at Marquette",
-      "time": "Sat • 4:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-23",
-      "name": "College Basketball: Saint Mary's at New Mexico",
-      "time": "Sat • 4:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-24",
-      "name": "College Basketball: Missouri vs. Nebraska",
-      "time": "Sat • 4:55 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-25",
-      "name": "College Football: Heisman Trophy Ceremony",
-      "time": "Sat • 4:55 PM",
-      "tag": "College Football",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-26",
-      "name": "NBA: Charlotte Hornets at Washington Wizards",
-      "time": "Sat • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-27",
-      "name": "NHL: Edmonton Oilers at Ottawa Senators",
-      "time": "Sat • 4:55 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-28",
-      "name": "NHL: Utah Mammoth at Chicago Blackhawks",
-      "time": "Sat • 4:55 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-29",
-      "name": "College Football: South Dakota at Tarleton State (FCS Playoff Quarterfinal)",
-      "time": "Sat • 5:40 PM",
-      "tag": "College Football",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-30",
-      "name": "College Basketball: Kansas at UConn",
-      "time": "Sat • 5:55 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-31",
-      "name": "NBA: Golden State Warriors at Cleveland Cavaliers",
-      "time": "Sat • 5:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-32",
-      "name": "NBA: New York Knicks at Miami Heat",
-      "time": "Sat • 6:25 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-33",
-      "name": "NBA: Denver Nuggets at Utah Jazz",
-      "time": "Sat • 7:25 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-34",
-      "name": "College Basketball: Gonzaga at Creighton",
-      "time": "Sat • 7:55 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261212-35",
-      "name": "NHL: Vancouver Canucks at Los Angeles Kings",
-      "time": "Sat • 7:55 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-12",
-      "day_label": "Saturday, December 12, 2026"
-    },
-    {
-      "id": "event-20261213-1",
-      "name": "FOX NFL Sunday — Chiefs at Bengals pregame",
-      "time": "Sun • 9:55 AM",
+      "id": "event-20261214-3",
+      "name": "Monday Night Countdown — Steelers at Jaguars pregame",
+      "time": "Mon • 2:55 PM",
       "tag": "NFL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-2",
-      "name": "NFL GameDay Morning",
-      "time": "Sun • 9:55 AM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-3",
-      "name": "Soccer: Coventry City vs. Aston Villa (Premier League) — joined in progress",
-      "time": "Sun • 9:55 AM",
+      "id": "event-20261214-4",
+      "name": "Men's College Cup national championship",
+      "time": "Mon • 4:55 PM",
       "tag": "Soccer",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-4",
-      "name": "Sunday NFL Countdown",
-      "time": "Sun • 9:55 AM",
+      "id": "event-20261214-5",
+      "name": "NBA: Brooklyn Nets at Detroit Pistons",
+      "time": "Mon • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
+    },
+    {
+      "id": "event-20261214-6",
+      "name": "NBA: Golden State Warriors at Memphis Grizzlies",
+      "time": "Mon • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
+    },
+    {
+      "id": "event-20261214-7",
+      "name": "NBA: Miami Heat at Chicago Bulls",
+      "time": "Mon • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
+    },
+    {
+      "id": "event-20261214-8",
+      "name": "NBA: Washington Wizards at Boston Celtics",
+      "time": "Mon • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
+    },
+    {
+      "id": "event-20261214-9",
+      "name": "NBA: Washington Wizards at Boston Celtics",
+      "time": "Mon • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
+    },
+    {
+      "id": "event-20261214-10",
+      "name": "NBA: New York Knicks at Houston Rockets",
+      "time": "Mon • 6:10 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
+    },
+    {
+      "id": "event-20261214-11",
+      "name": "NBA: New York Knicks at Houston Rockets",
+      "time": "Mon • 6:10 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
+    },
+    {
+      "id": "event-20261214-12",
+      "name": "NFL Week 14: Pittsburgh Steelers at Jacksonville Jaguars (Monday Night Football)",
+      "time": "Mon • 6:10 PM",
       "tag": "NFL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-5",
-      "name": "The NFL Today — Broncos at Jets pregame",
-      "time": "Sun • 9:55 AM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-6",
-      "name": "NFL Week 14: Denver Broncos at New York Jets",
-      "time": "Sun • 10:55 AM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-7",
-      "name": "NFL Week 14: Kansas City Chiefs at Cincinnati Bengals",
-      "time": "Sun • 10:55 AM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-8",
-      "name": "NHL: Boston Bruins at Carolina Hurricanes",
-      "time": "Sun • 10:55 AM",
+      "id": "event-20261214-13",
+      "name": "NHL: Utah Mammoth at Colorado Avalanche",
+      "time": "Mon • 6:10 PM",
       "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-9",
-      "name": "College Basketball: USC vs. Texas Tech",
-      "time": "Sun • 11:55 AM",
+      "id": "event-20261214-14",
+      "name": "College Basketball: Arizona State at Oregon State",
+      "time": "Mon • 7:55 PM",
       "tag": "College Basketball",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-10",
-      "name": "Soccer: Crystal Palace vs. Manchester United (Premier League)",
-      "time": "Sun • 11:55 AM",
-      "tag": "Soccer",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-11",
-      "name": "NBA: Boston Celtics at Brooklyn Nets",
-      "time": "Sun • 12:55 PM",
+      "id": "event-20261214-15",
+      "name": "NBA: New Orleans Pelicans at Los Angeles Lakers",
+      "time": "Mon • 7:55 PM",
       "tag": "NBA",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-12",
-      "name": "College Basketball: LSU vs. Houston",
-      "time": "Sun • 1:30 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-13",
-      "name": "FOX NFL postgame",
-      "time": "Sun • 2:00 PM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-14",
-      "name": "NFL Week 14: Los Angeles Chargers at Las Vegas Raiders",
-      "time": "Sun • 2:00 PM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-15",
-      "name": "NFL Week 14: Los Angeles Rams at San Francisco 49ers",
-      "time": "Sun • 2:20 PM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-16",
-      "name": "College Basketball: Texas State vs. North Texas",
-      "time": "Sun • 2:25 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-17",
-      "name": "NBA: Houston Rockets at Chicago Bulls",
-      "time": "Sun • 3:55 PM",
+      "id": "event-20261214-16",
+      "name": "NBA: New Orleans Pelicans at Los Angeles Lakers",
+      "time": "Mon • 7:55 PM",
       "tag": "NBA",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-18",
-      "name": "NHL: Columbus Blue Jackets at New York Rangers",
-      "time": "Sun • 3:55 PM",
+      "id": "event-20261214-17",
+      "name": "NHL: Vancouver Canucks at San Jose Sharks",
+      "time": "Mon • 7:55 PM",
       "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-19",
-      "name": "Football Night in America — Sunday Night Football pregame",
-      "time": "Sun • 5:10 PM",
-      "tag": "NFL",
+      "id": "event-20261214-18",
+      "name": "Altitude Sports — Avalanche postgame programming",
+      "time": "Mon • 9:55 PM",
+      "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     },
     {
-      "id": "event-20261213-20",
-      "name": "NFL Week 14: Buffalo Bills at Green Bay Packers (Sunday Night Football)",
-      "time": "Sun • 6:15 PM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
-    },
-    {
-      "id": "event-20261213-21",
-      "name": "NBA: New Orleans Pelicans at Sacramento Kings",
-      "time": "Sun • 6:55 PM",
+      "id": "event-20261214-19",
+      "name": "Spectrum SportsNet — Lakers postgame programming",
+      "time": "Mon • 9:55 PM",
       "tag": "NBA",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-13",
-      "day_label": "Sunday, December 13, 2026"
+      "day": "2026-12-14",
+      "day_label": "Monday, December 14, 2026"
     }
   ],
   "days": [
     {
-      "date": "2026-12-12",
-      "label": "Saturday, December 12, 2026",
-      "events": 35
-    },
-    {
-      "date": "2026-12-13",
-      "label": "Sunday, December 13, 2026",
-      "events": 21
+      "date": "2026-12-14",
+      "label": "Monday, December 14, 2026",
+      "events": 19
     }
   ],
   "featured": {
-    "id": "event-20261212-13",
-    "name": "College Football: Army vs. Navy (127th Army-Navy Game)",
-    "detail": "Sat • 12:55 PM · College Football"
+    "id": "event-20261214-1",
+    "name": "NHL: Buffalo Sabres at Ottawa Senators",
+    "detail": "Mon • 11:55 AM · NHL"
   },
   "features": [
     {
@@ -648,7 +271,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "35 games on the screens for Saturday, December 12, 2026 · 21 more for Sunday, December 13, 2026.",
+      "subtitle": "19 games on the screens for Monday, December 14, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "FEATURED GAME"
@@ -661,7 +284,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Saturday, December 12, 2026 · Sunday, December 13, 2026 · Mountain Time"
+      "subtitle": "Monday, December 14, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",
