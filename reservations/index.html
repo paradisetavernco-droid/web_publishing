@@ -85,6 +85,15 @@
       .sec-row.done .ct { color: var(--green); }
       .sec-row.part .ct { color: var(--amber); }
       .signoff-line { margin-top: 12px; font-size: 14.5px; font-weight: 700; }
+      .check-row { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 7px 10px 7px 14px; font: inherit; font-size: 14.5px; color: var(--ink); cursor: pointer; }
+      .check-row .cbox { flex: none; width: 22px; height: 22px; border: 2px solid var(--muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: #fff; margin-top: 1px; }
+      .check-row.done .cbox { background: var(--green); border-color: var(--green); }
+      .check-row.done .clb { color: var(--muted); }
+      .check-row .cpend { margin-left: auto; color: var(--amber); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+      .check-row.pending { opacity: 0.75; }
+      .check-sent { margin-top: 10px; font-size: 14px; font-weight: 700; }
+      .check-sent.ok { color: var(--green); }
+      .check-sent.err { color: var(--red); }
       .signoff-line.ok { color: var(--green); }
       .signoff-line.wait { color: var(--amber); }
 
@@ -266,6 +275,15 @@
         ENTRY_PAYLOAD: "entry.1885445169"
       };
 
+      var CONFIG3 = {
+        FORM_ENDPOINT: "https://docs.google.com/forms/d/e/1FAIpQLSdGmJm97xYrc-8Nc_brw-oNI-_LJn3U-2Gf2nhKclmYVkbeOA/formResponse",
+        ENTRY_DATE: "entry.1526521404",
+        ENTRY_CHECKID: "entry.404373203",
+        ENTRY_STATE: "entry.1440204475",
+        ENTRY_BY: "entry.1064332784",
+        ENTRY_PAYLOAD: "entry.504416502"
+      };
+
       var MARK_LABEL = { "seated": "Seated", "no-show": "No-show", "cancelled": "Cancelled" };
       var NAME_KEY = "resv_staff_name";
 
@@ -286,6 +304,8 @@
       var boardData = null;
       var localMarks = {}; /* reservationId -> {mark, by} optimistic, this session */
       var localTabs = {}; /* tabId -> resolution label, optimistic, this session */
+      var localChecks = {}; /* checkId -> {done, by} optimistic, this session */
+      var checkSent = { text: "", cls: "" };
       var sending = {};
       var sendingTab = {};
 
@@ -355,13 +375,30 @@
         }).join("");
       }
 
-      /* ---------- Opening checklist (read-only mirror) ---------- */
+      /* ---------- Opening checklist (tappable — ticks go to the dashboard) ---------- */
+      function checkState(item) {
+        var lc = localChecks[item.id];
+        if (lc) {
+          if (!!item.done === lc.done) { delete localChecks[item.id]; return !!item.done; }
+          return lc.done;
+        }
+        return !!item.done;
+      }
+      function setCheckSent(text, cls) { checkSent = { text: text, cls: cls || "" }; }
       function renderOpening() {
         var o = boardData && boardData.opening;
         if (!o) return "";
-        var done = o.checksDone || 0, total = o.checksTotal || 28;
+        var sections = o.sections || [];
+        var hasItems = sections.some(function (sec) { return sec.items && sec.items.length; });
+        var done, total;
+        if (hasItems) {
+          done = 0; total = 0;
+          sections.forEach(function (sec) {
+            (sec.items || []).forEach(function (it) { total++; if (checkState(it)) done++; });
+          });
+        } else { done = o.checksDone || 0; total = o.checksTotal || 28; }
         var pct = total ? Math.round((done / total) * 100) : 0;
-        var html = '<h2 class="board-sec">Today&rsquo;s Opening <span class="sub2">checklist mirror — tick items on the dashboard</span></h2>';
+        var html = '<h2 class="board-sec">Today&rsquo;s Opening <span class="sub2">tap an item to tick it — ticks reach the dashboard in about 5 minutes</span></h2>';
         html += '<div class="open-card">';
         html += '<div class="open-meta">' +
           '<span><span class="k">Opened:</span> <span class="v">' + esc(o.openingTime || "—") + "</span></span>" +
@@ -370,17 +407,33 @@
         html += '<div class="progress"><div style="width:' + pct + '%"></div></div>';
         html += '<div class="progress-label">' + done + " of " + total + " checks done" +
           (done < total ? ' <span class="left">· ' + (total - done) + " to go</span>" : "") + "</div>";
-        if (o.sections && o.sections.length) {
+        if (checkSent.text) html += '<div class="check-sent ' + esc(checkSent.cls) + '">' + esc(checkSent.text) + "</div>";
+        if (sections.length) {
           html += '<div class="sec-list">';
           var lastGroup = null;
-          o.sections.forEach(function (s) {
-            if (s.group && s.group !== lastGroup) {
-              html += '<div class="sec-group">' + esc(s.group) + "</div>";
-              lastGroup = s.group;
+          sections.forEach(function (sec) {
+            if (sec.group && sec.group !== lastGroup) {
+              html += '<div class="sec-group">' + esc(sec.group) + "</div>";
+              lastGroup = sec.group;
             }
-            var cls = s.done >= s.total ? "done" : (s.done > 0 ? "part" : "");
-            html += '<div class="sec-row ' + cls + '"><span class="nm">' + esc(s.title) + '</span>' +
-              '<span class="ct">' + s.done + " / " + s.total + "</span></div>";
+            var sDone, sTotal;
+            if (sec.items && sec.items.length) {
+              sTotal = sec.items.length; sDone = 0;
+              sec.items.forEach(function (it) { if (checkState(it)) sDone++; });
+            } else { sDone = sec.done || 0; sTotal = sec.total || 0; }
+            var cls = sDone >= sTotal ? "done" : (sDone > 0 ? "part" : "");
+            html += '<div class="sec-row ' + cls + '"><span class="nm">' + esc(sec.title) + '</span>' +
+              '<span class="ct">' + sDone + " / " + sTotal + "</span></div>";
+            if (sec.items && sec.items.length) {
+              sec.items.forEach(function (it) {
+                var st = checkState(it);
+                var pending = !!localChecks[it.id];
+                html += '<button type="button" class="check-row' + (st ? " done" : "") + (pending ? " pending" : "") +
+                  '" data-checkid="' + esc(it.id) + '" data-done="' + (st ? "1" : "0") + '" data-label="' + esc(it.label || it.id) + '">' +
+                  '<span class="cbox">' + (st ? "✓" : "") + '</span><span class="clb">' + esc(it.label || it.id) + "</span>" +
+                  (pending ? '<span class="cpend">syncing…</span>' : "") + "</button>";
+              });
+            }
           });
           html += "</div>";
         }
@@ -395,6 +448,45 @@
         if (o.notes) html += '<div class="res-notes">' + esc(o.notes) + "</div>";
         html += "</div>";
         return html;
+      }
+
+      function sendCheck(checkId, done, label) {
+        var name = staffName();
+        if (!name) { needName(function (t, c) { setCheckSent(t, c); render(); }); return; }
+        rememberName();
+        if (!CONFIG3.FORM_ENDPOINT) {
+          setCheckSent("This page is not connected yet — please tell a manager.", "err");
+          render();
+          return;
+        }
+        var date = (boardData && boardData.opening && boardData.opening.date) || denverTodayKey();
+        var payload = {
+          kind: "checklist_tick",
+          date: date,
+          checkId: checkId,
+          done: done,
+          by: name,
+          sentAt: new Date().toISOString()
+        };
+        var params = new URLSearchParams();
+        setDateParam(params, CONFIG3.ENTRY_DATE, date);
+        if (CONFIG3.ENTRY_CHECKID) params.set(CONFIG3.ENTRY_CHECKID, checkId);
+        if (CONFIG3.ENTRY_STATE) params.set(CONFIG3.ENTRY_STATE, done ? "Done" : "Not done");
+        if (CONFIG3.ENTRY_BY) params.set(CONFIG3.ENTRY_BY, name);
+        if (CONFIG3.ENTRY_PAYLOAD) params.set(CONFIG3.ENTRY_PAYLOAD, JSON.stringify(payload));
+
+        localChecks[checkId] = { done: done, by: name };
+        setCheckSent("Sending…", "");
+        render();
+
+        postForm(CONFIG3.FORM_ENDPOINT, params).then(function () {
+          setCheckSent("Sent ✓ — " + (done ? "ticked" : "unticked") + ": " + label, "ok");
+          render();
+        }).catch(function () {
+          delete localChecks[checkId];
+          setCheckSent("Could not send — check the connection and tap again.", "err");
+          render();
+        });
       }
 
       /* ---------- Reservations ---------- */
@@ -673,7 +765,14 @@
         html += renderDay(boardData.tomorrow, false);
         main.innerHTML = html;
         var os = $("openingSection");
-        if (os) os.innerHTML = renderOpening();
+        if (os) {
+          os.innerHTML = renderOpening();
+          os.querySelectorAll(".check-row").forEach(function (b) {
+            b.addEventListener("click", function () {
+              sendCheck(b.getAttribute("data-checkid"), b.getAttribute("data-done") !== "1", b.getAttribute("data-label"));
+            });
+          });
+        }
         main.querySelectorAll(".mark-btn").forEach(function (b) {
           b.addEventListener("click", function () {
             sendMark(b.getAttribute("data-resid"), b.getAttribute("data-date"), b.getAttribute("data-guest"), b.getAttribute("data-mark"));
