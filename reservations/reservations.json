@@ -1,1 +1,343 @@
-{"alerts": [{"detail": "28 checks still to go", "kind": "checklist", "level": "warn", "text": "Opening checklist incomplete — 0 of 28 checks done"}], "generatedAt": "2026-12-15T08:56:48-07:00", "openTabs": {"businessDate": "2026-12-14", "businessLabel": "Left open at the Monday, December 14 close", "reviewDate": "2026-12-15", "tabs": []}, "opening": {"checksDone": 0, "checksTotal": 28, "date": "2026-12-15", "manager": "", "notes": "", "openingTime": "07:09", "sections": [{"done": 0, "group": "Front of House", "title": "Lights and Ambiance", "total": 1}, {"done": 0, "group": "Front of House", "title": "Cleanliness", "total": 3}, {"done": 0, "group": "Front of House", "title": "Seating Arrangement", "total": 2}, {"done": 0, "group": "Front of House", "title": "Bar Setup", "total": 3}, {"done": 0, "group": "Front of House", "title": "POS System", "total": 2}, {"done": 0, "group": "Back of House", "title": "Kitchen Prep", "total": 2}, {"done": 0, "group": "Back of House", "title": "Safety Checks", "total": 2}, {"done": 0, "group": "Back of House", "title": "Staff Briefing", "total": 2}, {"done": 0, "group": "Back of House", "title": "Reservation Book", "total": 1}, {"done": 0, "group": "Back of House", "title": "Restrooms", "total": 2}, {"done": 0, "group": "General", "title": "Music and Entertainment", "total": 1}, {"done": 0, "group": "General", "title": "Exterior Signage", "total": 1}, {"done": 0, "group": "General", "title": "Opening Cash", "total": 1}, {"done": 0, "group": "General", "title": "Specials Board", "total": 1}, {"done": 0, "group": "General", "title": "Uniforms and Appearance", "total": 1}, {"done": 0, "group": "General", "title": "Customer Feedback Cards", "total": 1}, {"done": 0, "group": "General", "title": "Guest Amenities", "total": 1}, {"done": 0, "group": "General", "title": "Emergency Contact List", "total": 1}], "signedOffAt": null, "signedOffBy": null}, "today": {"date": "2026-12-15", "label": "Today — Tuesday, December 15", "reservations": [{"date": "2026-12-15", "enteredBy": null, "guestName": "Zijian Wang", "guestPhone": "", "id": "resy-2026-12-15-1700-wang", "markedAt": null, "markedBy": null, "notes": "Needs a high chair — 20-month-old toddler.", "occasion": "", "partySize": 5, "resyStatus": "booked", "source": "resy", "tableLabel": "Table L1", "teamStatus": "unmarked", "timeLabel": "5:00 PM", "writeBack": "none", "writeBackNote": ""}]}, "tomorrow": {"date": "2026-12-16", "label": "Tomorrow — Wednesday, December 16", "reservations": []}}
+{
+  "generatedAt": "2026-12-15T11:26:39.141460-07:00",
+  "alerts": [
+    {
+      "kind": "checklist",
+      "level": "warn",
+      "text": "Opening checklist incomplete — 0 of 28 checks done",
+      "detail": "28 checks still to go"
+    }
+  ],
+  "opening": {
+    "date": "2026-12-15",
+    "openingTime": "07:09",
+    "manager": "",
+    "checksDone": 0,
+    "checksTotal": 28,
+    "sections": [
+      {
+        "group": "Front of House",
+        "title": "Lights and Ambiance",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "lights-ambiance",
+            "label": "All lights and ambiance elements (candles, dimmers, etc.) set to create a welcoming atmosphere",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Front of House",
+        "title": "Cleanliness",
+        "done": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "clean-dining",
+            "label": "Dining areas — tables, chairs, and floors — clean and free from debris",
+            "done": false
+          },
+          {
+            "id": "clean-windows",
+            "label": "Windows checked for smudges and cleaned if necessary",
+            "done": false
+          },
+          {
+            "id": "clean-menus",
+            "label": "Menus clean and in good condition",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Front of House",
+        "title": "Seating Arrangement",
+        "done": 0,
+        "total": 2,
+        "items": [
+          {
+            "id": "seating-arrange",
+            "label": "Tables and chairs arranged for optimal guest flow and reservations",
+            "done": false
+          },
+          {
+            "id": "seating-settings",
+            "label": "All place settings complete and in good condition",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Front of House",
+        "title": "Bar Setup",
+        "done": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "bar-stock",
+            "label": "Bar stocked with necessary glassware, utensils, and drink ingredients",
+            "done": false
+          },
+          {
+            "id": "bar-stools",
+            "label": "Bar stools clean and in place",
+            "done": false
+          },
+          {
+            "id": "bar-taps",
+            "label": "All draft beer taps operational",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Front of House",
+        "title": "POS System",
+        "done": 0,
+        "total": 2,
+        "items": [
+          {
+            "id": "pos-start",
+            "label": "POS system started and verified functioning correctly",
+            "done": false
+          },
+          {
+            "id": "pos-paper",
+            "label": "Receipt paper checked and replaced if low",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Back of House",
+        "title": "Kitchen Prep",
+        "done": 0,
+        "total": 2,
+        "items": [
+          {
+            "id": "kitchen-stock",
+            "label": "Kitchen fully stocked with necessary ingredients for the day's menu items",
+            "done": false
+          },
+          {
+            "id": "kitchen-equipment",
+            "label": "All kitchen equipment in working order",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Back of House",
+        "title": "Safety Checks",
+        "done": 0,
+        "total": 2,
+        "items": [
+          {
+            "id": "safety-fire",
+            "label": "Fire suppression system, fire extinguishers, and emergency exits checked for proper functionality",
+            "done": false
+          },
+          {
+            "id": "safety-firstaid",
+            "label": "First aid kits readily accessible",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Back of House",
+        "title": "Staff Briefing",
+        "done": 0,
+        "total": 2,
+        "items": [
+          {
+            "id": "briefing-meeting",
+            "label": "Pre-shift meeting held — daily specials, menu changes, and important updates discussed",
+            "done": false
+          },
+          {
+            "id": "briefing-safety",
+            "label": "Staff reminded of safety protocols and customer service expectations",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Back of House",
+        "title": "Reservation Book",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "reservations",
+            "label": "Reservations confirmed and reserved tables prepared",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "Back of House",
+        "title": "Restrooms",
+        "done": 0,
+        "total": 2,
+        "items": [
+          {
+            "id": "restrooms-stock",
+            "label": "Restroom supplies restocked (toilet paper, soap, paper towels)",
+            "done": false
+          },
+          {
+            "id": "restrooms-clean",
+            "label": "Restrooms clean; any issues reported to maintenance",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "General",
+        "title": "Music and Entertainment",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "music",
+            "label": "Background music or entertainment systems started at an appropriate volume",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "General",
+        "title": "Exterior Signage",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "signage",
+            "label": "Exterior signage checked for visibility and proper lighting",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "General",
+        "title": "Opening Cash",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "cash",
+            "label": "Cash drawers prepared with adequate change for the day's transactions",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "General",
+        "title": "Specials Board",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "specials",
+            "label": "Specials board updated with today's offerings",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "General",
+        "title": "Uniforms and Appearance",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "uniforms",
+            "label": "All staff in uniform and appearing neat and professional",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "General",
+        "title": "Customer Feedback Cards",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "feedback",
+            "label": "Customer feedback cards placed on tables for guests",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "General",
+        "title": "Guest Amenities",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "amenities",
+            "label": "Guest amenities set up as needed (coat racks, umbrellas, high chairs)",
+            "done": false
+          }
+        ]
+      },
+      {
+        "group": "General",
+        "title": "Emergency Contact List",
+        "done": 0,
+        "total": 1,
+        "items": [
+          {
+            "id": "emergency-contacts",
+            "label": "All staff have access to the emergency contact list",
+            "done": false
+          }
+        ]
+      }
+    ],
+    "signedOffBy": null,
+    "signedOffAt": null,
+    "notes": ""
+  },
+  "today": {
+    "date": "2026-12-15",
+    "label": "Today — Tuesday, December 15",
+    "reservations": [
+      {
+        "date": "2026-12-15",
+        "enteredBy": null,
+        "guestName": "Zijian Wang",
+        "guestPhone": "",
+        "id": "resy-2026-12-15-1700-wang",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Needs a high chair — 20-month-old toddler.",
+        "occasion": "",
+        "partySize": 5,
+        "resyStatus": "booked",
+        "source": "resy",
+        "tableLabel": "Table L1",
+        "teamStatus": "unmarked",
+        "timeLabel": "5:00 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      }
+    ]
+  },
+  "tomorrow": {
+    "date": "2026-12-16",
+    "label": "Tomorrow — Wednesday, December 16",
+    "reservations": []
+  },
+  "openTabs": {
+    "reviewDate": "2026-12-15",
+    "businessDate": "2026-12-14",
+    "businessLabel": "Left open at the Monday, December 14 close",
+    "tabs": []
+  }
+}
