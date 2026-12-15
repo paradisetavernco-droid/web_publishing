@@ -49,12 +49,28 @@
       /* Name card */
       .name-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; margin-top: 16px; }
       .name-card label { display: block; font-weight: 800; font-size: 15px; margin-bottom: 8px; }
-      input[type="text"] {
+      input[type="text"], input[type="tel"], input[type="date"], input[type="time"], input[type="number"], textarea {
         width: 100%; min-height: 52px; padding: 10px 12px; font: inherit; font-size: 17px;
         color: var(--ink); background: #101013; border: 1.5px solid var(--line); border-radius: 10px;
       }
-      input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+      textarea { min-height: 64px; resize: vertical; }
+      input:focus, textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
       .name-hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+      /* Phone booking form */
+      .phone-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; margin-top: 14px; }
+      .phone-card h2 { font-size: 18px; margin: 0 0 4px; }
+      .phone-card .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 10px; }
+      .phone-card label { display: block; font-weight: 700; font-size: 14px; margin: 10px 0 5px; }
+      .phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .phone-grid .full { grid-column: 1 / -1; }
+      .btn-add {
+        width: 100%; min-height: 56px; margin-top: 14px; border-radius: 12px; border: 2px solid var(--red);
+        background: var(--red); color: #fff; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+      }
+      .btn-add:active { background: var(--red-dark); }
+      .btn-add:disabled { opacity: 0.5; cursor: default; }
+      .chip.phone { background: #123524; border-color: var(--green-dark); color: #8fe3b6; }
 
       /* Sections */
       h2.day { font-size: 19px; margin: 26px 2px 2px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -115,6 +131,39 @@
         <p class="name-hint">Enter your name once &mdash; this phone remembers it. Marks are sent with your name.</p>
       </section>
 
+      <section class="phone-card">
+        <h2>Add a phone reservation</h2>
+        <p class="sub">For bookings taken by phone &mdash; they join the same list below, marked <strong>Phone</strong>. They are not in Resy.</p>
+        <div class="phone-grid">
+          <div class="full">
+            <label for="phGuest">Guest name</label>
+            <input type="text" id="phGuest" autocomplete="off" placeholder="Guest name" />
+          </div>
+          <div class="full">
+            <label for="phPhone">Phone number</label>
+            <input type="tel" id="phPhone" autocomplete="off" placeholder="Phone number" />
+          </div>
+          <div>
+            <label for="phDate">Date</label>
+            <input type="date" id="phDate" />
+          </div>
+          <div>
+            <label for="phTime">Time</label>
+            <input type="time" id="phTime" />
+          </div>
+          <div>
+            <label for="phParty">Party size</label>
+            <input type="number" id="phParty" min="1" max="100" inputmode="numeric" placeholder="2" />
+          </div>
+          <div>
+            <label for="phNotes">Notes (optional)</label>
+            <input type="text" id="phNotes" autocomplete="off" placeholder="High chair, window seat&hellip;" />
+          </div>
+        </div>
+        <button type="button" class="btn-add" id="phAdd">Add reservation</button>
+        <div class="sent-line" id="phSent"></div>
+      </section>
+
       <main id="board"></main>
 
       <p class="foot">Marks reach the board within about 5 minutes and are written back to Resy tonight.</p>
@@ -126,11 +175,16 @@
       /* ---------- Form wiring (filled in when the Google Form is created) ---------- */
       var CONFIG = {
         FORM_ENDPOINT: "",
+        ENTRY_TYPE: "",
         ENTRY_DATE: "",
         ENTRY_RESID: "",
         ENTRY_GUEST: "",
         ENTRY_MARK: "",
         ENTRY_BY: "",
+        ENTRY_PHONE: "",
+        ENTRY_TIME: "",
+        ENTRY_PARTY: "",
+        ENTRY_NOTES: "",
         ENTRY_PAYLOAD: ""
       };
 
@@ -149,6 +203,11 @@
       }
 
       function staffName() { return ($("staffName").value || "").trim(); }
+
+      function isPhone(r) {
+        return r.source === "phone" || r.manual === true || r.isPhone === true ||
+          r.origin === "phone" || /^phone-/.test(r.id || "") || /^manual-/.test(r.id || "");
+      }
 
       function markOf(res) {
         if (localMarks[res.id]) return localMarks[res.id];
@@ -195,8 +254,10 @@
           '<div class="res-name">' + esc(r.guestName) + "</div></div>";
         html += '<div class="res-meta">' +
           '<span class="chip">Party of ' + esc(r.partySize) + "</span>" +
+          (isPhone(r) ? '<span class="chip phone">Phone</span>' : "") +
           (r.tableLabel ? '<span class="chip">' + esc(r.tableLabel) + "</span>" : "") +
           (r.occasion ? '<span class="chip occasion">' + esc(r.occasion) + "</span>" : "") +
+          (r.phone ? '<span class="chip">' + esc(r.phone) + "</span>" : "") +
           "</div>";
         if (r.notes) html += '<div class="res-notes">' + esc(r.notes) + "</div>";
 
@@ -208,7 +269,9 @@
           html += '<div class="res-status pending">In Resy: ' + esc(r.resyStatus) + "</div>";
         }
 
-        if (withButtons) {
+        if (withButtons && r.pendingSync) {
+          html += '<div class="res-status pending">Syncing&hellip; this booking reaches the board in a few minutes &mdash; mark it then.</div>';
+        } else if (withButtons) {
           html += '<div class="mark-row">';
           ["seated", "no-show", "cancelled"].forEach(function (mk) {
             var active = m && m.mark === mk ? " active" : "";
@@ -230,6 +293,10 @@
       }
 
       function sendMark(resId, date, guest, mark) {
+        if (/^local-/.test(resId)) {
+          setSent(resId, "Still syncing — this booking reaches the board in a few minutes; mark it then.", "err");
+          return;
+        }
         var name = staffName();
         if (!name) {
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -245,6 +312,7 @@
         }
 
         var payload = {
+          kind: "arrival_mark",
           date: date,
           reservationId: resId,
           guestName: guest,
@@ -254,6 +322,7 @@
         };
         var parts = String(date).split("-");
         var params = new URLSearchParams();
+        if (CONFIG.ENTRY_TYPE) params.set(CONFIG.ENTRY_TYPE, "Arrival mark");
         if (CONFIG.ENTRY_DATE && parts.length === 3) {
           params.set(CONFIG.ENTRY_DATE + "_year", parts[0]);
           params.set(CONFIG.ENTRY_DATE + "_month", String(parseInt(parts[1], 10)));
@@ -283,6 +352,118 @@
           sending[resId] = false;
           render();
           if (localMarks[resId]) setSent(resId, "Sent ✓ — it appears on the board within about 5 minutes.", "ok");
+        });
+      }
+
+      /* ---------- Phone bookings ---------- */
+      function fmtTime(t) {
+        var p = String(t || "").split(":");
+        if (p.length < 2) return String(t || "");
+        var h = parseInt(p[0], 10), m = p[1];
+        if (isNaN(h)) return String(t);
+        var ap = h >= 12 ? "PM" : "AM";
+        var h12 = h % 12; if (h12 === 0) h12 = 12;
+        return h12 + ":" + m + " " + ap;
+      }
+
+      function denverTodayKey() {
+        try {
+          var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+          return parts; /* en-CA gives YYYY-MM-DD */
+        } catch (e) {
+          var d = new Date();
+          return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        }
+      }
+
+      function setPhSent(text, cls) {
+        var el = $("phSent");
+        el.textContent = text;
+        el.className = "sent-line " + (cls || "");
+      }
+
+      function submitPhone() {
+        var name = staffName();
+        if (!name) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          $("staffName").focus();
+          setPhSent("Add your name at the top first.", "err");
+          return;
+        }
+        var guest = ($("phGuest").value || "").trim();
+        var phone = ($("phPhone").value || "").trim();
+        var date = $("phDate").value;
+        var time = $("phTime").value;
+        var party = parseInt($("phParty").value, 10);
+        var notes = ($("phNotes").value || "").trim();
+        if (!guest) { setPhSent("Enter the guest name.", "err"); $("phGuest").focus(); return; }
+        if (!phone) { setPhSent("Enter the phone number.", "err"); $("phPhone").focus(); return; }
+        if (!date) { setPhSent("Pick the date.", "err"); return; }
+        if (!time) { setPhSent("Pick the time.", "err"); return; }
+        if (!party || party < 1) { setPhSent("Enter the party size.", "err"); $("phParty").focus(); return; }
+        try { window.localStorage.setItem(NAME_KEY, name); } catch (e) {}
+
+        if (!CONFIG.FORM_ENDPOINT) {
+          setPhSent("This page is not connected yet — please tell a manager.", "err");
+          return;
+        }
+
+        var timeLabel = fmtTime(time);
+        var payload = {
+          kind: "phone_booking",
+          date: date,
+          guestName: guest,
+          phone: phone,
+          timeLabel: timeLabel,
+          partySize: party,
+          notes: notes,
+          enteredBy: name,
+          sentAt: new Date().toISOString()
+        };
+        var parts = String(date).split("-");
+        var params = new URLSearchParams();
+        if (CONFIG.ENTRY_TYPE) params.set(CONFIG.ENTRY_TYPE, "Phone reservation");
+        if (CONFIG.ENTRY_DATE && parts.length === 3) {
+          params.set(CONFIG.ENTRY_DATE + "_year", parts[0]);
+          params.set(CONFIG.ENTRY_DATE + "_month", String(parseInt(parts[1], 10)));
+          params.set(CONFIG.ENTRY_DATE + "_day", String(parseInt(parts[2], 10)));
+        }
+        if (CONFIG.ENTRY_GUEST) params.set(CONFIG.ENTRY_GUEST, guest);
+        if (CONFIG.ENTRY_BY) params.set(CONFIG.ENTRY_BY, name);
+        if (CONFIG.ENTRY_PHONE) params.set(CONFIG.ENTRY_PHONE, phone);
+        if (CONFIG.ENTRY_TIME) params.set(CONFIG.ENTRY_TIME, timeLabel);
+        if (CONFIG.ENTRY_PARTY) params.set(CONFIG.ENTRY_PARTY, String(party));
+        if (CONFIG.ENTRY_NOTES) params.set(CONFIG.ENTRY_NOTES, notes);
+        if (CONFIG.ENTRY_PAYLOAD) params.set(CONFIG.ENTRY_PAYLOAD, JSON.stringify(payload));
+
+        var btn = $("phAdd");
+        btn.disabled = true;
+        setPhSent("Sending…", "");
+
+        fetch(CONFIG.FORM_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
+        }).then(function () {
+          /* Optimistic: show the booking in the right day's list with a Phone badge. */
+          var local = {
+            id: "local-" + Date.now(), date: date, guestName: guest, timeLabel: timeLabel,
+            partySize: party, tableLabel: "", occasion: "", notes: notes, phone: phone,
+            source: "phone", resyStatus: "", teamStatus: "unmarked", markedBy: null,
+            markedAt: null, writeBack: "none", writeBackNote: "", pendingSync: true
+          };
+          if (boardData) {
+            if (boardData.today && boardData.today.date === date) boardData.today.reservations.push(local);
+            else if (boardData.tomorrow && boardData.tomorrow.date === date) boardData.tomorrow.reservations.push(local);
+            render();
+          }
+          $("phGuest").value = ""; $("phPhone").value = ""; $("phParty").value = ""; $("phNotes").value = "";
+          setPhSent("Added ✓ — it appears on the board within about 5 minutes.", "ok");
+        }).catch(function () {
+          setPhSent("Could not send — check the connection and try again.", "err");
+        }).then(function () {
+          btn.disabled = false;
         });
       }
 
@@ -318,6 +499,10 @@
         $("refreshBtn").addEventListener("click", function () {
           location.replace(location.pathname + "?v=" + Date.now());
         });
+        var todayKey = denverTodayKey();
+        $("phDate").value = todayKey;
+        $("phDate").min = todayKey;
+        $("phAdd").addEventListener("click", submitPhone);
         document.addEventListener("visibilitychange", function () {
           if (!document.hidden) loadData();
         });
