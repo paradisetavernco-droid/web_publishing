@@ -1,22 +1,63 @@
 {
-  "generatedAt": "2026-12-15T07:14:17-07:00",
+  "generatedAt": "2026-12-15T08:11:23-07:00",
+  "alerts": [
+    {
+      "kind": "checklist",
+      "level": "warn",
+      "text": "Opening checklist incomplete — 0 of 28 checks done",
+      "detail": "28 checks still to go"
+    }
+  ],
+  "opening": {
+    "date": "2026-12-15",
+    "openingTime": "07:09",
+    "manager": "",
+    "checksDone": 0,
+    "checksTotal": 28,
+    "sections": [],
+    "signedOffBy": null,
+    "signedOffAt": null,
+    "notes": ""
+  },
   "today": {
     "date": "2026-12-15",
     "label": "Today — Tuesday, December 15",
     "reservations": [
       {
-        "id": "resy-2026-12-15-1700-wang",
         "date": "2026-12-15",
+        "enteredBy": null,
         "guestName": "Zijian Wang",
-        "timeLabel": "5:00 PM",
-        "partySize": 5,
-        "tableLabel": "Table L1",
-        "occasion": "",
-        "notes": "Needs a high chair — 20-month-old toddler.",
-        "resyStatus": "booked",
-        "teamStatus": "unmarked",
-        "markedBy": null,
+        "guestPhone": "",
+        "id": "resy-2026-12-15-1700-wang",
         "markedAt": null,
+        "markedBy": null,
+        "notes": "Needs a high chair — 20-month-old toddler.",
+        "occasion": "",
+        "partySize": 5,
+        "resyStatus": "booked",
+        "source": "resy",
+        "tableLabel": "Table L1",
+        "teamStatus": "unmarked",
+        "timeLabel": "5:00 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
+      {
+        "date": "2026-12-15",
+        "enteredBy": "Sync Test",
+        "guestName": "TEST — delete me",
+        "guestPhone": "303-555-0100",
+        "id": "phone-2026-12-15-test-delete-me-mxou89nq-bvsh",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "End-to-end wiring test — safe to delete.",
+        "occasion": "",
+        "partySize": 2,
+        "resyStatus": "booked",
+        "source": "phone",
+        "tableLabel": "",
+        "teamStatus": "unmarked",
+        "timeLabel": "9:00 PM",
         "writeBack": "none",
         "writeBackNote": ""
       }
@@ -26,5 +67,11 @@
     "date": "2026-12-16",
     "label": "Tomorrow — Wednesday, December 16",
     "reservations": []
+  },
+  "openTabs": {
+    "reviewDate": "2026-12-15",
+    "businessDate": "2026-12-14",
+    "businessLabel": "Left open at the Monday, December 14 close",
+    "tabs": []
   }
 }
