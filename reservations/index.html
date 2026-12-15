@@ -71,6 +71,12 @@
       .btn-add:active { background: var(--red-dark); }
       .btn-add:disabled { opacity: 0.5; cursor: default; }
       .chip.phone { background: #123524; border-color: var(--green-dark); color: #8fe3b6; }
+      .btn-autofill {
+        margin-top: 8px; min-height: 44px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--red); background: transparent; color: var(--ink);
+        font: inherit; font-size: 14px; font-weight: 700;
+      }
+      .btn-autofill:active { background: var(--card2); }
 
       /* Sections */
       h2.day { font-size: 19px; margin: 26px 2px 2px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -134,6 +140,10 @@
       <section class="phone-card">
         <h2>Add a phone reservation</h2>
         <p class="sub">For bookings taken by phone &mdash; they join the same list below, marked <strong>Phone</strong>. They are not in Resy.</p>
+        <label for="phPaste">Paste a WhatsApp reservation</label>
+        <textarea id="phPaste" rows="3" placeholder="Paste the reservation message here &mdash; name, phone, date, time and party size fill in below."></textarea>
+        <button type="button" class="btn-autofill" id="phAutofill">Autofill from paste</button>
+        <p class="name-hint">Autofill is a draft &mdash; check the fields, then tap Add reservation. Nothing is sent until you do.</p>
         <div class="phone-grid">
           <div class="full">
             <label for="phGuest">Guest name</label>
@@ -376,6 +386,134 @@
         }
       }
 
+      /* Parse a pasted WhatsApp reservation message into form fields.
+         Tolerant of labeled lines and free-form text; anything unrecognized
+         is returned in notes. Draft only — the team reviews before saving. */
+      function parseReservationText(raw) {
+        var out = { guest: "", phone: "", date: "", time: "", party: "", notes: "" };
+        var rest = String(raw || "");
+        if (!rest.trim()) return out;
+
+        /* Labeled lines first */
+        var kept = [];
+        rest.split(/\r?\n/).forEach(function (line) {
+          var l = line.trim(), m;
+          if ((m = l.match(/^(name|guest|guest name|booked by|reservation for)\s*[:\-]\s*(.+)$/i)) && !out.guest) { out.guest = m[2].trim(); return; }
+          if ((m = l.match(/^(phone|mobile|tel|telephone|contact)\s*[:\-]\s*(.+)$/i)) && !out.phone) { out.phone = m[2].trim(); return; }
+          if ((m = l.match(/^(guests?|party|party size|pax|people|covers|headcount)\s*[:\-]\s*(\d{1,3})/i)) && !out.party) { out.party = m[2]; return; }
+          if ((m = l.match(/^(notes?|requests?|special requests?|occasion)\s*[:\-]\s*(.+)$/i))) {
+            out.notes = (out.notes ? out.notes + "; " : "") + m[2].trim(); return;
+          }
+          kept.push(line);
+        });
+        rest = kept.join("\n");
+
+        /* Phone number anywhere */
+        if (!out.phone) {
+          var ph = rest.match(/(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}/);
+          if (ph) { out.phone = ph[0].trim(); rest = rest.replace(ph[0], " "); }
+        }
+
+        /* Date — reference point is today in Denver */
+        var tp = denverTodayKey().split("-").map(Number);
+        var base = new Date(tp[0], tp[1] - 1, tp[2]);
+        function fmtDate(d) {
+          return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        }
+        var dm;
+        if (/\btomorrow\b/i.test(rest)) { var t1 = new Date(base); t1.setDate(t1.getDate() + 1); out.date = fmtDate(t1); rest = rest.replace(/\btomorrow\b/i, " "); }
+        else if (/\btoday\b/i.test(rest)) { out.date = fmtDate(base); rest = rest.replace(/\btoday\b/i, " "); }
+        if (!out.date && (dm = rest.match(/\b(\d{4})-(\d{2})-(\d{2})\b/))) { out.date = dm[0]; rest = rest.replace(dm[0], " "); }
+        if (!out.date && (dm = rest.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?\b/i))) {
+          var months = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+          var yr = dm[3] ? parseInt(dm[3], 10) : base.getFullYear();
+          var d = new Date(yr, months[dm[1].slice(0, 3).toLowerCase()], parseInt(dm[2], 10));
+          /* Roll to next year only when the date is well past (>30 days) — a
+             recently-passed date is more likely a stale card than next year's. */
+          if (!dm[3] && d < base && (base - d) > 30 * 864e5) d.setFullYear(yr + 1);
+          out.date = fmtDate(d); rest = rest.replace(dm[0], " ");
+        }
+        if (!out.date && (dm = rest.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))) {
+          var yy = dm[3] ? (dm[3].length === 2 ? 2000 + parseInt(dm[3], 10) : parseInt(dm[3], 10)) : base.getFullYear();
+          var d2 = new Date(yy, parseInt(dm[1], 10) - 1, parseInt(dm[2], 10));
+          if (!dm[3] && d2 < base && (base - d2) > 30 * 864e5) d2.setFullYear(yy + 1);
+          out.date = fmtDate(d2); rest = rest.replace(dm[0], " ");
+        }
+        if (!out.date && (dm = rest.match(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i))) {
+          var days = { sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6 };
+          var d3 = new Date(base);
+          d3.setDate(d3.getDate() + (days[dm[1].toLowerCase()] - d3.getDay() + 7) % 7);
+          out.date = fmtDate(d3); rest = rest.replace(dm[0], " ");
+        }
+        rest = rest.replace(/^\s*date\s*[:\-]\s*/im, " ");
+
+        /* Time */
+        var tm;
+        if ((tm = rest.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i))) {
+          var hh = parseInt(tm[1], 10) % 12; if (/pm/i.test(tm[3])) hh += 12;
+          out.time = String(hh).padStart(2, "0") + ":" + (tm[2] || "00");
+          rest = rest.replace(tm[0], " ");
+        } else if ((tm = rest.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/))) {
+          out.time = tm[0]; rest = rest.replace(tm[0], " ");
+        }
+        rest = rest.replace(/^\s*time\s*[:\-]\s*/im, " ");
+
+        /* Party size */
+        if (!out.party) {
+          var pm2;
+          if ((pm2 = rest.match(/\bparty of\s+(\d{1,3})\b/i))) out.party = pm2[1];
+          else if ((pm2 = rest.match(/\b(\d{1,3})\s*(?:guests?|people|persons|pax|covers|adults)\b/i))) out.party = pm2[1];
+          else if ((pm2 = rest.match(/\btable for\s+(\d{1,3})\b/i))) out.party = pm2[1];
+          if (pm2) rest = rest.replace(pm2[0], " ");
+        }
+
+        /* Guest name: "reservation for <Name>" first, then a leftover
+           line (or dash-separated segment) that looks like a person */
+        if (!out.guest) {
+          var rf = rest.match(/\b(?:reservation|booking)\s+for\s+([A-Z][A-Za-z'\-]*(?:\s+[A-Z][A-Za-z'\-]*){1,3})/);
+          if (rf) { out.guest = rf[1]; rest = rest.replace(rf[0], " "); }
+        }
+        if (!out.guest) {
+          var stop = /\b(chair|please|seat|window|birthday|anniversary|cake|booth|patio|quiet|reservation|booking|highchair|gluten|vegan|allerg|spicy|inside|outside|bar|kitchen)\b/i;
+          var segs = [];
+          rest.split(/\r?\n/).forEach(function (line) {
+            line.split(/\s+[-–—]\s+|\s*,\s*/).forEach(function (s) { segs.push(s.trim()); });
+          });
+          for (var i = 0; i < segs.length; i++) {
+            var c = segs[i].replace(/^[\s,\-–—]+|[\s,\-–—]+$/g, "")
+              .replace(/^(reservation|booking)\s*[:\-]?\s*/i, "").replace(/[,\.\s]+$/, "");
+            if (c && !stop.test(c) && /^[A-Za-z][A-Za-z'\.\-]*(?:\s+[A-Za-z][A-Za-z'\.\-]*){1,3}$/.test(c) && c.length <= 40) {
+              out.guest = c; rest = rest.replace(segs[i], " "); break;
+            }
+          }
+        }
+
+        /* Whatever is left becomes notes */
+        var leftover = rest.split(/\r?\n/)
+          .map(function (s) { return s.replace(/^[\s,;:\-]+|[\s,;]+$/g, "").trim(); })
+          .filter(function (s) { return s.length > 1; })
+          .join("; ").replace(/\s{2,}/g, " ").replace(/([,;]\s*){2,}/g, "; ").trim();
+        if (leftover) out.notes = (out.notes ? out.notes + "; " : "") + leftover;
+        return out;
+      }
+
+      function autofillFromPaste() {
+        var p = parseReservationText($("phPaste").value);
+        var filled = [];
+        if (p.guest) { $("phGuest").value = p.guest; filled.push("name"); }
+        if (p.phone) { $("phPhone").value = p.phone; filled.push("phone"); }
+        if (p.date) { $("phDate").value = p.date; filled.push("date"); }
+        if (p.time) { $("phTime").value = p.time; filled.push("time"); }
+        if (p.party) { $("phParty").value = p.party; filled.push("party size"); }
+        if (p.notes) {
+          var cur = ($("phNotes").value || "").trim();
+          $("phNotes").value = (cur ? cur + "; " : "") + p.notes;
+          filled.push("notes");
+        }
+        if (filled.length) setPhSent("Filled in " + filled.join(", ") + " from your paste — please check, then tap Add reservation.", "");
+        else setPhSent("Could not read that paste — fill the fields in below.", "err");
+      }
+
       function setPhSent(text, cls) {
         var el = $("phSent");
         el.textContent = text;
@@ -503,6 +641,8 @@
         $("phDate").value = todayKey;
         $("phDate").min = todayKey;
         $("phAdd").addEventListener("click", submitPhone);
+        $("phAutofill").addEventListener("click", autofillFromPaste);
+        $("phPaste").addEventListener("paste", function () { setTimeout(autofillFromPaste, 60); });
         document.addEventListener("visibilitychange", function () {
           if (!document.hidden) loadData();
         });
