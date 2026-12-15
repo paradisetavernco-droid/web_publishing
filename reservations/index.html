@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Today's Reservations — Paradise Tavern</title>
+    <title>Front Board — Paradise Tavern</title>
     <style>
       :root {
         --bg: #0c0c0e;
@@ -46,6 +46,48 @@
       }
       .btn-refresh:active { background: var(--card2); }
 
+      /* Alerts */
+      .alerts { margin-top: 16px; display: grid; gap: 8px; }
+      .alert {
+        border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 700;
+        border: 1.5px solid var(--line); background: var(--card); box-shadow: var(--shadow);
+        display: flex; gap: 10px; align-items: flex-start;
+      }
+      .alert .dot { flex: 0 0 auto; width: 11px; height: 11px; border-radius: 50%; margin-top: 5px; }
+      .alert.warn { border-color: #6b4d15; background: #241b07; }
+      .alert.warn .dot { background: var(--amber); }
+      .alert.bad { border-color: #5c1a1c; background: #26090a; }
+      .alert.bad .dot { background: var(--red); }
+      .alert.clear { border-color: var(--green-dark); background: #0d2016; color: #8fe3b6; }
+      .alert.clear .dot { background: var(--green); }
+      .alert .why { display: block; color: var(--muted); font-weight: 600; font-size: 13.5px; margin-top: 2px; }
+
+      /* Section headings */
+      h2.day, h2.board-sec { font-size: 19px; margin: 26px 2px 2px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      h2.day .covers, h2.board-sec .sub2 { color: var(--muted); font-size: 14px; font-weight: 600; }
+      .empty { color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 16px; margin-top: 10px; font-size: 15px; }
+
+      /* Opening checklist mirror */
+      .open-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; margin-top: 12px; }
+      .open-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; }
+      .open-meta .k { color: var(--muted); font-weight: 600; }
+      .open-meta .v { font-weight: 800; }
+      .progress { height: 12px; border-radius: 999px; background: #101013; border: 1px solid var(--line); margin-top: 12px; overflow: hidden; }
+      .progress > div { height: 100%; background: var(--green); border-radius: 999px; }
+      .progress-label { font-size: 14px; font-weight: 700; margin-top: 6px; }
+      .progress-label .left { color: var(--amber); font-weight: 700; }
+      .sec-list { margin-top: 12px; display: grid; gap: 6px; }
+      .sec-group { color: var(--muted); font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 8px; }
+      .sec-row { display: flex; justify-content: space-between; gap: 10px; background: #101013; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; }
+      .sec-row .nm { font-weight: 600; }
+      .sec-row .ct { font-weight: 800; white-space: nowrap; color: var(--muted); }
+      .sec-row.done { border-color: var(--green-dark); }
+      .sec-row.done .ct { color: var(--green); }
+      .sec-row.part .ct { color: var(--amber); }
+      .signoff-line { margin-top: 12px; font-size: 14.5px; font-weight: 700; }
+      .signoff-line.ok { color: var(--green); }
+      .signoff-line.wait { color: var(--amber); }
+
       /* Name card */
       .name-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; margin-top: 16px; }
       .name-card label { display: block; font-weight: 800; font-size: 15px; margin-bottom: 8px; }
@@ -77,11 +119,6 @@
         font: inherit; font-size: 14px; font-weight: 700;
       }
       .btn-autofill:active { background: var(--card2); }
-
-      /* Sections */
-      h2.day { font-size: 19px; margin: 26px 2px 2px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-      h2.day .covers { color: var(--muted); font-size: 14px; font-weight: 600; }
-      .empty { color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 16px; margin-top: 10px; font-size: 15px; }
 
       /* Reservation cards */
       .res-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; margin-top: 12px; }
@@ -116,6 +153,20 @@
       .sent-line.ok { color: var(--green); }
       .sent-line.err { color: var(--red); }
 
+      /* Open tabs */
+      .tab-amount { font-size: 24px; font-weight: 900; white-space: nowrap; }
+      .tab-amount .owed { color: var(--amber); }
+      .res-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+      .res-row.single { grid-template-columns: 1fr; }
+      .res-btn {
+        min-height: 56px; border-radius: 12px; border: 2px solid var(--line); cursor: pointer;
+        background: var(--card2); color: var(--ink); font: inherit; font-size: 15.5px; font-weight: 800; padding: 8px 6px;
+      }
+      .res-btn:active { transform: scale(0.98); }
+      .res-btn:disabled { opacity: 0.45; cursor: default; }
+      .res-btn.discount { border-color: var(--green-dark); }
+      .res-btn.deferred { border-color: #55555e; }
+
       .foot { color: var(--muted); font-size: 13px; margin-top: 28px; text-align: center; }
     </style>
   </head>
@@ -123,23 +174,27 @@
     <div class="wrap">
       <header class="masthead">
         <p class="brand">Paradise Tavern</p>
-        <h1>Today&rsquo;s Reservations</h1>
-        <p class="subtitle">Mark each party as they arrive &mdash; no Resy login needed.</p>
+        <h1>Front Board</h1>
+        <p class="subtitle">Opening checklist, today&rsquo;s reservations and last night&rsquo;s open tabs &mdash; one board, no logins.</p>
         <p class="state-line">
-          <span id="stateLine">Loading reservations&hellip;</span>
+          <span id="stateLine">Loading the board&hellip;</span>
           <button class="btn-refresh" id="refreshBtn" type="button">Refresh</button>
         </p>
       </header>
 
+      <section class="alerts" id="alerts"></section>
+
       <section class="name-card">
         <label for="staffName">Your name</label>
         <input type="text" id="staffName" autocomplete="name" placeholder="e.g. Sam" />
-        <p class="name-hint">Enter your name once &mdash; this phone remembers it. Marks are sent with your name.</p>
+        <p class="name-hint">Enter your name once &mdash; this phone remembers it. Marks and resolutions are sent with your name.</p>
       </section>
+
+      <main id="board"></main>
 
       <section class="phone-card">
         <h2>Add a phone reservation</h2>
-        <p class="sub">For bookings taken by phone &mdash; they join the same list below, marked <strong>Phone</strong>. They are not in Resy.</p>
+        <p class="sub">For bookings taken by phone &mdash; they join the reservations list above, marked <strong>Phone</strong>. They are not in Resy.</p>
         <label for="phPaste">Paste a WhatsApp reservation</label>
         <textarea id="phPaste" rows="3" placeholder="Paste the reservation message here &mdash; name, phone, date, time and party size fill in below."></textarea>
         <button type="button" class="btn-autofill" id="phAutofill">Autofill from paste</button>
@@ -174,36 +229,63 @@
         <div class="sent-line" id="phSent"></div>
       </section>
 
-      <main id="board"></main>
+      <section id="tabsSection"></section>
 
-      <p class="foot">Marks reach the board within about 5 minutes and are written back to Resy tonight.</p>
+      <p class="foot">Marks reach the board within about 5 minutes. Reservation marks are written back to Resy tonight; tab discounts are pushed to Toast automatically.</p>
     </div>
 
     <script>
       "use strict";
 
-      /* ---------- Form wiring (filled in when the Google Form is created) ---------- */
+      /* ---------- Form wiring: Form 1 — arrival marks + phone bookings ---------- */
       var CONFIG = {
+        FORM_ENDPOINT: "https://docs.google.com/forms/d/e/1FAIpQLSeT1xzbUYKmGcS2ku_7_hp-gWva3CBWHm-QMl9Dlcycz5woDA/formResponse",
+        ENTRY_TYPE: "entry.1278054032",
+        ENTRY_DATE: "entry.862402389",
+        ENTRY_RESID: "entry.647922130",
+        ENTRY_GUEST: "entry.1255352936",
+        ENTRY_MARK: "entry.1953243109",
+        ENTRY_BY: "entry.1267643320",
+        ENTRY_PHONE: "entry.1928458600",
+        ENTRY_TIME: "entry.1339722192",
+        ENTRY_PARTY: "entry.708878050",
+        ENTRY_NOTES: "entry.394945245",
+        ENTRY_PAYLOAD: "entry.415042853"
+      };
+
+      /* ---------- Form wiring: Form 2 — open-tab resolutions (filled when created) ---------- */
+      var CONFIG2 = {
         FORM_ENDPOINT: "",
-        ENTRY_TYPE: "",
         ENTRY_DATE: "",
-        ENTRY_RESID: "",
-        ENTRY_GUEST: "",
-        ENTRY_MARK: "",
+        ENTRY_TABID: "",
+        ENTRY_CHECK: "",
+        ENTRY_RESOLUTION: "",
         ENTRY_BY: "",
-        ENTRY_PHONE: "",
-        ENTRY_TIME: "",
-        ENTRY_PARTY: "",
-        ENTRY_NOTES: "",
         ENTRY_PAYLOAD: ""
       };
 
       var MARK_LABEL = { "seated": "Seated", "no-show": "No-show", "cancelled": "Cancelled" };
       var NAME_KEY = "resv_staff_name";
 
+      var RESOLUTIONS = {
+        catering: ["Order Estimates"],
+        dine_in: ["SKKS", "Owner Appreciation", "Deferred - Open", "Deferred - Closed"],
+        apa: ["SKKS", "Owner Appreciation", "Deferred - Open", "Deferred - Closed"]
+      };
+      var RESOLUTION_VALUE = {
+        "Order Estimates": "order-estimates",
+        "SKKS": "skks",
+        "Owner Appreciation": "owner-appreciation",
+        "Deferred - Open": "deferred-open",
+        "Deferred - Closed": "deferred-closed"
+      };
+      var TAB_TYPE_LABEL = { catering: "Catering", dine_in: "Dine-in", apa: "APA" };
+
       var boardData = null;
       var localMarks = {}; /* reservationId -> {mark, by} optimistic, this session */
+      var localTabs = {}; /* tabId -> resolution label, optimistic, this session */
       var sending = {};
+      var sendingTab = {};
 
       function $(id) { return document.getElementById(id); }
       function esc(s) {
@@ -211,8 +293,22 @@
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
         });
       }
+      function money(cents) {
+        if (cents == null || isNaN(cents)) return "";
+        return "$" + (Number(cents) / 100).toFixed(2);
+      }
 
       function staffName() { return ($("staffName").value || "").trim(); }
+      function rememberName() {
+        var n = staffName();
+        if (n) { try { window.localStorage.setItem(NAME_KEY, n); } catch (e) {} }
+        return n;
+      }
+      function needName(sentFn) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        $("staffName").focus();
+        if (sentFn) sentFn("Add your name at the top first.", "err");
+      }
 
       function isPhone(r) {
         return r.source === "phone" || r.manual === true || r.isPhone === true ||
@@ -225,22 +321,81 @@
         return null;
       }
 
-      function render() {
-        var main = $("board");
-        if (!boardData) { main.innerHTML = ""; return; }
-        var html = "";
-        html += renderDay(boardData.today, true);
-        html += renderDay(boardData.tomorrow, false);
-        main.innerHTML = html;
-        /* Wire buttons */
-        var btns = main.querySelectorAll(".mark-btn");
-        btns.forEach(function (b) {
-          b.addEventListener("click", function () {
-            sendMark(b.getAttribute("data-resid"), b.getAttribute("data-date"), b.getAttribute("data-guest"), b.getAttribute("data-mark"));
-          });
+      function postForm(endpoint, params) {
+        return fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
         });
       }
+      function dateParts(dateStr) { return String(dateStr || "").split("-"); }
+      function setDateParam(params, entry, dateStr) {
+        var p = dateParts(dateStr);
+        if (entry && p.length === 3) {
+          params.set(entry + "_year", p[0]);
+          params.set(entry + "_month", String(parseInt(p[1], 10)));
+          params.set(entry + "_day", String(parseInt(p[2], 10)));
+        }
+      }
 
+      /* ---------- Alerts ---------- */
+      function renderAlerts() {
+        var box = $("alerts");
+        var alerts = (boardData && boardData.alerts) || [];
+        if (!alerts.length) {
+          box.innerHTML = '<div class="alert clear"><span class="dot"></span><span>All clear — nothing needs attention right now.</span></div>';
+          return;
+        }
+        box.innerHTML = alerts.map(function (a) {
+          return '<div class="alert ' + esc(a.level || "warn") + '"><span class="dot"></span><span>' +
+            esc(a.text) + (a.detail ? '<span class="why">' + esc(a.detail) + "</span>" : "") + "</span></div>";
+        }).join("");
+      }
+
+      /* ---------- Opening checklist (read-only mirror) ---------- */
+      function renderOpening() {
+        var o = boardData && boardData.opening;
+        if (!o) return "";
+        var done = o.checksDone || 0, total = o.checksTotal || 28;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        var html = '<h2 class="board-sec">Today&rsquo;s Opening <span class="sub2">checklist mirror — tick items on the dashboard</span></h2>';
+        html += '<div class="open-card">';
+        html += '<div class="open-meta">' +
+          '<span><span class="k">Opened:</span> <span class="v">' + esc(o.openingTime || "—") + "</span></span>" +
+          '<span><span class="k">Manager on duty:</span> <span class="v">' + esc(o.manager || "—") + "</span></span>" +
+          "</div>";
+        html += '<div class="progress"><div style="width:' + pct + '%"></div></div>';
+        html += '<div class="progress-label">' + done + " of " + total + " checks done" +
+          (done < total ? ' <span class="left">· ' + (total - done) + " to go</span>" : "") + "</div>";
+        if (o.sections && o.sections.length) {
+          html += '<div class="sec-list">';
+          var lastGroup = null;
+          o.sections.forEach(function (s) {
+            if (s.group && s.group !== lastGroup) {
+              html += '<div class="sec-group">' + esc(s.group) + "</div>";
+              lastGroup = s.group;
+            }
+            var cls = s.done >= s.total ? "done" : (s.done > 0 ? "part" : "");
+            html += '<div class="sec-row ' + cls + '"><span class="nm">' + esc(s.title) + '</span>' +
+              '<span class="ct">' + s.done + " / " + s.total + "</span></div>";
+          });
+          html += "</div>";
+        }
+        if (o.signedOffBy) {
+          html += '<div class="signoff-line ok">Signed off by ' + esc(o.signedOffBy) +
+            (o.signedOffAt ? ' · <span style="color:var(--muted)">' + esc(o.signedOffAt) + "</span>" : "") + "</div>";
+        } else if (done >= total) {
+          html += '<div class="signoff-line wait">All checks done — awaiting manager sign-off.</div>';
+        } else {
+          html += '<div class="signoff-line wait">Not signed off yet.</div>';
+        }
+        if (o.notes) html += '<div class="res-notes">' + esc(o.notes) + "</div>";
+        html += "</div>";
+        return html;
+      }
+
+      /* ---------- Reservations ---------- */
       function renderDay(day, withButtons) {
         if (!day) return "";
         var list = day.reservations || [];
@@ -268,6 +423,7 @@
           (r.tableLabel ? '<span class="chip">' + esc(r.tableLabel) + "</span>" : "") +
           (r.occasion ? '<span class="chip occasion">' + esc(r.occasion) + "</span>" : "") +
           (r.phone ? '<span class="chip">' + esc(r.phone) + "</span>" : "") +
+          (r.guestPhone ? '<span class="chip">' + esc(r.guestPhone) + "</span>" : "") +
           "</div>";
         if (r.notes) html += '<div class="res-notes">' + esc(r.notes) + "</div>";
 
@@ -308,13 +464,8 @@
           return;
         }
         var name = staffName();
-        if (!name) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          $("staffName").focus();
-          setSent(resId, "Add your name at the top first.", "err");
-          return;
-        }
-        try { window.localStorage.setItem(NAME_KEY, name); } catch (e) {}
+        if (!name) { needName(function (t, c) { setSent(resId, t, c); }); return; }
+        rememberName();
 
         if (!CONFIG.FORM_ENDPOINT) {
           setSent(resId, "This page is not connected yet — please tell a manager.", "err");
@@ -330,14 +481,9 @@
           markedBy: name,
           sentAt: new Date().toISOString()
         };
-        var parts = String(date).split("-");
         var params = new URLSearchParams();
         if (CONFIG.ENTRY_TYPE) params.set(CONFIG.ENTRY_TYPE, "Arrival mark");
-        if (CONFIG.ENTRY_DATE && parts.length === 3) {
-          params.set(CONFIG.ENTRY_DATE + "_year", parts[0]);
-          params.set(CONFIG.ENTRY_DATE + "_month", String(parseInt(parts[1], 10)));
-          params.set(CONFIG.ENTRY_DATE + "_day", String(parseInt(parts[2], 10)));
-        }
+        setDateParam(params, CONFIG.ENTRY_DATE, date);
         if (CONFIG.ENTRY_RESID) params.set(CONFIG.ENTRY_RESID, resId);
         if (CONFIG.ENTRY_GUEST) params.set(CONFIG.ENTRY_GUEST, guest);
         if (CONFIG.ENTRY_MARK) params.set(CONFIG.ENTRY_MARK, MARK_LABEL[mark]);
@@ -349,12 +495,7 @@
         render();
         setSent(resId, "Sending…", "");
 
-        fetch(CONFIG.FORM_ENDPOINT, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: params.toString()
-        }).then(function () {
+        postForm(CONFIG.FORM_ENDPOINT, params).then(function () {
           setSent(resId, "Sent ✓ — it appears on the board within about 5 minutes.", "ok");
         }).catch(function () {
           setSent(resId, "Could not send — check the connection and tap again.", "err");
@@ -363,6 +504,179 @@
           render();
           if (localMarks[resId]) setSent(resId, "Sent ✓ — it appears on the board within about 5 minutes.", "ok");
         });
+      }
+
+      /* ---------- Open tabs ---------- */
+      function tabResolution(t) {
+        if (localTabs[t.id]) return localTabs[t.id];
+        return t.resolution || "unresolved";
+      }
+      function isDiscountResolution(label) {
+        return label === "Order Estimates" || label === "SKKS" || label === "Owner Appreciation";
+      }
+      function tabStateHtml(t) {
+        var res = tabResolution(t);
+        var by = t.resolvedBy ? ' <span class="by">— by ' + esc(t.resolvedBy) + "</span>" : "";
+        if (res === "unresolved") {
+          return '<div class="res-status pending">Awaiting resolution</div>';
+        }
+        if (res === "Deferred - Open") {
+          return '<div class="res-status pending">Deferred — still open' + by + "</div>";
+        }
+        if (res === "Deferred - Closed") {
+          return '<div class="res-status cancelled">Deferred — closed' + by + "</div>";
+        }
+        if (isDiscountResolution(res)) {
+          var st = t.discountPushStatus || "pending";
+          if (st === "applied") {
+            return '<div class="res-status seated">' + esc(res) + " — discount live in Toast" +
+              (t.amountDueCents != null ? " · " + money(t.amountDueCents) + " due" : "") + by + "</div>";
+          }
+          if (st === "failed") {
+            return '<div class="res-status no-show">Discount push to Toast failed' +
+              (t.discountPushNote ? ' <span class="by">— ' + esc(t.discountPushNote) + "</span>" : "") + "</div>" +
+              '<div class="res-status pending">' + esc(res) + " chosen" + by + " — the team can apply the discount at the Toast terminal, or pick another resolution below.</div>";
+          }
+          return '<div class="res-status pending">' + esc(res) + " — discount push to Toast pending" + by + "</div>";
+        }
+        return '<div class="res-status">' + esc(res) + by + "</div>";
+      }
+
+      function tabButtonsHtml(t) {
+        var res = tabResolution(t);
+        var showButtons = false;
+        var options = RESOLUTIONS[t.tabType] || RESOLUTIONS.dine_in;
+        if (res === "unresolved") showButtons = true;
+        else if (res === "Deferred - Open") { options = ["Deferred - Closed"]; showButtons = true; }
+        else if (isDiscountResolution(res) && t.discountPushStatus === "failed" && !localTabs[t.id]) showButtons = true;
+        if (!showButtons) return "";
+        var html = '<div class="res-row' + (options.length === 1 ? " single" : "") + '">';
+        options.forEach(function (label) {
+          var cls = isDiscountResolution(label) ? "discount" : "deferred";
+          html += '<button type="button" class="res-btn ' + cls + '"' +
+            ' data-tabid="' + esc(t.id) + '" data-date="' + esc(t.businessDate || "") + '"' +
+            ' data-check="' + esc(t.checkNumber || "") + '" data-resolution="' + esc(label) + '"' +
+            (sendingTab[t.id] ? " disabled" : "") + ">" + esc(label) + "</button>";
+        });
+        html += "</div>";
+        html += '<div class="sent-line" id="sent-tab-' + esc(t.id) + '"></div>';
+        return html;
+      }
+
+      function renderTab(t) {
+        var html = '<article class="res-card">';
+        html += '<div class="res-top"><div class="tab-amount"><span class="owed">' + money(t.amountCents) + '</span></div>' +
+          '<div class="res-name">' + esc(t.tabName) + "</div></div>";
+        html += '<div class="res-meta">' +
+          (t.checkNumber ? '<span class="chip">Check ' + esc(t.checkNumber) + "</span>" : "") +
+          '<span class="chip">' + esc(TAB_TYPE_LABEL[t.tabType] || t.tabType || "") + "</span>" +
+          (t.tableLabel ? '<span class="chip">' + esc(t.tableLabel) + "</span>" : "") +
+          (t.serverName ? '<span class="chip">' + esc(t.serverName) + "</span>" : "") +
+          (t.openedTimeLabel ? '<span class="chip">Opened ' + esc(t.openedTimeLabel) + "</span>" : "") +
+          (t.source === "manual" ? '<span class="chip phone">Added by hand</span>' : "") +
+          "</div>";
+        if (t.notes) html += '<div class="res-notes">' + esc(t.notes) + "</div>";
+        html += tabStateHtml(t);
+        html += tabButtonsHtml(t);
+        html += "</article>";
+        return html;
+      }
+
+      function renderTabs() {
+        var box = $("tabsSection");
+        var ot = boardData && boardData.openTabs;
+        var html = '<h2 class="board-sec">Open Tabs — Previous Day&rsquo;s Close' +
+          (ot && ot.businessLabel ? ' <span class="sub2">' + esc(ot.businessLabel) + "</span>" : "") + "</h2>";
+        if (!ot || !(ot.tabs || []).length) {
+          html += '<div class="empty">No open tabs were left from the previous close.</div>';
+          box.innerHTML = html;
+          return;
+        }
+        ["catering", "dine_in", "apa"].forEach(function (type) {
+          var group = ot.tabs.filter(function (t) { return t.tabType === type; });
+          if (!group.length) return;
+          var owed = 0;
+          group.forEach(function (t) { owed += (t.amountCents || 0); });
+          html += '<h2 class="day">' + esc(TAB_TYPE_LABEL[type]) +
+            ' <span class="covers">' + group.length + (group.length === 1 ? " tab" : " tabs") +
+            " &middot; " + money(owed) + " open</span></h2>";
+          group.forEach(function (t) { html += renderTab(t); });
+        });
+        box.innerHTML = html;
+        box.querySelectorAll(".res-btn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            sendTabResolution(b.getAttribute("data-tabid"), b.getAttribute("data-date"),
+              b.getAttribute("data-check"), b.getAttribute("data-resolution"));
+          });
+        });
+      }
+
+      function setTabSent(id, text, cls) {
+        var el = $("sent-tab-" + id);
+        if (el) { el.textContent = text; el.className = "sent-line " + (cls || ""); }
+      }
+
+      function sendTabResolution(tabId, businessDate, checkNumber, label) {
+        var name = staffName();
+        if (!name) { needName(function (t, c) { setTabSent(tabId, t, c); }); return; }
+        rememberName();
+
+        if (!CONFIG2.FORM_ENDPOINT) {
+          setTabSent(tabId, "Tab resolutions are not connected yet — please tell a manager.", "err");
+          return;
+        }
+
+        var ot = boardData && boardData.openTabs;
+        var date = (ot && ot.reviewDate) || businessDate || "";
+        var payload = {
+          kind: "tab_resolution",
+          date: date,
+          tabId: tabId,
+          checkNumber: checkNumber || "",
+          resolution: RESOLUTION_VALUE[label] || "",
+          resolvedBy: name,
+          sentAt: new Date().toISOString()
+        };
+        var params = new URLSearchParams();
+        setDateParam(params, CONFIG2.ENTRY_DATE, date);
+        if (CONFIG2.ENTRY_TABID) params.set(CONFIG2.ENTRY_TABID, tabId);
+        if (CONFIG2.ENTRY_CHECK) params.set(CONFIG2.ENTRY_CHECK, checkNumber || "");
+        if (CONFIG2.ENTRY_RESOLUTION) params.set(CONFIG2.ENTRY_RESOLUTION, label);
+        if (CONFIG2.ENTRY_BY) params.set(CONFIG2.ENTRY_BY, name);
+        if (CONFIG2.ENTRY_PAYLOAD) params.set(CONFIG2.ENTRY_PAYLOAD, JSON.stringify(payload));
+
+        sendingTab[tabId] = true;
+        localTabs[tabId] = label;
+        renderTabs();
+        setTabSent(tabId, "Sending…", "");
+
+        postForm(CONFIG2.FORM_ENDPOINT, params).then(function () {
+          setTabSent(tabId, "Sent ✓ — it appears on the board within about 5 minutes.", "ok");
+        }).catch(function () {
+          setTabSent(tabId, "Could not send — check the connection and tap again.", "err");
+        }).then(function () {
+          sendingTab[tabId] = false;
+          renderTabs();
+          if (localTabs[tabId]) setTabSent(tabId, "Sent ✓ — it appears on the board within about 5 minutes.", "ok");
+        });
+      }
+
+      /* ---------- Render ---------- */
+      function render() {
+        renderAlerts();
+        var main = $("board");
+        if (!boardData) { main.innerHTML = ""; renderTabs(); return; }
+        var html = "";
+        html += renderOpening();
+        html += renderDay(boardData.today, true);
+        html += renderDay(boardData.tomorrow, false);
+        main.innerHTML = html;
+        main.querySelectorAll(".mark-btn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            sendMark(b.getAttribute("data-resid"), b.getAttribute("data-date"), b.getAttribute("data-guest"), b.getAttribute("data-mark"));
+          });
+        });
+        renderTabs();
       }
 
       /* ---------- Phone bookings ---------- */
@@ -522,12 +836,7 @@
 
       function submitPhone() {
         var name = staffName();
-        if (!name) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          $("staffName").focus();
-          setPhSent("Add your name at the top first.", "err");
-          return;
-        }
+        if (!name) { needName(function (t, c) { setPhSent(t, c); }); return; }
         var guest = ($("phGuest").value || "").trim();
         var phone = ($("phPhone").value || "").trim();
         var date = $("phDate").value;
@@ -539,7 +848,7 @@
         if (!date) { setPhSent("Pick the date.", "err"); return; }
         if (!time) { setPhSent("Pick the time.", "err"); return; }
         if (!party || party < 1) { setPhSent("Enter the party size.", "err"); $("phParty").focus(); return; }
-        try { window.localStorage.setItem(NAME_KEY, name); } catch (e) {}
+        rememberName();
 
         if (!CONFIG.FORM_ENDPOINT) {
           setPhSent("This page is not connected yet — please tell a manager.", "err");
@@ -558,14 +867,9 @@
           enteredBy: name,
           sentAt: new Date().toISOString()
         };
-        var parts = String(date).split("-");
         var params = new URLSearchParams();
         if (CONFIG.ENTRY_TYPE) params.set(CONFIG.ENTRY_TYPE, "Phone reservation");
-        if (CONFIG.ENTRY_DATE && parts.length === 3) {
-          params.set(CONFIG.ENTRY_DATE + "_year", parts[0]);
-          params.set(CONFIG.ENTRY_DATE + "_month", String(parseInt(parts[1], 10)));
-          params.set(CONFIG.ENTRY_DATE + "_day", String(parseInt(parts[2], 10)));
-        }
+        setDateParam(params, CONFIG.ENTRY_DATE, date);
         if (CONFIG.ENTRY_GUEST) params.set(CONFIG.ENTRY_GUEST, guest);
         if (CONFIG.ENTRY_BY) params.set(CONFIG.ENTRY_BY, name);
         if (CONFIG.ENTRY_PHONE) params.set(CONFIG.ENTRY_PHONE, phone);
@@ -578,12 +882,7 @@
         btn.disabled = true;
         setPhSent("Sending…", "");
 
-        fetch(CONFIG.FORM_ENDPOINT, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: params.toString()
-        }).then(function () {
+        postForm(CONFIG.FORM_ENDPOINT, params).then(function () {
           /* Optimistic: show the booking in the right day's list with a Phone badge. */
           var local = {
             id: "local-" + Date.now(), date: date, guestName: guest, timeLabel: timeLabel,
@@ -622,7 +921,7 @@
             render();
           })
           .catch(function () {
-            $("stateLine").textContent = "Could not load reservations — tap Refresh to try again.";
+            $("stateLine").textContent = "Could not load the board — tap Refresh to try again.";
           });
       }
 
