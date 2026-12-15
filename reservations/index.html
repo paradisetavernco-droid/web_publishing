@@ -175,7 +175,7 @@
       <header class="masthead">
         <p class="brand">Paradise Tavern</p>
         <h1>Front Board</h1>
-        <p class="subtitle">Opening checklist, today&rsquo;s reservations and last night&rsquo;s open tabs &mdash; one board, no logins.</p>
+        <p class="subtitle">Today&rsquo;s reservations, last night&rsquo;s open tabs and the opening checklist &mdash; one board, no logins.</p>
         <p class="state-line">
           <span id="stateLine">Loading the board&hellip;</span>
           <button class="btn-refresh" id="refreshBtn" type="button">Refresh</button>
@@ -230,6 +230,8 @@
       </section>
 
       <section id="tabsSection"></section>
+
+      <section id="openingSection"></section>
 
       <p class="foot">Marks reach the board within about 5 minutes. Reservation marks are written back to Resy tonight; tab discounts are pushed to Toast automatically.</p>
     </div>
@@ -667,10 +669,11 @@
         var main = $("board");
         if (!boardData) { main.innerHTML = ""; renderTabs(); return; }
         var html = "";
-        html += renderOpening();
         html += renderDay(boardData.today, true);
         html += renderDay(boardData.tomorrow, false);
         main.innerHTML = html;
+        var os = $("openingSection");
+        if (os) os.innerHTML = renderOpening();
         main.querySelectorAll(".mark-btn").forEach(function (b) {
           b.addEventListener("click", function () {
             sendMark(b.getAttribute("data-resid"), b.getAttribute("data-date"), b.getAttribute("data-guest"), b.getAttribute("data-mark"));
