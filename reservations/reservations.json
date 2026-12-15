@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-15T11:32:39.700533-07:00",
+  "generatedAt": "2026-12-15T11:39:33.740534-07:00",
   "alerts": [
     {
       "kind": "checklist",
       "level": "warn",
-      "text": "Opening checklist incomplete — 1 of 28 checks done",
-      "detail": "27 checks still to go"
+      "text": "Opening checklist incomplete — 0 of 28 checks done",
+      "detail": "28 checks still to go"
     }
   ],
   "opening": {
     "date": "2026-12-15",
     "openingTime": "07:09",
     "manager": "",
-    "checksDone": 1,
+    "checksDone": 0,
     "checksTotal": 28,
     "sections": [
       {
@@ -198,13 +198,13 @@
       {
         "group": "General",
         "title": "Music and Entertainment",
-        "done": 1,
+        "done": 0,
         "total": 1,
         "items": [
           {
             "id": "music",
             "label": "Background music or entertainment systems started at an appropriate volume",
-            "done": true
+            "done": false
           }
         ]
       },
