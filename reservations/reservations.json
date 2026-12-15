@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T08:21:08-07:00",
+  "generatedAt": "2026-12-15T08:30:25-07:00",
   "alerts": [
     {
+      "detail": "28 checks still to go",
       "kind": "checklist",
       "level": "warn",
-      "text": "Opening checklist incomplete — 0 of 28 checks done",
-      "detail": "28 checks still to go"
+      "text": "Opening checklist incomplete — 0 of 28 checks done"
     }
   ],
   "opening": {
@@ -39,6 +39,25 @@
         "tableLabel": "Table L1",
         "teamStatus": "unmarked",
         "timeLabel": "5:00 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
+      {
+        "date": "2026-12-15",
+        "enteredBy": "ID Test",
+        "guestName": "TEST B parse IDs",
+        "guestPhone": "303-555-0199",
+        "id": "phone-2026-12-15-test-b-parse-ids-mxouwd0v-8mqs",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "A/B entry-ID test — delete me.",
+        "occasion": "",
+        "partySize": 2,
+        "resyStatus": "booked",
+        "source": "phone",
+        "tableLabel": "",
+        "teamStatus": "unmarked",
+        "timeLabel": "9:30 PM",
         "writeBack": "none",
         "writeBackNote": ""
       }
