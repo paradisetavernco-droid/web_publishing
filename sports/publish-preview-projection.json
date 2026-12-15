@@ -1,213 +1,22 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "dates": [
-    "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "timezone": "America/Denver",
   "status": "approved",
   "approval_scope": "daily_plan",
-  "source_file": "approved_schedule.json",
+  "source_file": "publication_schedule_20261215_16.json",
   "sports": [
-    "NHL",
-    "Soccer",
-    "NFL",
-    "NBA",
     "College Basketball",
-    "College Football"
+    "Soccer",
+    "College Football",
+    "NHL",
+    "NBA"
   ],
   "schedule": [
-    {
-      "id": "event-20261214-1",
-      "name": "NHL: Buffalo Sabres at Ottawa Senators",
-      "time": "Mon • 11:55 AM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-2",
-      "name": "Soccer: Hull City vs. Tottenham Hotspur (Premier League)",
-      "time": "Mon • 12:55 PM",
-      "tag": "Soccer",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-3",
-      "name": "Monday Night Countdown — Steelers at Jaguars pregame",
-      "time": "Mon • 2:55 PM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-4",
-      "name": "Men's College Cup national championship",
-      "time": "Mon • 4:55 PM",
-      "tag": "Soccer",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-5",
-      "name": "NBA: Brooklyn Nets at Detroit Pistons",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-6",
-      "name": "NBA: Golden State Warriors at Memphis Grizzlies",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-7",
-      "name": "NBA: Miami Heat at Chicago Bulls",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-8",
-      "name": "NBA: Washington Wizards at Boston Celtics",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-9",
-      "name": "NBA: Washington Wizards at Boston Celtics",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-10",
-      "name": "NBA: New York Knicks at Houston Rockets",
-      "time": "Mon • 6:10 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-11",
-      "name": "NBA: New York Knicks at Houston Rockets",
-      "time": "Mon • 6:10 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-12",
-      "name": "NFL Week 14: Pittsburgh Steelers at Jacksonville Jaguars (Monday Night Football)",
-      "time": "Mon • 6:10 PM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-13",
-      "name": "NHL: Utah Mammoth at Colorado Avalanche",
-      "time": "Mon • 6:10 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-14",
-      "name": "College Basketball: Arizona State at Oregon State",
-      "time": "Mon • 7:55 PM",
-      "tag": "College Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-15",
-      "name": "NBA: New Orleans Pelicans at Los Angeles Lakers",
-      "time": "Mon • 7:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-16",
-      "name": "NBA: New Orleans Pelicans at Los Angeles Lakers",
-      "time": "Mon • 7:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-17",
-      "name": "NHL: Vancouver Canucks at San Jose Sharks",
-      "time": "Mon • 7:55 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-18",
-      "name": "Altitude Sports — Avalanche postgame programming",
-      "time": "Mon • 9:55 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
-    {
-      "id": "event-20261214-19",
-      "name": "Spectrum SportsNet — Lakers postgame programming",
-      "time": "Mon • 9:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-14",
-      "day_label": "Monday, December 14, 2026"
-    },
     {
       "id": "event-20261215-1",
       "name": "College Basketball: Regis at Stonehill",
@@ -387,24 +196,204 @@
       "approval_scope": "daily_plan",
       "day": "2026-12-15",
       "day_label": "Tuesday, December 15, 2026"
+    },
+    {
+      "id": "event-20261216-1",
+      "name": "College Basketball: Alabama at South Florida",
+      "time": "Wed • 4:55 PM",
+      "tag": "College Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-2",
+      "name": "College Football: TransPerfect San Juan Bowl — South Alabama vs. Fresno State",
+      "time": "Wed • 4:55 PM",
+      "tag": "College Football",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-3",
+      "name": "NBA: Dallas Mavericks at Brooklyn Nets",
+      "time": "Wed • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-4",
+      "name": "NBA: Golden State Warriors at Indiana Pacers",
+      "time": "Wed • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-5",
+      "name": "NBA: Washington Wizards at Boston Celtics",
+      "time": "Wed • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-6",
+      "name": "NBA: Washington Wizards at Boston Celtics",
+      "time": "Wed • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-7",
+      "name": "NBA: Washington Wizards at Boston Celtics",
+      "time": "Wed • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-8",
+      "name": "NHL: New York Rangers at Philadelphia Flyers",
+      "time": "Wed • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-9",
+      "name": "NBA: Milwaukee Bucks at Houston Rockets",
+      "time": "Wed • 6:10 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-10",
+      "name": "NBA: New York Knicks at New Orleans Pelicans",
+      "time": "Wed • 6:10 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-11",
+      "name": "NBA: Utah Jazz at Chicago Bulls",
+      "time": "Wed • 6:10 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-12",
+      "name": "NHL: New York Islanders at Colorado Avalanche",
+      "time": "Wed • 6:10 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-13",
+      "name": "NHL: New York Islanders at Colorado Avalanche",
+      "time": "Wed • 6:10 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-14",
+      "name": "College Basketball: Memphis at Texas",
+      "time": "Wed • 7:55 PM",
+      "tag": "College Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-15",
+      "name": "NBA: Los Angeles Lakers at Minnesota Timberwolves",
+      "time": "Wed • 7:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-16",
+      "name": "NHL: New York Islanders at Colorado Avalanche",
+      "time": "Wed • 7:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-17",
+      "name": "NHL: San Jose Sharks at Vegas Golden Knights",
+      "time": "Wed • 7:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261216-18",
+      "name": "NHL: San Jose Sharks at Vegas Golden Knights",
+      "time": "Wed • 7:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-16",
+      "day_label": "Wednesday, December 16, 2026"
     }
   ],
   "days": [
     {
-      "date": "2026-12-14",
-      "label": "Monday, December 14, 2026",
-      "events": 19
-    },
-    {
       "date": "2026-12-15",
       "label": "Tuesday, December 15, 2026",
+      "events": 18
+    },
+    {
+      "date": "2026-12-16",
+      "label": "Wednesday, December 16, 2026",
       "events": 18
     }
   ],
   "featured": {
-    "id": "event-20261214-1",
-    "name": "NHL: Buffalo Sabres at Ottawa Senators",
-    "detail": "Mon • 11:55 AM · NHL"
+    "id": "event-20261215-2",
+    "name": "Soccer: Manchester City vs. Bradford City (Carabao Cup quarter-final)",
+    "detail": "Tue • 12:55 PM · Soccer"
   },
   "features": [
     {
@@ -458,7 +447,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "19 games on the screens for Monday, December 14, 2026 · 18 more for Tuesday, December 15, 2026.",
+      "subtitle": "18 games on the screens for Tuesday, December 15, 2026 · 18 more for Wednesday, December 16, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "FEATURED GAME"
@@ -471,7 +460,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Monday, December 14, 2026 · Tuesday, December 15, 2026 · Mountain Time"
+      "subtitle": "Tuesday, December 15, 2026 · Wednesday, December 16, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",
