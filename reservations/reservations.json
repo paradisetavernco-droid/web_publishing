@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-15T07:14:17-07:00",
+  "today": {
+    "date": "2026-12-15",
+    "label": "Today — Tuesday, December 15",
+    "reservations": [
+      {
+        "id": "resy-2026-12-15-1700-wang",
+        "date": "2026-12-15",
+        "guestName": "Zijian Wang",
+        "timeLabel": "5:00 PM",
+        "partySize": 5,
+        "tableLabel": "Table L1",
+        "occasion": "",
+        "notes": "Needs a high chair — 20-month-old toddler.",
+        "resyStatus": "booked",
+        "teamStatus": "unmarked",
+        "markedBy": null,
+        "markedAt": null,
+        "writeBack": "none",
+        "writeBackNote": ""
+      }
+    ]
+  },
+  "tomorrow": {
+    "date": "2026-12-16",
+    "label": "Tomorrow — Wednesday, December 16",
+    "reservations": []
+  }
+}

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Today's Reservations — Paradise Tavern</title>
+    <style>
+      :root {
+        --bg: #0c0c0e;
+        --card: #17171b;
+        --card2: #1f1f24;
+        --ink: #f5f5f4;
+        --muted: #a7a7ae;
+        --line: #2c2c33;
+        --red: #ee1d22;
+        --red-dark: #b30f13;
+        --green: #2fbf71;
+        --green-dark: #14532d;
+        --amber: #e8a33d;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
+      }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px 60px; }
+
+      /* Header */
+      .masthead { padding: 20px 2px 4px; }
+      .brand { color: var(--red); font-weight: 900; letter-spacing: 0.14em; font-size: 13px; text-transform: uppercase; margin: 0 0 2px; }
+      h1 { font-size: 28px; line-height: 1.15; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .subtitle { color: var(--muted); font-size: 15px; margin: 0; font-weight: 600; }
+      .state-line { color: var(--muted); font-size: 13px; margin: 10px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .btn-refresh {
+        min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      }
+      .btn-refresh:active { background: var(--card2); }
+
+      /* Name card */
+      .name-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; margin-top: 16px; }
+      .name-card label { display: block; font-weight: 800; font-size: 15px; margin-bottom: 8px; }
+      input[type="text"] {
+        width: 100%; min-height: 52px; padding: 10px 12px; font: inherit; font-size: 17px;
+        color: var(--ink); background: #101013; border: 1.5px solid var(--line); border-radius: 10px;
+      }
+      input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+      .name-hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+      /* Sections */
+      h2.day { font-size: 19px; margin: 26px 2px 2px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      h2.day .covers { color: var(--muted); font-size: 14px; font-weight: 600; }
+      .empty { color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 16px; margin-top: 10px; font-size: 15px; }
+
+      /* Reservation cards */
+      .res-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; margin-top: 12px; }
+      .res-top { display: flex; align-items: baseline; gap: 12px; }
+      .res-time { font-size: 24px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
+      .res-name { font-size: 20px; font-weight: 800; line-height: 1.2; }
+      .res-meta { color: var(--muted); font-size: 14.5px; margin-top: 3px; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+      .chip { display: inline-block; background: var(--card2); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; }
+      .chip.occasion { background: #3a2b07; border-color: var(--amber); color: #ffd58a; }
+      .res-notes { margin-top: 8px; font-size: 15px; background: #101013; border-left: 3px solid var(--amber); border-radius: 6px; padding: 8px 10px; }
+      .res-status { margin-top: 10px; font-size: 14px; font-weight: 700; }
+      .res-status .by { color: var(--muted); font-weight: 600; }
+      .res-status.seated { color: var(--green); }
+      .res-status.no-show { color: var(--red); }
+      .res-status.cancelled { color: var(--muted); }
+      .res-status.pending { color: var(--amber); }
+
+      /* Mark buttons */
+      .mark-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+      .mark-btn {
+        min-height: 56px; border-radius: 12px; border: 2px solid var(--line); cursor: pointer;
+        background: var(--card2); color: var(--ink); font: inherit; font-size: 16px; font-weight: 800; padding: 8px 4px;
+      }
+      .mark-btn:active { transform: scale(0.98); }
+      .mark-btn:disabled { opacity: 0.45; cursor: default; }
+      .mark-btn.seated { border-color: var(--green-dark); }
+      .mark-btn.seated.active { background: var(--green); border-color: var(--green); color: #06130b; }
+      .mark-btn.no-show { border-color: #5c1a1c; }
+      .mark-btn.no-show.active { background: var(--red); border-color: var(--red); color: #fff; }
+      .mark-btn.cancelled.active { background: #3a3a41; border-color: #55555e; color: #fff; }
+      .sent-line { margin-top: 8px; font-size: 13.5px; color: var(--muted); min-height: 18px; }
+      .sent-line.ok { color: var(--green); }
+      .sent-line.err { color: var(--red); }
+
+      .foot { color: var(--muted); font-size: 13px; margin-top: 28px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="brand">Paradise Tavern</p>
+        <h1>Today&rsquo;s Reservations</h1>
+        <p class="subtitle">Mark each party as they arrive &mdash; no Resy login needed.</p>
+        <p class="state-line">
+          <span id="stateLine">Loading reservations&hellip;</span>
+          <button class="btn-refresh" id="refreshBtn" type="button">Refresh</button>
+        </p>
+      </header>
+
+      <section class="name-card">
+        <label for="staffName">Your name</label>
+        <input type="text" id="staffName" autocomplete="name" placeholder="e.g. Sam" />
+        <p class="name-hint">Enter your name once &mdash; this phone remembers it. Marks are sent with your name.</p>
+      </section>
+
+      <main id="board"></main>
+
+      <p class="foot">Marks reach the board within about 5 minutes and are written back to Resy tonight.</p>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ---------- Form wiring (filled in when the Google Form is created) ---------- */
+      var CONFIG = {
+        FORM_ENDPOINT: "",
+        ENTRY_DATE: "",
+        ENTRY_RESID: "",
+        ENTRY_GUEST: "",
+        ENTRY_MARK: "",
+        ENTRY_BY: "",
+        ENTRY_PAYLOAD: ""
+      };
+
+      var MARK_LABEL = { "seated": "Seated", "no-show": "No-show", "cancelled": "Cancelled" };
+      var NAME_KEY = "resv_staff_name";
+
+      var boardData = null;
+      var localMarks = {}; /* reservationId -> {mark, by} optimistic, this session */
+      var sending = {};
+
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function staffName() { return ($("staffName").value || "").trim(); }
+
+      function markOf(res) {
+        if (localMarks[res.id]) return localMarks[res.id];
+        if (res.teamStatus && res.teamStatus !== "unmarked") return { mark: res.teamStatus, by: res.markedBy || "" };
+        return null;
+      }
+
+      function render() {
+        var main = $("board");
+        if (!boardData) { main.innerHTML = ""; return; }
+        var html = "";
+        html += renderDay(boardData.today, true);
+        html += renderDay(boardData.tomorrow, false);
+        main.innerHTML = html;
+        /* Wire buttons */
+        var btns = main.querySelectorAll(".mark-btn");
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            sendMark(b.getAttribute("data-resid"), b.getAttribute("data-date"), b.getAttribute("data-guest"), b.getAttribute("data-mark"));
+          });
+        });
+      }
+
+      function renderDay(day, withButtons) {
+        if (!day) return "";
+        var list = day.reservations || [];
+        var covers = 0;
+        list.forEach(function (r) { covers += (r.partySize || 0); });
+        var html = '<h2 class="day">' + esc(day.label || day.date) +
+          ' <span class="covers">' + list.length + (list.length === 1 ? " reservation" : " reservations") +
+          (list.length ? " &middot; " + covers + " covers" : "") + "</span></h2>";
+        if (!list.length) {
+          html += '<div class="empty">No reservations ' + (withButtons ? "today" : "tomorrow") + '.</div>';
+          return html;
+        }
+        list.forEach(function (r) { html += renderRes(r, day.date, withButtons); });
+        return html;
+      }
+
+      function renderRes(r, date, withButtons) {
+        var m = markOf(r);
+        var html = '<article class="res-card">';
+        html += '<div class="res-top"><div class="res-time">' + esc(r.timeLabel) + '</div>' +
+          '<div class="res-name">' + esc(r.guestName) + "</div></div>";
+        html += '<div class="res-meta">' +
+          '<span class="chip">Party of ' + esc(r.partySize) + "</span>" +
+          (r.tableLabel ? '<span class="chip">' + esc(r.tableLabel) + "</span>" : "") +
+          (r.occasion ? '<span class="chip occasion">' + esc(r.occasion) + "</span>" : "") +
+          "</div>";
+        if (r.notes) html += '<div class="res-notes">' + esc(r.notes) + "</div>";
+
+        if (m) {
+          var cls = m.mark;
+          html += '<div class="res-status ' + cls + '">' + esc(MARK_LABEL[m.mark] || m.mark) +
+            (m.by ? ' <span class="by">— marked by ' + esc(m.by) + "</span>" : "") + "</div>";
+        } else if (r.resyStatus && r.resyStatus !== "booked") {
+          html += '<div class="res-status pending">In Resy: ' + esc(r.resyStatus) + "</div>";
+        }
+
+        if (withButtons) {
+          html += '<div class="mark-row">';
+          ["seated", "no-show", "cancelled"].forEach(function (mk) {
+            var active = m && m.mark === mk ? " active" : "";
+            html += '<button type="button" class="mark-btn ' + mk + active + '"' +
+              ' data-resid="' + esc(r.id) + '" data-date="' + esc(date) + '"' +
+              ' data-guest="' + esc(r.guestName) + '" data-mark="' + mk + '"' +
+              (sending[r.id] ? " disabled" : "") + ">" + MARK_LABEL[mk] + "</button>";
+          });
+          html += "</div>";
+          html += '<div class="sent-line" id="sent-' + esc(r.id) + '"></div>';
+        }
+        html += "</article>";
+        return html;
+      }
+
+      function setSent(id, text, cls) {
+        var el = $("sent-" + id);
+        if (el) { el.textContent = text; el.className = "sent-line " + (cls || ""); }
+      }
+
+      function sendMark(resId, date, guest, mark) {
+        var name = staffName();
+        if (!name) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          $("staffName").focus();
+          setSent(resId, "Add your name at the top first.", "err");
+          return;
+        }
+        try { window.localStorage.setItem(NAME_KEY, name); } catch (e) {}
+
+        if (!CONFIG.FORM_ENDPOINT) {
+          setSent(resId, "This page is not connected yet — please tell a manager.", "err");
+          return;
+        }
+
+        var payload = {
+          date: date,
+          reservationId: resId,
+          guestName: guest,
+          mark: mark,
+          markedBy: name,
+          sentAt: new Date().toISOString()
+        };
+        var parts = String(date).split("-");
+        var params = new URLSearchParams();
+        if (CONFIG.ENTRY_DATE && parts.length === 3) {
+          params.set(CONFIG.ENTRY_DATE + "_year", parts[0]);
+          params.set(CONFIG.ENTRY_DATE + "_month", String(parseInt(parts[1], 10)));
+          params.set(CONFIG.ENTRY_DATE + "_day", String(parseInt(parts[2], 10)));
+        }
+        if (CONFIG.ENTRY_RESID) params.set(CONFIG.ENTRY_RESID, resId);
+        if (CONFIG.ENTRY_GUEST) params.set(CONFIG.ENTRY_GUEST, guest);
+        if (CONFIG.ENTRY_MARK) params.set(CONFIG.ENTRY_MARK, MARK_LABEL[mark]);
+        if (CONFIG.ENTRY_BY) params.set(CONFIG.ENTRY_BY, name);
+        if (CONFIG.ENTRY_PAYLOAD) params.set(CONFIG.ENTRY_PAYLOAD, JSON.stringify(payload));
+
+        sending[resId] = true;
+        localMarks[resId] = { mark: mark, by: name };
+        render();
+        setSent(resId, "Sending…", "");
+
+        fetch(CONFIG.FORM_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
+        }).then(function () {
+          setSent(resId, "Sent ✓ — it appears on the board within about 5 minutes.", "ok");
+        }).catch(function () {
+          setSent(resId, "Could not send — check the connection and tap again.", "err");
+        }).then(function () {
+          sending[resId] = false;
+          render();
+          if (localMarks[resId]) setSent(resId, "Sent ✓ — it appears on the board within about 5 minutes.", "ok");
+        });
+      }
+
+      /* ---------- Data load ---------- */
+      function loadData() {
+        fetch("reservations.json?_=" + Date.now(), { cache: "no-store" })
+          .then(function (resp) { if (!resp.ok) throw new Error("http " + resp.status); return resp.json(); })
+          .then(function (data) {
+            boardData = data;
+            if (data.generatedAt) {
+              var when = new Date(data.generatedAt);
+              if (!isNaN(when.getTime())) {
+                $("stateLine").textContent = "Updated " + when.toLocaleString([], {
+                  month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+                });
+              }
+            }
+            render();
+          })
+          .catch(function () {
+            $("stateLine").textContent = "Could not load reservations — tap Refresh to try again.";
+          });
+      }
+
+      /* ---------- Init ---------- */
+      (function init() {
+        var saved = "";
+        try { saved = window.localStorage.getItem(NAME_KEY) || ""; } catch (e) {}
+        if (saved) $("staffName").value = saved;
+        $("staffName").addEventListener("change", function () {
+          try { window.localStorage.setItem(NAME_KEY, staffName()); } catch (e) {}
+        });
+        $("refreshBtn").addEventListener("click", function () {
+          location.replace(location.pathname + "?v=" + Date.now());
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) loadData();
+        });
+        loadData();
+      })();
+    </script>
+  </body>
+</html>
