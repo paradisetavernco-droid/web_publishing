@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T08:11:23-07:00",
+  "generatedAt": "2026-12-15T08:21:08-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -39,25 +39,6 @@
         "tableLabel": "Table L1",
         "teamStatus": "unmarked",
         "timeLabel": "5:00 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      },
-      {
-        "date": "2026-12-15",
-        "enteredBy": "Sync Test",
-        "guestName": "TEST — delete me",
-        "guestPhone": "303-555-0100",
-        "id": "phone-2026-12-15-test-delete-me-mxou89nq-bvsh",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "End-to-end wiring test — safe to delete.",
-        "occasion": "",
-        "partySize": 2,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "9:00 PM",
         "writeBack": "none",
         "writeBackNote": ""
       }
