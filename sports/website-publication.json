@@ -2,15 +2,206 @@
   "schema_version": "1.0",
   "publication_status": "approved",
   "approval_scope": "daily_plan",
-  "target_date": "2026-12-15",
+  "target_date": "2026-12-14",
   "target_dates": [
+    "2026-12-14",
     "2026-12-15",
     "2026-12-16"
   ],
   "timezone": "America/Denver",
-  "source_file": "publication_schedule_20261215_16.json",
+  "source_file": "approved_schedule.json",
   "payload": {
     "sports": [
+      {
+        "id": "event-20261214-1",
+        "title": "NHL: Buffalo Sabres at Ottawa Senators",
+        "sport": "NHL",
+        "start_at": "2026-12-14T11:55:00-07:00",
+        "end_at": "2026-12-14T15:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-2",
+        "title": "Soccer: Hull City vs. Tottenham Hotspur (Premier League)",
+        "sport": "Soccer",
+        "start_at": "2026-12-14T12:55:00-07:00",
+        "end_at": "2026-12-14T15:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-3",
+        "title": "Monday Night Countdown — Steelers at Jaguars pregame",
+        "sport": "NFL",
+        "start_at": "2026-12-14T14:55:00-07:00",
+        "end_at": "2026-12-14T18:15:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-4",
+        "title": "Men's College Cup national championship",
+        "sport": "Soccer",
+        "start_at": "2026-12-14T16:55:00-07:00",
+        "end_at": "2026-12-14T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-5",
+        "title": "NBA: Brooklyn Nets at Detroit Pistons",
+        "sport": "NBA",
+        "start_at": "2026-12-14T16:55:00-07:00",
+        "end_at": "2026-12-14T18:15:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-6",
+        "title": "NBA: Golden State Warriors at Memphis Grizzlies",
+        "sport": "NBA",
+        "start_at": "2026-12-14T16:55:00-07:00",
+        "end_at": "2026-12-14T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-7",
+        "title": "NBA: Miami Heat at Chicago Bulls",
+        "sport": "NBA",
+        "start_at": "2026-12-14T16:55:00-07:00",
+        "end_at": "2026-12-14T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-8",
+        "title": "NBA: Washington Wizards at Boston Celtics",
+        "sport": "NBA",
+        "start_at": "2026-12-14T16:55:00-07:00",
+        "end_at": "2026-12-14T18:15:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-9",
+        "title": "NBA: Washington Wizards at Boston Celtics",
+        "sport": "NBA",
+        "start_at": "2026-12-14T16:55:00-07:00",
+        "end_at": "2026-12-14T18:15:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-10",
+        "title": "NBA: New York Knicks at Houston Rockets",
+        "sport": "NBA",
+        "start_at": "2026-12-14T18:10:00-07:00",
+        "end_at": "2026-12-14T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-11",
+        "title": "NBA: New York Knicks at Houston Rockets",
+        "sport": "NBA",
+        "start_at": "2026-12-14T18:10:00-07:00",
+        "end_at": "2026-12-14T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-12",
+        "title": "NFL Week 14: Pittsburgh Steelers at Jacksonville Jaguars (Monday Night Football)",
+        "sport": "NFL",
+        "start_at": "2026-12-14T18:10:00-07:00",
+        "end_at": "2026-12-14T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-13",
+        "title": "NHL: Utah Mammoth at Colorado Avalanche",
+        "sport": "NHL",
+        "start_at": "2026-12-14T18:10:00-07:00",
+        "end_at": "2026-12-14T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-14",
+        "title": "College Basketball: Arizona State at Oregon State",
+        "sport": "College Basketball",
+        "start_at": "2026-12-14T19:55:00-07:00",
+        "end_at": "2026-12-14T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-15",
+        "title": "NBA: New Orleans Pelicans at Los Angeles Lakers",
+        "sport": "NBA",
+        "start_at": "2026-12-14T19:55:00-07:00",
+        "end_at": "2026-12-14T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-16",
+        "title": "NBA: New Orleans Pelicans at Los Angeles Lakers",
+        "sport": "NBA",
+        "start_at": "2026-12-14T19:55:00-07:00",
+        "end_at": "2026-12-14T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-17",
+        "title": "NHL: Vancouver Canucks at San Jose Sharks",
+        "sport": "NHL",
+        "start_at": "2026-12-14T19:55:00-07:00",
+        "end_at": "2026-12-14T22:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-18",
+        "title": "Altitude Sports — Avalanche postgame programming",
+        "sport": "NHL",
+        "start_at": "2026-12-14T21:55:00-07:00",
+        "end_at": "2026-12-14T23:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261214-19",
+        "title": "Spectrum SportsNet — Lakers postgame programming",
+        "sport": "NBA",
+        "start_at": "2026-12-14T21:55:00-07:00",
+        "end_at": "2026-12-14T23:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
       {
         "id": "event-20261215-1",
         "title": "College Basketball: Regis at Stonehill",
@@ -376,6 +567,25 @@
       {
         "path": "/sports",
         "allowed_sports": [
+          "event-20261214-1",
+          "event-20261214-2",
+          "event-20261214-3",
+          "event-20261214-4",
+          "event-20261214-5",
+          "event-20261214-6",
+          "event-20261214-7",
+          "event-20261214-8",
+          "event-20261214-9",
+          "event-20261214-10",
+          "event-20261214-11",
+          "event-20261214-12",
+          "event-20261214-13",
+          "event-20261214-14",
+          "event-20261214-15",
+          "event-20261214-16",
+          "event-20261214-17",
+          "event-20261214-18",
+          "event-20261214-19",
           "event-20261215-1",
           "event-20261215-2",
           "event-20261215-3",
