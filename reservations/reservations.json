@@ -1,22 +1,16 @@
 {
-  "generatedAt": "2026-12-15T17:58:16.724692-07:00",
+  "generatedAt": "2026-12-16T04:29:36.828980-07:00",
   "alerts": [
     {
       "kind": "checklist",
       "level": "warn",
       "text": "Opening checklist incomplete — 0 of 28 checks done",
       "detail": "28 checks still to go"
-    },
-    {
-      "kind": "late-reservation",
-      "level": "warn",
-      "text": "1 reservation past its seating time with no arrival mark",
-      "detail": "Zijian Wang (5:00 PM)"
     }
   ],
   "opening": {
-    "date": "2026-12-15",
-    "openingTime": "07:09",
+    "date": "2026-12-16",
+    "openingTime": "",
     "manager": "",
     "checksDone": 0,
     "checksTotal": 28,
@@ -311,39 +305,19 @@
     "notes": ""
   },
   "today": {
-    "date": "2026-12-15",
-    "label": "Today — Tuesday, December 15",
-    "reservations": [
-      {
-        "date": "2026-12-15",
-        "enteredBy": null,
-        "guestName": "Zijian Wang",
-        "guestPhone": "",
-        "id": "resy-2026-12-15-1700-wang",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Needs a high chair — 20-month-old toddler.",
-        "occasion": "",
-        "partySize": 5,
-        "resyStatus": "booked",
-        "source": "resy",
-        "tableLabel": "Table L1",
-        "teamStatus": "unmarked",
-        "timeLabel": "5:00 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      }
-    ]
+    "date": "2026-12-16",
+    "label": "Today — Wednesday, December 16",
+    "reservations": []
   },
   "tomorrow": {
-    "date": "2026-12-16",
-    "label": "Tomorrow — Wednesday, December 16",
+    "date": "2026-12-17",
+    "label": "Tomorrow — Thursday, December 17",
     "reservations": []
   },
   "openTabs": {
-    "reviewDate": "2026-12-15",
-    "businessDate": "2026-12-14",
-    "businessLabel": "Left open at the Monday, December 14 close",
+    "reviewDate": "2026-12-16",
+    "businessDate": "2026-12-15",
+    "businessLabel": "Left open at the Tuesday, December 15 close",
     "tabs": []
   }
 }
