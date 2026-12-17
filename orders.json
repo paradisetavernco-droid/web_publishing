@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T07:03:55-07:00",
+  "generatedAt": "2026-12-17T07:14:03-07:00",
   "pickups": [
     {
       "customerName": "Priya",
@@ -539,7 +539,7 @@
       "flavor": "Chocolate",
       "pickupLocation": "store",
       "theme": "",
-      "cakeMessage": "Happy Birthday",
+      "cakeMessage": "",
       "status": "picked_up"
     },
     {
