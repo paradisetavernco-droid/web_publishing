@@ -1,11 +1,17 @@
 {
-  "generatedAt": "2026-12-17T00:06:23.744735-07:00",
+  "generatedAt": "2026-12-17T07:20:42.044235-07:00",
   "alerts": [
     {
       "kind": "checklist",
       "level": "warn",
       "text": "Opening checklist incomplete — 0 of 28 checks done",
       "detail": "28 checks still to go"
+    },
+    {
+      "kind": "open-tabs",
+      "level": "warn",
+      "text": "3 open tabs from the previous close awaiting resolution",
+      "detail": "$67.74 still owed across those tabs"
     }
   ],
   "opening": {
@@ -338,6 +344,73 @@
     "reviewDate": "2026-12-17",
     "businessDate": "2026-12-16",
     "businessLabel": "Left open at the Wednesday, December 16 close",
-    "tabs": []
+    "tabs": [
+      {
+        "amountCents": 0,
+        "amountDueCents": null,
+        "businessDate": "2026-12-16",
+        "checkNumber": "39",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-16-39",
+        "notes": "Catering order; Subtotal $770.00, Discounts $770.00 - Order Estimates (100%) applied 12/16/26 10:30 PM, Approver: Amit Bhoj; No payments; Guests: 1",
+        "openedTimeLabel": "12/16/26 5:15 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-17",
+        "serverName": "Sumit Thota",
+        "source": "toast",
+        "tabName": "Ram Dec 19th 11AM Pickup",
+        "tabType": "catering",
+        "tableLabel": ""
+      },
+      {
+        "amountCents": 5482,
+        "amountDueCents": null,
+        "businessDate": "2026-12-16",
+        "checkNumber": "113",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-16-113",
+        "notes": "Guests: 1; No payments",
+        "openedTimeLabel": "12/16/26 9:43 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-17",
+        "serverName": "Ishwar Pai",
+        "source": "toast",
+        "tabName": "Suresh West",
+        "tabType": "dine_in",
+        "tableLabel": ""
+      },
+      {
+        "amountCents": 1292,
+        "amountDueCents": null,
+        "businessDate": "2026-12-16",
+        "checkNumber": "27",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-16-27",
+        "notes": "Discounts $4.00 - Happy Hour Food (30%); Guests: 1; No payments",
+        "openedTimeLabel": "12/16/26 4:46 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-17",
+        "serverName": "Ishwar Pai",
+        "source": "toast",
+        "tabName": "William Dick East",
+        "tabType": "dine_in",
+        "tableLabel": ""
+      }
+    ]
   }
 }
