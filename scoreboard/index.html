@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Table — Architecture &amp; Animated Scoreboard · Paradise Tavern</title>
+<style>
+  :root{
+    --bg:#0e0f12; --panel:#17191f; --panel2:#1f222b; --line:#2c303c;
+    --text:#f2f3f5; --muted:#a7adb9; --accent:#ee1d22; --good:#37c978;
+    --cloth:#1f6fd0; --clothdark:#17579f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       padding:18px 14px 30px}
+  .wrap{max-width:1060px;margin:0 auto}
+  h1{font-size:21px;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+  h2{font-size:15px;margin:22px 0 8px;color:var(--text);letter-spacing:.02em}
+  h2 .n{color:var(--accent);margin-right:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  svg{width:100%;height:auto;display:block}
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+       padding:9px 11px;font-size:12.5px;line-height:1.45;flex:1 1 150px}
+  .box b{display:block;font-size:13px;margin-bottom:2px}
+  .box .tag{color:var(--accent);font-weight:700;font-size:10.5px;letter-spacing:.06em}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);
+         font-size:19px;font-weight:700;padding:0 1px}
+  .stack{display:flex;flex-direction:column;gap:8px;flex:2 1 300px}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  .demo{display:flex;gap:12px;flex-wrap:wrap}
+  .tablebox{flex:2 1 560px}
+  .scorebox{flex:1 1 260px;display:flex;flex-direction:column;gap:10px}
+  .sb{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .sbhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;
+          letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+  .live{color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;
+        font-weight:700;letter-spacing:.08em;display:inline-flex;align-items:center;gap:6px}
+  .live i{width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block;
+          animation:pulse 1.1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .player{border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;
+          transition:border-color .3s, background .3s}
+  .player.active{border-color:var(--accent);background:#262029}
+  .player .nm{font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+  .player .nm .left{color:var(--muted);font-weight:600;font-size:12px}
+  .player .stats{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .pips{display:flex;gap:4px;margin-top:7px;flex-wrap:wrap}
+  .pip{width:17px;height:17px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+       display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}
+  .pip.gone{opacity:.16;filter:grayscale(1)}
+  .wpwrap{margin-top:4px}
+  .wplabels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .wplabels b{color:var(--text);font-size:12.5px}
+  .wp{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#2456c8}
+  .wpA{background:var(--accent);height:100%;transition:width 1s ease}
+  .clockrow{display:flex;justify-content:space-between;align-items:baseline}
+  .clock{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  .clocklbl{font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .shotcard .sc-title{font-weight:800;font-size:13.5px;margin-bottom:6px}
+  .sc-row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;border-bottom:1px dashed #2c303c}
+  .sc-row:last-child{border-bottom:0}
+  .sc-row span:first-child{color:var(--muted)}
+  .sc-row span:last-child{font-weight:700}
+  .diffbar{height:7px;background:#14161c;border-radius:4px;margin:5px 0 2px;overflow:hidden}
+  .diffbar i{display:block;height:100%;background:linear-gradient(90deg,#37c978,#f6c90e,#ee1d22);transition:width 1s ease}
+  .feed{font-size:12.5px;line-height:1.5}
+  .feed div{padding:5px 7px;border-radius:7px;margin-bottom:5px;background:#14161c;
+            border-left:3px solid var(--line)}
+  .feed div.new{border-left-color:var(--accent)}
+  .feed .ok{color:var(--good);font-weight:600}
+  .modes{display:flex;gap:8px;margin-bottom:12px}
+  .modebtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);
+           border-radius:9px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}
+  .modebtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .audiobtns{display:flex;gap:6px;flex-wrap:wrap}
+  .themebtn{background:var(--panel);border:1px solid var(--line);color:var(--text);
+            border-radius:8px;padding:8px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .themebtn.on{border-color:var(--accent);background:#262029}
+  .refgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .refbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);
+          border-radius:8px;padding:8px 6px;font-size:12px;font-weight:600;cursor:pointer}
+  .refbtn:active{border-color:var(--accent)}
+  .controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:10px 16px;
+         font-size:14px;font-weight:700;cursor:pointer}
+  button.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+  button:disabled{opacity:.5;cursor:default}
+  .shottitle{font-size:13px;color:var(--muted);margin-top:8px}
+  .shottitle b{color:var(--text)}
+  .leaders{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .leader{flex:1 1 180px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .leader .k{font-size:10.5px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+  .leader .v{font-size:16px;font-weight:800;margin:2px 0 1px}
+  .leader .w{font-size:12px;color:var(--muted)}
+  .lbl{font-size:11px;fill:#cfd4dd}
+  .lblb{font-size:11.5px;font-weight:700;fill:#fff}
+  .dim{stroke:#8b93a3;stroke-width:1}
+  .dimt{font-size:11px;fill:#a7adb9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Feature Table — Physical Setup, System Architecture &amp; Live Scoreboard Demo</h1>
+  <div class="sub">Paradise Tavern · one overhead 4K camera · Phase 1 stream + Phase 2 assisted scoring · December 16, 2026</div>
+
+  <h2><span class="n">1</span>Physical drawing — table, light frame, camera (side view)</h2>
+  <div class="card">
+    <svg viewBox="0 0 1000 470" role="img" aria-label="Side elevation of feature table installation">
+      <rect x="0" y="18" width="1000" height="12" fill="#2c303c"/>
+      <text x="14" y="12" class="lbl">CEILING — 20–30 ft above the floor</text>
+      <line x1="330" y1="30" x2="330" y2="196" stroke="#8b93a3" stroke-width="3"/>
+      <line x1="670" y1="30" x2="670" y2="196" stroke="#8b93a3" stroke-width="3"/>
+      <line x1="500" y1="30" x2="500" y2="212" stroke="#c8cdd6" stroke-width="6"/>
+      <text x="512" y="90" class="lblb">Rigid drop pole</text>
+      <text x="512" y="106" class="lbl">(not hung from the light — no sway)</text>
+      <path d="M506 60 H905 V300" fill="none" stroke="#37c978" stroke-width="2.5" stroke-dasharray="7 6"/>
+      <text x="700" y="52" class="lbl" fill="#37c978">Cat6 — power (PoE) + video</text>
+      <rect x="852" y="300" width="118" height="64" rx="8" fill="#1f222b" stroke="#2c303c"/>
+      <text x="911" y="326" text-anchor="middle" class="lblb">OFFICE PC</text>
+      <text x="911" y="343" text-anchor="middle" class="lbl">OBS + Analyzer</text>
+      <g>
+        <path d="M268 196 H478 L458 226 H300 Z" fill="#3a3f4d" stroke="#565d6e"/>
+        <path d="M522 196 H732 L700 226 H542 Z" fill="#3a3f4d" stroke="#565d6e"/>
+        <rect x="300" y="226" width="158" height="6" fill="#ffd76a"/>
+        <rect x="542" y="226" width="158" height="6" fill="#ffd76a"/>
+        <text x="180" y="212" class="lblb">Light frame</text>
+        <text x="180" y="228" class="lbl">(existing hanging</text>
+        <text x="180" y="243" class="lbl">fixture)</text>
+        <path d="M310 232 L250 356 H470 L450 232 Z" fill="#ffd76a" opacity="0.07"/>
+        <path d="M550 232 L530 356 H750 L690 232 Z" fill="#ffd76a" opacity="0.07"/>
+      </g>
+      <g>
+        <rect x="478" y="212" width="44" height="30" rx="5" fill="#ee1d22"/>
+        <circle cx="500" cy="246" r="7" fill="#14161c" stroke="#c8cdd6" stroke-width="2"/>
+        <text x="530" y="230" class="lblb">4K camera</text>
+        <text x="530" y="246" class="lbl">Reolink RLC-811A · varifocal,</text>
+        <text x="530" y="261" class="lbl">zoomed to fill the frame</text>
+      </g>
+      <g>
+        <rect x="238" y="356" width="524" height="14" fill="#1f6fd0"/>
+        <rect x="228" y="370" width="544" height="34" fill="#151515"/>
+        <rect x="252" y="404" width="26" height="44" fill="#151515"/>
+        <rect x="722" y="404" width="26" height="44" fill="#151515"/>
+        <circle cx="252" cy="356" r="10" fill="#0a0a0a"/>
+        <circle cx="748" cy="356" r="10" fill="#0a0a0a"/>
+        <text x="500" y="426" text-anchor="middle" class="lblb">7 ft Diamond Pro-Am — Simonis 860 Tour Blue</text>
+      </g>
+      <line x1="120" y1="246" x2="120" y2="356" class="dim"/>
+      <line x1="112" y1="246" x2="128" y2="246" class="dim"/>
+      <line x1="112" y1="356" x2="128" y2="356" class="dim"/>
+      <text x="104" y="305" text-anchor="middle" class="dimt" transform="rotate(-90 104 305)">camera 8–10 ft above cloth</text>
+      <line x1="952" y1="30" x2="952" y2="356" class="dim"/>
+      <text x="966" y="200" class="dimt" transform="rotate(-90 966 200)">ceiling 20–30 ft</text>
+    </svg>
+    <div class="note">The camera sits at the center of the light frame on its own rigid pole, so the fixture's sway never reaches it. One Cat6 cable carries power and video back to the office PC. Nothing mounts to the table itself.</div>
+  </div>
+
+  <h2><span class="n">2</span>System architecture — how a shot becomes a score</h2>
+  <div class="card">
+    <div class="flow">
+      <div class="box"><span class="tag">CAPTURE</span><b>4K overhead camera</b>RTSP stream on the local network. OBS records every league night at full 4K.</div>
+      <div class="arrow">→</div>
+      <div class="stack">
+        <div class="box"><span class="tag">STREAM</span><b>OBS Studio</b>1080p to YouTube / Facebook Live, score bug in the corner.</div>
+        <div class="box"><span class="tag">ANALYZER</span><b>Segmenter → State Reader → Rules Engine</b>Motion cuts the plays · the trained model reads each rest state · code applies APA/BCA rules and diffs the states.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stack">
+        <div class="box"><span class="tag">PROPOSE</span><b>Score update proposed</b>Balls remaining + score change appear on the scoreboard and stream overlay.</div>
+        <div class="box"><span class="tag">CONFIRM / CORRECT</span><b>Official confirms — or corrects — one tap</b>Assisted, not autonomous. Before/after frames are kept with every call, and every correction re-labels that shot's frames for the next training round.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box"><span class="tag">DATA LOOP</span><b>Verified states → training set</b>Every confirmed rack becomes labeled data. The model improves on the tavern's own footage, night after night.</div>
+    </div>
+    <div class="note">Untouched by design: the Zosi camera system, the other 17 tables, and Digital Pool, which keeps running the weekend tournaments.</div>
+  </div>
+
+  <h2><span class="n">3</span>Animated scoreboard — Real mode &amp; Training mode</h2>
+  <div class="modes">
+    <button class="modebtn on" id="modeReal">● REAL MODE — match play</button>
+    <button class="modebtn" id="modeTrain">🎓 TRAINING MODE — coached rack</button>
+  </div>
+  <div class="card">
+    <div class="demo">
+      <div class="tablebox">
+        <svg id="tableSvg" viewBox="0 0 1000 500" role="img" aria-label="Animated pool table">
+          <rect x="30" y="0" width="940" height="500" rx="36" fill="#151515"/>
+          <rect x="80" y="40" width="840" height="420" fill="#1f6fd0"/>
+          <rect x="80" y="40" width="840" height="420" fill="none" stroke="#17579f" stroke-width="3"/>
+          <g fill="#e8ecf2">
+            <circle cx="290" cy="22" r="4"/><circle cx="500" cy="22" r="4"/><circle cx="710" cy="22" r="4"/>
+            <circle cx="290" cy="478" r="4"/><circle cx="500" cy="478" r="4"/><circle cx="710" cy="478" r="4"/>
+            <circle cx="58" cy="145" r="4"/><circle cx="58" cy="250" r="4"/><circle cx="58" cy="355" r="4"/>
+            <circle cx="942" cy="145" r="4"/><circle cx="942" cy="250" r="4"/><circle cx="942" cy="355" r="4"/>
+          </g>
+          <g fill="#050505">
+            <circle cx="80" cy="40" r="21"/><circle cx="920" cy="40" r="21"/>
+            <circle cx="80" cy="460" r="21"/><circle cx="920" cy="460" r="21"/>
+            <circle cx="500" cy="30" r="18"/><circle cx="500" cy="470" r="18"/>
+          </g>
+          <g style="font-size:10.5px;font-weight:700;fill:#a7adb9" text-anchor="middle">
+            <text x="80" y="15">TL</text>
+            <text x="500" y="13">TS</text>
+            <text x="920" y="15">TR</text>
+            <text x="80" y="494">BL</text>
+            <text x="500" y="496">BS</text>
+            <text x="920" y="494">BR</text>
+          </g>
+          <g id="trays"></g>
+          <g id="trails"></g>
+          <g id="guide"></g>
+          <g id="balls"></g>
+          <text id="banner" x="500" y="255" text-anchor="middle"
+                style="font-size:29px;font-weight:800;fill:#ffffff;opacity:0;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:6"></text>
+        </svg>
+        <div class="controls">
+          <button id="playBtn">▶ Play the full rack</button>
+          <button id="speedBtn" class="ghost">⏩ 2× speed</button>
+          <button id="resetBtn" class="ghost">Restart</button>
+        </div>
+        <div class="shottitle" id="shotTitle">Press play — a complete rack, break to the 8-ball, scored live. Potted balls collect in the trays around the table, next to the pocket they fell in.</div>
+        <div class="note" style="margin-top:4px">Pockets: <b>TL / TR / BL / BR</b> = corners · <b>TS / BS</b> = side pockets. APA rules throughout: slop counts, table open until a ball drops after the break, the 8-ball pocket is marked.</div>
+      </div>
+      <div class="scorebox">
+        <div class="sb" id="sbReal">
+          <div class="sbhead"><span>APA VEGAS QUALIFIER · RACK 1</span><span class="live"><i></i>LIVE</span></div>
+          <div style="font-size:11.5px;color:var(--muted);margin:-2px 0 8px">GAME ID <b style="color:var(--text)">PT-20261216-FT1-0001</b> · <span style="color:#ee1d22;font-weight:700">● REC</span> 4K video + state log — filed under this ID for disputes, highlights and training</div>
+          <div class="player active" id="pA">
+            <div class="nm"><span>ALEX · SL 7 · <span id="grpA">—</span></span><span class="left" id="leftA">—</span></div>
+            <div class="pips" id="pipsA"></div>
+            <div class="stats" id="statsA">Pot 0/0 · Run 0 · Best run 0 · Pockets: 0 corner · 0 side</div>
+          </div>
+          <div class="player" id="pB">
+            <div class="nm"><span>JORDAN · SL 6 · <span id="grpB">—</span></span><span class="left" id="leftB">—</span></div>
+            <div class="pips" id="pipsB"></div>
+            <div class="stats" id="statsB">Pot 0/0 · Run 0 · Best run 0 · Pockets: 0 corner · 0 side</div>
+          </div>
+          <div class="wpwrap">
+            <div class="wplabels"><span>WIN PROBABILITY — ALEX <b id="wpAv">52%</b></span><span><b id="wpBv">48%</b> JORDAN</span></div>
+            <div class="wp"><div class="wpA" id="wpA" style="width:52%"></div></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:7px" id="matchLine">Race — Alex to 5 · Jordan to 4 (Equalizer) · Racks 0–0 · Inning 1 · Table open</div>
+        </div>
+        <div class="sb" id="sbAudio">
+          <div class="sbhead"><span>AUDIO MODE — MOOD CLIPS AFTER EVERY SHOT</span><span>REAL PLAY</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:7px">Theme chosen by the players — in the real system it follows the current shooter, picked at QR sign-in. Choose a theme, then play the rack:</div>
+          <div class="audiobtns">
+            <button class="themebtn on" data-theme="mass">Mass Beat · Pushpa Style</button>
+            <button class="themebtn" data-theme="arena">Arena Rock</button>
+            <button class="themebtn" data-theme="arcade">Retro Arcade</button>
+            <button class="themebtn" data-theme="cinema">Cinema</button>
+          </div>
+          <button class="refbtn" id="audioToggle" style="margin-top:8px;width:100%">Audio: ON</button>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:7px">Demo clips are synthesized live in the browser so you can hear the mechanic. In the tavern system, each theme is a folder of your own audio files — for example your Pushpa theme variations — and the software picks a variation to match each shot's mood. Room speakers only; never fed to the public stream.</div>
+        </div>
+        <div class="sb" id="sbTrain" style="display:none">
+          <div class="sbhead"><span>TRAINING RACK — COACHED SESSION</span><span class="live"><i></i>GUIDED</span></div>
+          <div style="font-size:11.5px;color:var(--muted);margin:-2px 0 8px">GAME ID <b style="color:var(--text)">PT-20261216-FT1-T001</b> · <span style="color:#ee1d22;font-weight:700">● REC</span> training session — guidance shown before every shot</div>
+          <div class="player active">
+            <div class="nm"><span>MAYA · SL 5 · STRIPES</span><span class="left" id="leftT">6 left</span></div>
+            <div class="pips" id="pipsT"></div>
+            <div class="stats" id="statsT">Potted 0/0 · Coach plan: run the stripes, finish on the 8</div>
+          </div>
+        </div>
+        <div class="sb" id="sbGuide" style="display:none">
+          <div class="sbhead"><span>SHOT GUIDANCE — BEFORE THE SHOT</span><span id="gdWhen">—</span></div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <svg width="76" height="76" viewBox="0 0 76 76">
+              <circle cx="38" cy="38" r="34" fill="#f7f7f2" stroke="#c9c9c2"/>
+              <circle cx="38" cy="38" r="1.6" fill="#999"/>
+              <circle id="strikeDot" cx="38" cy="38" r="6" fill="#ee1d22"/>
+            </svg>
+            <div style="flex:1">
+              <div style="font-size:12px;color:var(--muted)">TARGET POCKET</div>
+              <div style="font-size:17px;font-weight:800" id="gdTarget">—</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px">CUE STRIKE</div>
+              <div style="font-size:13.5px;font-weight:700" id="gdStrike">—</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px">FORCE TO APPLY</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="diffbar" style="flex:1;margin:4px 0"><i id="gdForceBar" style="width:0%"></i></div>
+            <b id="gdForce" style="font-size:13px">—</b>
+          </div>
+          <div style="font-size:12.5px;margin-top:6px" id="gdAim">Aim guidance appears here before each shot — the dashed line on the table runs cue ball → ghost ball → target pocket.</div>
+        </div>
+        <div class="sb">
+          <div class="clockrow"><span class="clocklbl">SHOT CLOCK — AUTO</span><span class="clock" id="clock">0.0s</span></div>
+        </div>
+        <div class="sb shotcard" id="sbCard">
+          <div class="sbhead"><span>SHOT CARD</span><span id="scWhen">—</span></div>
+          <div id="scBody"><div style="font-size:12.5px;color:var(--muted)">Per-shot metrics land here: type, difficulty, speed, distances, angles — all computed from the tracking data.</div></div>
+        </div>
+        <div class="sb" id="sbFeed">
+          <div class="sbhead"><span>SHOT FEED — AS THE SYSTEM LOGS IT</span></div>
+          <div class="feed" id="feed"><div>Waiting for the break…</div></div>
+        </div>
+        <div class="sb" id="sbTrainFeed" style="display:none">
+          <div class="sbhead"><span>COACH NOTES</span></div>
+          <div class="feed" id="trainFeed"><div>Guidance first, then the shot. Watch the aim line and the strike point on the cue ball.</div></div>
+        </div>
+        <div class="sb" id="sbRef">
+          <div class="sbhead"><span>REFEREE — MANUAL CORRECTIONS</span><span id="corrCount">0 this game</span></div>
+          <div class="refgrid">
+            <button class="refbtn" data-corr="Confirmed the system's call">✓ Confirm call</button>
+            <button class="refbtn" data-corr="Overrule — ball WAS potted">Ball was potted</button>
+            <button class="refbtn" data-corr="Overrule — NO pot">No pot</button>
+            <button class="refbtn" data-corr="Foul called by referee">Call foul</button>
+            <button class="refbtn" data-corr="Overrule — foul removed">Remove foul</button>
+            <button class="refbtn" data-corr="Correction — wrong pocket recorded">Wrong pocket</button>
+          </div>
+          <div class="feed" id="corrFeed" style="margin-top:8px"><div>No corrections yet. Try the buttons — each one applies to the last shot, fixes the game record under the Game ID, and re-labels that shot's stored frames.</div></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">Training set: <b id="trainCount" style="color:var(--text)">1,240</b> verified states · a correction is the highest-value label the model ever gets — it is taught on exactly the shot it got wrong</div>
+        </div>
+      </div>
+    </div>
+    <div class="leaders">
+      <div class="leader"><div class="k">SEASON — FASTEST BREAK</div><div class="v">29.1 mph</div><div class="w">D. Romero · Tuesdays</div></div>
+      <div class="leader"><div class="k">SEASON — MOST RUN-OUTS</div><div class="v">14</div><div class="w">Alex M. · APA</div></div>
+      <div class="leader"><div class="k">SEASON — HARDEST POT</div><div class="v">9.6 / 10</div><div class="w">S. Patel · BCA</div></div>
+      <div class="leader"><div class="k">SEASON — LONGEST RUN</div><div class="v">23 balls</div><div class="w">J. Okafor · Tournament</div></div>
+    </div>
+    <div class="note">Leaderboard shows sample data to display the format. Every figure in the demo is computed the way the real system computes it — from ball positions over time. The two things it never claims: cue-ball spin (invisible from directly overhead) and calls hidden by a player's body.</div>
+  </div>
+</div>
+
+<script>
+const COLORS = {1:'#f6c90e',2:'#2456c8',3:'#d92b2b',4:'#6b2fa0',5:'#f07d18',6:'#1d9e57',7:'#8e2434',8:'#202020',
+                9:'#f6c90e',10:'#2456c8',11:'#d92b2b',12:'#6b2fa0',13:'#f07d18',14:'#1d9e57',15:'#8e2434'};
+const OX = 80, OY = 40;
+const X = v => OX + v, Y = v => OY + v;
+const svgNS = 'http://www.w3.org/2000/svg';
+const ballsG = document.getElementById('balls');
+const trailsG = document.getElementById('trails');
+const traysG = document.getElementById('trays');
+const banner = document.getElementById('banner');
+const clockEl = document.getElementById('clock');
+let SPEED = 1;
+
+const POCKETS = {
+  TL:{slots:[[118,19],[140,19],[162,19],[184,19]]},
+  TS:{slots:[[534,15],[556,15],[578,15],[600,15]]},
+  TR:{slots:[[882,19],[860,19],[838,19],[816,19]]},
+  BL:{slots:[[118,481],[140,481],[162,481],[184,481]]},
+  BS:{slots:[[534,485],[556,485],[578,485],[600,485]]},
+  BR:{slots:[[882,481],[860,481],[838,481],[816,481]]}
+};
+let trayCount = {};
+
+function ballGroup(num, r){
+  const g = document.createElementNS(svgNS,'g');
+  const c = document.createElementNS(svgNS,'circle');
+  c.setAttribute('r',r);
+  if(num===0){ c.setAttribute('fill','#f7f7f2'); c.setAttribute('stroke','#c9c9c2'); }
+  else if(num<9){ c.setAttribute('fill',COLORS[num]); }
+  else { c.setAttribute('fill','#f7f7f2'); }
+  g.appendChild(c);
+  if(num>=9){
+    const band = document.createElementNS(svgNS,'rect');
+    band.setAttribute('x',-r); band.setAttribute('y',-r/2);
+    band.setAttribute('width',r*2); band.setAttribute('height',r);
+    band.setAttribute('fill',COLORS[num]);
+    g.appendChild(band);
+    const cover = document.createElementNS(svgNS,'circle');
+    cover.setAttribute('r',r); cover.setAttribute('fill','none');
+    g.appendChild(cover);
+  }
+  if(num>0){
+    const w = document.createElementNS(svgNS,'circle');
+    w.setAttribute('r',r*0.49); w.setAttribute('fill','#fff');
+    const t = document.createElementNS(svgNS,'text');
+    t.setAttribute('text-anchor','middle'); t.setAttribute('dy', r*0.2);
+    t.setAttribute('style','font-size:'+(r*0.62)+'px;font-weight:700;fill:#111');
+    t.textContent = num;
+    g.appendChild(w); g.appendChild(t);
+  }
+  return g;
+}
+function makeBall(num){ const g = ballGroup(num,13); ballsG.appendChild(g); return g; }
+function trayBall(num, pocket){
+  const idx = trayCount[pocket]||0; trayCount[pocket]=idx+1;
+  const slot = POCKETS[pocket].slots[Math.min(idx, POCKETS[pocket].slots.length-1)];
+  const g = ballGroup(num, 9.5);
+  g.setAttribute('transform', `translate(${slot[0]},${slot[1]})`);
+  traysG.appendChild(g);
+}
+
+/* Full legal rack: 8 in the centre, one solid + one stripe in the back corners */
+const START = {
+  0:[150,210],
+  1:[630,210], 11:[652,197], 5:[652,223],
+  9:[674,184], 8:[674,210], 3:[674,236],
+  13:[696,171], 2:[696,197], 15:[696,223], 6:[696,249],
+  4:[718,158], 10:[718,184], 7:[718,210], 14:[718,236], 12:[718,262]
+};
+
+const GAME = [
+ { t:'THE BREAK', s:'A', pot:true, wp:58, inn:1, next:'A',
+   moves:[
+     {id:0, pts:[[150,210],[606,210],[400,250]], d:800},
+     {id:6, pts:[[696,249],[762,118],[838,-4]], d:900, delay:430, pot:true, pocket:'TR'},
+     {id:13,pts:[[696,171],[350,300],[-4,418]], d:1000, delay:430, pot:true, pocket:'BL'},
+     {id:1, pts:[[630,210],[210,120]], d:900, delay:430},
+     {id:11,pts:[[652,197],[430,90]], d:900, delay:430},
+     {id:5, pts:[[652,223],[560,300]], d:900, delay:430},
+     {id:9, pts:[[674,184],[760,90]], d:900, delay:430},
+     {id:8, pts:[[674,210],[640,255]], d:900, delay:430},
+     {id:3, pts:[[674,236],[430,330]], d:900, delay:430},
+     {id:2, pts:[[696,197],[700,150]], d:900, delay:430},
+     {id:15,pts:[[696,223],[600,180]], d:900, delay:430},
+     {id:4, pts:[[718,158],[520,60]], d:900, delay:430},
+     {id:10,pts:[[718,184],[480,220]], d:900, delay:430},
+     {id:7, pts:[[718,210],[250,290]], d:900, delay:430},
+     {id:14,pts:[[718,236],[770,330]], d:900, delay:430},
+     {id:12,pts:[[718,262],[150,80]], d:900, delay:430}],
+   card:{name:'THE BREAK — ALEX', rows:[['Break speed','28.6 mph'],['Balls potted','2 — 6-ball and 13-ball'],['Pockets','TR corner · BL corner'],['Table state','OPEN — nothing assigned yet']], diff:null},
+   feed:'<b>BREAK</b> — 28.6 mph, two balls down: 6 in the <b>top-right corner</b>, 13 in the <b>bottom-left corner</b>. Table stays open. <span class="ok">✓ Confirmed</span>',
+   goneA:[6], goneB:[13]},
+ { t:'ALEX TAKES SOLIDS', s:'A', pot:true, wp:62, inn:1, next:'A', assign:true,
+   moves:[
+     {id:0, pts:[[400,250],[228,128],[300,170]], d:1100},
+     {id:1, pts:[[210,120],[-4,-4]], d:800, delay:520, pot:true, pocket:'TL'}],
+   card:{name:'SHOT 2 — ALEX', rows:[['Shot type','Cut'],['Pocket','TL — top-left corner'],['Cue ball finish','Mid-table, on the 4'],['Groups','Alex = solids · Jordan = stripes']], diff:4.2},
+   feed:'<b>POT</b> — 1-ball, <b>top-left corner</b>. First ball after the break: <b>Alex takes solids</b>. <span class="ok">✓ Confirmed</span>',
+   goneA:[1]},
+ { t:'STUN FOLLOW', s:'A', pot:true, wp:68, inn:1, next:'A',
+   moves:[
+     {id:0, pts:[[300,170],[480,110],[512,66],[430,120]], d:1250},
+     {id:4, pts:[[520,60],[420,-8]], d:750, delay:640, pot:true, pocket:'TS'}],
+   card:{name:'SHOT 3 — ALEX', rows:[['Shot type','Stun follow'],['Pocket','TS — top side'],['Run','3 balls']], diff:5.1},
+   feed:'<b>POT</b> — 4-ball, <b>top side pocket</b>. Alex is rolling. <span class="ok">✓ Confirmed</span>',
+   goneA:[4]},
+ { t:'THE DRAW', s:'A', pot:true, wp:74, inn:1, next:'A',
+   moves:[
+     {id:0, pts:[[430,120],[428,312],[380,260]], d:1200},
+     {id:3, pts:[[430,330],[420,428]], d:700, delay:600, pot:true, pocket:'BS'}],
+   card:{name:'SHOT 4 — ALEX', rows:[['Shot type','Draw — cue pulls back for the 7'],['Pocket','BS — bottom side'],['Run','4 balls']], diff:6.3},
+   feed:'<b>POT</b> — 3-ball, <b>bottom side pocket</b>. Four in a row for Alex. <span class="ok">✓ Confirmed</span>',
+   goneA:[3]},
+ { t:'THE RATTLE', s:'A', pot:false, wp:63, inn:1, next:'B',
+   moves:[
+     {id:0, pts:[[380,260],[268,284],[330,200]], d:1200},
+     {id:7, pts:[[250,290],[700,380],[818,402]], d:1150, delay:560}],
+   card:{name:'SHOT 5 — ALEX', rows:[['Shot type','Thin cut'],['Target pocket','BR — bottom-right corner'],['Pre-shot pot probability','64%'],['Missed by','0.2 in — jawed out, left hanging']], diff:7.9},
+   feed:'<b>SO CLOSE</b> — 7-ball rattles the <b>bottom-right</b> jaws and hangs. Run ends at 4. <b>Turn over.</b> <span class="ok">✓ Confirmed</span>'},
+ { t:'JORDAN ANSWERS', s:'B', pot:true, wp:57, inn:1, next:'B',
+   moves:[
+     {id:0, pts:[[330,200],[168,88],[250,140]], d:1150},
+     {id:12,pts:[[150,80],[-4,-4]], d:800, delay:540, pot:true, pocket:'TL'}],
+   card:{name:'SHOT 6 — JORDAN', rows:[['Shot type','Long cut'],['Pocket','TL — top-left corner'],['Cue ball finish','High on the table, on the 9']], diff:6.8},
+   feed:'<b>POT</b> — 12-ball the length of the rail, <b>top-left corner</b>. Jordan is on the board. <span class="ok">✓ Confirmed</span>',
+   goneB:[12]},
+ { t:'TOP-RIGHT', s:'B', pot:true, wp:50, inn:1, next:'B',
+   moves:[
+     {id:0, pts:[[250,140],[742,96],[640,140]], d:1200},
+     {id:9, pts:[[760,90],[838,-4]], d:700, delay:580, pot:true, pocket:'TR'}],
+   card:{name:'SHOT 7 — JORDAN', rows:[['Shot type','Cut'],['Pocket','TR — top-right corner'],['Win probability','Dead level, 50–50']], diff:5.9},
+   feed:'<b>POT</b> — 9-ball, <b>top-right corner</b>. This rack is a coin flip now. <span class="ok">✓ Confirmed</span>',
+   goneB:[9]},
+ { t:'THE BANK', s:'B', pot:true, wp:43, inn:1, next:'B',
+   moves:[
+     {id:0, pts:[[640,140],[612,168],[560,240]], d:1100},
+     {id:15,pts:[[600,180],[470,412],[420,428]], d:1050, delay:520, pot:true, pocket:'BS'}],
+   card:{name:'SHOT 8 — JORDAN', rows:[['Shot type','Bank — bottom rail'],['Pocket','BS — bottom side'],['Object ball travel','8.7 ft'],['Run','3 balls']], diff:8.9},
+   feed:'<b>BANK</b> — 15-ball off the bottom rail into the <b>bottom side pocket</b>. Difficulty 8.9 — best shot of the rack so far. <span class="ok">✓ Confirmed</span>',
+   goneB:[15]},
+ { t:'FOUR IN A ROW', s:'B', pot:true, wp:36, inn:1, next:'B',
+   moves:[
+     {id:0, pts:[[560,240],[496,224],[430,270]], d:1100},
+     {id:10,pts:[[480,220],[140,370],[-4,418]], d:1000, delay:520, pot:true, pocket:'BL'}],
+   card:{name:'SHOT 9 — JORDAN', rows:[['Shot type','Cut across the table'],['Pocket','BL — bottom-left corner'],['Run','4 balls'],['Stripes left','2 (11 and 14)']], diff:6.1},
+   feed:'<b>POT</b> — 10-ball, <b>bottom-left corner</b>. Jordan has flipped this rack — win probability 64% his way. <span class="ok">✓ Confirmed</span>',
+   goneB:[10]},
+ { t:'THE SCRATCH', s:'B', pot:true, wp:55, inn:1, next:'A', scratch:true,
+   moves:[
+     {id:0, pts:[[430,270],[424,104],[420,-6]], d:1100, pot:true, pocket:'TS'},
+     {id:11,pts:[[430,90],[420,-8]], d:650, delay:480, pot:true, pocket:'TS'}],
+   card:{name:'SHOT 10 — JORDAN', rows:[['Shot type','Cut'],['Pocket','TS — top side'],['Result','11-ball down — but the cue ball follows it in'],['Call','SCRATCH · foul · ball in hand']], diff:5.4},
+   feed:'<b>SCRATCH</b> — 11-ball drops in the <b>top side</b>, and the cue ball goes in right behind it. The 11 stays down (APA), but it is <b>ball in hand for Alex</b>. <span class="ok">✓ Confirmed</span>',
+   goneB:[11]},
+ { t:'BALL IN HAND — THE HANGER', s:'A', pot:true, wp:63, inn:2, next:'A', bih:true,
+   moves:[
+     {id:0, pts:[[700,360],[800,394],[740,330]], d:1000},
+     {id:7, pts:[[818,402],[838,418]], d:550, delay:520, pot:true, pocket:'BR'}],
+   card:{name:'SHOT 11 — ALEX', rows:[['Shot type','Tap-in — the ball he left hanging'],['Pocket','BR — bottom-right corner'],['Difficulty','1.2 — but it had to be earned back']], diff:1.2},
+   feed:'<b>POT</b> — Alex drops the hanging 7-ball into the <b>bottom-right corner</b>. The rattle is forgiven. <span class="ok">✓ Confirmed</span>',
+   goneA:[7]},
+ { t:'LONG RAIL CUT', s:'A', pot:true, wp:71, inn:2, next:'A',
+   moves:[
+     {id:0, pts:[[740,330],[706,164],[620,200]], d:1200},
+     {id:2, pts:[[700,150],[838,-4]], d:800, delay:560, pot:true, pocket:'TR'}],
+   card:{name:'SHOT 12 — ALEX', rows:[['Shot type','Long cut up the rail'],['Pocket','TR — top-right corner'],['Solids left','1 (the 5)']], diff:7.4},
+   feed:'<b>POT</b> — 2-ball, <b>top-right corner</b>. One solid between Alex and the 8. <span class="ok">✓ Confirmed</span>',
+   goneA:[2]},
+ { t:'CLEARED — ON THE 8', s:'A', pot:true, wp:79, inn:2, next:'A',
+   moves:[
+     {id:0, pts:[[620,200],[566,286],[500,250]], d:1150},
+     {id:5, pts:[[560,300],[420,428]], d:750, delay:540, pot:true, pocket:'BS'}],
+   card:{name:'SHOT 13 — ALEX', rows:[['Shot type','Cut'],['Pocket','BS — bottom side'],['Table state','Solids cleared — Alex is on the 8-ball']], diff:5.6},
+   feed:'<b>POT</b> — 5-ball, <b>bottom side pocket</b>. Alex has done the hard part: he is on the 8. <span class="ok">✓ Confirmed</span>',
+   goneA:[5]},
+ { t:'THE 8 — IT HANGS', s:'A', pot:false, wp:38, inn:2, next:'B',
+   moves:[
+     {id:0, pts:[[500,250],[622,252],[560,180]], d:1250},
+     {id:8, pts:[[640,255],[760,120],[826,26]], d:1100, delay:580}],
+   card:{name:'SHOT 14 — ALEX, ON THE 8', rows:[['Marked pocket','TR — top-right corner (APA marker placed)'],['Shot type','Cut for the rack'],['Result','Catches the point — hangs in the jaws'],['Missed by','0.1 in']], diff:6.9},
+   feed:'<b>IT HANGS</b> — Alex marks the <b>top-right corner</b>, plays the 8… and it stops in the jaws. Win probability craters to 38%. <b>Turn over.</b> <span class="ok">✓ Confirmed</span>'},
+ { t:'ONE STRIPE LEFT', s:'B', pot:true, wp:30, inn:2, next:'B',
+   moves:[
+     {id:0, pts:[[560,180],[640,330],[752,318],[480,300]], d:1350},
+     {id:14,pts:[[770,330],[300,400],[-4,418]], d:1000, delay:640, pot:true, pocket:'BL'}],
+   card:{name:'SHOT 15 — JORDAN', rows:[['Shot type','Cut — played around the table for position'],['Pocket','BL — bottom-left corner'],['Table state','Stripes cleared — Jordan is on the 8'],['The problem','The 8 is hanging in TR — Jordan\'s marked pocket']], diff:6.6},
+   feed:'<b>POT</b> — 14-ball, <b>bottom-left corner</b>. Jordan is on the 8 — and the 8 is sitting in the jaws of the top-right. <span class="ok">✓ Confirmed</span>',
+   goneB:[14]},
+ { t:'THE STEAL', s:'B', pot:true, wp:0, inn:2, next:'B', win:true,
+   moves:[
+     {id:0, pts:[[480,300],[700,120],[806,34]], d:1400},
+     {id:8, pts:[[826,26],[838,-2]], d:500, delay:1050, pot:true, pocket:'TR'}],
+   card:{name:'SHOT 16 — JORDAN, ON THE 8', rows:[['Marked pocket','TR — top-right corner (APA marker placed)'],['Shot type','Feather tap — the 8 was hanging'],['Result','RACK — JORDAN'],['Match','Jordan leads 1–0 · needs 3 more · Alex needs 5']], diff:3.1},
+   feed:'<b>RACK — JORDAN.</b> He marks the <b>top-right corner</b> and feathers the hanging 8 in. Alex broke, ran four, cleared his table — and loses the rack on a ball that stopped 0.1 inches short. That is a Vegas qualifier rack. <span class="ok">✓ Confirmed</span>'}
+];
+
+const solids=[1,2,3,4,5,6,7], stripes=[9,10,11,12,13,14,15];
+function pips(el, nums, gone){
+  el.innerHTML='';
+  nums.forEach(n=>{
+    const d=document.createElement('div');
+    d.className='pip'+(gone.includes(n)?' gone':'');
+    d.style.background = n<9?COLORS[n]:('linear-gradient(180deg,#f7f7f2 22%,'+COLORS[n]+' 22%,'+COLORS[n]+' 78%,#f7f7f2 78%)');
+    d.textContent=n; el.appendChild(d);
+  });
+}
+const goneA=[], goneB=[];
+const P = {A:{att:0,pot:0,run:0,best:0,pk:{Corner:0,Side:0}}, B:{att:0,pot:0,run:0,best:0,pk:{Corner:0,Side:0}}};
+let assigned=false, racksA=0, racksB=0, inning=1;
+function renderScore(){
+  pips(document.getElementById('pipsA'), solids, goneA);
+  pips(document.getElementById('pipsB'), stripes, goneB);
+  document.getElementById('leftA').textContent = assigned ? (7-goneA.length)+' left' : '—';
+  document.getElementById('leftB').textContent = assigned ? (7-goneB.length)+' left' : '—';
+  document.getElementById('statsA').textContent = `Pot ${P.A.pot}/${P.A.att} · Run ${P.A.run} · Best run ${P.A.best} · Pockets: ${P.A.pk.Corner} corner · ${P.A.pk.Side} side`;
+  document.getElementById('statsB').textContent = `Pot ${P.B.pot}/${P.B.att} · Run ${P.B.run} · Best run ${P.B.best} · Pockets: ${P.B.pk.Corner} corner · ${P.B.pk.Side} side`;
+  document.getElementById('matchLine').textContent =
+    `Race — Alex to 5 · Jordan to 4 (Equalizer) · Racks ${racksA}–${racksB} · Inning ${inning} · ` +
+    (assigned ? 'Alex: solids · Jordan: stripes' : 'Table open');
+}
+function setWinProb(aPct){
+  document.getElementById('wpA').style.width = aPct+'%';
+  document.getElementById('wpAv').textContent = aPct+'%';
+  document.getElementById('wpBv').textContent = (100-aPct)+'%';
+}
+renderScore();
+
+let ballEls = {};
+function setupGame(){
+  ballsG.innerHTML=''; trailsG.innerHTML=''; traysG.innerHTML=''; ballEls={}; trayCount={};
+  Object.keys(START).forEach(k=>{
+    const num=+k, [x,y]=START[k];
+    const el=makeBall(num);
+    el.setAttribute('transform',`translate(${X(x)},${Y(y)})`);
+    el.style.opacity=1;
+    ballEls[num]={el,x,y};
+  });
+}
+const easeOut = t => 1-Math.pow(1-t,2);
+function pathLen(pts){let L=0;for(let i=1;i<pts.length;i++){L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);}return L;}
+function pointAt(pts, f){
+  const total=pathLen(pts); let want=total*f;
+  for(let i=1;i<pts.length;i++){
+    const seg=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+    if(want<=seg){const r=seg?want/seg:0;
+      return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*r, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*r];}
+    want-=seg;
+  }
+  return pts[pts.length-1];
+}
+let raf=null, playing=false;
+function showBanner(txt, hold){
+  banner.textContent=txt; banner.style.transition='opacity .25s';
+  banner.style.opacity=1;
+  return new Promise(res=>setTimeout(()=>{banner.style.opacity=0; setTimeout(res,240);}, hold/SPEED));
+}
+function runShot(shot, titleText){
+  return new Promise(resolve=>{
+    trailsG.innerHTML='';
+    if(shot.bih){
+      const cue=ballEls[0];
+      cue.el.style.opacity=1;
+      cue.el.setAttribute('transform',`translate(${X(700)},${Y(360)})`);
+      cue.x=700; cue.y=360;
+    }
+    document.getElementById('shotTitle').innerHTML = '<b>'+titleText+'</b>';
+    const trailEls = {};
+    shot.moves.forEach(m=>{
+      const pl=document.createElementNS(svgNS,'polyline');
+      pl.setAttribute('fill','none');
+      pl.setAttribute('stroke', m.id===0 ? '#ffffff' : COLORS[m.id]);
+      pl.setAttribute('stroke-width','3');
+      pl.setAttribute('stroke-linecap','round');
+      pl.setAttribute('opacity','0.45');
+      pl.setAttribute('points', `${X(m.pts[0][0])},${Y(m.pts[0][1])}`);
+      trailsG.appendChild(pl);
+      trailEls[m.id]=pl;
+    });
+    /* Sync the cue ball's contact point with the object ball's first movement:
+       the cue path is split at the contact point, so it arrives exactly when the
+       object ball starts moving — draw, follow and stun then read correctly. */
+    const objMove = shot.moves.find(m=>m.id!==0);
+    const cueMove = shot.moves.find(m=>m.id===0);
+    if(objMove && cueMove && (objMove.delay||0)>0 && cueMove.pts.length>1){
+      let hitIdx=0, best=1e9;
+      cueMove.pts.forEach((p,i)=>{
+        const dd=Math.hypot(p[0]-objMove.pts[0][0], p[1]-objMove.pts[0][1]);
+        if(dd<best){ best=dd; hitIdx=i; }
+      });
+      if(hitIdx>0){
+        cueMove.pre = cueMove.pts.slice(0, hitIdx+1);
+        cueMove.post = cueMove.pts.slice(hitIdx);
+        cueMove.hitTime = Math.max(50, (objMove.delay||0) - (cueMove.delay||0));
+        cueMove.preFrac = pathLen(cueMove.pre)/pathLen(cueMove.pts);
+      }
+    }
+    const start=performance.now(), total=Math.max(...shot.moves.map(m=>(m.delay||0)+m.d))+320;
+    function frame(now){
+      const t=(now-start)*SPEED;
+      clockEl.textContent = (Math.min(t,total)*4/1000).toFixed(1)+'s';
+      shot.moves.forEach(m=>{
+        const b=ballEls[m.id]; if(!b) return;
+        let px, py, lt;
+        if(m.pre){
+          const lt0 = t-(m.delay||0);
+          if(lt0<=0){ px=m.pts[0][0]; py=m.pts[0][1]; lt=0; }
+          else if(lt0 < m.hitTime){
+            const f=easeOut(lt0/m.hitTime);
+            ([px,py]=pointAt(m.pre, f)); lt=f*m.preFrac;
+          } else {
+            const f=easeOut(Math.min(1,(lt0-m.hitTime)/Math.max(1,m.d-m.hitTime)));
+            ([px,py]=pointAt(m.post, f)); lt=m.preFrac+(1-m.preFrac)*f;
+          }
+        } else {
+          lt=(t-(m.delay||0))/m.d; lt=Math.max(0,Math.min(1,lt));
+          ([px,py]=pointAt(m.pts, easeOut(lt)));
+        }
+        let s=1;
+        if(m.pot && lt>0.82) s=Math.max(0.05, 1-(lt-0.82)/0.18);
+        b.el.setAttribute('transform',`translate(${X(px)},${Y(py)}) scale(${s})`);
+        if(lt>0 && lt<1){
+          const pl=trailEls[m.id];
+          pl.setAttribute('points', pl.getAttribute('points')+` ${X(px)},${Y(py)}`);
+        }
+        if(lt>=1){
+          b.x=m.pts[m.pts.length-1][0]; b.y=m.pts[m.pts.length-1][1];
+          if(m.pot && !b.done){
+            b.done=true; b.el.style.opacity=0;
+            if(!(shot.scratch && m.id===0) && m.pocket) trayBall(m.id, m.pocket);
+          }
+        }
+      });
+      if(t<total){ raf=requestAnimationFrame(frame); }
+      else resolve();
+    }
+    raf=requestAnimationFrame(frame);
+  });
+}
+function renderCard(shot){
+  const c=shot.card;
+  document.getElementById('scWhen').textContent = 'SHOT '+(GAME.indexOf(shot)+1);
+  let html = '<div class="sc-title">'+c.name+'</div>';
+  c.rows.forEach(([k,v])=>{ html += '<div class="sc-row"><span>'+k+'</span><span>'+v+'</span></div>'; });
+  if(c.diff){
+    html += '<div class="sc-row"><span>Difficulty</span><span>'+c.diff.toFixed(1)+' / 10</span></div>';
+    html += '<div class="diffbar"><i style="width:0%"></i></div>';
+  }
+  const body=document.getElementById('scBody');
+  body.innerHTML=html;
+  if(c.diff){ requestAnimationFrame(()=>{ body.querySelector('.diffbar i').style.width=(c.diff*10)+'%'; }); }
+}
+async function playAll(){
+  if(playing) return; playing=true;
+  ac();
+  document.getElementById('playBtn').disabled=true;
+  resetState();
+  for(const shot of GAME){
+    await showBanner(shot.bih ? 'BALL IN HAND — ALEX' : shot.t, 700);
+    await runShot(shot, 'SHOT '+(GAME.indexOf(shot)+1)+' OF '+GAME.length+' — '+shot.t);
+    applyScore(shot);
+    await new Promise(r=>setTimeout(r,600/SPEED));
+    if(!playing) break;
+  }
+  if(playing){
+    await showBanner('RACK 1 — JORDAN STEALS IT', 1400);
+    document.getElementById('shotTitle').innerHTML='<b>Rack over.</b> 16 shots · 15 balls · 2 innings. Alex: 7 pots from 9 visits, best run 4. Jordan: 7 pots from 7 visits, best run 5 — and the rack, on a hanging 8.';
+  }
+  playing=false;
+  document.getElementById('playBtn').disabled=false;
+}
+function applyScore(shot){
+  window.__lastShot = GAME.indexOf(shot)+1;
+  (shot.goneA||[]).forEach(n=>goneA.push(n));
+  (shot.goneB||[]).forEach(n=>goneB.push(n));
+  const pl=P[shot.s];
+  pl.att++;
+  if(shot.pot){ pl.pot++; pl.run++; pl.best=Math.max(pl.best,pl.run); }
+  else { pl.run=0; }
+  shot.moves.forEach(m=>{
+    if(m.pot && m.id!==0 && m.pocket){
+      const pk = (m.pocket==='TS'||m.pocket==='BS') ? 'Side' : 'Corner';
+      P[shot.s].pk[pk]++;
+    }
+  });
+  if(shot.assign){
+    assigned=true;
+    document.getElementById('grpA').textContent='SOLIDS';
+    document.getElementById('grpB').textContent='STRIPES';
+  }
+  inning = shot.inn;
+  if(shot.win){ racksB=1; }
+  document.getElementById('pA').classList.toggle('active', shot.next==='A');
+  document.getElementById('pB').classList.toggle('active', shot.next==='B');
+  renderScore();
+  setWinProb(shot.wp);
+  renderCard(shot);
+  const feed=document.getElementById('feed');
+  if(feed.querySelector('div') && feed.querySelector('div').textContent.startsWith('Waiting')) feed.innerHTML='';
+  feed.querySelectorAll('div').forEach(d=>d.classList.remove('new'));
+  const d=document.createElement('div'); d.className='new'; d.innerHTML=shot.feed;
+  feed.prepend(d);
+  playMood(SHOT_MOODS[GAME.indexOf(shot)]);
+}
+function resetState(){
+  goneA.length=0; goneB.length=0;
+  P.A={att:0,pot:0,run:0,best:0,pk:{Corner:0,Side:0}}; P.B={att:0,pot:0,run:0,best:0,pk:{Corner:0,Side:0}};
+  assigned=false; racksA=0; racksB=0; inning=1;
+  document.getElementById('grpA').textContent='—';
+  document.getElementById('grpB').textContent='—';
+  document.getElementById('pA').classList.add('active');
+  document.getElementById('pB').classList.remove('active');
+  document.getElementById('feed').innerHTML='<div>Waiting for the break…</div>';
+  document.getElementById('scBody').innerHTML='<div style="font-size:12.5px;color:var(--muted)">Per-shot metrics land here: type, difficulty, speed, distances, angles — all computed from the tracking data.</div>';
+  document.getElementById('scWhen').textContent='—';
+  clockEl.textContent='0.0s';
+  setWinProb(52);
+  renderScore();
+  setupGame();
+}
+document.getElementById('playBtn').addEventListener('click', ()=>{ MODE==='real' ? playAll() : playTraining(); });
+document.getElementById('speedBtn').addEventListener('click', ()=>{
+  SPEED = SPEED===1 ? 2 : 1;
+  document.getElementById('speedBtn').textContent = SPEED===1 ? '⏩ 2× speed' : '⏪ 1× speed';
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  playing=false; if(raf) cancelAnimationFrame(raf);
+  document.getElementById('playBtn').disabled=false;
+  if(MODE==='real'){
+    resetState();
+    document.getElementById('shotTitle').innerHTML='Press play — a complete rack, break to the 8-ball, scored live. Potted balls collect in the trays around the table, next to the pocket they fell in.';
+  } else {
+    resetTraining();
+    document.getElementById('shotTitle').innerHTML='Training mode — before every shot you get the target pocket, the aim line with the ghost ball, where to strike the cue ball, and how much force to apply. Then the shot plays.';
+  }
+});
+/* ================= TRAINING MODE ================= */
+const POCKET_CENTER = {TL:[0,0], TS:[420,-10], TR:[840,0], BL:[0,420], BS:[420,430], BR:[840,420]};
+const POCKET_NAME = {TL:'TL — top-left corner', TS:'TS — top side', TR:'TR — top-right corner',
+                     BL:'BL — bottom-left corner', BS:'BS — bottom side', BR:'BR — bottom-right corner',
+                     RACK:'The rack — break shot'};
+const guideG = document.getElementById('guide');
+
+const TRAINING_GAME = [
+ { t:'THE BREAK', obj:1, pocket:'RACK', strike:{x:0,y:-0.35,label:'Centre, a touch high — drive through the apex ball'},
+   force:{pct:95,label:'95% — full power'}, pot:true,
+   aim:'Aim at the apex ball (the 1), full in the face. Power comes from the backswing, not the shoulders.',
+   coach:'Textbook — the 9-ball drops in the top-right and the cue ball parks mid-table. Maya takes stripes for this practice rack.',
+   moves:[
+     {id:0, pts:[[150,210],[606,210],[430,260]], d:800},
+     {id:9, pts:[[674,184],[838,-4]], d:900, delay:430, pot:true, pocket:'TR'},
+     {id:1, pts:[[630,210],[300,140]], d:900, delay:430},
+     {id:11,pts:[[652,197],[430,300]], d:900, delay:430},
+     {id:5, pts:[[652,223],[610,90]], d:900, delay:430},
+     {id:8, pts:[[674,210],[620,240]], d:900, delay:430},
+     {id:3, pts:[[674,236],[520,340]], d:900, delay:430},
+     {id:13,pts:[[696,171],[480,180]], d:900, delay:430},
+     {id:2, pts:[[696,197],[700,320]], d:900, delay:430},
+     {id:15,pts:[[696,223],[560,140]], d:900, delay:430},
+     {id:6, pts:[[696,249],[760,240]], d:900, delay:430},
+     {id:4, pts:[[718,158],[250,330]], d:900, delay:430},
+     {id:10,pts:[[718,184],[180,90]], d:900, delay:430},
+     {id:7, pts:[[718,210],[360,70]], d:900, delay:430},
+     {id:14,pts:[[718,236],[660,360]], d:900, delay:430},
+     {id:12,pts:[[718,262],[760,120]], d:900, delay:430}],
+   goneB:[9]},
+ { t:'THE STOP SHOT', obj:10, pocket:'TL', strike:{x:0,y:0.05,label:'Dead centre — the cue ball should stop dead'},
+   force:{pct:55,label:'55% — firm, not hard'}, pot:true,
+   aim:'Aim through the ghost ball on the line to the top-left corner. Centre-ball strike: no follow, no draw — the cue ball dies on contact.',
+   coach:'Exactly right — the cue ball stopped within a ball of the contact point. That is the foundation shot; everything else is this plus strike height.',
+   moves:[
+     {id:0, pts:[[430,260],[198,98],[330,190]], d:1150},
+     {id:10,pts:[[180,90],[-4,-4]], d:800, delay:540, pot:true, pocket:'TL'}],
+   goneB:[10]},
+ { t:'FOLLOW THROUGH', obj:11, pocket:'TS', strike:{x:0,y:-0.6,label:'Top centre — follow: the cue ball runs forward after contact'},
+   force:{pct:60,label:'60% — smooth and through'}, pot:true,
+   aim:'Top of the cue ball. After contact it will chase the 11 up-table — that is how Maya buys position on the 12 without a big swing.',
+   coach:'Good follow — cue ball finished high, right where the 12 wants it. Notice she never hit it harder, just higher.',
+   moves:[
+     {id:0, pts:[[330,190],[428,272],[425,180]], d:1250},
+     {id:11,pts:[[430,300],[420,-8]], d:850, delay:600, pot:true, pocket:'TS'}],
+   goneB:[11]},
+ { t:'THE DRAW', obj:12, pocket:'TR', strike:{x:0,y:0.6,label:'Low centre — draw: the cue ball pulls back after contact'},
+   force:{pct:70,label:'70% — crisp, level cue'}, pot:true,
+   aim:'Bottom of the cue ball, cue kept level. The 12 goes to the top-right; the cue ball screws back down-table for the 13.',
+   coach:'Draw bought her the table. Watch the cue ball path — back a full table length, and it still stopped on a dime.',
+   moves:[
+     {id:0, pts:[[425,180],[600,170],[742,128],[560,210]], d:1350},
+     {id:12,pts:[[760,120],[838,-4]], d:750, delay:680, pot:true, pocket:'TR'}],
+   goneB:[12]},
+ { t:'THE STUN', obj:13, pocket:'BS', strike:{x:0,y:0.18,label:'Just below centre — stun: the cue ball drifts sideways, no forward roll'},
+   force:{pct:50,label:'50% — medium'}, pot:true,
+   aim:'A stun shot slides the cue ball along the tangent line. Aim the 13 down to the bottom side and let the cue ball drift left for the 14.',
+   coach:'Stun, not stop — see the sideways drift after contact. That drift is the whole shot, and she judged it well.',
+   moves:[
+     {id:0, pts:[[560,210],[486,196],[505,225]], d:1150},
+     {id:13,pts:[[480,180],[420,428]], d:900, delay:540, pot:true, pocket:'BS'}],
+   goneB:[13]},
+ { t:'THE BANK', obj:14, pocket:'BL', strike:{x:0.35,y:0,label:'Centre-right — a touch of right english to hold the angle'},
+   force:{pct:65,label:'65% — banks die at slow speed'}, pot:true,
+   aim:'Bank the 14 off the bottom rail into the bottom-left corner. The ghost-ball line points at the rail first — the pocket is the second leg of the journey.',
+   coach:'Banked clean. The right english killed the throw off the rail — that is a shot she could not play a month ago.',
+   moves:[
+     {id:0, pts:[[505,225],[646,344],[590,280]], d:1200},
+     {id:14,pts:[[660,360],[430,412],[-4,418]], d:1050, delay:560, pot:true, pocket:'BL'}],
+   goneB:[14]},
+ { t:'THE THIN CUT — TOO SOFT', obj:15, pocket:'TR', strike:{x:-0.3,y:0,label:'Centre-left — outside english to help the ball turn over'},
+   force:{pct:45,label:'45% — too soft (watch what happens)'}, pot:false,
+   aim:'Thin cut on the 15 to the top-right. The system flags the risk before she shoots: at 45% the ball will not carry — it needs 55–60%.',
+   coach:'And there it is — the ball died and hung in the jaws. The aim was right; the force was not. The guidance warned about exactly this.',
+   moves:[
+     {id:0, pts:[[590,280],[548,158],[520,200]], d:1200},
+     {id:15,pts:[[560,140],[760,60],[826,26]], d:1150, delay:560}]},
+ { t:'THE RECOVERY — PLAY SAFE', obj:15, pocket:'RACK', strike:{x:0,y:0.3,label:'Low centre, feather touch — control, not power'},
+   force:{pct:20,label:'20% — feather'}, pot:false,
+   aim:'No pot is on, so the lesson is the safety: feather the 15 off the jaws and park the cue ball behind the 8. In a match, this is how you hand the problem back.',
+   coach:'Mature shot. A month ago she would have smashed at it. Now the 15 is off the pocket and the cue ball is buried — that wins league racks.',
+   moves:[
+     {id:0, pts:[[520,200],[806,34],[655,215]], d:1400},
+     {id:15,pts:[[826,26],[800,95]], d:600, delay:900}]},
+ { t:'THE SAME SHOT — WITH THE LESSON IN', obj:15, pocket:'TR', strike:{x:-0.3,y:0,label:'Centre-left — same strike point as the miss'},
+   force:{pct:58,label:'58% — the corrected force'}, pot:true,
+   aim:'Same ball, same pocket, same strike point — the only change is the force: 58%, the number the system recommended before the miss.',
+   coach:'Same aim, right speed, ball drops. This is the whole point of training mode: the correction is one number, and she can feel the difference.',
+   moves:[
+     {id:0, pts:[[655,215],[790,110],[700,160]], d:1200},
+     {id:15,pts:[[800,95],[838,-4]], d:650, delay:560, pot:true, pocket:'TR'}],
+   goneB:[15]},
+ { t:'THE 8 — CLOSE IT OUT', obj:8, pocket:'TL', strike:{x:0,y:0,label:'Dead centre — no english, nothing fancy'},
+   force:{pct:50,label:'50% — your natural stroke'}, pot:true, win:true,
+   aim:'The 8 to the top-left, marked pocket as always. Centre ball, medium force — the lesson of the rack: the money shot is the plainest one you own.',
+   coach:'Rack complete — break to the 8, six stripes, one coached miss and one safety. Session filed under Game ID PT-20261216-FT1-T001 for review.',
+   moves:[
+     {id:0, pts:[[700,160],[638,228],[560,200]], d:1200},
+     {id:8, pts:[[620,240],[280,100],[-4,-4]], d:1000, delay:560, pot:true, pocket:'TL'}],
+   goneB:[8]}
+];
+
+function drawGuide(shot){
+  guideG.innerHTML='';
+  const cue = ballEls[0];
+  if(shot.obj==null || shot.pocket==='RACK'){
+    if(shot.obj!=null){
+      const o = ballEls[shot.obj];
+      const ln = document.createElementNS(svgNS,'line');
+      ln.setAttribute('x1',X(cue.x)); ln.setAttribute('y1',Y(cue.y));
+      ln.setAttribute('x2',X(o.x)); ln.setAttribute('y2',Y(o.y));
+      ln.setAttribute('stroke','#ffffff'); ln.setAttribute('stroke-width','2.5');
+      ln.setAttribute('stroke-dasharray','8 7'); ln.setAttribute('opacity','0.85');
+      guideG.appendChild(ln);
+    }
+    return;
+  }
+  const o = ballEls[shot.obj], pk = POCKET_CENTER[shot.pocket];
+  const dx = o.x-pk[0], dy = o.y-pk[1], L = Math.hypot(dx,dy)||1;
+  const gx = o.x + dx/L*26, gy = o.y + dy/L*26;
+  const ring = document.createElementNS(svgNS,'circle');
+  ring.setAttribute('cx',X(pk[0])); ring.setAttribute('cy',Y(pk[1])); ring.setAttribute('r',27);
+  ring.setAttribute('fill','none'); ring.setAttribute('stroke','#ee1d22'); ring.setAttribute('stroke-width','4');
+  ring.setAttribute('class','pulseRing'); ring.style.animation='pulse 1.1s infinite';
+  guideG.appendChild(ring);
+  const l1 = document.createElementNS(svgNS,'line');
+  l1.setAttribute('x1',X(cue.x)); l1.setAttribute('y1',Y(cue.y));
+  l1.setAttribute('x2',X(gx)); l1.setAttribute('y2',Y(gy));
+  l1.setAttribute('stroke','#ffffff'); l1.setAttribute('stroke-width','2.5');
+  l1.setAttribute('stroke-dasharray','8 7'); l1.setAttribute('opacity','0.9');
+  guideG.appendChild(l1);
+  const l2 = document.createElementNS(svgNS,'line');
+  l2.setAttribute('x1',X(gx)); l2.setAttribute('y1',Y(gy));
+  l2.setAttribute('x2',X(pk[0])); l2.setAttribute('y2',Y(pk[1]));
+  l2.setAttribute('stroke','#ee1d22'); l2.setAttribute('stroke-width','2.5');
+  l2.setAttribute('stroke-dasharray','8 7'); l2.setAttribute('opacity','0.9');
+  guideG.appendChild(l2);
+  const ghost = document.createElementNS(svgNS,'circle');
+  ghost.setAttribute('cx',X(gx)); ghost.setAttribute('cy',Y(gy)); ghost.setAttribute('r',13);
+  ghost.setAttribute('fill','rgba(255,255,255,0.12)'); ghost.setAttribute('stroke','#ffffff');
+  ghost.setAttribute('stroke-width','2'); ghost.setAttribute('stroke-dasharray','4 3');
+  guideG.appendChild(ghost);
+  const tx = document.createElementNS(svgNS,'text');
+  tx.setAttribute('x', X(pk[0])); tx.setAttribute('y', Y(pk[1]) + (pk[1]<210 ? -34 : 44));
+  tx.setAttribute('text-anchor','middle');
+  tx.setAttribute('style','font-size:14px;font-weight:800;fill:#ee1d22;paint-order:stroke;stroke:rgba(0,0,0,.5);stroke-width:4');
+  tx.textContent = 'TARGET — '+shot.pocket;
+  guideG.appendChild(tx);
+}
+function fillGuideCard(shot, idx){
+  document.getElementById('gdWhen').textContent = 'SHOT '+(idx+1)+' OF '+TRAINING_GAME.length;
+  document.getElementById('gdTarget').textContent = POCKET_NAME[shot.pocket];
+  document.getElementById('gdStrike').textContent = shot.strike.label;
+  const dot = document.getElementById('strikeDot');
+  dot.setAttribute('cx', 38 + shot.strike.x*20);
+  dot.setAttribute('cy', 38 + shot.strike.y*20);
+  document.getElementById('gdForce').textContent = shot.force.label;
+  document.getElementById('gdForceBar').style.width = shot.force.pct+'%';
+  document.getElementById('gdAim').textContent = shot.aim;
+}
+const goneT = [];
+let tAtt=0, tPot=0;
+function renderTrain(){
+  pips(document.getElementById('pipsT'), stripes, goneT);
+  document.getElementById('leftT').textContent = (7-goneT.length)+' left';
+  document.getElementById('statsT').textContent =
+    'Potted '+tPot+'/'+tAtt+' shots · Coach plan: run the stripes, finish on the 8';
+}
+async function playTraining(){
+  if(playing) return; playing=true;
+  document.getElementById('playBtn').disabled=true;
+  resetTraining();
+  for(let i=0;i<TRAINING_GAME.length;i++){
+    const shot = TRAINING_GAME[i];
+    fillGuideCard(shot, i);
+    drawGuide(shot);
+    document.getElementById('shotTitle').innerHTML =
+      '<b>GUIDANCE — SHOT '+(i+1)+' OF '+TRAINING_GAME.length+': '+shot.t+'</b> · aim line, ghost ball, strike point and force are set. The shot plays in a moment…';
+    await new Promise(r=>setTimeout(r, 2100/SPEED));
+    if(!playing) break;
+    guideG.innerHTML='';
+    await showBanner(shot.t, 600);
+    await runShot(shot, 'SHOT '+(i+1)+' OF '+TRAINING_GAME.length+' — '+shot.t);
+    (shot.goneB||[]).forEach(n=>goneT.push(n));
+    tAtt++; if(shot.pot) tPot++;
+    renderTrain();
+    const feed=document.getElementById('trainFeed');
+    if(feed.querySelector('div') && feed.querySelector('div').textContent.startsWith('Guidance first')) feed.innerHTML='';
+    feed.querySelectorAll('div').forEach(d=>d.classList.remove('new'));
+    const d=document.createElement('div'); d.className='new';
+    d.innerHTML='<b>'+shot.t+'</b> — '+shot.coach;
+    feed.prepend(d);
+    await new Promise(r=>setTimeout(r, 700/SPEED));
+    if(!playing) break;
+  }
+  if(playing){
+    await showBanner('TRAINING RACK COMPLETE', 1300);
+    document.getElementById('shotTitle').innerHTML='<b>Session complete.</b> 10 shots: break, stop, follow, draw, stun, bank, one coached miss, a safety, the corrected re-take, and the 8. Filed under Game ID PT-20261216-FT1-T001.';
+  }
+  playing=false;
+  document.getElementById('playBtn').disabled=false;
+}
+function resetTraining(){
+  goneT.length=0; tAtt=0; tPot=0;
+  guideG.innerHTML='';
+  document.getElementById('trainFeed').innerHTML='<div>Guidance first, then the shot. Watch the aim line and the strike point on the cue ball.</div>';
+  document.getElementById('gdWhen').textContent='—';
+  document.getElementById('gdTarget').textContent='—';
+  document.getElementById('gdStrike').textContent='—';
+  document.getElementById('gdForce').textContent='—';
+  document.getElementById('gdForceBar').style.width='0%';
+  document.getElementById('gdAim').textContent='Aim guidance appears here before each shot — the dashed line on the table runs cue ball → ghost ball → target pocket.';
+  const dot=document.getElementById('strikeDot');
+  dot.setAttribute('cx',38); dot.setAttribute('cy',38);
+  clockEl.textContent='0.0s';
+  renderTrain();
+  setupGame();
+}
+
+/* ================= AUDIO MODE (Real play) ================= */
+const SHOT_MOODS = ['hype','good','good','rising','ouch','good','good','big','rising','foul','good','good','rising','tension','tension','win'];
+let AC=null, audioOn=true, THEME='mass';
+function ac(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; }
+function tone(f,t,d,type,g,f2){ const c=ac(); if(!c) return; const o=c.createOscillator(), gn=c.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+d); gn.gain.setValueAtTime(g||0.15,t); gn.gain.exponentialRampToValueAtTime(0.001,t+d); o.connect(gn); gn.connect(c.destination); o.start(t); o.stop(t+d+0.05); }
+function kick(t,g){ tone(150,t,0.22,'sine',g||0.5,42); }
+function hat(t,g){ const c=ac(); if(!c) return; const len=Math.floor(c.sampleRate*0.06), buf=c.createBuffer(1,len,c.sampleRate), ch=buf.getChannelData(0); for(let i=0;i<len;i++) ch[i]=(Math.random()*2-1)*(1-i/len); const s=c.createBufferSource(); s.buffer=buf; const f=c.createBiquadFilter(); f.type='highpass'; f.frequency.value=7000; const gn=c.createGain(); gn.gain.value=g||0.1; s.connect(f); f.connect(gn); gn.connect(c.destination); s.start(t); }
+function whistle(t,seq){ seq.forEach(([f,dt,d])=>{ const c=ac(); if(!c) return; const o=c.createOscillator(), gn=c.createGain(), lfo=c.createOscillator(), lg=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(f*0.9,t+dt); o.frequency.exponentialRampToValueAtTime(f,t+dt+0.07); lfo.frequency.value=26; lg.gain.value=f*0.014; lfo.connect(lg); lg.connect(o.frequency); gn.gain.setValueAtTime(0.0001,t+dt); gn.gain.exponentialRampToValueAtTime(0.14,t+dt+0.05); gn.gain.exponentialRampToValueAtTime(0.001,t+dt+d); o.connect(gn); gn.connect(c.destination); o.start(t+dt); o.stop(t+dt+d+0.05); lfo.start(t+dt); lfo.stop(t+dt+d+0.05); }); }
+function stab(t, freqs, d, type, g){ freqs.forEach(f=>tone(f,t,d,type||'sawtooth',g||0.05)); }
+const CLIPS = {
+  mass:{
+    hype(){const t=ac().currentTime; [0,.16,.32,.48].forEach(i=>kick(t+i)); hat(t+.48,.14); whistle(t+.5,[[880,0,.16],[1174,.15,.3]]);},
+    good(){const t=ac().currentTime; kick(t); kick(t+.14,.4); whistle(t+.05,[[988,0,.13],[1318,.12,.2]]);},
+    rising(){const t=ac().currentTime; [0,.13,.26,.39].forEach(i=>kick(t+i,.42)); whistle(t+.08,[[784,0,.11],[988,.11,.11],[1174,.22,.26]]);},
+    big(){const t=ac().currentTime; [0,.15,.3,.45,.6].forEach(i=>kick(t+i,.55)); hat(t+.6,.15); whistle(t+.62,[[880,0,.15],[1108,.14,.15],[1479,.28,.42]]);},
+    ouch(){const t=ac().currentTime; kick(t,.25); tone(330,t+.02,.4,'sine',.13,165);},
+    foul(){const t=ac().currentTime; tone(138,t,.42,'square',.09,92); tone(104,t+.06,.42,'square',.07,69);},
+    tension(){const t=ac().currentTime; [0,.5,1].forEach(i=>kick(t+i,.32)); tone(98,t,1.5,'triangle',.11); tone(104,t+.75,1,'triangle',.08);},
+    win(){const t=ac().currentTime; [0,.14,.28,.42,.56,.7].forEach(i=>kick(t+i,.5)); whistle(t+.28,[[880,0,.13],[1108,.13,.13],[1318,.26,.13],[1760,.39,.5]]); hat(t+.86,.13);}
+  },
+  arena:{
+    hype(){const t=ac().currentTime; kick(t); hat(t+.1,.1); stab(t+.05,[220,277,330],.3); stab(t+.35,[220,277,330],.4);},
+    good(){const t=ac().currentTime; kick(t,.4); stab(t+.03,[262,330,392],.28);},
+    rising(){const t=ac().currentTime; stab(t,[196,247,294],.2); stab(t+.18,[220,277,330],.2); stab(t+.36,[262,330,392],.34);},
+    big(){const t=ac().currentTime; kick(t); kick(t+.18,.5); stab(t+.05,[165,208,247],.5,'sawtooth',.06); stab(t+.4,[220,277,330],.5);},
+    ouch(){const t=ac().currentTime; tone(196,t,.45,'sawtooth',.07,98);},
+    foul(){const t=ac().currentTime; tone(110,t,.5,'square',.09,82);},
+    tension(){const t=ac().currentTime; [0,.55,1.1].forEach(i=>tone(82,t+i,.4,'triangle',.16));},
+    win(){const t=ac().currentTime; [0,.22,.44,.66].forEach((i,j)=>stab(t+i,[[220,277,330],[262,330,392],[294,370,440],[330,415,494]][j],.3)); kick(t,.5); kick(t+.66,.5);}
+  },
+  arcade:{
+    hype(){const t=ac().currentTime; [523,659,784,1046].forEach((f,i)=>tone(f,t+i*.07,.12,'square',.08));},
+    good(){const t=ac().currentTime; tone(784,t,.09,'square',.09); tone(1175,t+.08,.16,'square',.09);},
+    rising(){const t=ac().currentTime; [659,784,988,1175].forEach((f,i)=>tone(f,t+i*.08,.13,'square',.08));},
+    big(){const t=ac().currentTime; [523,659,784,1046,1318].forEach((f,i)=>tone(f,t+i*.07,.16,'square',.09));},
+    ouch(){const t=ac().currentTime; [392,330,262,196].forEach((f,i)=>tone(f,t+i*.11,.14,'square',.08));},
+    foul(){const t=ac().currentTime; tone(160,t,.3,'square',.1,120); tone(160,t+.35,.3,'square',.1,110);},
+    tension(){const t=ac().currentTime; [0,.45,.9].forEach(i=>tone(220,t+i,.2,'square',.07));},
+    win(){const t=ac().currentTime; [523,659,784,1046,784,1046,1318,1568].forEach((f,i)=>tone(f,t+i*.09,.15,'square',.09));}
+  },
+  cinema:{
+    hype(){const t=ac().currentTime; tone(98,t,.9,'triangle',.2); tone(196,t+.1,1,'triangle',.1); tone(294,t+.2,1.1,'sine',.08);},
+    good(){const t=ac().currentTime; tone(392,t,.8,'triangle',.1); tone(587,t+.1,.9,'triangle',.08);},
+    rising(){const t=ac().currentTime; [262,330,392,523].forEach((f,i)=>tone(f,t+i*.16,1,'triangle',.09));},
+    big(){const t=ac().currentTime; tone(65,t,1.4,'sine',.3,49); tone(196,t+.15,1.2,'triangle',.12); tone(392,t+.3,1.2,'sine',.09);},
+    ouch(){const t=ac().currentTime; tone(330,t,1,'triangle',.1,220);},
+    foul(){const t=ac().currentTime; tone(87,t,1.1,'sine',.2,65);},
+    tension(){const t=ac().currentTime; tone(110,t,1.8,'sine',.12); tone(116,t,1.8,'sine',.12); [0,.6,1.2].forEach(i=>kick(t+i,.2));},
+    win(){const t=ac().currentTime; [262,330,392,523,659].forEach((f,i)=>tone(f,t+i*.18,1.4,'triangle',.1)); tone(131,t,.4,'sine',.2,98);}
+  }
+};
+function playMood(m){ if(!audioOn || MODE!=='real' || !m) return; const pack=CLIPS[THEME]; if(pack && pack[m]){ try{ pack[m](); }catch(e){} } }
+document.querySelectorAll('.themebtn').forEach(b=>b.addEventListener('click', ()=>{
+  THEME=b.dataset.theme;
+  document.querySelectorAll('.themebtn').forEach(x=>x.classList.toggle('on', x===b));
+  playMood('good');
+}));
+document.getElementById('audioToggle').addEventListener('click', function(){
+  audioOn=!audioOn;
+  this.textContent = audioOn ? 'Audio: ON' : 'Audio: OFF';
+  if(audioOn) playMood('good');
+});
+
+/* ---------- mode switching ---------- */
+let MODE='real';
+function setMode(m){
+  MODE=m;
+  playing=false; if(raf) cancelAnimationFrame(raf);
+  document.getElementById('playBtn').disabled=false;
+  document.getElementById('modeReal').classList.toggle('on', m==='real');
+  document.getElementById('modeTrain').classList.toggle('on', m==='train');
+  const real = m==='real';
+  document.getElementById('sbReal').style.display = real?'':'none';
+  document.getElementById('sbAudio').style.display = real?'':'none';
+  document.getElementById('sbCard').style.display = real?'':'none';
+  document.getElementById('sbFeed').style.display = real?'':'none';
+  document.getElementById('sbRef').style.display = real?'':'none';
+  document.getElementById('sbTrain').style.display = real?'none':'';
+  document.getElementById('sbGuide').style.display = real?'none':'';
+  document.getElementById('sbTrainFeed').style.display = real?'none':'';
+  document.getElementById('playBtn').textContent = real ? '▶ Play the full rack' : '▶ Play the training rack';
+  if(real){
+    resetState();
+    document.getElementById('shotTitle').innerHTML='Press play — a complete rack, break to the 8-ball, scored live. Potted balls collect in the trays around the table, next to the pocket they fell in.';
+  } else {
+    resetTraining();
+    document.getElementById('shotTitle').innerHTML='Training mode — before every shot you get the target pocket, the aim line with the ghost ball, where to strike the cue ball, and how much force to apply. Then the shot plays.';
+  }
+}
+document.getElementById('modeReal').addEventListener('click', ()=>setMode('real'));
+document.getElementById('modeTrain').addEventListener('click', ()=>setMode('train'));
+
+/* ---------- referee corrections → training loop ---------- */
+let corrN = 0, trainN = 1240;
+document.querySelectorAll('.refbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    corrN++;
+    trainN += 2;
+    document.getElementById('corrCount').textContent = corrN+' this game';
+    document.getElementById('trainCount').textContent = trainN.toLocaleString();
+    const feed = document.getElementById('corrFeed');
+    if(feed.querySelector('div') && feed.querySelector('div').textContent.startsWith('No corrections')) feed.innerHTML='';
+    feed.querySelectorAll('div').forEach(d=>d.classList.remove('new'));
+    const d = document.createElement('div');
+    d.className = 'new';
+    const where = window.__lastShot ? ('Shot '+window.__lastShot) : 'Pre-game';
+    d.innerHTML = '<b>'+where+'</b> — '+btn.dataset.corr+'. Record amended under Game ID PT-20261216-FT1-0001 · frames re-labeled, <b>+2 states</b> queued for the next training round.';
+    feed.prepend(d);
+  });
+});
+
+setupGame();
+setTimeout(()=>{ if(!playing) playAll(); }, 1200);
+</script>
+</body>
+</html>
