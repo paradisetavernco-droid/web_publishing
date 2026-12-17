@@ -260,7 +260,7 @@
           <div class="sbhead"><span>TRAINING RACK — COACHED SESSION</span><span class="live"><i></i>GUIDED</span></div>
           <div style="font-size:11.5px;color:var(--muted);margin:-2px 0 8px">GAME ID <b style="color:var(--text)">PT-20261216-FT1-T001</b> · <span style="color:#ee1d22;font-weight:700">● REC</span> training session — guidance shown before every shot</div>
           <div class="player active">
-            <div class="nm"><span>MAYA · SL 5 · STRIPES</span><span class="left" id="leftT">6 left</span></div>
+            <div class="nm"><span>MAYA · SL 5 · STRIPES</span><span class="left" id="leftT">7 left</span></div>
             <div class="pips" id="pipsT"></div>
             <div class="stats" id="statsT">Potted 0/0 · Coach plan: run the stripes, finish on the 8</div>
           </div>
@@ -398,129 +398,130 @@ const START = {
 };
 
 const GAME = [
- { t:'THE BREAK', s:'A', pot:true, wp:58, inn:1, next:'A',
+ { t:"THE BREAK", s:'A', pot:true, wp:58, inn:1, next:'A',
    moves:[
-     {id:0, pts:[[150,210],[606,210],[400,250]], d:800},
-     {id:6, pts:[[696,249],[762,118],[838,-4]], d:900, delay:430, pot:true, pocket:'TR'},
-     {id:13,pts:[[696,171],[350,300],[-4,418]], d:1000, delay:430, pot:true, pocket:'BL'},
-     {id:1, pts:[[630,210],[210,120]], d:900, delay:430},
-     {id:11,pts:[[652,197],[430,90]], d:900, delay:430},
-     {id:5, pts:[[652,223],[560,300]], d:900, delay:430},
-     {id:9, pts:[[674,184],[760,90]], d:900, delay:430},
-     {id:8, pts:[[674,210],[640,255]], d:900, delay:430},
-     {id:3, pts:[[674,236],[430,330]], d:900, delay:430},
-     {id:2, pts:[[696,197],[700,150]], d:900, delay:430},
-     {id:15,pts:[[696,223],[600,180]], d:900, delay:430},
-     {id:4, pts:[[718,158],[520,60]], d:900, delay:430},
-     {id:10,pts:[[718,184],[480,220]], d:900, delay:430},
-     {id:7, pts:[[718,210],[250,290]], d:900, delay:430},
-     {id:14,pts:[[718,236],[770,330]], d:900, delay:430},
-     {id:12,pts:[[718,262],[150,80]], d:900, delay:430}],
-   card:{name:'THE BREAK — ALEX', rows:[['Break speed','28.6 mph'],['Balls potted','2 — 6-ball and 13-ball'],['Pockets','TR corner · BL corner'],['Table state','OPEN — nothing assigned yet']], diff:null},
-   feed:'<b>BREAK</b> — 28.6 mph, two balls down: 6 in the <b>top-right corner</b>, 13 in the <b>bottom-left corner</b>. Table stays open. <span class="ok">✓ Confirmed</span>',
-   goneA:[6], goneB:[13]},
- { t:'ALEX TAKES SOLIDS', s:'A', pot:true, wp:62, inn:1, next:'A', assign:true,
+     {id:0, pts:[[150,210],[604,210],[390,240]], d:850},
+     {id:1, pts:[[630,210],[210,120]], d:950, delay:430},
+     {id:2, pts:[[696,197],[700,150]], d:950, delay:430},
+     {id:3, pts:[[674,236],[330,300]], d:950, delay:430},
+     {id:4, pts:[[718,158],[520,60]], d:950, delay:430},
+     {id:5, pts:[[652,223],[560,270]], d:950, delay:430},
+     {id:6, pts:[[696,249],[840,0]], d:950, delay:430, pot:true, pocket:'TR'},
+     {id:7, pts:[[718,210],[300,250]], d:950, delay:430},
+     {id:8, pts:[[674,210],[640,255]], d:950, delay:430},
+     {id:9, pts:[[674,184],[760,90]], d:950, delay:430},
+     {id:10, pts:[[718,184],[420,240]], d:950, delay:430},
+     {id:11, pts:[[652,197],[500,170]], d:950, delay:430},
+     {id:12, pts:[[718,262],[220,70]], d:950, delay:430},
+     {id:13, pts:[[696,171],[0,420]], d:950, delay:430, pot:true, pocket:'BL'},
+     {id:14, pts:[[718,236],[620,380]], d:950, delay:430},
+     {id:15, pts:[[696,223],[540,160]], d:950, delay:430}],
+   card:{name:"THE BREAK — ALEX", rows:[["Break speed","28.6 mph"],["Balls potted","2 — 6-ball and 13-ball"],["Pockets","TR corner · BL corner"],["Table state","OPEN — nothing assigned yet"]], diff:null},
+   feed:"<b>BREAK</b> — 28.6 mph, two balls down: 6 in the <b>top-right corner</b>, 13 in the <b>bottom-left corner</b>. Table stays open. <span class=\"ok\">✓ Confirmed</span>",
+   goneA:[6],
+   goneB:[13]},
+ { t:"ALEX TAKES SOLIDS", s:'A', pot:true, wp:62, inn:1, next:'A', assign:true,
    moves:[
-     {id:0, pts:[[400,250],[228,128],[300,170]], d:1100},
-     {id:1, pts:[[210,120],[-4,-4]], d:800, delay:520, pot:true, pocket:'TL'}],
-   card:{name:'SHOT 2 — ALEX', rows:[['Shot type','Cut'],['Pocket','TL — top-left corner'],['Cue ball finish','Mid-table, on the 4'],['Groups','Alex = solids · Jordan = stripes']], diff:4.2},
-   feed:'<b>POT</b> — 1-ball, <b>top-left corner</b>. First ball after the break: <b>Alex takes solids</b>. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[390,240],[233,133],[255,95],[300,170]], d:696},
+     {id:1, pts:[[210,120],[0,0]], d:500, delay:350, pot:true, pocket:'TL'}],
+   card:{name:"SHOT 2 — ALEX", rows:[["Shot type","Cut — draw back"],["Pocket","TL — top-left corner"],["Cue ball finish","Mid-table, on the 4"],["Groups","Alex = solids · Jordan = stripes"]], diff:4.2},
+   feed:"<b>POT</b> — 1-ball, <b>top-left corner</b>, cue ball drawn back to mid-table. First ball after the break: <b>Alex takes solids</b>. <span class=\"ok\">✓ Confirmed</span>",
    goneA:[1]},
- { t:'STUN FOLLOW', s:'A', pot:true, wp:68, inn:1, next:'A',
+ { t:"DRAW BACK", s:'A', pot:true, wp:68, inn:1, next:'A',
    moves:[
-     {id:0, pts:[[300,170],[480,110],[512,66],[430,120]], d:1250},
-     {id:4, pts:[[520,60],[420,-8]], d:750, delay:640, pot:true, pocket:'TS'}],
-   card:{name:'SHOT 3 — ALEX', rows:[['Shot type','Stun follow'],['Pocket','TS — top side'],['Run','3 balls']], diff:5.1},
-   feed:'<b>POT</b> — 4-ball, <b>top side pocket</b>. Alex is rolling. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[300,170],[494,65],[489,36],[410,110]], d:763},
+     {id:4, pts:[[520,60],[840,0]], d:592, delay:401, pot:true, pocket:'TR'}],
+   card:{name:"SHOT 3 — ALEX", rows:[["Shot type","Draw — cue pulls back for the 3"],["Pocket","TR — top-right corner"],["Run","3 balls"]], diff:5.1},
+   feed:"<b>POT</b> — 4-ball, <b>top-right corner</b>, and the cue ball draws back for the 3. Alex is rolling. <span class=\"ok\">✓ Confirmed</span>",
    goneA:[4]},
- { t:'THE DRAW', s:'A', pot:true, wp:74, inn:1, next:'A',
+ { t:"ON A ROLL", s:'A', pot:true, wp:74, inn:1, next:'A',
    moves:[
-     {id:0, pts:[[430,120],[428,312],[380,260]], d:1200},
-     {id:3, pts:[[430,330],[420,428]], d:700, delay:600, pot:true, pocket:'BS'}],
-   card:{name:'SHOT 4 — ALEX', rows:[['Shot type','Draw — cue pulls back for the 7'],['Pocket','BS — bottom side'],['Run','4 balls']], diff:6.3},
-   feed:'<b>POT</b> — 3-ball, <b>bottom side pocket</b>. Four in a row for Alex. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[410,110],[315,279],[185,370]], d:770},
+     {id:3, pts:[[330,300],[420,430]], d:500, delay:352, pot:true, pocket:'BS'}],
+   card:{name:"SHOT 4 — ALEX", rows:[["Shot type","Cut — cue drifts low for the 7"],["Pocket","BS — bottom side"],["Run","4 balls"]], diff:6.3},
+   feed:"<b>POT</b> — 3-ball, <b>bottom side pocket</b>. Four in a row for Alex. <span class=\"ok\">✓ Confirmed</span>",
    goneA:[3]},
- { t:'THE RATTLE', s:'A', pot:false, wp:63, inn:1, next:'B',
+ { t:"THE RATTLE", s:'A', pot:false, wp:63, inn:1, next:'B',
    moves:[
-     {id:0, pts:[[380,260],[268,284],[330,200]], d:1200},
-     {id:7, pts:[[250,290],[700,380],[818,402]], d:1150, delay:560}],
-   card:{name:'SHOT 5 — ALEX', rows:[['Shot type','Thin cut'],['Target pocket','BR — bottom-right corner'],['Pre-shot pot probability','64%'],['Missed by','0.2 in — jawed out, left hanging']], diff:7.9},
-   feed:'<b>SO CLOSE</b> — 7-ball rattles the <b>bottom-right</b> jaws and hangs. Run ends at 4. <b>Turn over.</b> <span class="ok">✓ Confirmed</span>'},
- { t:'JORDAN ANSWERS', s:'B', pot:true, wp:57, inn:1, next:'B',
+     {id:0, pts:[[185,370],[275,243],[300,150]], d:603},
+     {id:7, pts:[[300,250],[812,398]], d:969, delay:350}],
+   card:{name:"SHOT 5 — ALEX", rows:[["Shot type","Thin cut"],["Target pocket","BR — bottom-right corner"],["Pre-shot pot probability","64%"],["Missed by","0.2 in — jawed out, left hanging"]], diff:7.9},
+   feed:"<b>SO CLOSE</b> — 7-ball rattles the <b>bottom-right</b> jaws and hangs. Run ends at 4. <b>Turn over.</b> <span class=\"ok\">✓ Confirmed</span>"},
+ { t:"JORDAN ANSWERS", s:'B', pot:true, wp:57, inn:1, next:'B',
    moves:[
-     {id:0, pts:[[330,200],[168,88],[250,140]], d:1150},
-     {id:12,pts:[[150,80],[-4,-4]], d:800, delay:540, pot:true, pocket:'TL'}],
-   card:{name:'SHOT 6 — JORDAN', rows:[['Shot type','Long cut'],['Pocket','TL — top-left corner'],['Cue ball finish','High on the table, on the 9']], diff:6.8},
-   feed:'<b>POT</b> — 12-ball the length of the rail, <b>top-left corner</b>. Jordan is on the board. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[300,150],[245,78],[260,30]], d:600},
+     {id:12, pts:[[220,70],[0,0]], d:500, delay:350, pot:true, pocket:'TL'}],
+   card:{name:"SHOT 6 — JORDAN", rows:[["Shot type","Cut — stun drift"],["Pocket","TL — top-left corner"],["Cue ball finish","Drifts high, toward the top rail"]], diff:6.8},
+   feed:"<b>POT</b> — 12-ball cut into the <b>top-left corner</b>, cue ball drifting high off the tangent. Jordan is on the board. <span class=\"ok\">✓ Confirmed</span>",
    goneB:[12]},
- { t:'TOP-RIGHT', s:'B', pot:true, wp:50, inn:1, next:'B',
+ { t:"TOP-RIGHT", s:'B', pot:true, wp:50, inn:1, next:'B',
    moves:[
-     {id:0, pts:[[250,140],[742,96],[640,140]], d:1200},
-     {id:9, pts:[[760,90],[838,-4]], d:700, delay:580, pot:true, pocket:'TR'}],
-   card:{name:'SHOT 7 — JORDAN', rows:[['Shot type','Cut'],['Pocket','TR — top-right corner'],['Win probability','Dead level, 50–50']], diff:5.9},
-   feed:'<b>POT</b> — 9-ball, <b>top-right corner</b>. This rack is a coin flip now. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[260,30],[743,109],[775,137],[620,80]], d:1436},
+     {id:9, pts:[[760,90],[840,0]], d:500, delay:890, pot:true, pocket:'TR'}],
+   card:{name:"SHOT 7 — JORDAN", rows:[["Shot type","Long cut — draw back for the bank"],["Pocket","TR — top-right corner"],["Win probability","Dead level, 50–50"]], diff:5.9},
+   feed:"<b>POT</b> — 9-ball, <b>top-right corner</b>, drawn back for position. This rack is a coin flip now. <span class=\"ok\">✓ Confirmed</span>",
    goneB:[9]},
- { t:'THE BANK', s:'B', pot:true, wp:43, inn:1, next:'B',
+ { t:"THE BANK", s:'B', pot:true, wp:43, inn:1, next:'B',
    moves:[
-     {id:0, pts:[[640,140],[612,168],[560,240]], d:1100},
-     {id:15,pts:[[600,180],[470,412],[420,428]], d:1050, delay:520, pot:true, pocket:'BS'}],
-   card:{name:'SHOT 8 — JORDAN', rows:[['Shot type','Bank — bottom rail'],['Pocket','BS — bottom side'],['Object ball travel','8.7 ft'],['Run','3 balls']], diff:8.9},
-   feed:'<b>BANK</b> — 15-ball off the bottom rail into the <b>bottom side pocket</b>. Difficulty 8.9 — best shot of the rack so far. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[620,80],[545,134],[440,115]], d:631},
+     {id:15, pts:[[540,160],[495,407],[420,-10]], d:1227, delay:350, pot:true, pocket:'TS'}],
+   card:{name:"SHOT 8 — JORDAN", rows:[["Shot type","Bank — bottom rail, cross-table"],["Pocket","TS — top side"],["Object ball travel","8.7 ft"],["Run","3 balls"]], diff:8.9},
+   feed:"<b>BANK</b> — 15-ball off the bottom rail, the length of the table into the <b>top side pocket</b>. Difficulty 8.9 — best shot of the rack so far. <span class=\"ok\">✓ Confirmed</span>",
    goneB:[15]},
- { t:'FOUR IN A ROW', s:'B', pot:true, wp:36, inn:1, next:'B',
+ { t:"FOUR IN A ROW", s:'B', pot:true, wp:36, inn:1, next:'B',
    moves:[
-     {id:0, pts:[[560,240],[496,224],[430,270]], d:1100},
-     {id:10,pts:[[480,220],[140,370],[-4,418]], d:1000, delay:520, pot:true, pocket:'BL'}],
-   card:{name:'SHOT 9 — JORDAN', rows:[['Shot type','Cut across the table'],['Pocket','BL — bottom-left corner'],['Run','4 balls'],['Stripes left','2 (11 and 14)']], diff:6.1},
-   feed:'<b>POT</b> — 10-ball, <b>bottom-left corner</b>. Jordan has flipped this rack — win probability 64% his way. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[440,115],[444,230],[476,304]], d:600},
+     {id:10, pts:[[420,240],[0,420]], d:831, delay:350, pot:true, pocket:'BL'}],
+   card:{name:"SHOT 9 — JORDAN", rows:[["Shot type","Cut across the table"],["Pocket","BL — bottom-left corner"],["Run","4 balls"],["Stripes left","2 (11 and 14)"]], diff:6.1},
+   feed:"<b>POT</b> — 10-ball, <b>bottom-left corner</b>. Jordan has flipped this rack — win probability 64% his way. <span class=\"ok\">✓ Confirmed</span>",
    goneB:[10]},
- { t:'THE SCRATCH', s:'B', pot:true, wp:55, inn:1, next:'A', scratch:true,
+ { t:"THE SCRATCH", s:'B', pot:true, wp:55, inn:1, next:'A', scratch:true,
    moves:[
-     {id:0, pts:[[430,270],[424,104],[420,-6]], d:1100, pot:true, pocket:'TS'},
-     {id:11,pts:[[430,90],[420,-8]], d:650, delay:480, pot:true, pocket:'TS'}],
-   card:{name:'SHOT 10 — JORDAN', rows:[['Shot type','Cut'],['Pocket','TS — top side'],['Result','11-ball down — but the cue ball follows it in'],['Call','SCRATCH · foul · ball in hand']], diff:5.4},
-   feed:'<b>SCRATCH</b> — 11-ball drops in the <b>top side</b>, and the cue ball goes in right behind it. The 11 stays down (APA), but it is <b>ball in hand for Alex</b>. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[476,304],[511,194],[470,60],[420,-10]], d:945, pot:true, pocket:'TS'},
+     {id:11, pts:[[500,170],[420,-10]], d:500, delay:350, pot:true, pocket:'TS'}],
+   card:{name:"SHOT 10 — JORDAN", rows:[["Shot type","Cut — follow through"],["Pocket","TS — top side"],["Result","11-ball down — but the cue ball follows it in"],["Call","SCRATCH · foul · ball in hand"]], diff:5.4},
+   feed:"<b>SCRATCH</b> — 11-ball drops in the <b>top side</b>, and the cue ball follows it in right behind. The 11 stays down (APA), but it is <b>ball in hand for Alex</b>. <span class=\"ok\">✓ Confirmed</span>",
    goneB:[11]},
- { t:'BALL IN HAND — THE HANGER', s:'A', pot:true, wp:63, inn:2, next:'A', bih:true,
+ { t:"BALL IN HAND — THE HANGER", s:'A', pot:true, wp:63, inn:2, next:'A', bih:true,
    moves:[
-     {id:0, pts:[[700,360],[800,394],[740,330]], d:1000},
-     {id:7, pts:[[818,402],[838,418]], d:550, delay:520, pot:true, pocket:'BR'}],
-   card:{name:'SHOT 11 — ALEX', rows:[['Shot type','Tap-in — the ball he left hanging'],['Pocket','BR — bottom-right corner'],['Difficulty','1.2 — but it had to be earned back']], diff:1.2},
-   feed:'<b>POT</b> — Alex drops the hanging 7-ball into the <b>bottom-right corner</b>. The rattle is forgiven. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[700,360],[792,382]], d:600},
+     {id:7, pts:[[812,398],[840,420]], d:500, delay:350, pot:true, pocket:'BR'}],
+   card:{name:"SHOT 11 — ALEX", rows:[["Shot type","Tap-in — the ball he left hanging"],["Pocket","BR — bottom-right corner"],["Cue ball finish","Stops dead on contact"],["Difficulty","1.2 — but it had to be earned back"]], diff:1.2},
+   feed:"<b>POT</b> — ball in hand, and Alex drops the hanging 7-ball into the <b>bottom-right corner</b>. The rattle is forgiven. <span class=\"ok\">✓ Confirmed</span>",
    goneA:[7]},
- { t:'LONG RAIL CUT', s:'A', pot:true, wp:71, inn:2, next:'A',
+ { t:"LONG RAIL CUT", s:'A', pot:true, wp:71, inn:2, next:'A',
    moves:[
-     {id:0, pts:[[740,330],[706,164],[620,200]], d:1200},
-     {id:2, pts:[[700,150],[838,-4]], d:800, delay:560, pot:true, pocket:'TR'}],
-   card:{name:'SHOT 12 — ALEX', rows:[['Shot type','Long cut up the rail'],['Pocket','TR — top-right corner'],['Solids left','1 (the 5)']], diff:7.4},
-   feed:'<b>POT</b> — 2-ball, <b>top-right corner</b>. One solid between Alex and the 8. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[792,382],[682,169],[600,110]], d:702},
+     {id:2, pts:[[700,150],[840,0]], d:500, delay:436, pot:true, pocket:'TR'}],
+   card:{name:"SHOT 12 — ALEX", rows:[["Shot type","Long cut up the rail"],["Pocket","TR — top-right corner"],["Solids left","1 (the 5)"]], diff:7.4},
+   feed:"<b>POT</b> — 2-ball, <b>top-right corner</b>. One solid between Alex and the 8. <span class=\"ok\">✓ Confirmed</span>",
    goneA:[2]},
- { t:'CLEARED — ON THE 8', s:'A', pot:true, wp:79, inn:2, next:'A',
+ { t:"CLEARED — ON THE 8", s:'A', pot:true, wp:79, inn:2, next:'A',
    moves:[
-     {id:0, pts:[[620,200],[566,286],[500,250]], d:1150},
-     {id:5, pts:[[560,300],[420,428]], d:750, delay:540, pot:true, pocket:'BS'}],
-   card:{name:'SHOT 13 — ALEX', rows:[['Shot type','Cut'],['Pocket','BS — bottom side'],['Table state','Solids cleared — Alex is on the 8-ball']], diff:5.6},
-   feed:'<b>POT</b> — 5-ball, <b>bottom side pocket</b>. Alex has done the hard part: he is on the 8. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[600,110],[577,250],[540,340]], d:606},
+     {id:5, pts:[[560,270],[420,430]], d:500, delay:350, pot:true, pocket:'BS'}],
+   card:{name:"SHOT 13 — ALEX", rows:[["Shot type","Cut — follow through for the 8"],["Pocket","BS — bottom side"],["Table state","Solids cleared — Alex is on the 8-ball"]], diff:5.6},
+   feed:"<b>POT</b> — 5-ball, <b>bottom side pocket</b>, cue ball following through for position. Alex has done the hard part: he is on the 8. <span class=\"ok\">✓ Confirmed</span>",
    goneA:[5]},
- { t:'THE 8 — IT HANGS', s:'A', pot:false, wp:38, inn:2, next:'B',
+ { t:"THE 8 — IT HANGS", s:'A', pot:false, wp:38, inn:2, next:'B',
    moves:[
-     {id:0, pts:[[500,250],[622,252],[560,180]], d:1250},
-     {id:8, pts:[[640,255],[760,120],[826,26]], d:1100, delay:580}],
-   card:{name:'SHOT 14 — ALEX, ON THE 8', rows:[['Marked pocket','TR — top-right corner (APA marker placed)'],['Shot type','Cut for the rack'],['Result','Catches the point — hangs in the jaws'],['Missed by','0.1 in']], diff:6.9},
-   feed:'<b>IT HANGS</b> — Alex marks the <b>top-right corner</b>, plays the 8… and it stops in the jaws. Win probability craters to 38%. <b>Turn over.</b> <span class="ok">✓ Confirmed</span>'},
- { t:'ONE STRIPE LEFT', s:'B', pot:true, wp:30, inn:2, next:'B',
+     {id:0, pts:[[540,340],[624,275],[700,360]], d:650},
+     {id:8, pts:[[640,255],[826,26]], d:536, delay:350}],
+   card:{name:"SHOT 14 — ALEX, ON THE 8", rows:[["Marked pocket","TR — top-right corner (APA marker placed)"],["Shot type","Cut for the rack"],["Result","Catches the point — hangs in the jaws"],["Missed by","0.1 in"]], diff:6.9},
+   feed:"<b>IT HANGS</b> — Alex marks the <b>top-right corner</b>, plays the 8… and it stops in the jaws. Win probability craters to 38%. <b>Turn over.</b> <span class=\"ok\">✓ Confirmed</span>"},
+ { t:"ONE STRIPE LEFT", s:'B', pot:true, wp:30, inn:2, next:'B',
    moves:[
-     {id:0, pts:[[560,180],[640,330],[752,318],[480,300]], d:1350},
-     {id:14,pts:[[770,330],[300,400],[-4,418]], d:1000, delay:640, pot:true, pocket:'BL'}],
-   card:{name:'SHOT 15 — JORDAN', rows:[['Shot type','Cut — played around the table for position'],['Pocket','BL — bottom-left corner'],['Table state','Stripes cleared — Jordan is on the 8'],['The problem','The 8 is hanging in TR — Jordan\'s marked pocket']], diff:6.6},
-   feed:'<b>POT</b> — 14-ball, <b>bottom-left corner</b>. Jordan is on the 8 — and the 8 is sitting in the jaws of the top-right. <span class="ok">✓ Confirmed</span>',
+     {id:0, pts:[[700,360],[646,378],[520,360]], d:685},
+     {id:14, pts:[[620,380],[0,420]], d:1130, delay:350, pot:true, pocket:'BL'}],
+   card:{name:"SHOT 15 — JORDAN", rows:[["Shot type","Long cut — follow through for position"],["Pocket","BL — bottom-left corner"],["Table state","Stripes cleared — Jordan is on the 8"],["The problem","The 8 is hanging in TR — Jordan’s marked pocket"]], diff:6.6},
+   feed:"<b>POT</b> — 14-ball the length of the table, <b>bottom-left corner</b>. Jordan is on the 8 — and the 8 is sitting in the jaws of the top-right. <span class=\"ok\">✓ Confirmed</span>",
    goneB:[14]},
- { t:'THE STEAL', s:'B', pot:true, wp:0, inn:2, next:'B', win:true,
+ { t:"THE STEAL", s:'B', pot:true, wp:0, inn:2, next:'B', win:true,
    moves:[
-     {id:0, pts:[[480,300],[700,120],[806,34]], d:1400},
-     {id:8, pts:[[826,26],[838,-2]], d:500, delay:1050, pot:true, pocket:'TR'}],
-   card:{name:'SHOT 16 — JORDAN, ON THE 8', rows:[['Marked pocket','TR — top-right corner (APA marker placed)'],['Shot type','Feather tap — the 8 was hanging'],['Result','RACK — JORDAN'],['Match','Jordan leads 1–0 · needs 3 more · Alex needs 5']], diff:3.1},
-   feed:'<b>RACK — JORDAN.</b> He marks the <b>top-right corner</b> and feathers the hanging 8 in. Alex broke, ran four, cleared his table — and loses the rack on a ball that stopped 0.1 inches short. That is a Vegas qualifier rack. <span class="ok">✓ Confirmed</span>'}
+     {id:0, pts:[[520,360],[814,49]], d:1028},
+     {id:8, pts:[[826,26],[840,0]], d:500, delay:778, pot:true, pocket:'TR'}],
+   card:{name:"SHOT 16 — JORDAN, ON THE 8", rows:[["Marked pocket","TR — top-right corner (APA marker placed)"],["Shot type","Feather tap — the 8 was hanging"],["Cue ball finish","Stops dead on contact"],["Result","RACK — JORDAN"],["Match","Jordan leads 1–0 · needs 3 more · Alex needs 5"]], diff:3.1},
+   feed:"<b>RACK — JORDAN.</b> He marks the <b>top-right corner</b> and feathers the hanging 8 in. Alex broke, ran four, cleared his table — and loses the rack on a ball that stopped 0.1 inches short. That is a Vegas qualifier rack. <span class=\"ok\">✓ Confirmed</span>"}
 ];
 
 const solids=[1,2,3,4,5,6,7], stripes=[9,10,11,12,13,14,15];
@@ -589,8 +590,9 @@ function runShot(shot, titleText){
     if(shot.bih){
       const cue=ballEls[0];
       cue.el.style.opacity=1;
-      cue.el.setAttribute('transform',`translate(${X(700)},${Y(360)})`);
-      cue.x=700; cue.y=360;
+      const sp=shot.moves[0].pts[0];
+      cue.el.setAttribute('transform',`translate(${X(sp[0])},${Y(sp[1])})`);
+      cue.x=sp[0]; cue.y=sp[1];
     }
     document.getElementById('shotTitle').innerHTML = '<b>'+titleText+'</b>';
     const trailEls = {};
@@ -705,10 +707,12 @@ function applyScore(shot){
   pl.att++;
   if(shot.pot){ pl.pot++; pl.run++; pl.best=Math.max(pl.best,pl.run); }
   else { pl.run=0; }
+  if(shot.next!==shot.s) pl.run=0; /* a run ends when the turn passes */
   shot.moves.forEach(m=>{
     if(m.pot && m.id!==0 && m.pocket){
       const pk = (m.pocket==='TS'||m.pocket==='BS') ? 'Side' : 'Corner';
-      P[shot.s].pk[pk]++;
+      const owner = m.id===8 ? shot.s : (m.id<9 ? 'A' : 'B'); /* Alex solids, Jordan stripes */
+      P[owner].pk[pk]++;
     }
   });
   if(shot.assign){
@@ -766,113 +770,130 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
 const POCKET_CENTER = {TL:[0,0], TS:[420,-10], TR:[840,0], BL:[0,420], BS:[420,430], BR:[840,420]};
 const POCKET_NAME = {TL:'TL — top-left corner', TS:'TS — top side', TR:'TR — top-right corner',
                      BL:'BL — bottom-left corner', BS:'BS — bottom side', BR:'BR — bottom-right corner',
-                     RACK:'The rack — break shot'};
+                     RACK:'The rack — break shot', SAFE:'No pocket — safety'};
 const guideG = document.getElementById('guide');
 
 const TRAINING_GAME = [
- { t:'THE BREAK', obj:1, pocket:'RACK', strike:{x:0,y:-0.35,label:'Centre, a touch high — drive through the apex ball'},
-   force:{pct:95,label:'95% — full power'}, pot:true,
-   aim:'Aim at the apex ball (the 1), full in the face. Power comes from the backswing, not the shoulders.',
-   coach:'Textbook — the 9-ball drops in the top-right and the cue ball parks mid-table. Maya takes stripes for this practice rack.',
+ { t:"THE BREAK", obj:1, pocket:'RACK', strike:{x:0,y:-0.35,label:"Centre, a touch high — drive through the apex ball"},
+   force:{pct:95,label:"95% — full power"}, pot:true,
+   aim:"Aim at the apex ball (the 1), full in the face. Power comes from the backswing, not the shoulders.",
+   coach:"Textbook — the 9-ball drops in the top-right and the cue ball parks mid-table. Maya takes stripes for this practice rack.",
    moves:[
-     {id:0, pts:[[150,210],[606,210],[430,260]], d:800},
-     {id:9, pts:[[674,184],[838,-4]], d:900, delay:430, pot:true, pocket:'TR'},
-     {id:1, pts:[[630,210],[300,140]], d:900, delay:430},
-     {id:11,pts:[[652,197],[430,300]], d:900, delay:430},
-     {id:5, pts:[[652,223],[610,90]], d:900, delay:430},
-     {id:8, pts:[[674,210],[620,240]], d:900, delay:430},
-     {id:3, pts:[[674,236],[520,340]], d:900, delay:430},
-     {id:13,pts:[[696,171],[480,180]], d:900, delay:430},
-     {id:2, pts:[[696,197],[700,320]], d:900, delay:430},
-     {id:15,pts:[[696,223],[560,140]], d:900, delay:430},
-     {id:6, pts:[[696,249],[760,240]], d:900, delay:430},
-     {id:4, pts:[[718,158],[250,330]], d:900, delay:430},
-     {id:10,pts:[[718,184],[180,90]], d:900, delay:430},
-     {id:7, pts:[[718,210],[360,70]], d:900, delay:430},
-     {id:14,pts:[[718,236],[660,360]], d:900, delay:430},
-     {id:12,pts:[[718,262],[760,120]], d:900, delay:430}],
+     {id:0, pts:[[150,210],[604,210],[400,255]], d:850},
+     {id:1, pts:[[630,210],[240,230]], d:950, delay:430},
+     {id:2, pts:[[696,197],[745,120]], d:950, delay:430},
+     {id:3, pts:[[674,236],[460,360]], d:950, delay:430},
+     {id:4, pts:[[718,158],[255,330]], d:950, delay:430},
+     {id:5, pts:[[652,223],[520,80]], d:950, delay:430},
+     {id:6, pts:[[696,249],[770,255]], d:950, delay:430},
+     {id:7, pts:[[718,210],[180,260]], d:950, delay:430},
+     {id:8, pts:[[674,210],[560,350]], d:950, delay:430},
+     {id:9, pts:[[674,184],[840,0]], d:950, delay:430, pot:true, pocket:'TR'},
+     {id:10, pts:[[718,184],[250,120]], d:950, delay:430},
+     {id:11, pts:[[652,197],[300,290]], d:950, delay:430},
+     {id:12, pts:[[718,262],[700,300]], d:950, delay:430},
+     {id:13, pts:[[696,171],[470,175]], d:950, delay:430},
+     {id:14, pts:[[718,236],[640,330]], d:950, delay:430},
+     {id:15, pts:[[696,223],[430,120]], d:950, delay:430}],
    goneB:[9]},
- { t:'THE STOP SHOT', obj:10, pocket:'TL', strike:{x:0,y:0.05,label:'Dead centre — the cue ball should stop dead'},
-   force:{pct:55,label:'55% — firm, not hard'}, pot:true,
-   aim:'Aim through the ghost ball on the line to the top-left corner. Centre-ball strike: no follow, no draw — the cue ball dies on contact.',
-   coach:'Exactly right — the cue ball stopped within a ball of the contact point. That is the foundation shot; everything else is this plus strike height.',
+ { t:"THE STOP SHOT", obj:10, pocket:'TL', strike:{x:0,y:0.05,label:"Dead centre — the cue ball should stop dead"},
+   force:{pct:55,label:"55% — firm, not hard"}, pot:true,
+   aim:"Aim through the ghost ball on the line to the top-left corner. Centre-ball strike: no follow, no draw — the cue ball dies on contact, just a breath of tangent drift.",
+   coach:"Exactly right — the cue ball died on contact, just a breath of tangent drift. That is the foundation shot; everything else is this plus strike height.",
    moves:[
-     {id:0, pts:[[430,260],[198,98],[330,190]], d:1150},
-     {id:10,pts:[[180,90],[-4,-4]], d:800, delay:540, pot:true, pocket:'TL'}],
+     {id:0, pts:[[400,255],[273,131],[282,112]], d:600},
+     {id:10, pts:[[250,120],[0,0]], d:504, delay:350, pot:true, pocket:'TL'}],
    goneB:[10]},
- { t:'FOLLOW THROUGH', obj:11, pocket:'TS', strike:{x:0,y:-0.6,label:'Top centre — follow: the cue ball runs forward after contact'},
-   force:{pct:60,label:'60% — smooth and through'}, pot:true,
-   aim:'Top of the cue ball. After contact it will chase the 11 up-table — that is how Maya buys position on the 12 without a big swing.',
-   coach:'Good follow — cue ball finished high, right where the 12 wants it. Notice she never hit it harder, just higher.',
+ { t:"FOLLOW THROUGH", obj:11, pocket:'BS', strike:{x:0,y:-0.6,label:"Top centre — follow: the cue ball runs forward after contact"},
+   force:{pct:60,label:"60% — smooth and through"}, pot:true,
+   aim:"Top of the cue ball. After contact it chases the 11 down-table toward the bottom side pocket — the follow-through is what carries it there, not extra power.",
+   coach:"Good follow — the cue ball ran through after contact and finished low, mid-table. Notice she never hit it harder, just higher.",
    moves:[
-     {id:0, pts:[[330,190],[428,272],[425,180]], d:1250},
-     {id:11,pts:[[430,300],[420,-8]], d:850, delay:600, pot:true, pocket:'TS'}],
+     {id:0, pts:[[282,112],[283,270],[287,325]], d:600},
+     {id:11, pts:[[300,290],[420,430]], d:500, delay:350, pot:true, pocket:'BS'}],
    goneB:[11]},
- { t:'THE DRAW', obj:12, pocket:'TR', strike:{x:0,y:0.6,label:'Low centre — draw: the cue ball pulls back after contact'},
-   force:{pct:70,label:'70% — crisp, level cue'}, pot:true,
-   aim:'Bottom of the cue ball, cue kept level. The 12 goes to the top-right; the cue ball screws back down-table for the 13.',
-   coach:'Draw bought her the table. Watch the cue ball path — back a full table length, and it still stopped on a dime.',
+ { t:"THE DRAW", obj:12, pocket:'BR', strike:{x:0,y:0.6,label:"Low centre — draw: the cue ball pulls back after contact"},
+   force:{pct:70,label:"70% — crisp, level cue"}, pot:true,
+   aim:"Bottom of the cue ball, cue kept level. The 12 goes to the bottom-right corner; the cue ball screws back across the table for the 13.",
+   coach:"Draw bought her the table. Watch the cue ball path — it drifts a touch off the tangent, then pulls back across the table and stops on a dime.",
    moves:[
-     {id:0, pts:[[425,180],[600,170],[742,128],[560,210]], d:1350},
-     {id:12,pts:[[760,120],[838,-4]], d:750, delay:680, pot:true, pocket:'TR'}],
+     {id:0, pts:[[287,325],[680,283],[705,254],[561,296]], d:1214},
+     {id:12, pts:[[700,300],[840,420]], d:500, delay:719, pot:true, pocket:'BR'}],
    goneB:[12]},
- { t:'THE STUN', obj:13, pocket:'BS', strike:{x:0,y:0.18,label:'Just below centre — stun: the cue ball drifts sideways, no forward roll'},
-   force:{pct:50,label:'50% — medium'}, pot:true,
-   aim:'A stun shot slides the cue ball along the tangent line. Aim the 13 down to the bottom side and let the cue ball drift left for the 14.',
-   coach:'Stun, not stop — see the sideways drift after contact. That drift is the whole shot, and she judged it well.',
+ { t:"THE STUN", obj:13, pocket:'TL', strike:{x:0,y:0.18,label:"Just below centre — stun: the cue ball drifts sideways, no forward roll"},
+   force:{pct:50,label:"50% — medium"}, pot:true,
+   aim:"A stun shot slides the cue ball along the tangent line. Aim the 13 up to the top-left corner and let the cue ball drift sideways off the contact.",
+   coach:"Stun, not stop — see the sideways drift after contact. That drift is the whole shot, and she judged it well.",
    moves:[
-     {id:0, pts:[[560,210],[486,196],[505,225]], d:1150},
-     {id:13,pts:[[480,180],[420,428]], d:900, delay:540, pot:true, pocket:'BS'}],
+     {id:0, pts:[[561,296],[494,184],[511,139]], d:600},
+     {id:13, pts:[[470,175],[0,0]], d:912, delay:350, pot:true, pocket:'TL'}],
    goneB:[13]},
- { t:'THE BANK', obj:14, pocket:'BL', strike:{x:0.35,y:0,label:'Centre-right — a touch of right english to hold the angle'},
-   force:{pct:65,label:'65% — banks die at slow speed'}, pot:true,
-   aim:'Bank the 14 off the bottom rail into the bottom-left corner. The ghost-ball line points at the rail first — the pocket is the second leg of the journey.',
-   coach:'Banked clean. The right english killed the throw off the rail — that is a shot she could not play a month ago.',
+ { t:"THE BANK", obj:14, pocket:'TR', rail:[672,407], strike:{x:0.2,y:0,label:"Centre, a touch of right english — holds the rebound angle off the rail"},
+   force:{pct:65,label:"65% — banks die at slow speed"}, pot:true,
+   aim:"Bank the 14 off the bottom rail, cross-corner into the top-right. The aim line runs to the rail point first — the pocket is the second leg of the journey.",
+   coach:"Banked clean off the bottom rail. The touch of right english held the rebound angle — that is a shot she could not play a month ago.",
    moves:[
-     {id:0, pts:[[505,225],[646,344],[590,280]], d:1200},
-     {id:14,pts:[[660,360],[430,412],[-4,418]], d:1050, delay:560, pot:true, pocket:'BL'}],
+     {id:0, pts:[[511,139],[630,306],[663,293]], d:623},
+     {id:14, pts:[[640,330],[672,407],[840,0]], d:952, delay:373, pot:true, pocket:'TR'}],
    goneB:[14]},
- { t:'THE THIN CUT — TOO SOFT', obj:15, pocket:'TR', strike:{x:-0.3,y:0,label:'Centre-left — outside english to help the ball turn over'},
-   force:{pct:45,label:'45% — too soft (watch what happens)'}, pot:false,
-   aim:'Thin cut on the 15 to the top-right. The system flags the risk before she shoots: at 45% the ball will not carry — it needs 55–60%.',
-   coach:'And there it is — the ball died and hung in the jaws. The aim was right; the force was not. The guidance warned about exactly this.',
+ { t:"THE THIN CUT — TOO SOFT", obj:15, pocket:'TS', strike:{x:-0.3,y:-0.45,label:"Top-left — follow with outside english to help the ball turn over"},
+   force:{pct:45,label:"45% — too soft (watch what happens)"}, pot:false,
+   aim:"Thin cut on the 15 up to the top side pocket, follow bringing the cue ball back up-table. The system flags the risk before she shoots: at 45% the ball will not carry — it needs 55–60%.",
+   coach:"And there it is — the ball died short, right in front of the side pocket. The aim was right; the force was not. The guidance warned about exactly this.",
    moves:[
-     {id:0, pts:[[590,280],[548,158],[520,200]], d:1200},
-     {id:15,pts:[[560,140],[760,60],[826,26]], d:1150, delay:560}]},
- { t:'THE RECOVERY — PLAY SAFE', obj:15, pocket:'RACK', strike:{x:0,y:0.3,label:'Low centre, feather touch — control, not power'},
-   force:{pct:20,label:'20% — feather'}, pot:false,
-   aim:'No pot is on, so the lesson is the safety: feather the 15 off the jaws and park the cue ball behind the 8. In a match, this is how you hand the problem back.',
-   coach:'Mature shot. A month ago she would have smashed at it. Now the 15 is off the pocket and the cue ball is buried — that wins league racks.',
+     {id:0, pts:[[663,293],[432,146],[365,125],[300,35]], d:975},
+     {id:15, pts:[[430,120],[425,45]], d:500, delay:498}]},
+ { t:"THE RECOVERY — PLAY SAFE", obj:15, pocket:'SAFE', strike:{x:0.25,y:0,label:"Centre, a touch of right english — clip the 15 away and curve in behind the 5"},
+   force:{pct:35,label:"35% — soft, controlled"}, pot:false,
+   aim:"No pot is on, so the lesson is the safety: feather-clip the 15 south-east, away from the pocket face, and run the cue ball east to tuck in behind the 5-ball. In a match, this is how you hand the problem back.",
+   coach:"Mature shot. A month ago she would have smashed at it. Now the 15 is away from the pocket and the cue ball is buried behind the 5 — that wins league racks.",
    moves:[
-     {id:0, pts:[[520,200],[806,34],[655,215]], d:1400},
-     {id:15,pts:[[826,26],[800,95]], d:600, delay:900}]},
- { t:'THE SAME SHOT — WITH THE LESSON IN', obj:15, pocket:'TR', strike:{x:-0.3,y:0,label:'Centre-left — same strike point as the miss'},
-   force:{pct:58,label:'58% — the corrected force'}, pot:true,
-   aim:'Same ball, same pocket, same strike point — the only change is the force: 58%, the number the system recommended before the miss.',
-   coach:'Same aim, right speed, ball drops. This is the whole point of training mode: the correction is one number, and she can feel the difference.',
+     {id:0, pts:[[300,35],[417,20],[520,45],[590,90]], d:848},
+     {id:15, pts:[[425,45],[445,110]], d:500, delay:350}]},
+ { t:"THE SAME SHOT — WITH THE LESSON IN", obj:15, pocket:'TS', respot:true, strike:{x:-0.3,y:-0.45,label:"Top-left — same follow strike as the miss"},
+   force:{pct:58,label:"58% — the corrected force"}, pot:true,
+   aim:"The coach re-spots the pair to run the drill again — cue ball and 15 back to the exact positions of the miss, same pocket, same strike point. The only change is the force: 58%, the number the system recommended before the miss.",
+   coach:"Same aim, right speed, ball drops. This is the whole point of training mode: the correction is one number, and she can feel the difference.",
    moves:[
-     {id:0, pts:[[655,215],[790,110],[700,160]], d:1200},
-     {id:15,pts:[[800,95],[838,-4]], d:650, delay:560, pot:true, pocket:'TR'}],
+     {id:0, pts:[[663,293],[432,146],[365,125],[300,35]], d:975},
+     {id:15, pts:[[430,120],[420,-10]], d:500, delay:498, pot:true, pocket:'TS'}],
    goneB:[15]},
- { t:'THE 8 — CLOSE IT OUT', obj:8, pocket:'TL', strike:{x:0,y:0,label:'Dead centre — no english, nothing fancy'},
-   force:{pct:50,label:'50% — your natural stroke'}, pot:true, win:true,
-   aim:'The 8 to the top-left, marked pocket as always. Centre ball, medium force — the lesson of the rack: the money shot is the plainest one you own.',
-   coach:'Rack complete — break to the 8, six stripes, one coached miss and one safety. Session filed under Game ID PT-20261216-FT1-T001 for review.',
+ { t:"THE 8 — CLOSE IT OUT", obj:8, pocket:'BR', win:true, strike:{x:0,y:0,label:"Dead centre — no english, nothing fancy"},
+   force:{pct:50,label:"50% — your natural stroke"}, pot:true,
+   aim:"The 8 to the bottom-right corner, marked pocket as always. Centre ball, medium force — the lesson of the rack: the money shot is the plainest one you own.",
+   coach:"Rack complete — break to the 8, seven stripes, one coached miss and one safety. Session filed under Game ID PT-20261216-FT1-T001 for review.",
    moves:[
-     {id:0, pts:[[700,160],[638,228],[560,200]], d:1200},
-     {id:8, pts:[[620,240],[280,100],[-4,-4]], d:1000, delay:560, pot:true, pocket:'TL'}],
+     {id:0, pts:[[300,35],[535,344],[522,395]], d:956},
+     {id:8, pts:[[560,350],[840,420]], d:525, delay:706, pot:true, pocket:'BR'}],
    goneB:[8]}
 ];
 
 function drawGuide(shot){
   guideG.innerHTML='';
   const cue = ballEls[0];
-  if(shot.obj==null || shot.pocket==='RACK'){
+  if(shot.obj==null || shot.pocket==='RACK' || shot.pocket==='SAFE'){
     if(shot.obj!=null){
       const o = ballEls[shot.obj];
+      const om = shot.moves.find(m=>m.id===shot.obj);
+      let gx=o.x, gy=o.y, tx=o.x, ty=o.y;
+      if(shot.pocket==='SAFE' && om && om.pts.length>1){
+        const dx=om.pts[1][0]-o.x, dy=om.pts[1][1]-o.y, L=Math.hypot(dx,dy)||1;
+        gx=o.x-dx/L*26; gy=o.y-dy/L*26; tx=om.pts[1][0]; ty=om.pts[1][1];
+        const ghost=document.createElementNS(svgNS,'circle');
+        ghost.setAttribute('cx',X(gx)); ghost.setAttribute('cy',Y(gy)); ghost.setAttribute('r',13);
+        ghost.setAttribute('fill','rgba(255,255,255,0.12)'); ghost.setAttribute('stroke','#ffffff');
+        ghost.setAttribute('stroke-width','2'); ghost.setAttribute('stroke-dasharray','4 3');
+        guideG.appendChild(ghost);
+        const l2=document.createElementNS(svgNS,'line');
+        l2.setAttribute('x1',X(gx)); l2.setAttribute('y1',Y(gy));
+        l2.setAttribute('x2',X(tx)); l2.setAttribute('y2',Y(ty));
+        l2.setAttribute('stroke','#ee1d22'); l2.setAttribute('stroke-width','2.5');
+        l2.setAttribute('stroke-dasharray','8 7'); l2.setAttribute('opacity','0.9');
+        guideG.appendChild(l2);
+      }
       const ln = document.createElementNS(svgNS,'line');
       ln.setAttribute('x1',X(cue.x)); ln.setAttribute('y1',Y(cue.y));
-      ln.setAttribute('x2',X(o.x)); ln.setAttribute('y2',Y(o.y));
+      ln.setAttribute('x2',X(gx)); ln.setAttribute('y2',Y(gy));
       ln.setAttribute('stroke','#ffffff'); ln.setAttribute('stroke-width','2.5');
       ln.setAttribute('stroke-dasharray','8 7'); ln.setAttribute('opacity','0.85');
       guideG.appendChild(ln);
@@ -893,12 +914,21 @@ function drawGuide(shot){
   l1.setAttribute('stroke','#ffffff'); l1.setAttribute('stroke-width','2.5');
   l1.setAttribute('stroke-dasharray','8 7'); l1.setAttribute('opacity','0.9');
   guideG.appendChild(l1);
-  const l2 = document.createElementNS(svgNS,'line');
-  l2.setAttribute('x1',X(gx)); l2.setAttribute('y1',Y(gy));
-  l2.setAttribute('x2',X(pk[0])); l2.setAttribute('y2',Y(pk[1]));
+  const l2 = document.createElementNS(svgNS,'polyline');
+  const l2pts = shot.rail
+    ? (gx+','+gy)+' '+(shot.rail[0])+','+(shot.rail[1])+' '+(pk[0])+','+(pk[1])
+    : (gx+','+gy)+' '+(pk[0])+','+(pk[1]);
+  l2.setAttribute('points', l2pts.split(' ').map(p=>{const a=p.split(',');return X(+a[0])+','+Y(+a[1]);}).join(' '));
+  l2.setAttribute('fill','none');
   l2.setAttribute('stroke','#ee1d22'); l2.setAttribute('stroke-width','2.5');
   l2.setAttribute('stroke-dasharray','8 7'); l2.setAttribute('opacity','0.9');
   guideG.appendChild(l2);
+  if(shot.rail){
+    const rm = document.createElementNS(svgNS,'circle');
+    rm.setAttribute('cx',X(shot.rail[0])); rm.setAttribute('cy',Y(shot.rail[1])); rm.setAttribute('r',6);
+    rm.setAttribute('fill','#ee1d22'); rm.setAttribute('opacity','0.9');
+    guideG.appendChild(rm);
+  }
   const ghost = document.createElementNS(svgNS,'circle');
   ghost.setAttribute('cx',X(gx)); ghost.setAttribute('cy',Y(gy)); ghost.setAttribute('r',13);
   ghost.setAttribute('fill','rgba(255,255,255,0.12)'); ghost.setAttribute('stroke','#ffffff');
@@ -926,7 +956,7 @@ const goneT = [];
 let tAtt=0, tPot=0;
 function renderTrain(){
   pips(document.getElementById('pipsT'), stripes, goneT);
-  document.getElementById('leftT').textContent = (7-goneT.length)+' left';
+  document.getElementById('leftT').textContent = (7-goneT.filter(n=>n>=9&&n<=15).length)+' left';
   document.getElementById('statsT').textContent =
     'Potted '+tPot+'/'+tAtt+' shots · Coach plan: run the stripes, finish on the 8';
 }
@@ -937,6 +967,15 @@ async function playTraining(){
   for(let i=0;i<TRAINING_GAME.length;i++){
     const shot = TRAINING_GAME[i];
     fillGuideCard(shot, i);
+    if(shot.respot){
+      /* coach re-spots the pair: cue ball AND object ball back to the drill positions */
+      shot.moves.forEach(m=>{
+        const b = ballEls[m.id], sp = m.pts[0];
+        b.x = sp[0]; b.y = sp[1]; b.done = false;
+        b.el.style.opacity = 1;
+        b.el.setAttribute('transform','translate('+X(sp[0])+','+Y(sp[1])+')');
+      });
+    }
     drawGuide(shot);
     document.getElementById('shotTitle').innerHTML =
       '<b>GUIDANCE — SHOT '+(i+1)+' OF '+TRAINING_GAME.length+': '+shot.t+'</b> · aim line, ghost ball, strike point and force are set. The shot plays in a moment…';
