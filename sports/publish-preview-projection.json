@@ -4,7 +4,8 @@
   "dates": [
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
   "timezone": "America/Denver",
   "status": "approved",
@@ -16,7 +17,8 @@
     "NFL",
     "NBA",
     "College Basketball",
-    "College Football"
+    "College Football",
+    "NCAA Basketball"
   ],
   "schedule": [
     {
@@ -568,6 +570,86 @@
       "approval_scope": "daily_plan",
       "day": "2026-12-16",
       "day_label": "Wednesday, December 16, 2026"
+    },
+    {
+      "id": "event-20261217-1",
+      "name": "NCAA Men's Basketball: Illinois State Redbirds at Murray State Racers",
+      "time": "Thu • 3:55 PM",
+      "tag": "NCAA Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-17",
+      "day_label": "Thursday, December 17, 2026"
+    },
+    {
+      "id": "event-20261217-2",
+      "name": "NBA: Dallas Mavericks at Philadelphia 76ers",
+      "time": "Thu • 4:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-17",
+      "day_label": "Thursday, December 17, 2026"
+    },
+    {
+      "id": "event-20261217-3",
+      "name": "NHL: Detroit Red Wings at Washington Capitals",
+      "time": "Thu • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-17",
+      "day_label": "Thursday, December 17, 2026"
+    },
+    {
+      "id": "event-20261217-4",
+      "name": "NHL: Los Angeles Kings at Pittsburgh Penguins",
+      "time": "Thu • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-17",
+      "day_label": "Thursday, December 17, 2026"
+    },
+    {
+      "id": "event-20261217-5",
+      "name": "NHL: Seattle Kraken at Columbus Blue Jackets",
+      "time": "Thu • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-17",
+      "day_label": "Thursday, December 17, 2026"
+    },
+    {
+      "id": "event-20261217-6",
+      "name": "NHL: St. Louis Blues at Boston Bruins",
+      "time": "Thu • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-17",
+      "day_label": "Thursday, December 17, 2026"
+    },
+    {
+      "id": "event-20261217-7",
+      "name": "NFL Week 15: San Francisco 49ers at Los Angeles Chargers (Thursday Night Football)",
+      "time": "Thu • 6:10 PM",
+      "tag": "NFL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-17",
+      "day_label": "Thursday, December 17, 2026"
+    },
+    {
+      "id": "event-20261217-8",
+      "name": "NBA: Atlanta Hawks at Denver Nuggets",
+      "time": "Thu • 6:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-17",
+      "day_label": "Thursday, December 17, 2026"
     }
   ],
   "days": [
@@ -585,6 +667,11 @@
       "date": "2026-12-16",
       "label": "Wednesday, December 16, 2026",
       "events": 18
+    },
+    {
+      "date": "2026-12-17",
+      "label": "Thursday, December 17, 2026",
+      "events": 8
     }
   ],
   "featured": {
@@ -644,7 +731,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "19 games on the screens for Monday, December 14, 2026 · 18 more for Tuesday, December 15, 2026 · 18 more for Wednesday, December 16, 2026.",
+      "subtitle": "19 games on the screens for Monday, December 14, 2026 · 18 more for Tuesday, December 15, 2026 · 18 more for Wednesday, December 16, 2026 · 8 more for Thursday, December 17, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "FEATURED GAME"
@@ -657,7 +744,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Monday, December 14, 2026 · Tuesday, December 15, 2026 · Wednesday, December 16, 2026 · Mountain Time"
+      "subtitle": "Monday, December 14, 2026 · Tuesday, December 15, 2026 · Wednesday, December 16, 2026 · Thursday, December 17, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",

@@ -6,7 +6,8 @@
   "target_dates": [
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
   "timezone": "America/Denver",
   "source_file": "approved_schedule.json",
@@ -561,6 +562,86 @@
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261217-1",
+        "title": "NCAA Men's Basketball: Illinois State Redbirds at Murray State Racers",
+        "sport": "NCAA Basketball",
+        "start_at": "2026-12-17T15:55:00-07:00",
+        "end_at": "2026-12-17T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261217-2",
+        "title": "NBA: Dallas Mavericks at Philadelphia 76ers",
+        "sport": "NBA",
+        "start_at": "2026-12-17T16:55:00-07:00",
+        "end_at": "2026-12-17T18:10:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261217-3",
+        "title": "NHL: Detroit Red Wings at Washington Capitals",
+        "sport": "NHL",
+        "start_at": "2026-12-17T16:55:00-07:00",
+        "end_at": "2026-12-17T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261217-4",
+        "title": "NHL: Los Angeles Kings at Pittsburgh Penguins",
+        "sport": "NHL",
+        "start_at": "2026-12-17T16:55:00-07:00",
+        "end_at": "2026-12-17T18:10:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261217-5",
+        "title": "NHL: Seattle Kraken at Columbus Blue Jackets",
+        "sport": "NHL",
+        "start_at": "2026-12-17T16:55:00-07:00",
+        "end_at": "2026-12-17T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261217-6",
+        "title": "NHL: St. Louis Blues at Boston Bruins",
+        "sport": "NHL",
+        "start_at": "2026-12-17T16:55:00-07:00",
+        "end_at": "2026-12-17T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261217-7",
+        "title": "NFL Week 15: San Francisco 49ers at Los Angeles Chargers (Thursday Night Football)",
+        "sport": "NFL",
+        "start_at": "2026-12-17T18:10:00-07:00",
+        "end_at": "2026-12-17T21:45:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261217-8",
+        "title": "NBA: Atlanta Hawks at Denver Nuggets",
+        "sport": "NBA",
+        "start_at": "2026-12-17T18:55:00-07:00",
+        "end_at": "2026-12-17T21:45:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
       }
     ],
     "routes": [
@@ -621,7 +702,15 @@
           "event-20261216-15",
           "event-20261216-16",
           "event-20261216-17",
-          "event-20261216-18"
+          "event-20261216-18",
+          "event-20261217-1",
+          "event-20261217-2",
+          "event-20261217-3",
+          "event-20261217-4",
+          "event-20261217-5",
+          "event-20261217-6",
+          "event-20261217-7",
+          "event-20261217-8"
         ]
       }
     ]
