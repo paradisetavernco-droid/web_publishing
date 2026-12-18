@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:24:16-07:00",
+  "generatedAt": "2026-12-17T21:31:28-07:00",
   "pickups": [
     {
       "customerName": "Priya",
@@ -153,17 +153,6 @@
       "pickupLocation": "store",
       "theme": "Pink-purple-blue / Green grass / Small flowers",
       "cakeMessage": "Happy 5th Birthday Yashika",
-      "status": "new"
-    },
-    {
-      "customerName": "TEST DELETE",
-      "pickupDate": "2026-12-30",
-      "pickupTime": "10:00",
-      "size": "8 inch",
-      "flavor": "Chocolate",
-      "pickupLocation": "bakery",
-      "theme": "Design: Chocolate Overload — Wiring test order from the New Year page build. Please delete. (Source: Website — New Year page)",
-      "cakeMessage": "TEST",
       "status": "new"
     }
   ],
