@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T16:54:52-07:00",
+  "generated_at": "2026-12-18T16:58:35-07:00",
   "business_date": "2026-12-18",
-  "net_sales": 1850.37,
-  "orders": 21,
-  "guests": 40,
-  "avg_check": 88.11,
-  "avg_per_guest": 46.26,
+  "net_sales": 2065.12,
+  "orders": 24,
+  "guests": 43,
+  "avg_check": 86.05,
+  "avg_per_guest": 48.03,
   "currency": "USD",
   "tables": {
     "B1": {
