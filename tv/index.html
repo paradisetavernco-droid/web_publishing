@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Game TV — Paradise Tavern (Team)</title>
+    <style>
+      :root {
+        --bg: #0c0c0e;
+        --card: #17171b;
+        --card2: #1f1f24;
+        --ink: #f5f5f4;
+        --muted: #a7a7ae;
+        --line: #2c2c33;
+        --red: #ee1d22;
+        --green: #2fbf71;
+        --amber: #e8a33d;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px; line-height: 1.45;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
+      }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px 60px; }
+      .masthead { padding: 20px 2px 4px; }
+      .brand { color: var(--red); font-weight: 900; letter-spacing: 0.14em; font-size: 13px; text-transform: uppercase; margin: 0 0 2px; }
+      h1 { font-size: 28px; line-height: 1.15; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .subtitle { color: var(--muted); font-size: 15px; margin: 0; font-weight: 600; }
+      .card {
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 14px 16px; margin-top: 14px; box-shadow: var(--shadow);
+      }
+      .card h2 { font-size: 16px; margin: 0 0 8px; }
+      .card p { margin: 6px 0; font-size: 14.5px; color: var(--ink); }
+      .card .small { color: var(--muted); font-size: 13px; }
+
+      /* Tuner panel */
+      .tuner { border-color: #4a2b2b; }
+      .tuner.armed { border-color: var(--green); }
+      .tuner-state { font-size: 17px; font-weight: 800; margin: 2px 0 4px; }
+      .tuner-stats { color: var(--muted); font-size: 13.5px; margin: 4px 0 0; }
+      .btn-start {
+        display: block; width: 100%; min-height: 56px; margin-top: 12px;
+        border: none; border-radius: 12px; background: var(--red); color: #fff;
+        font: inherit; font-size: 18px; font-weight: 800; cursor: pointer;
+      }
+      .btn-start:active { background: #b30f13; }
+      .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+      .btn {
+        min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--card2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      }
+      .btn:active { background: #2a2a31; }
+      .btn[disabled] { opacity: 0.45; cursor: default; }
+
+      /* Now bar */
+      .nowbar { display: flex; gap: 8px; margin-top: 14px; }
+      .nowcell {
+        flex: 1; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 10px 6px; text-align: center; box-shadow: var(--shadow);
+      }
+      .nowcell .n { font-size: 24px; font-weight: 900; line-height: 1.1; }
+      .nowcell .l { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+      .nowcell.live .n { color: var(--green); }
+      .audioline { margin-top: 10px; font-size: 14.5px; font-weight: 700; }
+      .audioline span { color: var(--amber); }
+
+      /* Zones + screens */
+      .zone-title {
+        margin: 26px 2px 4px; font-size: 14px; font-weight: 900; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--muted);
+      }
+      .screen {
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 12px 14px; margin-top: 10px; box-shadow: var(--shadow);
+      }
+      .screen-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .screen-name { font-size: 19px; font-weight: 900; }
+      .screen-ip { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+      .badge {
+        font-size: 11px; font-weight: 800; letter-spacing: 0.04em; padding: 2px 8px;
+        border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
+      }
+      .badge.audio { color: #111; background: var(--amber); border-color: var(--amber); }
+      .badge.warn { color: var(--amber); border-color: #6b4d15; }
+      .chip {
+        margin-left: auto; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+        background: var(--card2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap;
+      }
+      .chip.live { color: #0c2e1c; background: var(--green); border-color: var(--green); }
+      .chip.ok { color: var(--green); border-color: var(--green); }
+      .chip.fail { color: #fff; background: var(--red); border-color: var(--red); }
+      .chip.manual { color: var(--amber); border-color: #6b4d15; }
+      .chip.skipped { color: var(--muted); }
+      .screen-event { font-size: 15.5px; font-weight: 700; margin-top: 6px; }
+      .screen-meta { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+      .screen-next { color: var(--muted); font-size: 13.5px; margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 6px; }
+      .screen-actions { margin-top: 10px; display: flex; gap: 8px; }
+      .btn-test {
+        min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--card2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      }
+      .btn-test:active { background: #2a2a31; }
+      .btn-test[disabled] { opacity: 0.45; cursor: default; }
+
+      /* Log */
+      .log { font-size: 13px; color: var(--muted); }
+      .log div { padding: 3px 0; border-bottom: 1px solid #22222a; }
+      .log div:last-child { border-bottom: none; }
+      .log .bad { color: #ff8a8d; }
+      .log .good { color: var(--green); }
+      .err {
+        border-color: var(--red); background: #2a0d0e; color: #ffd7d8;
+        border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-weight: 700; display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="brand">Paradise Tavern · Team</p>
+        <h1>Game TV</h1>
+        <p class="subtitle" id="dateline">Loading today's plan…</p>
+      </header>
+
+      <div class="err" id="loaderr"></div>
+
+      <section class="card">
+        <h2>Before you start</h2>
+        <p>Open this page in <strong>Safari</strong> on the <strong>restaurant Wi-Fi</strong> (not in the Muse app). The page arms and syncs the screens by itself when it opens — if the red “Tap once to start the tuner” button is showing below, tap it once.</p>
+        <p>Keep this page open in Safari, in the foreground, with the screen on all day. If the page goes to the background, the triggers pause — bring Safari back to the front and the page re-arms and re-syncs itself; every screen jumps to the game it should be on right now.</p>
+        <p class="small">If possible: set Auto-Lock on this device to Never (Settings &gt; Display &amp; Brightness &gt; Auto-Lock &gt; Never), keep the phone on its charger, and try not to use this phone for other apps today. If a screen still doesn't change, tell Kanthi.</p>
+      </section>
+
+      <section class="card tuner" id="tuner-card">
+        <h2>TV Tuner</h2>
+        <p class="tuner-state" id="tuner-state">Not started yet</p>
+        <p class="tuner-stats" id="tuner-stats">The tuner sets every screen to today's plan and switches them as games change.</p>
+        <button class="btn-start" id="btn-start">Tap once to start the tuner</button>
+        <div class="btn-row">
+          <button class="btn" id="btn-sync">Sync screens to now</button>
+          <button class="btn" id="btn-stop" disabled>Stop tuner</button>
+          <button class="btn" id="btn-refresh">Reload plan</button>
+        </div>
+      </section>
+
+      <div class="nowbar">
+        <div class="nowcell live"><div class="n" id="now-live">–</div><div class="l">On now</div></div>
+        <div class="nowcell"><div class="n" id="now-up">–</div><div class="l">Coming up</div></div>
+        <div class="nowcell"><div class="n" id="now-done">–</div><div class="l">Finished</div></div>
+      </div>
+      <p class="audioline" id="audioline"></p>
+
+      <main id="zones"></main>
+
+      <section class="card">
+        <h2>Tuner log</h2>
+        <div class="log" id="log"><div>Nothing yet.</div></div>
+      </section>
+
+      <p class="small" style="color:var(--muted); margin-top:16px;" id="footline"></p>
+    </div>
+
+    <script>
+      "use strict";
+      // Plan times are Denver local wall-clock strings ("YYYY-MM-DD HH:MM:SS").
+      // The phone runs this page at the restaurant, so parse them as local time.
+      function parseLocal(s) {
+        if (!s) return null;
+        var p = s.split(/[- :]/).map(Number);
+        return new Date(p[0], p[1] - 1, p[2], p[3] || 0, p[4] || 0, p[5] || 0);
+      }
+      function fmtTime(d) {
+        if (!d) return "";
+        var h = d.getHours(), m = d.getMinutes();
+        var ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12;
+        return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+      }
+      function nowStr() {
+        var d = new Date();
+        return fmtTime(d) + ":" + (d.getSeconds() < 10 ? "0" : "") + d.getSeconds();
+      }
+
+      var S = {
+        plan: null,
+        byScreen: {},        // screen -> [entries sorted by trigger]
+        ui: {},              // screen -> {chip, event, meta, next, testBtn}
+        tuned: {},           // screen -> channel last successfully tuned
+        status: {},          // screen -> {kind, text}
+        armed: false,
+        timers: [],
+        queue: [],
+        running: 0,
+        logLines: []
+      };
+
+      function log(msg, cls) {
+        S.logLines.unshift({ t: nowStr(), msg: msg, cls: cls || "" });
+        if (S.logLines.length > 14) S.logLines.pop();
+        var el = document.getElementById("log");
+        el.innerHTML = S.logLines.map(function (l) {
+          return '<div class="' + l.cls + '">' + l.t + " — " + l.msg + "</div>";
+        }).join("");
+      }
+
+      // ---------- SHEF tuning (DirecTV SHEF: http://<ip>:8080/tv/tune?major=<ch>) ----------
+      function shefOnce(ip, channel) {
+        return new Promise(function (resolve, reject) {
+          var ctl = ("AbortController" in window) ? new AbortController() : null;
+          var to = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+          fetch("http://" + ip + ":8080/tv/tune?major=" + channel, {
+            mode: "no-cors",
+            signal: ctl ? ctl.signal : undefined,
+            cache: "no-store"
+          }).then(function () { clearTimeout(to); resolve(); },
+                  function (e) { clearTimeout(to); reject(e); });
+        });
+      }
+      function shefWithRetries(ip, channel) {
+        var delays = [0, 1000, 2000, 4000]; // executor parity: retry 1s / 2s / 4s
+        var chain = Promise.reject();
+        delays.forEach(function (d) {
+          chain = chain.catch(function () {
+            return new Promise(function (res) { setTimeout(res, d); }).then(function () {
+              return shefOnce(ip, channel);
+            });
+          });
+        });
+        return chain;
+      }
+      function enqueueTune(screen, entry, reason) {
+        S.queue.push({ screen: screen, entry: entry, reason: reason });
+        pumpQueue();
+      }
+      function pumpQueue() {
+        while (S.running < 2 && S.queue.length) {   // max 2 concurrent, like the executor
+          var job = S.queue.shift();
+          S.running++;
+          runTune(job).then(function () { S.running--; pumpQueue(); });
+        }
+      }
+      function runTune(job) {
+        var screen = job.screen, entry = job.entry;
+        setStatus(screen, "tuning", "Tuning…");
+        return shefWithRetries(entry.ip, entry.channel).then(function () {
+          S.tuned[screen] = entry.channel;
+          setStatus(screen, "ok", "Tuned ✓ " + entry.channelName + " " + entry.channel);
+          log(screen + " → " + entry.channelName + " " + entry.channel + " (" + job.reason + ")", "good");
+        }).catch(function () {
+          setStatus(screen, "fail", "Tune failed — check receiver");
+          log(screen + " tune FAILED (" + entry.ip + ", ch " + entry.channel + ")", "bad");
+        }).then(function () { refreshTunerStats(); });
+      }
+
+      // ---------- plan resolution ----------
+      function resolveScreen(entries, now) {
+        var current = null, next = null, passed = 0, idx = -1;
+        for (var i = 0; i < entries.length; i++) {
+          var e = entries[i], t = parseLocal(e.trigger), en = parseLocal(e.end);
+          if (en && en <= now) { passed++; continue; }
+          if (t <= now && (!current || t > parseLocal(current.trigger))) { current = e; idx = i; }
+          if (t > now && !next) next = e;
+        }
+        return { current: current, next: next, passed: passed, index: idx, total: entries.length };
+      }
+
+      function setStatus(screen, kind, text) {
+        S.status[screen] = { kind: kind, text: text };
+        var ui = S.ui[screen];
+        if (!ui) return;
+        ui.chip.textContent = text;
+        ui.chip.className = "chip" + (
+          kind === "live" ? " live" : kind === "ok" ? " ok" :
+          kind === "fail" ? " fail" : kind === "manual" ? " manual" :
+          kind === "skipped" ? " skipped" : "");
+      }
+
+      // ---------- rendering ----------
+      var ZONE_ORDER = ["Priority Zone", "East Zone", "West Zone", "Upstairs Zone"];
+      function buildBoard() {
+        var zonesEl = document.getElementById("zones");
+        zonesEl.innerHTML = "";
+        S.ui = {};
+        var screens = S.plan.screens.slice();
+        ZONE_ORDER.forEach(function (zone) {
+          var inZone = screens.filter(function (s) { return s.zone === zone; });
+          if (!inZone.length) return;
+          var h = document.createElement("h3");
+          h.className = "zone-title"; h.textContent = zone;
+          zonesEl.appendChild(h);
+          inZone.forEach(function (s) { zonesEl.appendChild(screenCard(s)); });
+        });
+        var dl = document.getElementById("dateline");
+        var d = parseLocal(S.plan.date + " 12:00:00");
+        var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+        var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        dl.textContent = days[d.getDay()] + ", " + months[d.getMonth()] + " " + d.getDate() +
+          " — " + S.plan.entryCount + " windows across " + S.plan.screenCount + " screens";
+        document.getElementById("footline").textContent =
+          "Plan published " + S.plan.generatedAt.replace("T", " ").slice(0, 16) +
+          " · This page reloads the plan fresh every time it opens — the link never changes.";
+      }
+      function screenCard(s) {
+        var ipCounts = {};
+        S.plan.screens.forEach(function (x) { if (x.ip) ipCounts[x.ip] = (ipCounts[x.ip] || 0) + 1; });
+        var card = document.createElement("section");
+        card.className = "screen";
+        var badges = "";
+        if (s.screen === "Projector5") badges += ' <span class="badge audio">AUDIO SCREEN</span>';
+        if (s.ip && !s.ipVerified) badges += ' <span class="badge warn">IP NOT VERIFIED</span>';
+        if (!s.ip) badges += ' <span class="badge warn">NO RECEIVER IP</span>';
+        if (s.ip && ipCounts[s.ip] > 1) badges += ' <span class="badge warn">SHARES RECEIVER IP</span>';
+        card.innerHTML =
+          '<div class="screen-head"><span class="screen-name">' + s.screen + '</span>' +
+          '<span class="screen-ip">' + (s.ip ? s.ip : "no IP in map") + '</span>' + badges +
+          '<span class="chip" data-role="chip">…</span></div>' +
+          '<div class="screen-event" data-role="event">—</div>' +
+          '<div class="screen-meta" data-role="meta"></div>' +
+          '<div class="screen-next" data-role="next"></div>' +
+          '<div class="screen-actions"><button class="btn-test" data-role="test">Test this TV</button></div>';
+        S.ui[s.screen] = {
+          chip: card.querySelector('[data-role="chip"]'),
+          event: card.querySelector('[data-role="event"]'),
+          meta: card.querySelector('[data-role="meta"]'),
+          next: card.querySelector('[data-role="next"]'),
+          testBtn: card.querySelector('[data-role="test"]')
+        };
+        S.ui[s.screen].testBtn.addEventListener("click", function () { testScreen(s.screen); });
+        return card;
+      }
+
+      function refreshBoard() {
+        if (!S.plan) return;
+        var now = new Date();
+        var live = 0, up = 0, done = 0, audioText = "";
+        S.plan.screens.forEach(function (s) {
+          var entries = S.byScreen[s.screen] || [];
+          var r = resolveScreen(entries, now);
+          var ui = S.ui[s.screen];
+          if (!ui) return;
+          if (r.current) {
+            live++;
+            var c = r.current;
+            ui.event.textContent = c.event;
+            ui.meta.textContent = (c.channel ? c.channelName + " · Ch " + c.channel + " · " : "Manual · ") +
+              fmtTime(parseLocal(c.trigger)) + " – " + fmtTime(parseLocal(c.end)) +
+              " · window " + (r.index + 1) + " of " + r.total +
+              (c.audio ? " · 🔊 audio" : "");
+            if (c.audio) audioText = "🔊 Audio on Projector5: " + c.event + " (" + c.channelName + " " + c.channel + ")";
+            if (!S.status[s.screen] || S.status[s.screen].kind === "idle" || S.status[s.screen].kind === "skipped") {
+              setStatus(s.screen, c.manual ? "manual" : "live",
+                        c.manual ? "Manual — set by hand" : "On now");
+            }
+            ui.testBtn.disabled = !!c.manual;
+            ui.testBtn.textContent = c.manual ? "Manual entry" : "Test this TV";
+          } else if (r.next) {
+            up++;
+            ui.event.textContent = "Nothing on this window";
+            ui.meta.textContent = "Next change " + fmtTime(parseLocal(r.next.trigger));
+            if (!S.status[s.screen] || S.status[s.screen].kind === "idle") setStatus(s.screen, "idle", "Coming up");
+            ui.testBtn.disabled = true; ui.testBtn.textContent = "Test this TV";
+          } else {
+            done++;
+            ui.event.textContent = entries.length ? "Day finished on this screen" : "No windows today";
+            ui.meta.textContent = r.passed ? r.passed + " window(s) passed" : "";
+            if (!S.status[s.screen] || S.status[s.screen].kind === "idle") setStatus(s.screen, "skipped", "Finished");
+            ui.testBtn.disabled = true; ui.testBtn.textContent = "Test this TV";
+          }
+          ui.next.textContent = r.next ?
+            "Next: " + r.next.event + " — " + (r.next.channel ? r.next.channelName + " " + r.next.channel : "manual") +
+            " at " + fmtTime(parseLocal(r.next.trigger)) : "";
+          ui.next.style.display = r.next ? "" : "none";
+        });
+        document.getElementById("now-live").textContent = live;
+        document.getElementById("now-up").textContent = up;
+        document.getElementById("now-done").textContent = done;
+        document.getElementById("audioline").innerHTML = audioText;
+      }
+
+      function refreshTunerStats() {
+        var ok = 0, fail = 0, manual = 0;
+        Object.keys(S.status).forEach(function (k) {
+          var kind = S.status[k].kind;
+          if (kind === "ok" || kind === "live") ok++;
+          if (kind === "fail") fail++;
+          if (kind === "manual") manual++;
+        });
+        var el = document.getElementById("tuner-stats");
+        if (S.armed) {
+          el.textContent = "Armed — screens set: " + ok + " · failed: " + fail + " · manual: " + manual +
+            " · last check " + nowStr();
+        }
+      }
+
+      // ---------- arming / scheduling ----------
+      function clearTimers() {
+        S.timers.forEach(clearTimeout);
+        S.timers = [];
+      }
+      function scheduleTriggers() {
+        clearTimers();
+        var now = new Date(), count = 0;
+        Object.keys(S.byScreen).forEach(function (screen) {
+          S.byScreen[screen].forEach(function (e) {
+            var t = parseLocal(e.trigger);
+            if (t > now && !e.manual) {
+              var delay = Math.min(t - now, 2147483647);
+              S.timers.push(setTimeout(function () {
+                enqueueTune(screen, e, "scheduled " + fmtTime(t));
+                refreshBoard();
+              }, delay));
+              count++;
+            }
+          });
+        });
+        return count;
+      }
+      function syncNow(reason) {
+        if (!S.plan) return;
+        var now = new Date(), skipped = 0, tuned = 0;
+        S.plan.screens.forEach(function (s) {
+          var entries = S.byScreen[s.screen] || [];
+          var r = resolveScreen(entries, now);
+          skipped += r.passed;
+          if (r.current) {
+            if (r.current.manual) {
+              setStatus(s.screen, "manual", "Manual — set by hand");
+            } else if (S.tuned[s.screen] !== r.current.channel) {
+              var failed = S.status[s.screen] && S.status[s.screen].kind === "fail";
+              if (reason === "watchdog" && failed) {
+                // Leave a failed receiver alone on the watchdog pass — it is
+                // retried on arm, manual sync, test, and foreground return.
+              } else {
+                enqueueTune(s.screen, r.current, reason);
+                tuned++;
+              }
+            } else {
+              setStatus(s.screen, "ok", "Tuned ✓ " + r.current.channelName + " " + r.current.channel);
+            }
+          } else if (!r.next && entries.length) {
+            setStatus(s.screen, "skipped", "Skipped — window passed");
+          }
+        });
+        if (reason === "arm" && skipped > 0) {
+          log(skipped + " earlier window(s) already passed — skipped, screens set to what's on now.", "");
+        }
+        if (tuned === 0 && reason === "manual sync") log("Sync: every screen already on its current game.", "");
+        refreshBoard();
+        refreshTunerStats();
+      }
+      function arm(reason) {
+        if (!S.plan) return;
+        var wasArmed = S.armed;
+        S.armed = true;
+        document.getElementById("tuner-card").classList.add("armed");
+        document.getElementById("tuner-state").textContent = "Tuner is ON — screens follow today's plan";
+        document.getElementById("btn-start").style.display = "none";
+        document.getElementById("btn-stop").disabled = false;
+        syncNow(wasArmed ? "resync" : "arm");
+        var n = scheduleTriggers();
+        log("Tuner armed (" + reason + ") — " + n + " switches scheduled for the rest of the day.", "good");
+        refreshTunerStats();
+      }
+      function disarm() {
+        S.armed = false;
+        clearTimers();
+        document.getElementById("tuner-card").classList.remove("armed");
+        document.getElementById("tuner-state").textContent = "Tuner stopped";
+        document.getElementById("btn-start").style.display = "";
+        document.getElementById("btn-start").textContent = "Tap once to start the tuner";
+        document.getElementById("btn-stop").disabled = true;
+        log("Tuner stopped by hand. Screens stay on their current channels.", "");
+      }
+      function testScreen(screen) {
+        var entries = S.byScreen[screen] || [];
+        var r = resolveScreen(entries, new Date());
+        if (!r.current || r.current.manual) return;
+        log("Test: tuning " + screen + " to its current game…", "");
+        enqueueTune(screen, r.current, "test-one-TV");
+      }
+
+      // ---------- loading ----------
+      function loadPlan() {
+        return fetch("plan.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (plan) {
+            S.plan = plan;
+            S.byScreen = {};
+            plan.entries.forEach(function (e) {
+              (S.byScreen[e.screen] = S.byScreen[e.screen] || []).push(e);
+            });
+            Object.keys(S.byScreen).forEach(function (k) {
+              S.byScreen[k].sort(function (a, b) { return a.trigger < b.trigger ? -1 : 1; });
+            });
+            document.getElementById("loaderr").style.display = "none";
+            buildBoard();
+            refreshBoard();
+          })
+          .catch(function (err) {
+            var el = document.getElementById("loaderr");
+            el.style.display = "";
+            el.textContent = "Could not load today's plan (" + err.message + "). Check the Wi-Fi and tap Reload plan.";
+          });
+      }
+
+      document.getElementById("btn-start").addEventListener("click", function () { arm("tap"); });
+      document.getElementById("btn-stop").addEventListener("click", disarm);
+      document.getElementById("btn-sync").addEventListener("click", function () {
+        if (!S.armed) { arm("sync button"); return; }
+        syncNow("manual sync");
+        scheduleTriggers();
+      });
+      document.getElementById("btn-refresh").addEventListener("click", function () {
+        loadPlan().then(function () { if (S.armed) { syncNow("plan reload"); scheduleTriggers(); } });
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          // Foreground return: pull the freshest plan and re-sync every screen
+          // to what should be on right now (self-heal after iOS throttling).
+          loadPlan().then(function () { if (S.armed) { syncNow("back to front"); scheduleTriggers(); } });
+        }
+      });
+      setInterval(function () {           // 30s watchdog: Now counts + self-heal
+        refreshBoard();
+        if (S.armed) syncNow("watchdog");
+      }, 30000);
+
+      loadPlan().then(function () {
+        // The page arms itself on open (per the team instructions); the red
+        // button stays as the one-tap fallback if a browser needs a gesture.
+        if (S.plan) arm("page open");
+      });
+    </script>
+  </body>
+</html>
