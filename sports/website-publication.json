@@ -2,90 +2,200 @@
   "schema_version": "1.0",
   "publication_status": "approved",
   "approval_scope": "daily_plan",
-  "target_date": "2026-12-17",
+  "target_date": "2026-12-18",
   "target_dates": [
-    "2026-12-17"
+    "2026-12-18"
   ],
   "timezone": "America/Denver",
   "source_file": "approved_schedule.json",
   "payload": {
     "sports": [
       {
-        "id": "event-20261217-1",
-        "title": "NCAA Men's Basketball: Illinois State Redbirds at Murray State Racers",
+        "id": "event-20261218-1",
+        "title": "NCAAF Boca Raton Bowl: UConn Huskies vs Florida Atlantic Owls",
+        "sport": "NCAA Football",
+        "start_at": "2026-12-18T08:55:00-07:00",
+        "end_at": "2026-12-18T12:30:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-2",
+        "title": "NHL: Chicago Blackhawks at Ottawa Senators",
+        "sport": "NHL",
+        "start_at": "2026-12-18T10:55:00-07:00",
+        "end_at": "2026-12-18T15:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-3",
+        "title": "NCAA Men's Basketball: Florida Atlantic Owls vs Loyola Chicago Ramblers",
         "sport": "NCAA Basketball",
-        "start_at": "2026-12-17T15:55:00-07:00",
-        "end_at": "2026-12-17T19:00:00-07:00",
+        "start_at": "2026-12-18T12:25:00-07:00",
+        "end_at": "2026-12-18T15:00:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261217-2",
-        "title": "NBA: Dallas Mavericks at Philadelphia 76ers",
+        "id": "event-20261218-4",
+        "title": "NCAAF Gasparilla Bowl: Cincinnati Bearcats vs Alabama Crimson Tide",
+        "sport": "NCAA Football",
+        "start_at": "2026-12-18T12:25:00-07:00",
+        "end_at": "2026-12-18T17:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-5",
+        "title": "NCAA Men's Basketball: Colorado State Rams vs Nevada Wolf Pack",
+        "sport": "NCAA Basketball",
+        "start_at": "2026-12-18T14:55:00-07:00",
+        "end_at": "2026-12-18T17:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-6",
+        "title": "NCAA Men's Basketball: Grand Canyon Lopes vs Florida Gators",
+        "sport": "NCAA Basketball",
+        "start_at": "2026-12-18T14:55:00-07:00",
+        "end_at": "2026-12-18T18:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-7",
+        "title": "NCAA Men's Basketball: Missouri Tigers at Indiana Hoosiers",
+        "sport": "NCAA Basketball",
+        "start_at": "2026-12-18T14:55:00-07:00",
+        "end_at": "2026-12-18T18:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-8",
+        "title": "NBA: New York Knicks at Washington Wizards",
         "sport": "NBA",
-        "start_at": "2026-12-17T16:55:00-07:00",
-        "end_at": "2026-12-17T18:10:00-07:00",
+        "start_at": "2026-12-18T16:55:00-07:00",
+        "end_at": "2026-12-18T18:00:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261217-3",
-        "title": "NHL: Detroit Red Wings at Washington Capitals",
-        "sport": "NHL",
-        "start_at": "2026-12-17T16:55:00-07:00",
-        "end_at": "2026-12-17T19:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261217-4",
-        "title": "NHL: Los Angeles Kings at Pittsburgh Penguins",
-        "sport": "NHL",
-        "start_at": "2026-12-17T16:55:00-07:00",
-        "end_at": "2026-12-17T18:10:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261217-5",
-        "title": "NHL: Seattle Kraken at Columbus Blue Jackets",
-        "sport": "NHL",
-        "start_at": "2026-12-17T16:55:00-07:00",
-        "end_at": "2026-12-17T19:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261217-6",
-        "title": "NHL: St. Louis Blues at Boston Bruins",
-        "sport": "NHL",
-        "start_at": "2026-12-17T16:55:00-07:00",
-        "end_at": "2026-12-17T19:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261217-7",
-        "title": "NFL Week 15: San Francisco 49ers at Los Angeles Chargers (Thursday Night Football)",
-        "sport": "NFL",
-        "start_at": "2026-12-17T18:10:00-07:00",
-        "end_at": "2026-12-17T21:45:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261217-8",
-        "title": "NBA: Atlanta Hawks at Denver Nuggets",
+        "id": "event-20261218-9",
+        "title": "NBA: Orlando Magic at Brooklyn Nets",
         "sport": "NBA",
-        "start_at": "2026-12-17T18:55:00-07:00",
-        "end_at": "2026-12-17T21:45:00-07:00",
+        "start_at": "2026-12-18T16:55:00-07:00",
+        "end_at": "2026-12-18T18:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-10",
+        "title": "NBA: Utah Jazz at Boston Celtics",
+        "sport": "NBA",
+        "start_at": "2026-12-18T16:55:00-07:00",
+        "end_at": "2026-12-18T18:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-11",
+        "title": "NHL: Nashville Predators at New York Rangers",
+        "sport": "NHL",
+        "start_at": "2026-12-18T16:55:00-07:00",
+        "end_at": "2026-12-18T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-12",
+        "title": "NHL: Seattle Kraken at Pittsburgh Penguins",
+        "sport": "NHL",
+        "start_at": "2026-12-18T16:55:00-07:00",
+        "end_at": "2026-12-18T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-13",
+        "title": "College Football Playoff First Round: Indiana Hoosiers at BYU Cougars",
+        "sport": "NCAA Football",
+        "start_at": "2026-12-18T17:55:00-07:00",
+        "end_at": "2026-12-18T21:45:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-14",
+        "title": "NBA: Chicago Bulls at San Antonio Spurs",
+        "sport": "NBA",
+        "start_at": "2026-12-18T17:55:00-07:00",
+        "end_at": "2026-12-18T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-15",
+        "title": "NBA: Houston Rockets at Memphis Grizzlies",
+        "sport": "NBA",
+        "start_at": "2026-12-18T17:55:00-07:00",
+        "end_at": "2026-12-18T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-16",
+        "title": "NBA: Los Angeles Lakers at Minnesota Timberwolves",
+        "sport": "NBA",
+        "start_at": "2026-12-18T17:55:00-07:00",
+        "end_at": "2026-12-18T19:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-17",
+        "title": "NCAA Men's Basketball: Iowa State Cyclones vs Missouri State Bears",
+        "sport": "NCAA Basketball",
+        "start_at": "2026-12-18T18:55:00-07:00",
+        "end_at": "2026-12-18T21:45:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-18",
+        "title": "NHL: Carolina Hurricanes at Colorado Avalanche",
+        "sport": "NHL",
+        "start_at": "2026-12-18T18:55:00-07:00",
+        "end_at": "2026-12-18T21:45:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261218-19",
+        "title": "NHL: New York Islanders at Vegas Golden Knights",
+        "sport": "NHL",
+        "start_at": "2026-12-18T18:55:00-07:00",
+        "end_at": "2026-12-18T23:59:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
@@ -95,14 +205,25 @@
       {
         "path": "/sports",
         "allowed_sports": [
-          "event-20261217-1",
-          "event-20261217-2",
-          "event-20261217-3",
-          "event-20261217-4",
-          "event-20261217-5",
-          "event-20261217-6",
-          "event-20261217-7",
-          "event-20261217-8"
+          "event-20261218-1",
+          "event-20261218-2",
+          "event-20261218-3",
+          "event-20261218-4",
+          "event-20261218-5",
+          "event-20261218-6",
+          "event-20261218-7",
+          "event-20261218-8",
+          "event-20261218-9",
+          "event-20261218-10",
+          "event-20261218-11",
+          "event-20261218-12",
+          "event-20261218-13",
+          "event-20261218-14",
+          "event-20261218-15",
+          "event-20261218-16",
+          "event-20261218-17",
+          "event-20261218-18",
+          "event-20261218-19"
         ]
       }
     ]
