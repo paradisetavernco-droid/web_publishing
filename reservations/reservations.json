@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T03:18:57.315496-07:00",
+  "generatedAt": "2026-12-19T07:10:40.655320-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -10,8 +10,8 @@
     {
       "kind": "open-tabs",
       "level": "warn",
-      "text": "7 open tabs from the previous close awaiting resolution",
-      "detail": "$151.08 still owed across those tabs"
+      "text": "5 open tabs from the previous close awaiting resolution",
+      "detail": "$91.94 still owed across those tabs"
     }
   ],
   "opening": {
@@ -318,13 +318,55 @@
   "tomorrow": {
     "date": "2026-12-20",
     "label": "Tomorrow — Sunday, December 20",
-    "reservations": []
+    "reservations": [
+      {
+        "date": "2026-12-20",
+        "enteredBy": null,
+        "guestName": "Paul Zaentz-Lewis",
+        "guestPhone": "",
+        "id": "965449418",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Tag: Peanuts. No special requests.",
+        "occasion": "",
+        "partySize": 4,
+        "resyStatus": "booked",
+        "source": "resy",
+        "tableLabel": "B1",
+        "teamStatus": "unmarked",
+        "timeLabel": "1:30 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      }
+    ]
   },
   "openTabs": {
     "reviewDate": "2026-12-19",
-    "businessDate": "2026-12-17",
-    "businessLabel": "Left open at the Thursday, December 17 close",
+    "businessDate": "2026-12-18",
+    "businessLabel": "Left open at the Friday, December 18 close",
     "tabs": [
+      {
+        "amountCents": 860,
+        "amountDueCents": null,
+        "businessDate": "2026-12-18",
+        "checkNumber": "147",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-18-147",
+        "notes": "",
+        "openedTimeLabel": "12/18/26, 10:41 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-19",
+        "serverName": "Ishwar Pai",
+        "source": "toast",
+        "tabName": "Abhi",
+        "tabType": "apa",
+        "tableLabel": ""
+      },
       {
         "amountCents": 5001,
         "amountDueCents": null,
@@ -411,72 +453,6 @@
         "source": "toast",
         "tabName": "Jason Other West",
         "tabType": "apa",
-        "tableLabel": ""
-      },
-      {
-        "amountCents": 0,
-        "amountDueCents": null,
-        "businessDate": "2026-12-16",
-        "checkNumber": "39",
-        "discountPushNote": "",
-        "discountPushStatus": "none",
-        "discountPushedAt": null,
-        "id": "toast-2026-12-16-39",
-        "notes": "Catering order; Subtotal $770.00, Discounts $770.00 - Order Estimates (100%) applied 12/16/26 10:30 PM, Approver: Amit Bhoj; No payments; Guests: 1",
-        "openedTimeLabel": "12/16/26 5:15 PM",
-        "resolution": "unresolved",
-        "resolutionNote": "",
-        "resolvedAt": null,
-        "resolvedBy": null,
-        "reviewDate": "2026-12-17",
-        "serverName": "Sumit Thota",
-        "source": "toast",
-        "tabName": "Ram Dec 19th 11AM Pickup",
-        "tabType": "catering",
-        "tableLabel": ""
-      },
-      {
-        "amountCents": 5482,
-        "amountDueCents": null,
-        "businessDate": "2026-12-16",
-        "checkNumber": "113",
-        "discountPushNote": "",
-        "discountPushStatus": "none",
-        "discountPushedAt": null,
-        "id": "toast-2026-12-16-113",
-        "notes": "Guests: 1; No payments",
-        "openedTimeLabel": "12/16/26 9:43 PM",
-        "resolution": "unresolved",
-        "resolutionNote": "",
-        "resolvedAt": null,
-        "resolvedBy": null,
-        "reviewDate": "2026-12-17",
-        "serverName": "Ishwar Pai",
-        "source": "toast",
-        "tabName": "Suresh West",
-        "tabType": "dine_in",
-        "tableLabel": ""
-      },
-      {
-        "amountCents": 1292,
-        "amountDueCents": null,
-        "businessDate": "2026-12-16",
-        "checkNumber": "27",
-        "discountPushNote": "",
-        "discountPushStatus": "none",
-        "discountPushedAt": null,
-        "id": "toast-2026-12-16-27",
-        "notes": "Discounts $4.00 - Happy Hour Food (30%); Guests: 1; No payments",
-        "openedTimeLabel": "12/16/26 4:46 PM",
-        "resolution": "unresolved",
-        "resolutionNote": "",
-        "resolvedAt": null,
-        "resolvedBy": null,
-        "reviewDate": "2026-12-17",
-        "serverName": "Ishwar Pai",
-        "source": "toast",
-        "tabName": "William Dick East",
-        "tabType": "dine_in",
         "tableLabel": ""
       }
     ]
