@@ -1,1 +1,82 @@
-{"avg_check":81.77,"avg_per_guest":46.0,"business_date":"2026-12-18","currency":"USD","generated_at":"2026-12-18T17:23:33-07:00","guests":48,"net_sales":2207.87,"orders":27,"tables":{"B1":{"avg_check":133.5,"avg_per_guest":44.5,"guests":6,"net_sales":267.0,"orders":2},"B2":{"avg_check":61.5,"avg_per_guest":20.5,"guests":6,"net_sales":123.0,"orders":2},"B3":{"avg_check":39.88,"avg_per_guest":26.58,"guests":3,"net_sales":79.75,"orders":2},"B5":{"avg_check":50.75,"avg_per_guest":25.38,"guests":2,"net_sales":50.75,"orders":1},"B6":{"avg_check":47.0,"avg_per_guest":23.5,"guests":4,"net_sales":94.0,"orders":2},"L2":{"avg_check":453.25,"avg_per_guest":90.65,"guests":5,"net_sales":453.25,"orders":1},"L7":{"avg_check":111.5,"avg_per_guest":27.88,"guests":4,"net_sales":111.5,"orders":1},"S3":{"avg_check":13.5,"avg_per_guest":6.75,"guests":2,"net_sales":13.5,"orders":1},"S6":{"avg_check":171.92,"avg_per_guest":85.96,"guests":2,"net_sales":171.92,"orders":1}}}
+{
+  "avg_check": 79.25,
+  "avg_per_guest": 44.38,
+  "business_date": "2026-12-18",
+  "currency": "USD",
+  "generated_at": "2026-12-18T17:27:33-07:00",
+  "guests": 50,
+  "net_sales": 2219.12,
+  "orders": 28,
+  "tables": {
+    "B1": {
+      "avg_check": 133.5,
+      "avg_per_guest": 44.5,
+      "guests": 6,
+      "net_sales": 267.0,
+      "orders": 2
+    },
+    "B2": {
+      "avg_check": 61.5,
+      "avg_per_guest": 20.5,
+      "guests": 6,
+      "net_sales": 123.0,
+      "orders": 2
+    },
+    "B3": {
+      "avg_check": 41.75,
+      "avg_per_guest": 27.83,
+      "guests": 3,
+      "net_sales": 83.5,
+      "orders": 2
+    },
+    "B5": {
+      "avg_check": 50.75,
+      "avg_per_guest": 25.38,
+      "guests": 2,
+      "net_sales": 50.75,
+      "orders": 1
+    },
+    "B6": {
+      "avg_check": 47.0,
+      "avg_per_guest": 23.5,
+      "guests": 4,
+      "net_sales": 94.0,
+      "orders": 2
+    },
+    "L2": {
+      "avg_check": 453.25,
+      "avg_per_guest": 90.65,
+      "guests": 5,
+      "net_sales": 453.25,
+      "orders": 1
+    },
+    "L7": {
+      "avg_check": 111.5,
+      "avg_per_guest": 27.88,
+      "guests": 4,
+      "net_sales": 111.5,
+      "orders": 1
+    },
+    "S2": {
+      "avg_check": 7.5,
+      "avg_per_guest": 3.75,
+      "guests": 2,
+      "net_sales": 7.5,
+      "orders": 1
+    },
+    "S3": {
+      "avg_check": 13.5,
+      "avg_per_guest": 6.75,
+      "guests": 2,
+      "net_sales": 13.5,
+      "orders": 1
+    },
+    "S6": {
+      "avg_check": 171.92,
+      "avg_per_guest": 85.96,
+      "guests": 2,
+      "net_sales": 171.92,
+      "orders": 1
+    }
+  }
+}
