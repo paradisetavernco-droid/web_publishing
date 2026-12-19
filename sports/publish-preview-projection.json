@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "dates": [
-    "2026-12-18"
+    "2026-12-19"
   ],
   "timezone": "America/Denver",
   "status": "approved",
@@ -10,213 +10,275 @@
   "source_file": "approved_schedule.json",
   "sports": [
     "NCAA Football",
-    "NHL",
     "NCAA Basketball",
+    "NHL",
+    "Soccer",
+    "NFL",
     "NBA"
   ],
   "schedule": [
     {
-      "id": "event-20261218-1",
-      "name": "NCAAF Boca Raton Bowl: UConn Huskies vs Florida Atlantic Owls",
-      "time": "Fri • 8:55 AM",
+      "id": "event-20261219-1",
+      "name": "College Football Playoff First Round: Iowa Hawkeyes at Tennessee Volunteers",
+      "time": "Sat • 9:55 AM",
       "tag": "NCAA Football",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-2",
-      "name": "NHL: Chicago Blackhawks at Ottawa Senators",
-      "time": "Fri • 10:55 AM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
-    },
-    {
-      "id": "event-20261218-3",
-      "name": "NCAA Men's Basketball: Florida Atlantic Owls vs Loyola Chicago Ramblers",
-      "time": "Fri • 12:25 PM",
+      "id": "event-20261219-2",
+      "name": "NCAA Men's Basketball CBS Sports Classic: Kansas Jayhawks vs Ohio State Buckeyes",
+      "time": "Sat • 9:55 AM",
       "tag": "NCAA Basketball",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-4",
-      "name": "NCAAF Gasparilla Bowl: Cincinnati Bearcats vs Alabama Crimson Tide",
-      "time": "Fri • 12:25 PM",
+      "id": "event-20261219-3",
+      "name": "NCAA Men's Basketball: Syracuse Orange vs Providence Friars",
+      "time": "Sat • 9:55 AM",
+      "tag": "NCAA Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-4",
+      "name": "NHL: Boston Bruins at New Jersey Devils",
+      "time": "Sat • 9:55 AM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-5",
+      "name": "Premier League Soccer: Liverpool vs Tottenham Hotspur",
+      "time": "Sat • 9:55 AM",
+      "tag": "Soccer",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-6",
+      "name": "NCAA Men's Basketball CBS Sports Classic: North Carolina Tar Heels vs Kentucky Wildcats",
+      "time": "Sat • 11:55 AM",
+      "tag": "NCAA Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-7",
+      "name": "NCAA Men's Basketball: Butler Bulldogs vs Georgia Tech Yellow Jackets",
+      "time": "Sat • 11:55 AM",
+      "tag": "NCAA Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-8",
+      "name": "NHL: Calgary Flames at Florida Panthers",
+      "time": "Sat • 11:55 AM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-9",
+      "name": "College Football Playoff First Round: Boise State Broncos at Texas Longhorns",
+      "time": "Sat • 1:25 PM",
       "tag": "NCAA Football",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-5",
-      "name": "NCAA Men's Basketball: Colorado State Rams vs Nevada Wolf Pack",
-      "time": "Fri • 2:55 PM",
+      "id": "event-20261219-10",
+      "name": "NCAA Men's Basketball: West Virginia Mountaineers vs Wake Forest Demon Deacons",
+      "time": "Sat • 1:25 PM",
       "tag": "NCAA Basketball",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-6",
-      "name": "NCAA Men's Basketball: Grand Canyon Lopes vs Florida Gators",
-      "time": "Fri • 2:55 PM",
+      "id": "event-20261219-11",
+      "name": "NCAA Men's Basketball: Wisconsin Badgers vs Auburn Tigers",
+      "time": "Sat • 1:25 PM",
       "tag": "NCAA Basketball",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-7",
-      "name": "NCAA Men's Basketball: Missouri Tigers at Indiana Hoosiers",
-      "time": "Fri • 2:55 PM",
+      "id": "event-20261219-12",
+      "name": "NCAA Men's Basketball: Colorado Buffaloes vs Purdue Boilermakers",
+      "time": "Sat • 2:55 PM",
       "tag": "NCAA Basketball",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-8",
-      "name": "NBA: New York Knicks at Washington Wizards",
-      "time": "Fri • 4:55 PM",
-      "tag": "NBA",
+      "id": "event-20261219-13",
+      "name": "NCAA Men's Basketball: Gonzaga Bulldogs vs Michigan State Spartans",
+      "time": "Sat • 2:55 PM",
+      "tag": "NCAA Basketball",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-9",
-      "name": "NBA: Orlando Magic at Brooklyn Nets",
-      "time": "Fri • 4:55 PM",
-      "tag": "NBA",
+      "id": "event-20261219-14",
+      "name": "NFL: Seattle Seahawks at Philadelphia Eagles",
+      "time": "Sat • 2:55 PM",
+      "tag": "NFL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-10",
-      "name": "NBA: Utah Jazz at Boston Celtics",
-      "time": "Fri • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
-    },
-    {
-      "id": "event-20261218-11",
-      "name": "NHL: Nashville Predators at New York Rangers",
-      "time": "Fri • 4:55 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
-    },
-    {
-      "id": "event-20261218-12",
-      "name": "NHL: Seattle Kraken at Pittsburgh Penguins",
-      "time": "Fri • 4:55 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
-    },
-    {
-      "id": "event-20261218-13",
-      "name": "College Football Playoff First Round: Indiana Hoosiers at BYU Cougars",
-      "time": "Fri • 5:55 PM",
+      "id": "event-20261219-15",
+      "name": "College Football Playoff First Round: Texas Tech Red Raiders at Miami Hurricanes",
+      "time": "Sat • 4:55 PM",
       "tag": "NCAA Football",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-14",
-      "name": "NBA: Chicago Bulls at San Antonio Spurs",
-      "time": "Fri • 5:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
-    },
-    {
-      "id": "event-20261218-15",
-      "name": "NBA: Houston Rockets at Memphis Grizzlies",
-      "time": "Fri • 5:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
-    },
-    {
-      "id": "event-20261218-16",
-      "name": "NBA: Los Angeles Lakers at Minnesota Timberwolves",
-      "time": "Fri • 5:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
-    },
-    {
-      "id": "event-20261218-17",
-      "name": "NCAA Men's Basketball: Iowa State Cyclones vs Missouri State Bears",
-      "time": "Fri • 6:55 PM",
+      "id": "event-20261219-16",
+      "name": "NCAA Men's Basketball: Arkansas Razorbacks vs Arizona Wildcats",
+      "time": "Sat • 4:55 PM",
       "tag": "NCAA Basketball",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-18",
-      "name": "NHL: Carolina Hurricanes at Colorado Avalanche",
-      "time": "Fri • 6:55 PM",
+      "id": "event-20261219-17",
+      "name": "NCAA Men's Basketball: NC State Wolfpack vs Ole Miss Rebels",
+      "time": "Sat • 4:55 PM",
+      "tag": "NCAA Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-18",
+      "name": "NHL: St. Louis Blues at Washington Capitals",
+      "time": "Sat • 4:55 PM",
       "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     },
     {
-      "id": "event-20261218-19",
-      "name": "NHL: New York Islanders at Vegas Golden Knights",
-      "time": "Fri • 6:55 PM",
+      "id": "event-20261219-19",
+      "name": "NBA: Chicago Bulls at Dallas Mavericks",
+      "time": "Sat • 6:25 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-20",
+      "name": "NBA: Los Angeles Lakers at Denver Nuggets",
+      "time": "Sat • 6:25 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-21",
+      "name": "NCAA Men's Basketball: Villanova Wildcats at Creighton Bluejays",
+      "time": "Sat • 6:25 PM",
+      "tag": "NCAA Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-22",
+      "name": "NFL: Chicago Bears at Buffalo Bills",
+      "time": "Sat • 6:25 PM",
+      "tag": "NFL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-23",
+      "name": "NCAA Men's Basketball: BYU Cougars vs San Diego State Aztecs",
+      "time": "Sat • 8:25 PM",
+      "tag": "NCAA Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-24",
+      "name": "NCAA Men's Basketball: Baylor Bears at Washington Huskies",
+      "time": "Sat • 8:25 PM",
+      "tag": "NCAA Basketball",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
+    },
+    {
+      "id": "event-20261219-25",
+      "name": "NHL: San Jose Sharks at Vancouver Canucks",
+      "time": "Sat • 8:25 PM",
       "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-18",
-      "day_label": "Friday, December 18, 2026"
+      "day": "2026-12-19",
+      "day_label": "Saturday, December 19, 2026"
     }
   ],
   "days": [
     {
-      "date": "2026-12-18",
-      "label": "Friday, December 18, 2026",
-      "events": 19
+      "date": "2026-12-19",
+      "label": "Saturday, December 19, 2026",
+      "events": 25
     }
   ],
   "featured": {
-    "id": "event-20261218-1",
-    "name": "NCAAF Boca Raton Bowl: UConn Huskies vs Florida Atlantic Owls",
-    "detail": "Fri • 8:55 AM · NCAA Football"
+    "id": "event-20261219-1",
+    "name": "College Football Playoff First Round: Iowa Hawkeyes at Tennessee Volunteers",
+    "detail": "Sat • 9:55 AM · NCAA Football"
   },
   "features": [
     {
@@ -270,7 +332,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "19 games on the screens for Friday, December 18, 2026.",
+      "subtitle": "25 games on the screens for Saturday, December 19, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "FEATURED GAME"
@@ -283,7 +345,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Friday, December 18, 2026 · Mountain Time"
+      "subtitle": "Saturday, December 19, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",
