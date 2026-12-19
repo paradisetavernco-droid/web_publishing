@@ -1,17 +1,11 @@
 {
-  "generatedAt": "2026-12-18T14:18:48.995541-07:00",
+  "generatedAt": "2026-12-19T03:18:57.315496-07:00",
   "alerts": [
     {
       "kind": "checklist",
       "level": "warn",
       "text": "Opening checklist incomplete — 0 of 28 checks done",
       "detail": "28 checks still to go"
-    },
-    {
-      "kind": "late-reservation",
-      "level": "warn",
-      "text": "1 reservation past its seating time with no arrival mark",
-      "detail": "Matt Lowandski (2:15 PM)"
     },
     {
       "kind": "open-tabs",
@@ -21,7 +15,7 @@
     }
   ],
   "opening": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "openingTime": "",
     "manager": "",
     "checksDone": 0,
@@ -317,37 +311,17 @@
     "notes": ""
   },
   "today": {
-    "date": "2026-12-18",
-    "label": "Today — Friday, December 18",
-    "reservations": [
-      {
-        "date": "2026-12-18",
-        "enteredBy": "Sam",
-        "guestName": "Matt Lowandski",
-        "guestPhone": "(402) 206-4156",
-        "id": "phone-2026-12-18-matt-lowandski-mxou737b-cle4",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Matt lowandski 18th",
-        "occasion": "",
-        "partySize": 20,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "2:15 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      }
-    ]
+    "date": "2026-12-19",
+    "label": "Today — Saturday, December 19",
+    "reservations": []
   },
   "tomorrow": {
-    "date": "2026-12-19",
-    "label": "Tomorrow — Saturday, December 19",
+    "date": "2026-12-20",
+    "label": "Tomorrow — Sunday, December 20",
     "reservations": []
   },
   "openTabs": {
-    "reviewDate": "2026-12-18",
+    "reviewDate": "2026-12-19",
     "businessDate": "2026-12-17",
     "businessLabel": "Left open at the Thursday, December 17 close",
     "tabs": [
