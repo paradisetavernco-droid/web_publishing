@@ -280,6 +280,33 @@
     "name": "College Football Playoff First Round: Iowa Hawkeyes at Tennessee Volunteers",
     "detail": "Sat • 9:55 AM · NCAA Football"
   },
+  "featured_list": [
+    {
+      "id": "event-20261219-1",
+      "name": "College Football Playoff First Round: Iowa Hawkeyes at Tennessee Volunteers",
+      "detail": "Sat • 9:55 AM · NCAA Football"
+    },
+    {
+      "id": "event-20261219-20",
+      "name": "NBA: Los Angeles Lakers at Denver Nuggets",
+      "detail": "Sat • 6:25 PM · NBA"
+    },
+    {
+      "id": "event-20261219-9",
+      "name": "College Football Playoff First Round: Boise State Broncos at Texas Longhorns",
+      "detail": "Sat • 1:25 PM · NCAA Football"
+    },
+    {
+      "id": "event-20261219-12",
+      "name": "NCAA Men's Basketball: Colorado Buffaloes vs Purdue Boilermakers",
+      "detail": "Sat • 2:55 PM · NCAA Basketball"
+    },
+    {
+      "id": "event-20261219-14",
+      "name": "NFL: Seattle Seahawks at Philadelphia Eagles",
+      "detail": "Sat • 2:55 PM · NFL"
+    }
+  ],
   "features": [
     {
       "icon": "📺",
@@ -335,7 +362,7 @@
       "subtitle": "25 games on the screens for Saturday, December 19, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
-      "cardLabel": "FEATURED GAME"
+      "cardLabel": "Games \"On the Tap\" Today"
     },
     "sports": {
       "kicker": "SPORTS COVERAGE",
