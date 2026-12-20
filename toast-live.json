@@ -1,27 +1,21 @@
 {
-  "avg_check": 38.74,
-  "avg_per_guest": 32.93,
+  "avg_check": 37.58,
+  "avg_per_guest": 30.74,
   "business_date": "2026-12-20",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-20T13:23:21-07:00",
-  "guests": 40,
-  "net_sales": 1317.0,
-  "orders": 34,
+  "generated_at": "2026-12-20T13:32:46-07:00",
+  "guests": 44,
+  "net_sales": 1352.74,
+  "orders": 36,
   "tables": {
     "APA": {
-      "avg_check": 27.56,
-      "avg_per_guest": 27.56,
+      "avg_check": 28.61,
+      "avg_per_guest": 28.61,
       "guests": 16,
-      "net_sales": 441.0,
+      "net_sales": 457.74,
       "orders": 16,
       "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "Mark Turner",
-          "tab_number": "2",
-          "total": 99.42
-        },
         {
           "discounts": [],
           "tab_name": "Jennifer",
@@ -38,7 +32,7 @@
           "discounts": [],
           "tab_name": "Terrie",
           "tab_number": "11",
-          "total": 95.69
+          "total": 104.82
         },
         {
           "discounts": [],
@@ -187,6 +181,21 @@
           "tab_name": "Elijah Hall",
           "tab_number": "25",
           "total": 25.8
+        }
+      ]
+    },
+    "S2": {
+      "avg_check": 16.0,
+      "avg_per_guest": 5.33,
+      "guests": 3,
+      "net_sales": 16.0,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "38",
+          "total": 17.2
         }
       ]
     },
