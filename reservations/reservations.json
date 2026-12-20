@@ -1,11 +1,17 @@
 {
-  "generatedAt": "2026-12-20T09:19:08.600207-07:00",
+  "generatedAt": "2026-12-20T13:34:20.261028-07:00",
   "alerts": [
     {
       "kind": "checklist",
       "level": "warn",
       "text": "Opening checklist incomplete — 0 of 28 checks done",
       "detail": "28 checks still to go"
+    },
+    {
+      "kind": "late-reservation",
+      "level": "warn",
+      "text": "1 reservation past its seating time with no arrival mark",
+      "detail": "Paul Zaentz-Lewis (1:30 PM)"
     },
     {
       "kind": "open-tabs",
