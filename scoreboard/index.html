@@ -362,7 +362,7 @@
       <div class="box"><span class="tag">BAGS</span><b>Take-out watch</b>Bags staged, dwell time, pickups at the counter. Bag classes are proxies — flagged as such in every report.</div>
       <div class="box"><span class="tag">KITCHEN</span><b>Sink visits</b>Person-at-sink events with durations — the handwash proxy. Visits under 20 seconds are flagged.</div>
       <div class="box"><span class="tag">TABLES</span><b>Table service</b>Seatings, service milestones, visit cadence, delivery rounds, ratings — the live dashboard below.</div>
-      <div class="box"><span class="tag">WAITING</span><b>Entrance waiting</b>Parties at Channel 19: wait time, time to greeting, seated or walked out.</div>
+      <div class="box"><span class="tag">WAITING</span><b>Entrance waiting</b>Parties at Channel 19 — only guests who crossed the door line inward count: wait time, time to greeting, seated, walk-in, or walked out (graded).</div>
     </div>
 
     <h2 style="margin-top:18px"><span class="n">·</span>Live tables dashboard — sample (runs on port 8765)</h2>
@@ -421,8 +421,11 @@
     <h2 style="margin-top:18px"><span class="n">·</span>Waiting dashboard — sample (Channel 19, port 8766)</h2>
     <div class="wrow"><span>Party of 4 · waited 3:12 · greeted in 0:48</span><span style="color:#37c978">SEATED</span></div>
     <div class="wrow"><span>Party of 2 · waited 6:05 · greeted in 1:37</span><span style="color:#37c978">SEATED</span></div>
-    <div class="wrow"><span>Party of 3 · waited 11:20 · no greeting</span><span style="color:#ff6b6f">WALKED OUT</span></div>
-    <div class="note">Greeting = a new person track joining the party for 5+ seconds (the host, by proxy). A lost track is “unknown” — never silently counted as seated. The waiting zone must not cover WB5's chairs.</div>
+    <div class="wrow"><span>Party of 2 · waited 1:10 · no greeting · went in on their own</span><span style="color:#f6c90e">WALK-IN — SELF-RESOLVED</span></div>
+    <div class="wrow"><span>Party of 1 · waited 0:55 · no greeting · back out with a bag</span><span style="color:#37c978">WALK-IN — TAKEOUT (INFERRED)</span></div>
+    <div class="wrow"><span>Party of 3 · waited 11:20 · no greeting</span><span style="color:#ff6b6f">WALK OUT — DEFINITELY NOT OK · NOT GREETED</span></div>
+    <div class="note">Greeting = a new person track joining the party for 5+ seconds (the host, by proxy) — in the waiting zone or in the picker's optional third outline, the <b style="color:var(--text)">greeting zone</b> around the host stand. <b style="color:var(--text)">Not Greeted</b> flags only a party still ungreeted once its wait passes the greeting level; a walk-out inside the level is “Not OK”, past it “Definitely not OK”. Takeout is an inferred proxy (members seen leaving by the door within 10 minutes) and is labelled inferred wherever it appears. A lost track is “unknown” — never silently counted as seated. The waiting zone must not cover WB5's chairs. Waiting parties carry the same owner controls as tables: ✓/✗ verdicts, click-to-cycle RAG chips, and a correction picker on a ✗ — verdicts re-score the run and land in feedback-log.jsonl.</div>
+    <div class="note"><b style="color:var(--text)">View from anywhere:</b> with a token and a dedicated state repo set on the run PC, a live run also publishes its state every ~8 s, and one public page — paradisetavernco-droid.github.io/web_publishing/live/ — shows whichever run is live, view-only, from any network. Stale state (over 60 s old) reads “no analyzer running”. The PC never pushes into the web_publishing repo itself.</div>
 
     <h2 style="margin-top:18px"><span class="n">·</span>Every run leaves the same evidence</h2>
     <div class="flow">
