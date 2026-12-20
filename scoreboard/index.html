@@ -99,6 +99,33 @@
   .lblb{font-size:11.5px;font-weight:700;fill:#fff}
   .dim{stroke:#8b93a3;stroke-width:1}
   .dimt{font-size:11px;fill:#a7adb9}
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+  .tcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .tcard .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .tcard .th b{font-size:14px}
+  .tcard .rate{font-size:11px;font-weight:700;letter-spacing:.04em}
+  .tcard .meta{font-size:12px;color:var(--muted);line-height:1.55}
+  .tcard .meta b{color:var(--text)}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 3px}
+  .chip{font-size:10.5px;font-weight:700;letter-spacing:.03em;border-radius:20px;
+        padding:2.5px 8px;border:1px solid var(--line);color:var(--muted)}
+  .chip.g{background:rgba(55,201,120,.16);color:#37c978;border-color:rgba(55,201,120,.5)}
+  .chip.a{background:rgba(246,201,14,.14);color:#f6c90e;border-color:rgba(246,201,14,.5)}
+  .chip.r{background:rgba(238,29,34,.16);color:#ff6b6f;border-color:rgba(238,29,34,.55)}
+  .chip.n{background:#14161c;color:var(--muted)}
+  .vbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);
+        border-radius:7px;padding:3px 9px;font-size:11.5px;font-weight:700;cursor:pointer}
+  .vbtn.ok{border-color:rgba(55,201,120,.6);color:#37c978}
+  .vbtn.bad{border-color:rgba(238,29,34,.6);color:#ff6b6f}
+  .slo{display:flex;gap:6px;flex-wrap:wrap}
+  .slo .s{background:#14161c;border:1px solid var(--line);border-radius:8px;
+          padding:6px 9px;font-size:11.5px;color:var(--muted)}
+  .slo .s b{color:var(--text);font-size:12.5px}
+  .slo .s.prop{border-style:dashed}
+  .wrow{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;
+        padding:5px 7px;border-radius:7px;background:#14161c;margin-bottom:5px}
+  .wrow span:first-child{color:var(--muted)}
+  .wrow span:last-child{font-weight:700;text-align:right}
 </style>
 </head>
 <body>
@@ -175,7 +202,7 @@
       <div class="arrow">→</div>
       <div class="box"><span class="tag">DATA LOOP</span><b>Verified states → training set</b>Every confirmed rack becomes labeled data. The model improves on the tavern's own footage, night after night.</div>
     </div>
-    <div class="note">Untouched by design: the Zosi camera system, the other 17 tables, and Digital Pool, which keeps running the weekend tournaments.</div>
+    <div class="note">The scoring build touches none of the other 17 tables, and Digital Pool keeps running the weekend tournaments. The Zosi camera system has its own separate workstream — the service-operations analyzer in section 4 below.</div>
   </div>
 
   <h2><span class="n">3</span>Animated scoreboard — Real mode &amp; Training mode</h2>
@@ -324,6 +351,95 @@
       <div class="leader"><div class="k">SEASON — LONGEST RUN</div><div class="v">23 balls</div><div class="w">J. Okafor · Tournament</div></div>
     </div>
     <div class="note">Leaderboard shows sample data to display the format. Every figure in the demo is computed the way the real system computes it — from ball positions over time. The two things it never claims: cue-ball spin (invisible from directly overhead) and calls hidden by a player's body.</div>
+  </div>
+
+  <h2><span class="n">4</span>Service-operations analyzer — the Zosi cameras at work</h2>
+  <div class="card">
+    <div class="note" style="margin:0 0 10px">A second, separate workstream on the tavern's existing Zosi surveillance cameras: one program (<b style="color:var(--text)">analyze.py</b> — YOLOv5s detector + tracker, rule-based, fully local) with six modes. It watches a clip, an RTSP stream, or whatever the AVSS client shows fullscreen (screen mode), and can slice one cell out of a camera grid. Panels below show sample data in the real formats.</div>
+    <div class="flow">
+      <div class="box"><span class="tag">DOOR</span><b>Entrance counts</b>People crossing a virtual line, in and out — one snapshot per crossing, arrivals per 15 minutes, occupancy curve.</div>
+      <div class="box"><span class="tag">OCCUPANCY</span><b>Zone sessions</b>People in a zone over time: session count, duration, peak people. This is the pool-table session-stats mode — presence, never play.</div>
+      <div class="box"><span class="tag">BAGS</span><b>Take-out watch</b>Bags staged, dwell time, pickups at the counter. Bag classes are proxies — flagged as such in every report.</div>
+      <div class="box"><span class="tag">KITCHEN</span><b>Sink visits</b>Person-at-sink events with durations — the handwash proxy. Visits under 20 seconds are flagged.</div>
+      <div class="box"><span class="tag">TABLES</span><b>Table service</b>Seatings, service milestones, visit cadence, delivery rounds, ratings — the live dashboard below.</div>
+      <div class="box"><span class="tag">WAITING</span><b>Entrance waiting</b>Parties at Channel 19: wait time, time to greeting, seated or walked out.</div>
+    </div>
+
+    <h2 style="margin-top:18px"><span class="n">·</span>Live tables dashboard — sample (runs on port 8765)</h2>
+    <div class="tgrid">
+      <div class="tcard" id="pairCard">
+        <div class="th"><b id="pairName">L1+L2 — COMBINED</b><span class="rate" style="color:#37c978">GOOD · 84</span></div>
+        <div class="chips"><span class="chip g">GREETING ✓</span><span class="chip g">WATERS ✓</span><span class="chip a">CADENCE</span><span class="chip g">CHECK DROP ✓</span><span class="chip n">CLEANING —</span></div>
+        <div class="meta" id="pairMerged">Party of <b>9</b> · seated <b>38 min</b> · visits <b>5</b> · drinks <b>4 rounds</b> · food <b>2 rounds</b><br>Toast ticket (both tables): <b>$212.75</b> · last visit <b>9 min ago</b></div>
+        <div class="meta" id="pairSplit" style="display:none">L1: party of <b>5</b> · seated <b>38 min</b> · ticket <b>$121.40</b><br>L2: party of <b>4</b> · seated <b>36 min</b> · ticket <b>$91.35</b></div>
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <span style="font-size:11px;color:var(--muted);letter-spacing:.05em">PAIR MODE</span>
+          <button class="vbtn pairbtn ok" data-pair="auto">Auto</button>
+          <button class="vbtn pairbtn" data-pair="together">Together</button>
+          <button class="vbtn pairbtn" data-pair="separate">Separate</button>
+        </div>
+        <div class="note" style="margin-top:6px">Auto = one combined seating when both sides seat within 180 s. Switchable live from the dashboard Setup page.</div>
+      </div>
+      <div class="tcard">
+        <div class="th"><b>B3</b><span class="rate" style="color:#f6c90e">GOOD · 82</span></div>
+        <div class="chips"><span class="chip g">GREETING ✓</span><span class="chip a">WATERS</span><span class="chip g">CADENCE ✓</span><span class="chip g">CHECK DROP ✓</span><span class="chip n">CLEANING —</span></div>
+        <div class="meta">Party of <b>4</b> · seated <b>52 min</b> · visits <b>6</b> · drinks <b>3 rounds</b> · food <b>2 rounds</b><br>Toast ticket: <b>$86.40</b> · seat → first food <b>17 min</b></div>
+        <div style="margin-top:8px;background:#14161c;border-radius:7px;padding:6px 8px">
+          <div style="font-size:12px">⚑ <b>No first visit in 4 min</b> <span style="color:var(--muted)">(flagged at 240 s, as set)</span></div>
+          <div style="margin-top:6px;display:flex;gap:6px;align-items:center">
+            <button class="vbtn vyes">✓ Valid</button>
+            <button class="vbtn vno">✗ Not valid</button>
+            <span class="vstat" style="font-size:11.5px;color:var(--muted)">owner verdict re-scores the run</span>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="th"><b>S6</b><span class="rate" style="color:#37c978">EXCELLENT · 95</span></div>
+        <div class="chips"><span class="chip g">GREETING ✓</span><span class="chip g">WATERS ✓</span><span class="chip g">CADENCE ✓</span><span class="chip g">CHECK DROP ✓</span><span class="chip g">CLEANING ✓</span></div>
+        <div class="meta">Party of <b>2</b> · seated <b>24 min</b> · visits <b>4</b> · drinks <b>2 rounds</b> · food <b>1 round</b><br>Toast ticket: <b>(house) $41.20</b> · cleaned in <b>3.5 min</b> last turn</div>
+        <div class="note" style="margin-top:6px">Ticket shows “(house)” when the feed has no row for this table — takeout and delivery roll into the house figure.</div>
+      </div>
+      <div class="tcard">
+        <div class="th"><b>WB5</b><span class="rate" style="color:#ff6b6f">NEEDS BUSSING · 6 MIN</span></div>
+        <div class="chips"><span class="chip g">GREETING ✓</span><span class="chip g">WATERS ✓</span><span class="chip g">CADENCE ✓</span><span class="chip g">CHECK DROP ✓</span><span class="chip a">CLEANING</span></div>
+        <div class="meta">Party left <b>6 min ago</b> · turn time <b>71 min</b> · guest joined mid-meal → <b>revisit alert</b> fired (party 6+)<br>Time-to-clean counts against the 300 s standard below.</div>
+      </div>
+    </div>
+    <div class="note">Ratings are the average of greeting + cadence compliance — the basis is printed wherever a rating appears. Waters is drinkware seen arriving (cup / bottle / wine glass); it cannot tell water from soda, and coverage is reported, never faked. Menus get no milestone — they belong to the greeting step. Owner feedback so far: <b id="fbCount" style="color:var(--text)">0</b> verdicts this run · every verdict lands in feedback-log.jsonl, and 3+ invalidated alerts of one type at one table surface as a recommendation. The system never retunes itself.</div>
+
+    <h2 style="margin-top:18px"><span class="n">·</span>Service standards (service-levels.json) — set vs proposed</h2>
+    <div class="slo">
+      <div class="s">FIRST VISIT <b>240 s</b> · set by owner ✓</div>
+      <div class="s">CADENCE <b>600 s</b> non-peak · <b>900 s</b> peak · set by owner ✓</div>
+      <div class="s prop">PEAK WINDOWS 12–14 · 18–21 · defaults, unconfirmed</div>
+      <div class="s prop">WATERS <b>480 s</b> · proposal</div>
+      <div class="s prop">CLEANING <b>300 s</b> · proposal</div>
+      <div class="s prop">WAITING GREETING <b>120 s</b> · proposal</div>
+    </div>
+    <div class="note">Retuning a standard mid-run re-scores the run from the recorded event times — the same events score 100% at a 240 s greeting standard and 0% at 100 s. The Setup page that does this has <b>no password</b>: anyone on the tavern Wi-Fi can change thresholds (nothing else, and nothing leaves the tavern network).</div>
+
+    <h2 style="margin-top:18px"><span class="n">·</span>Waiting dashboard — sample (Channel 19, port 8766)</h2>
+    <div class="wrow"><span>Party of 4 · waited 3:12 · greeted in 0:48</span><span style="color:#37c978">SEATED</span></div>
+    <div class="wrow"><span>Party of 2 · waited 6:05 · greeted in 1:37</span><span style="color:#37c978">SEATED</span></div>
+    <div class="wrow"><span>Party of 3 · waited 11:20 · no greeting</span><span style="color:#ff6b6f">WALKED OUT</span></div>
+    <div class="note">Greeting = a new person track joining the party for 5+ seconds (the host, by proxy). A lost track is “unknown” — never silently counted as seated. The waiting zone must not cover WB5's chairs.</div>
+
+    <h2 style="margin-top:18px"><span class="n">·</span>Every run leaves the same evidence</h2>
+    <div class="flow">
+      <div class="box"><span class="tag">TELEMETRY</span><b>telemetry.json + report.html</b>60-second buckets, in/out/net per class, one thumbnail per event — reviewable by eye, and the crops double as training data.</div>
+      <div class="box"><span class="tag">PERSISTENCE</span><b>events.jsonl + summary-partial.json</b>Events append live; a checkpoint lands every 60 s. Close the window, even kill it — the run survives.</div>
+      <div class="box"><span class="tag">STREAM PROBE</span><b>probe_paths.py</b>Port preflight first (80 / 554 / 5000 / 5001), then 10 candidate RTSP formats; credentials only from environment variables, redacted everywhere.</div>
+    </div>
+    <div class="note"><b style="color:var(--text)">Status — December 19, 2026:</b> screen mode via AVSS is the working route today. Direct streaming is blocked at the recorder itself (Zosi HNVR, 192.168.1.229): its effective HTTP/Server ports read <b style="color:var(--text)">0</b> while its settings show 80/5000, every LAN port is closed, and the menus hold no enable for it — a support request with the full evidence was sent to Zosi on December 19, 2026. The Toast ticket puller is paused at the owner's instruction until the recorder question is settled. First live tables run (Dec 18) fired the 4-minute flag at 240.2 s, exactly on spec; real table polygons on a dining camera are the next calibration step.</div>
+  </div>
+
+  <h2><span class="n">5</span>Also on the platform</h2>
+  <div class="card">
+    <div class="flow">
+      <div class="box"><span class="tag">AUDIO PACKAGE</span><b>32 produced clips — 4 themes × 8 moods</b>Hype / good / rising / big / ouch / foul / tension / win, played on room speakers only, never the public stream. The Pushpa “Forest Fight” theme joins them when the owner's track file lands — the cutter is built and tested.</div>
+      <div class="box"><span class="tag">STAT TIERS</span><b>The art of the possible</b>Tier 1 rest states (score, innings, runs, pace) · Tier 2 tracking (break speed, difficulty, win probability, heat maps) · Tier 3 identity (QR sign-in, ratings, leaderboards, highlight clips). Surfaces: stream overlay, table-side screen, the 38 TVs, phone page.</div>
+      <div class="box"><span class="tag">VENDOR YARDSTICK</span><b>BPS Pro-Score Plus · CueSportAi</b>Demo and pricing requests sent December 16, 2026; replies outstanding. The Appendix A rules matrix doubles as the grading sheet — a vendor that clears the same 99%-style bar on this table wins on time.</div>
+    </div>
   </div>
 </div>
 
@@ -1133,6 +1249,42 @@ document.querySelectorAll('.refbtn').forEach(btn=>{
 
 setupGame();
 setTimeout(()=>{ if(!playing) playAll(); }, 1200);
+</script>
+<script>
+/* ---------- section 4: pair modes + owner feedback (demo) ---------- */
+let fbN = 0;
+document.querySelectorAll('.pairbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.pairbtn').forEach(b=>b.classList.remove('ok'));
+    btn.classList.add('ok');
+    const mode = btn.dataset.pair;
+    const merged = document.getElementById('pairMerged');
+    const split = document.getElementById('pairSplit');
+    const name = document.getElementById('pairName');
+    if(mode==='separate'){
+      merged.style.display='none'; split.style.display='';
+      name.textContent='L1 · L2 — SEPARATE';
+    } else {
+      merged.style.display=''; split.style.display='none';
+      name.textContent = mode==='together' ? 'L1+L2 — TOGETHER (FORCED)' : 'L1+L2 — COMBINED';
+    }
+  });
+});
+document.querySelectorAll('.vyes,.vno').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const box = btn.parentElement;
+    if(box.dataset.done) return;
+    box.dataset.done = '1';
+    const valid = btn.classList.contains('vyes');
+    box.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('ok','bad'));
+    btn.classList.add(valid ? 'ok' : 'bad');
+    box.querySelector('.vstat').textContent = valid
+      ? '✓ recorded as valid — stays in the compliance score'
+      : '✗ recorded as not valid — excluded from compliance + rating, logged to feedback-log.jsonl';
+    fbN++;
+    document.getElementById('fbCount').textContent = fbN;
+  });
+});
 </script>
 </body>
 </html>
