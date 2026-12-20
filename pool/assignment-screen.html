@@ -82,7 +82,7 @@
  <div class="warn"><b>Phone numbers stay on this computer.</b> They are shown here only because they already live in the session-list CSV on this PC. The analyzer's public view carries roster <b>names only</b> — never numbers.</div>
  <p class="hint"><b>How the teams panel works.</b> Create a team with its league night (a team plays on one night). Then place players: either type the team name in a player's <b>Team</b> field (the field suggests teams already created), or press <b>Make active</b> on a team and use the <b>+ / −</b> buttons in the Team column to place players into it quickly. Placing a player writes their Team <i>and</i> marks that team's night on their row. Taking a player off a team clears their Team; their night marks stay — the night chips remain yours to adjust by hand (a player can still be marked on extra nights, or none). Renaming a team in the panel renames it on every player. Deleting a team clears its players' Team and asks first. Changing a team's night marks the new night on its current players; it never clears a mark.</p>
  <p class="hint"><b>Default Table (optional)</b> is only a fallback — the day's team-to-table assignment, made on <code>team-table-assignment.html</code> each league night, overrides it.</p>
- <p class="hint">How a night gets its roster: the saved CSV sits next to <code>analyze.py</code>. A pool run reads the <b>date</b> and loads every player marked under that date's league night(s) — Monday loads Mon APA; Tuesday and Wednesday load APA + BCA together; Sunday loads Sun APA + Sun BCA; Saturday loads none. Any mark counts on the night; <b>Download writes an X</b> for each assigned night and clears the rest. Run command:<br>
+ <p class="hint">How a night gets its roster: the saved CSV sits next to <code>analyze.py</code>. A pool run reads the <b>date</b> and loads every player marked under that date's league night(s) — Monday loads Mon APA; Tuesday and Wednesday load APA + BCA together; Sunday loads Sun APA + Sun BCA; Saturday loads none. Any mark counts on the night; <b>Save CSV writes an X</b> for each assigned night and clears the rest. Run command:<br>
  <code>"%PY311%" analyze.py --video screen --mode pool --pool pool.json --dashboard --dashboard-port 8767 --duration 1800 --outdir out-pool</code></p>
 </main>
 <datalist id="teamnames"></datalist>
@@ -201,6 +201,8 @@ const fileEl=$('csvfile'),statusEl=$('status'),errEl=$('loaderror'),
  countsEl=$('counts'),showingEl=$('showing'),dlBtn=$('download'),
  dirtyEl=$('dirty'),teamListEl=$('teamnames');
 let S=null; // {header, rows, cols, name}
+let fileHandle=null; // writable handle to the loaded file itself
+ // (File System Access API), when the browser gave us one
 let teams={}; // name -> night ('' until the team's night is set)
 let activeTeam='';
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;')
@@ -378,11 +380,34 @@ function load(text,fname){
  dlBtn.disabled=false;
  statusEl.textContent=rows.length+' players loaded from '+fname
   +(hadTeam?'':' (a Team column was added — it is in the sheet from now on)')
-  +' — create Brandon\u2019s teams above, place their players, then Download.';}
+  +' — create Brandon\u2019s teams above, place their players, then Save CSV.';}
 fileEl.onchange=e=>{
  const f=e.target.files[0];if(!f)return;
+ fileHandle=null; // loaded the plain way - Save downloads a copy
  f.text().then(t=>load(t,f.name))
   .catch(err=>showError('Could not read that file: '+err.message));};
+if(window.showOpenFilePicker){
+ // Chrome/Edge: picking the file this way keeps a writable
+ // handle to it, so Save CSV writes the updated list back
+ // into the very file that was loaded - no download to move.
+ let bypassPicker=false;
+ fileEl.addEventListener('click',async e=>{
+  if(bypassPicker){bypassPicker=false;return;}
+  e.preventDefault();
+  let handle=null;
+  try{ [handle]=await window.showOpenFilePicker({
+   types:[{description:'CSV files',
+    accept:{'text/csv':['.csv']}}]});}
+  catch(err){
+   if(err&&err.name==='AbortError')return; // picker cancelled
+   bypassPicker=true; fileEl.click(); return;}
+  try{
+   const f=await handle.getFile();
+   const t=await f.text();
+   fileHandle=handle;
+   load(t,f.name);
+  }catch(err){
+   showError('Could not read that file: '+err.message);}});}
 tbody.addEventListener('click',e=>{
  const b=e.target.closest('.chip');
  if(b&&S){
@@ -442,12 +467,27 @@ searchEl.addEventListener('input',applyFilters);
 nightFilterEl.addEventListener('change',applyFilters);
 teamFilterEl.addEventListener('change',applyFilters);
 tierFilterEl.addEventListener('change',applyFilters);
-dlBtn.onclick=()=>{
+dlBtn.onclick=async()=>{
  if(!S)return;
  const out=serializeCSV([S.header].concat(S.rows));
+ let note='';
+ if(fileHandle){
+  // Save means save: write the updated list back into the
+  // loaded file itself, in the folder it was loaded from.
+  try{
+   const w=await fileHandle.createWritable();
+   await w.write(out);
+   await w.close();
+   setDirty(false);
+   statusEl.textContent='Saved back to '+S.name
+    +' — the file you loaded was updated in place.';
+   return;
+  }catch(err){
+   note='Could not write back to '+S.name+' ('+err.message
+    +'), so a copy was downloaded instead. ';}}
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));
  a.download='master-apa-session-list.csv';a.click();
  setDirty(false);
- statusEl.textContent='Saved master-apa-session-list.csv — put it next to analyze.py and every league night loads itself from the date.';};}
+ statusEl.textContent=note+'Saved master-apa-session-list.csv — put it next to analyze.py and every league night loads itself from the date.';};}
 </script></body></html>
