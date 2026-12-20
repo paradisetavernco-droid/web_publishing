@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T07:10:40.655320-07:00",
+  "generatedAt": "2026-12-20T00:04:27.561059-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -10,12 +10,12 @@
     {
       "kind": "open-tabs",
       "level": "warn",
-      "text": "5 open tabs from the previous close awaiting resolution",
-      "detail": "$91.94 still owed across those tabs"
+      "text": "1 open tab from the previous close awaiting resolution",
+      "detail": "$8.60 still owed across those tabs"
     }
   ],
   "opening": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "openingTime": "",
     "manager": "",
     "checksDone": 0,
@@ -311,13 +311,8 @@
     "notes": ""
   },
   "today": {
-    "date": "2026-12-19",
-    "label": "Today — Saturday, December 19",
-    "reservations": []
-  },
-  "tomorrow": {
     "date": "2026-12-20",
-    "label": "Tomorrow — Sunday, December 20",
+    "label": "Today — Sunday, December 20",
     "reservations": [
       {
         "date": "2026-12-20",
@@ -340,8 +335,13 @@
       }
     ]
   },
+  "tomorrow": {
+    "date": "2026-12-21",
+    "label": "Tomorrow — Monday, December 21",
+    "reservations": []
+  },
   "openTabs": {
-    "reviewDate": "2026-12-19",
+    "reviewDate": "2026-12-20",
     "businessDate": "2026-12-18",
     "businessLabel": "Left open at the Friday, December 18 close",
     "tabs": [
@@ -364,94 +364,6 @@
         "serverName": "Ishwar Pai",
         "source": "toast",
         "tabName": "Abhi",
-        "tabType": "apa",
-        "tableLabel": ""
-      },
-      {
-        "amountCents": 5001,
-        "amountDueCents": null,
-        "businessDate": "2026-12-17",
-        "checkNumber": "56",
-        "discountPushNote": "",
-        "discountPushStatus": "none",
-        "discountPushedAt": null,
-        "id": "toast-2026-12-17-56",
-        "notes": "APA dining option; No payments have been applied to this check.",
-        "openedTimeLabel": "12/17/26 5:51 PM",
-        "resolution": "unresolved",
-        "resolutionNote": "",
-        "resolvedAt": null,
-        "resolvedBy": null,
-        "reviewDate": "2026-12-18",
-        "serverName": "Ishwar Pai",
-        "source": "toast",
-        "tabName": "Michael Emrick West",
-        "tabType": "apa",
-        "tableLabel": ""
-      },
-      {
-        "amountCents": 1827,
-        "amountDueCents": null,
-        "businessDate": "2026-12-17",
-        "checkNumber": "64",
-        "discountPushNote": "",
-        "discountPushStatus": "none",
-        "discountPushedAt": null,
-        "id": "toast-2026-12-17-64",
-        "notes": "APA dining option; No payments have been applied to this check.",
-        "openedTimeLabel": "12/17/26 6:08 PM",
-        "resolution": "unresolved",
-        "resolutionNote": "",
-        "resolvedAt": null,
-        "resolvedBy": null,
-        "reviewDate": "2026-12-18",
-        "serverName": "Sam DMonte",
-        "source": "toast",
-        "tabName": "Brandon Ash West",
-        "tabType": "apa",
-        "tableLabel": ""
-      },
-      {
-        "amountCents": 1506,
-        "amountDueCents": null,
-        "businessDate": "2026-12-17",
-        "checkNumber": "66",
-        "discountPushNote": "",
-        "discountPushStatus": "none",
-        "discountPushedAt": null,
-        "id": "toast-2026-12-17-66",
-        "notes": "APA dining option; No payments have been applied to this check.",
-        "openedTimeLabel": "12/17/26 6:08 PM",
-        "resolution": "unresolved",
-        "resolutionNote": "",
-        "resolvedAt": null,
-        "resolvedBy": null,
-        "reviewDate": "2026-12-18",
-        "serverName": "Ishwar Pai",
-        "source": "toast",
-        "tabName": "Sarah",
-        "tabType": "apa",
-        "tableLabel": ""
-      },
-      {
-        "amountCents": 0,
-        "amountDueCents": null,
-        "businessDate": "2026-12-17",
-        "checkNumber": "96",
-        "discountPushNote": "",
-        "discountPushStatus": "none",
-        "discountPushedAt": null,
-        "id": "toast-2026-12-17-96",
-        "notes": "APA dining option; No items have been added to this check; No payments have been applied to this check.",
-        "openedTimeLabel": "12/17/26 6:46 PM",
-        "resolution": "unresolved",
-        "resolutionNote": "",
-        "resolvedAt": null,
-        "resolvedBy": null,
-        "reviewDate": "2026-12-18",
-        "serverName": "Sumit Thota",
-        "source": "toast",
-        "tabName": "Jason Other West",
         "tabType": "apa",
         "tableLabel": ""
       }
