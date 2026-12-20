@@ -71,6 +71,26 @@
       .audioline { margin-top: 10px; font-size: 14.5px; font-weight: 700; }
       .audioline span { color: var(--amber); }
 
+      /* ON NOW banner — pinned summary of the current block */
+      .onnow {
+        position: sticky; top: 8px; z-index: 60;
+        background: #1d1011; border: 2px solid var(--red); border-radius: 14px;
+        padding: 12px 14px; margin-top: 14px; box-shadow: var(--shadow);
+      }
+      .onnow-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .onnow-title { color: var(--red); font-size: 20px; font-weight: 900; letter-spacing: 0.08em; }
+      .onnow-clock { font-size: 15px; font-weight: 800; }
+      .onnow-updated { margin-left: auto; color: var(--muted); font-size: 12.5px; font-weight: 700; text-align: right; }
+      .onnow-updated.stale { color: #ff8a8d; }
+      .onnow-line { font-size: 15.5px; margin-top: 7px; line-height: 1.35; }
+      .onnow-line .scr { font-weight: 900; white-space: nowrap; }
+      .onnow-line .ch { color: var(--amber); font-weight: 800; white-space: nowrap; }
+      .onnow-idle { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+      .onnow-next { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: 14px; }
+      .onnow-next .nh { color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+      .onnow-next .nline { margin-top: 3px; }
+      .onnow-next .ch { color: var(--amber); font-weight: 800; }
+
       /* Zones + screens */
       .zone-title {
         margin: 26px 2px 4px; font-size: 14px; font-weight: 900; letter-spacing: 0.1em;
@@ -129,6 +149,16 @@
         <p class="subtitle" id="dateline">Loading today's plan…</p>
       </header>
 
+      <section class="onnow" id="onnow">
+        <div class="onnow-head">
+          <span class="onnow-title">ON NOW</span>
+          <span class="onnow-clock" id="onnow-clock"></span>
+          <span class="onnow-updated" id="onnow-updated">Loading today's plan…</span>
+        </div>
+        <div id="onnow-groups"><div class="onnow-idle">Loading today's plan…</div></div>
+        <div class="onnow-next" id="onnow-next" style="display:none"></div>
+      </section>
+
       <div class="err" id="loaderr"></div>
 
       <section class="card">
@@ -186,6 +216,162 @@
         var d = new Date();
         return fmtTime(d) + ":" + (d.getSeconds() < 10 ? "0" : "") + d.getSeconds();
       }
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      // Current wall-clock time in Denver, as a local-style Date so it can be
+      // compared with the plan's Denver wall-clock strings on any device.
+      function denverNow() {
+        var parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Denver", hour12: false,
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        }).formatToParts(new Date());
+        var m = {};
+        parts.forEach(function (p) { m[p.type] = p.value; });
+        return new Date(+m.year, +m.month - 1, +m.day, (+m.hour) % 24, +m.minute, +m.second);
+      }
+      function denverDateStr(d) {
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+      function fmtStamp(iso) {
+        var d = new Date(iso);
+        if (isNaN(d)) return iso;
+        return new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Denver", hour: "numeric", minute: "2-digit"
+        }).format(d);
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function rangeList(nums) {
+        nums = nums.slice().sort(function (a, b) { return a - b; });
+        var out = [], i = 0;
+        while (i < nums.length) {
+          var j = i;
+          while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+          out.push([nums[i], nums[j]]);
+          i = j + 1;
+        }
+        return out;
+      }
+      function projStr(nums) {
+        return rangeList(nums).map(function (r) {
+          return r[0] === r[1] ? "Projector" + r[0] : "Projectors " + r[0] + "–" + r[1];
+        }).join(", ");
+      }
+      function tvStr(nums) {
+        return rangeList(nums).map(function (r) {
+          return r[0] === r[1] ? "TV" + r[0] : "TV" + r[0] + "–TV" + r[1];
+        }).join(", ");
+      }
+      // Group [{screen, entry}] pairs by channel+event, in first-screen order.
+      function groupPairs(pairs) {
+        var groups = [], byKey = {};
+        pairs.forEach(function (p) {
+          var e = p.entry;
+          var key = (e.channelName || "") + "|" + (e.channel || "") + "|" + (e.event || "");
+          var g = byKey[key];
+          if (!g) {
+            g = { event: e.event || "", channelName: e.channelName || "", channel: e.channel,
+                  manual: !!e.manual, proj: [], tvs: [], audio: false, first: 999 };
+            byKey[key] = g; groups.push(g);
+          }
+          var num = parseInt(p.screen.replace(/^\D+/, ""), 10);
+          var isProj = p.screen.indexOf("Projector") === 0;
+          if (isProj) g.proj.push(num); else g.tvs.push(num);
+          if (e.audio) g.audio = true;
+          var order = isProj ? num : 100 + num;
+          if (order < g.first) g.first = order;
+        });
+        groups.sort(function (a, b) { return a.first - b.first; });
+        return groups;
+      }
+      function groupLine(g, includeProj, includeTv) {
+        var scr = [];
+        if (includeProj && g.proj.length) scr.push(projStr(g.proj));
+        if (includeTv && g.tvs.length) scr.push(tvStr(g.tvs));
+        if (!scr.length) return "";
+        var ch = g.manual ? "Manual" : (g.channelName + " · Ch " + g.channel);
+        return '<div class="onnow-line"><span class="scr">' + esc(scr.join(" + ")) + '</span> ' +
+          '<span class="ch">' + esc(ch) + '</span> — ' + esc(g.event) + (g.audio && includeProj ? " 🔊" : "") + "</div>";
+      }
+
+      // ---------- ON NOW banner ----------
+      function renderOnNow() {
+        var groupsEl = document.getElementById("onnow-groups");
+        if (!groupsEl) return;
+        var nextEl = document.getElementById("onnow-next");
+        var updEl = document.getElementById("onnow-updated");
+        var clockEl = document.getElementById("onnow-clock");
+        var now = denverNow();
+        clockEl.textContent = "Denver " + fmtTime(now);
+        if (!S.plan) { updEl.textContent = "Loading today's plan…"; return; }
+        var stale = S.plan.date !== denverDateStr(now);
+        updEl.textContent = "Plan updated " + fmtStamp(S.plan.generatedAt) +
+          (stale ? " — ⚠ this plan is for " + S.plan.date + ", not today" : "");
+        updEl.className = "onnow-updated" + (stale ? " stale" : "");
+
+        var curPairs = [], idle = [];
+        S.plan.screens.forEach(function (s) {
+          var r = resolveScreen(S.byScreen[s.screen] || [], now);
+          if (r.current) curPairs.push({ screen: s.screen, entry: r.current });
+          else idle.push(s.screen);
+        });
+        var groups = groupPairs(curPairs);
+        var html = "";
+        groups.forEach(function (g) { html += groupLine(g, true, false); });   // Projectors first
+        groups.forEach(function (g) { html += groupLine(g, false, true); });   // then each TV group
+        if (!groups.length) {
+          html = '<div class="onnow-idle">Nothing is scheduled on any screen right now.</div>';
+        }
+        if (idle.length) {
+          var ip = [], it = [];
+          idle.forEach(function (n) {
+            var num = parseInt(n.replace(/^\D+/, ""), 10);
+            if (n.indexOf("Projector") === 0) ip.push(num); else it.push(num);
+          });
+          var parts = [];
+          if (ip.length) parts.push(projStr(ip));
+          if (it.length) parts.push(tvStr(it));
+          html += '<div class="onnow-idle">No window right now: ' + esc(parts.join(", ")) + "</div>";
+        }
+        groupsEl.innerHTML = html;
+
+        // Next changeover: the earliest future trigger across all screens.
+        var best = null;
+        Object.keys(S.byScreen).forEach(function (sc) {
+          S.byScreen[sc].forEach(function (e) {
+            var t = parseLocal(e.trigger);
+            if (t > now && (!best || t < best)) best = t;
+          });
+        });
+        if (!best) {
+          nextEl.style.display = "";
+          nextEl.innerHTML = '<span class="nh">Next change</span>' +
+            '<div class="nline">No more changes today — this lineup runs to the end of the plan.</div>';
+          return;
+        }
+        var nextPairs = [];
+        S.plan.screens.forEach(function (s) {
+          (S.byScreen[s.screen] || []).forEach(function (e) {
+            if (parseLocal(e.trigger).getTime() === best.getTime()) {
+              nextPairs.push({ screen: s.screen, entry: e });
+            }
+          });
+        });
+        var nhtml = '<span class="nh">Next change · ' + fmtTime(best) + "</span>";
+        groupPairs(nextPairs).forEach(function (g) {
+          var scr = [];
+          if (g.proj.length) scr.push(projStr(g.proj));
+          if (g.tvs.length) scr.push(tvStr(g.tvs));
+          var ch = g.manual ? "Manual" : (g.channelName + " · Ch " + g.channel);
+          nhtml += '<div class="nline"><strong>' + esc(scr.join(" + ")) + '</strong> → ' +
+            '<span class="ch">' + esc(ch) + "</span> — " + esc(g.event) + (g.audio ? " 🔊" : "") + "</div>";
+        });
+        nextEl.style.display = "";
+        nextEl.innerHTML = nhtml;
+      }
 
       var S = {
         plan: null,
@@ -197,7 +383,11 @@
         timers: [],
         queue: [],
         running: 0,
-        logLines: []
+        logLines: [],
+        lastLoad: 0,         // epoch ms of the last successful plan.json load
+        lastGen: null,       // generatedAt of the plan currently on screen
+        loadingPlan: false,
+        loadPromise: null
       };
 
       function log(msg, cls) {
@@ -304,7 +494,7 @@
           " — " + S.plan.entryCount + " windows across " + S.plan.screenCount + " screens";
         document.getElementById("footline").textContent =
           "Plan published " + S.plan.generatedAt.replace("T", " ").slice(0, 16) +
-          " · This page reloads the plan fresh every time it opens — the link never changes.";
+          " · This page re-checks for a newer plan automatically about every 45 seconds — the link never changes.";
       }
       function screenCard(s) {
         var ipCounts = {};
@@ -381,6 +571,7 @@
         document.getElementById("now-up").textContent = up;
         document.getElementById("now-done").textContent = done;
         document.getElementById("audioline").innerHTML = audioText;
+        renderOnNow();
       }
 
       function refreshTunerStats() {
@@ -487,10 +678,15 @@
 
       // ---------- loading ----------
       function loadPlan() {
-        return fetch("plan.json?t=" + Date.now(), { cache: "no-store" })
+        if (S.loadingPlan && S.loadPromise) return S.loadPromise;
+        S.loadingPlan = true;
+        S.loadPromise = fetch("plan.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function (plan) {
+            var changed = !!S.lastGen && plan.generatedAt !== S.lastGen;
             S.plan = plan;
+            S.lastLoad = Date.now();
+            S.lastGen = plan.generatedAt;
             S.byScreen = {};
             plan.entries.forEach(function (e) {
               (S.byScreen[e.screen] = S.byScreen[e.screen] || []).push(e);
@@ -501,12 +697,21 @@
             document.getElementById("loaderr").style.display = "none";
             buildBoard();
             refreshBoard();
+            if (changed) {
+              log("Plan updated on the server — reloaded (published " + fmtStamp(plan.generatedAt) + ").", "good");
+            }
           })
           .catch(function (err) {
-            var el = document.getElementById("loaderr");
-            el.style.display = "";
-            el.textContent = "Could not load today's plan (" + err.message + "). Check the Wi-Fi and tap Reload plan.";
-          });
+            if (!S.plan) {
+              var el = document.getElementById("loaderr");
+              el.style.display = "";
+              el.textContent = "Could not load today's plan (" + err.message + "). Check the Wi-Fi and tap Reload plan.";
+            } else {
+              log("Plan re-check failed (" + err.message + ") — keeping the plan already on screen.", "bad");
+            }
+          })
+          .then(function () { S.loadingPlan = false; });
+        return S.loadPromise;
       }
 
       document.getElementById("btn-start").addEventListener("click", function () { arm("tap"); });
@@ -530,6 +735,13 @@
         refreshBoard();
         if (S.armed) syncNow("watchdog");
       }, 30000);
+      setInterval(function () {           // auto data refresh: an open copy never goes stale
+        if (!S.loadingPlan && S.lastLoad && Date.now() - S.lastLoad >= 40000) {
+          loadPlan().then(function () {
+            if (S.armed) { syncNow("watchdog"); scheduleTriggers(); }
+          });
+        }
+      }, 20000);
 
       loadPlan().then(function () {
         // The page arms itself on open (per the team instructions); the red
