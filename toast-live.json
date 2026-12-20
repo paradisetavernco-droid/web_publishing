@@ -1,13 +1,13 @@
 {
-  "avg_check": 45.73,
-  "avg_per_guest": 30.49,
+  "avg_check": 46.65,
+  "avg_per_guest": 31.33,
   "business_date": "2026-12-20",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-20T14:28:17-07:00",
-  "guests": 66,
-  "net_sales": 2012.27,
-  "orders": 44,
+  "generated_at": "2026-12-20T14:37:00-07:00",
+  "guests": 67,
+  "net_sales": 2099.27,
+  "orders": 45,
   "tables": {
     "APA": {
       "avg_check": 33.22,
@@ -145,10 +145,10 @@
       "orders": 1
     },
     "BCA": {
-      "avg_check": 31.17,
-      "avg_per_guest": 31.17,
+      "avg_check": 38.17,
+      "avg_per_guest": 38.17,
       "guests": 6,
-      "net_sales": 187.0,
+      "net_sales": 229.0,
       "orders": 6,
       "tabs": [
         {
@@ -179,7 +179,7 @@
           "discounts": [],
           "tab_name": "Thomas Scott Lessard",
           "tab_number": "17",
-          "total": 82.77
+          "total": 108.57
         },
         {
           "discounts": [],
