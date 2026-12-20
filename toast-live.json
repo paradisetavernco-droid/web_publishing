@@ -1,19 +1,19 @@
 {
-  "avg_check": 45.58,
-  "avg_per_guest": 30.14,
+  "avg_check": 45.51,
+  "avg_per_guest": 30.34,
   "business_date": "2026-12-20",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-20T14:08:53-07:00",
-  "guests": 62,
-  "net_sales": 1868.74,
-  "orders": 41,
+  "generated_at": "2026-12-20T14:18:45-07:00",
+  "guests": 66,
+  "net_sales": 2002.27,
+  "orders": 44,
   "tables": {
     "APA": {
-      "avg_check": 29.48,
-      "avg_per_guest": 29.48,
+      "avg_check": 33.22,
+      "avg_per_guest": 33.22,
       "guests": 17,
-      "net_sales": 501.24,
+      "net_sales": 564.74,
       "orders": 17,
       "tabs": [
         {
@@ -62,7 +62,7 @@
           "discounts": [],
           "tab_name": "Karrie",
           "tab_number": "26",
-          "total": 4.3
+          "total": 21.5
         },
         {
           "discounts": [],
@@ -98,13 +98,13 @@
           "discounts": [],
           "tab_name": "Emily",
           "tab_number": "10",
-          "total": 65.05
+          "total": 79.57
         },
         {
           "discounts": [],
           "tab_name": "Jennifer",
           "tab_number": "6",
-          "total": 58.05
+          "total": 94.6
         }
       ]
     },
@@ -116,11 +116,19 @@
       "orders": 1
     },
     "B2": {
-      "avg_check": 52.0,
-      "avg_per_guest": 26.0,
-      "guests": 2,
-      "net_sales": 52.0,
-      "orders": 1
+      "avg_check": 47.5,
+      "avg_per_guest": 23.75,
+      "guests": 4,
+      "net_sales": 94.99,
+      "orders": 2,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "46",
+          "total": 46.22
+        }
+      ]
     },
     "B4": {
       "avg_check": 40.0,
@@ -145,12 +153,18 @@
       "orders": 1
     },
     "BCA": {
-      "avg_check": 35.4,
-      "avg_per_guest": 35.4,
-      "guests": 5,
-      "net_sales": 177.0,
-      "orders": 5,
+      "avg_check": 31.17,
+      "avg_per_guest": 31.17,
+      "guests": 6,
+      "net_sales": 187.0,
+      "orders": 6,
       "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "Mark Turner",
+          "tab_number": "47",
+          "total": 10.75
+        },
         {
           "discounts": [],
           "tab_name": "Elijah Hall",
