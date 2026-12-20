@@ -1,12 +1,12 @@
 {
-  "avg_check": 45.02,
-  "avg_per_guest": 29.77,
+  "avg_check": 45.58,
+  "avg_per_guest": 30.14,
   "business_date": "2026-12-20",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-20T14:00:55-07:00",
+  "generated_at": "2026-12-20T14:08:53-07:00",
   "guests": 62,
-  "net_sales": 1845.74,
+  "net_sales": 1868.74,
   "orders": 41,
   "tables": {
     "APA": {
@@ -78,12 +78,6 @@
         },
         {
           "discounts": [],
-          "tab_name": "Justin Blanchard",
-          "tab_number": "14",
-          "total": 27.96
-        },
-        {
-          "discounts": [],
           "tab_name": "Sarah",
           "tab_number": "13",
           "total": 11.83
@@ -148,21 +142,13 @@
       "avg_per_guest": 53.0,
       "guests": 1,
       "net_sales": 53.0,
-      "orders": 1,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "31",
-          "total": 0.0
-        }
-      ]
+      "orders": 1
     },
     "BCA": {
-      "avg_check": 30.8,
-      "avg_per_guest": 30.8,
+      "avg_check": 35.4,
+      "avg_per_guest": 35.4,
       "guests": 5,
-      "net_sales": 154.0,
+      "net_sales": 177.0,
       "orders": 5,
       "tabs": [
         {
@@ -175,7 +161,7 @@
           "discounts": [],
           "tab_name": "Brandon Voth",
           "tab_number": "24",
-          "total": 12.9
+          "total": 19.35
         },
         {
           "discounts": [],
@@ -187,7 +173,7 @@
           "discounts": [],
           "tab_name": "Thomas Scott Lessard",
           "tab_number": "17",
-          "total": 64.5
+          "total": 82.77
         },
         {
           "discounts": [],
