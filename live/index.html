@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradise Tavern — Analyzer Live (view only)</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#10151c;
+color:#eef3f7;margin:0;padding:18px}
+h1{font-size:28px;margin:0 0 2px}
+.muted{color:#93a5b3}
+#status{font-size:17px;margin:6px 0 2px}
+#status .live{color:#51cf66;font-weight:700}
+#status .off{color:#ff8787;font-weight:700}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.score .cell{background:#1b2430;border:1px solid #2c3a49;border-radius:10px;
+padding:10px 14px;min-width:130px}
+.score .lab{font-size:13px;color:#93a5b3;text-transform:uppercase;letter-spacing:.05em}
+.score .val{font-size:28px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#1b2430;border:3px solid #2c3a49;border-radius:14px;padding:14px 16px}
+.card.green{border-color:#37b24d}.card.amber{border-color:#f5a623}
+.card.red{border-color:#e5484d}
+.card .name{font-size:25px;font-weight:700}
+.card .state{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.card .timer{font-size:46px;font-weight:800;line-height:1.05}
+.card .info{font-size:16px;color:#c7d3dd;margin-top:2px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;
+font-weight:700;background:#3a4756;color:#eef3f7;margin:2px 2px 2px 0}
+.chip.green{background:#2b8a3e;color:#fff}.chip.amber{background:#b07d10;color:#fff}
+.chip.red{background:#c92a2a;color:#fff}
+.vok{color:#51cf66;font-weight:700}.vbad{color:#ff8787;font-weight:700}
+.panel{margin-top:18px;background:#1b2430;border:1px solid #2c3a49;
+border-radius:10px;padding:12px 16px}
+.panel h2{margin:0 0 8px;font-size:20px}
+.panel li{font-size:16px;margin:4px 0}
+#none{background:#1b2430;border:1px solid #2c3a49;border-radius:12px;
+padding:26px 20px;text-align:center;margin-top:16px}
+#none .big{font-size:24px;font-weight:700}
+</style></head><body>
+<h1>Paradise Tavern — Analyzer Live</h1>
+<div class="muted" style="font-size:15px">View only — this page shows the
+analyzer run currently live at the tavern. It refreshes itself; verdicts and
+overrides are made on the dashboard at the tavern, never here.</div>
+<div id="status">Checking…</div>
+<div id="app"></div>
+
+<script id="viewer-core">
+"use strict";
+// Pure view logic for the public analyzer page: no DOM, no network.
+// The run is LIVE only when the newest published envelope is fresh
+// (<= STALE_SEC old) and marked live; anything else renders the
+// "no analyzer running" state. Everything rendered here is
+// VIEW-ONLY: no buttons, no selects, no POST controls, ever.
+const ViewerCore = (() => {
+  const STALE_SEC = 60;
+  const CFG = {owner: "paradisetavernco-droid",
+               repo: "paradise-analyzer-state",
+               branch: "main", path: "state.json"};
+  function stateUrl(cfg, bust) {
+    return "https://raw.githubusercontent.com/" + cfg.owner + "/" +
+      cfg.repo + "/" + cfg.branch + "/" + cfg.path +
+      (bust ? "?v=" + bust : "");
+  }
+  function isFresh(env, nowMs) {
+    if (!env || env.live !== true) return false;
+    const gen = Date.parse(env.generated_at || "");
+    if (isNaN(gen)) return false;
+    return (nowMs - gen) <= STALE_SEC * 1000;
+  }
+  function esc(t) {
+    return String(t === null || t === undefined ? "" : t)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function mmss(s) {
+    if (s === null || s === undefined) return "-";
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  function corrLabel(st, key) {
+    return ((st && st.corrections) || {})[key] || key;
+  }
+  function vmark(st, r) {
+    if (r.verdict === "valid") return " <span class='vok'>✓ valid</span>";
+    if (r.verdict === "invalid") return " <span class='vbad'>✗ not valid" +
+      (r.correction ? " → " + esc(corrLabel(st, r.correction)) : "") +
+      "</span>";
+    return "";
+  }
+  function waitOutLabel(r) {
+    const o = r.effective_outcome || r.outcome;
+    if (o === "seated") return "seated";
+    if (o === "walk_in") {
+      if (r.sub_outcome === "takeout") return "WALK-IN — takeout (inferred)";
+      if (r.sub_outcome === "greeted_inside")
+        return "WALK-IN — greeted from inside";
+      return "WALK-IN — self-resolved";
+    }
+    if (o === "walked_out")
+      return r.walkout_grade === "past_level"
+        ? "WALK OUT — DEFINITELY NOT OK (left past the level)"
+        : "WALK OUT — NOT OK (left within the level)";
+    if (o === "excluded") return "owner marked not valid";
+    if (o === "unknown") return "outcome unknown";
+    return o;
+  }
+  function waitingHtml(st) {
+    const c = st.counters || {};
+    const cell = (lab, val) => "<div class='cell'><div class='lab'>" + lab +
+      "</div><div class='val'>" + val + "</div></div>";
+    const pct = v => (v === null || v === undefined) ? "-" : v + "%";
+    const avg = v => (v === null || v === undefined) ? "-" : mmss(v);
+    const ragCol = {green: "#51cf66", amber: "#fab005", red: "#ff6b6b",
+                    none: "#eef3f7"};
+    let h = "<div class='score'>" +
+      cell("Waiting now", (c.waiting_now_parties ?? 0) + " parties · " +
+        (c.waiting_now_people ?? 0) + " people") +
+      cell("Parties so far", c.party_count ?? 0) +
+      cell("Avg greet wait", avg(c.avg_greet_wait_sec)) +
+      "<div class='cell'><div class='lab'>Greet compliance</div>" +
+        "<div class='val' style='color:" + (ragCol[c.greet_rag] || "#eef3f7") +
+        "'>" + pct(c.greet_compliance_pct) + "</div></div>" +
+      cell("Not greeted", c.not_greeted ?? 0) +
+      cell("Walk-ins", c.walk_ins ?? 0) +
+      cell("Walk-outs", (c.walked_out ?? 0) + " (" + pct(c.walkout_pct) + ")") +
+      cell("Walk-out past level", c.walked_out_past ?? 0) +
+      cell("Seated", c.seated ?? 0) +
+      cell("Avg wait (seated)", avg(c.avg_wait_seated_sec)) +
+      cell("Peak waiting", (c.peak_waiting_parties ?? 0) + " parties · " +
+        (c.peak_waiting_people ?? 0) + " people") + "</div>";
+    h += "<div class='grid'>" + ((st.waiting_now || []).map(w => {
+      const chip = w.greeted
+        ? "<span class='chip " + (w.greet_rag === "red" ? "red" : "green") +
+          "'>greeted " + mmss(w.greet_wait_sec) + "</span>"
+        : "<span class='chip " + w.greet_rag + "'>" +
+          (w.not_greeted ? "NOT GREETED" : "not greeted yet") + "</span>";
+      return "<div class='card " + w.greet_rag + "'><div class='name'>" +
+        esc(w.party) + "</div><div class='state'>waiting</div>" +
+        "<div class='timer'>" + mmss(w.wait_sec) + "</div>" +
+        "<div class='info'>party of ~" + (w.size || w.present_now || 0) +
+        " · " + (w.present_now ?? 0) + " in the zone now</div>" +
+        "<div style='margin-top:8px'>" + chip + vmark(st, w) + "</div></div>";
+    }).join("") ||
+      "<div class='muted' style='font-size:17px'>Nobody waiting right now.</div>") +
+      "</div>";
+    h += "<div class='panel'><h2>Recent outcomes</h2><ul style='margin:0;" +
+      "padding-left:22px'>" + ((st.recent || []).map(r =>
+        "<li><b>" + esc(r.party) + "</b> · party of ~" + r.size + " · " +
+        "<span class='chip " + r.outcome_rag + "'>" +
+        esc(waitOutLabel(r)) + "</span> · waited " + mmss(r.total_wait_sec) +
+        (r.greet_wait_sec !== null && r.greet_wait_sec !== undefined
+          ? " · greeted at " + mmss(r.greet_wait_sec) : " · never greeted") +
+        (r.not_greeted ? " · <span class='vbad'>NOT GREETED</span>" : "") +
+        vmark(st, r) + "</li>").join("") ||
+        "<li class='muted'>No completed parties yet.</li>") +
+      "</ul></div>";
+    return h;
+  }
+  function tablesHtml(st) {
+    const sc = st.scorecard || {};
+    const cell = (lab, val) => "<div class='cell'><div class='lab'>" + lab +
+      "</div><div class='val'>" + val + "</div></div>";
+    let h = "<div class='score'>" +
+      cell("Tables", (st.tables || []).length) +
+      cell("Seatings", sc.seatings ?? 0) +
+      cell("Rating", (sc.rating_pct === null || sc.rating_pct === undefined)
+        ? "-" : sc.rating_pct + "%") +
+      cell("Unattended flags", sc.unattended_flags ?? 0) + "</div>";
+    h += "<div class='grid'>" + ((st.tables || []).map(tb => {
+      const chips = Object.entries(tb.milestones || {}).map(([k, m]) =>
+        "<span class='chip " + (m.state || "none") + "'>" +
+        esc(k.replace(/_/g, " ")) + (m.owner ? " (owner)" : "") +
+        "</span>").join("");
+      return "<div class='card'><div class='name'>" + esc(tb.name) +
+        "</div><div class='state'>" + esc(tb.state || "") + "</div>" +
+        (tb.seated_for_sec !== null && tb.seated_for_sec !== undefined
+          ? "<div class='timer'>" + mmss(tb.seated_for_sec) + "</div>" : "") +
+        "<div class='info'>" +
+        (tb.party_size ? "party of ~" + tb.party_size + " · " : "") +
+        (tb.rating_pct === null || tb.rating_pct === undefined
+          ? "" : "rating " + tb.rating_pct + "%") + "</div>" +
+        "<div style='margin-top:8px'>" + chips + "</div></div>";
+    }).join("") || "<div class='muted'>No tables.</div>") + "</div>";
+    h += "<div class='panel'><h2>Latest alerts</h2><ul style='margin:0;" +
+      "padding-left:22px'>" + ((st.alerts || []).map(a =>
+        "<li>" + mmss(a.t_sec) + " · <b>" + esc(a.table) + "</b> · " +
+        esc(a.text) + vmark(st, a) + "</li>").join("") ||
+        "<li class='muted'>No alerts yet.</li>") + "</ul></div>";
+    return h;
+  }
+  function modelFrom(env, nowMs) {
+    if (!env || typeof env !== "object" || !env.generated_at) {
+      return {status: "none",
+              statusHtml: "<span class='off'>No analyzer running</span>",
+              html: "<div id='none'><div class='big'>No analyzer " +
+                "running</div><div class='muted'>When a dashboard run " +
+                "starts at the tavern, it appears here within a few " +
+                "seconds.</div></div>"};
+    }
+    const gen = Date.parse(env.generated_at);
+    const ageSec = isNaN(gen) ? null : Math.max(0, (nowMs - gen) / 1000);
+    if (env.live !== true || ageSec === null || ageSec > STALE_SEC) {
+      return {status: "stale",
+              statusHtml: "<span class='off'>No analyzer running</span>" +
+                " <span class='muted'>(last state " +
+                (ageSec === null ? "undated" : Math.round(ageSec) +
+                 "s old") + " · mode " + esc(env.mode || "?") + ")</span>",
+              html: "<div id='none'><div class='big'>No analyzer " +
+                "running</div><div class='muted'>The last run's state " +
+                "is stale. When a dashboard run starts at the tavern, " +
+                "it appears here within a few seconds.</div></div>"};
+    }
+    const st = env.state || {};
+    const mode = env.mode || st.mode || "?";
+    const modeLabel = mode === "waiting" ? "Waiting area"
+      : mode === "tables" ? "Tables" : mode;
+    const body = mode === "waiting" ? waitingHtml(st)
+      : mode === "tables" ? tablesHtml(st)
+      : "<div id='none'><div class='big'>Live — " + esc(modeLabel) +
+        "</div></div>";
+    return {status: "live",
+            statusHtml: "<span class='live'>● LIVE</span> · " +
+              esc(modeLabel) + " <span class='muted'>· run started " +
+              esc(env.run_started_at || "?") + " · updated " +
+              Math.round(ageSec) + "s ago · elapsed " +
+              mmss(st.elapsed_sec) + "</span>",
+            html: body};
+  }
+  return {STALE_SEC, CFG, stateUrl, isFresh, modelFrom, esc, mmss};
+})();
+</script>
+<script>
+const statusEl = document.getElementById("status");
+const appEl = document.getElementById("app");
+const override = new URLSearchParams(location.search).get("state");
+async function poll() {
+  let env = null;
+  try {
+    const url = override ||
+      ViewerCore.stateUrl(ViewerCore.CFG, Date.now());
+    const r = await fetch(url, {cache: "no-store"});
+    if (r.ok) env = await r.json();
+  } catch (e) { /* an unreachable state file = no analyzer running */ }
+  const m = ViewerCore.modelFrom(env, Date.now());
+  statusEl.innerHTML = m.statusHtml;
+  appEl.innerHTML = m.html;
+}
+poll();
+setInterval(poll, 10000);
+</script>
+</body></html>
