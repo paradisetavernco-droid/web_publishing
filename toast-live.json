@@ -1,13 +1,13 @@
 {
-  "avg_check": 40.75,
-  "avg_per_guest": 36.22,
+  "avg_check": 39.89,
+  "avg_per_guest": 35.9,
   "business_date": "2026-12-20",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-20T11:59:14-07:00",
-  "guests": 9,
-  "net_sales": 326.0,
-  "orders": 8,
+  "generated_at": "2026-12-20T12:03:20-07:00",
+  "guests": 10,
+  "net_sales": 359.0,
+  "orders": 9,
   "tables": {
     "WB2": {
       "avg_check": 90.5,
