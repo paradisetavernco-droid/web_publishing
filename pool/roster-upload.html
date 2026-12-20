@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paradise Tavern — Pool Roster Upload</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#141414;color:#eee}
+ header{padding:14px 18px;background:#1e1e1e;border-bottom:3px solid #c8102e}
+ h1{font-size:19px;margin:0} p.sub{margin:4px 0 0;color:#bbb;font-size:13px;line-height:1.5}
+ main{padding:16px 18px;max-width:860px}
+ button{background:#c8102e;color:#fff;border:0;border-radius:7px;padding:9px 13px;font-size:14px;cursor:pointer;margin:3px 2px}
+ button.alt{background:#333} button:disabled{opacity:.45;cursor:default}
+ input[type=text],select{background:#111;color:#eee;border:1px solid #444;border-radius:6px;padding:7px;font-size:13.5px}
+ table{border-collapse:collapse;width:100%;margin:10px 0}
+ th{font-size:12px;color:#bbb;text-align:left;padding:4px 6px;text-transform:uppercase;letter-spacing:.05em}
+ td{padding:3px 4px}
+ td input{width:100%;box-sizing:border-box}
+ td select{width:100%}
+ .del{background:none;color:#ff8a8a;padding:0 4px;font-size:13px}
+ .hint{font-size:12.5px;color:#aaa;line-height:1.55}
+ #status{font-size:13px;margin:8px 0;color:#9fe8b1}
+ code{background:#111;padding:1px 5px;border-radius:4px}
+ .warn{background:#2a2113;border:1px solid #8a6d1a;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.55;margin:12px 0}
+</style></head><body>
+<header><h1>Pool Roster Upload — Paradise Tavern</h1>
+<p class="sub">Build the <b>pre-game player roster</b> for the analyzer's pool mode: who is playing tonight and at which table (<b>P1–P18</b>). Load the league's CSV, fix anything in the list below, then download <b>roster.json</b> and put it next to <code>analyze.py</code> before the run. Works offline; nothing you type here leaves this computer.</p></header>
+<main>
+ <div>
+  <label style="font-size:13.5px">1. Load a CSV (columns: Player name, Phone, Table — a header row and extra columns are fine):
+   <input type="file" id="csvfile" accept=".csv,text/csv"></label>
+ </div>
+ <div style="margin-top:8px">
+  <label style="font-size:13.5px">…or re-open an existing roster.json to edit it:
+   <input type="file" id="jsonfile" accept=".json,application/json"></label>
+ </div>
+ <div id="status"></div>
+ <table id="grid">
+  <thead><tr><th style="width:34%">Player name</th><th style="width:26%">Phone</th><th style="width:22%">Table</th><th></th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table>
+ <button id="add" class="alt">Add a player</button>
+ <button id="download" disabled>Download roster.json</button>
+ <div class="warn"><b>Phone numbers stay on this computer.</b> They live only in roster.json and on the analyzer's <b>local</b> dashboard, where they appear as a “tab ready” block so staff can open the Toast tab under the player's number. The public view carries roster <b>names only</b> — never numbers. The analyzer never writes to Toast; it shows the number, a person opens the tab.</div>
+ <p class="hint">Names on the pool dashboard come from this roster <b>assignment</b> — “roster-assigned to this table” — never from the camera, which cannot tell one player from another. A player whose plans change can be moved to another table from the dashboard's roster panel during the run; that move lasts for the run, and this file stays the permanent record — edit and re-download to change it for good.</p>
+ <p class="hint">Put <code>roster.json</code> next to <code>analyze.py</code> (the folder you run from, venv\Scripts) <b>before</b> starting the pool run. The run's first lines will say how many players the roster carried. No roster file = anonymous sessions, exactly as before. Run command:<br>
+ <code>"%PY311%" analyze.py --video screen --mode pool --pool pool.json --dashboard --dashboard-port 8767 --duration 1800 --outdir out-pool</code></p>
+</main>
+<script>
+const TABLES=Array.from({length:18},(_,i)=>'P'+(i+1));
+const rowsEl=document.getElementById('rows'),
+ statusEl=document.getElementById('status'),
+ dlBtn=document.getElementById('download');
+let players=[]; // {name, phone, table}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;')
+ .replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function draw(){
+ rowsEl.innerHTML=players.map((p,i)=>
+  '<tr><td><input type="text" data-i="'+i+'" data-f="name" value="'
+  +esc(p.name)+'"></td>'
+  +'<td><input type="text" data-i="'+i+'" data-f="phone" value="'
+  +esc(p.phone)+'"></td>'
+  +'<td><select data-i="'+i+'" data-f="table">'
+  +'<option value="">—</option>'
+  +TABLES.map(t=>'<option value="'+t+'"'
+   +(p.table===t?' selected':'')+'>'+t+'</option>').join('')
+  +'</select></td>'
+  +'<td><button class="del" data-del="'+i+'">remove</button></td></tr>'
+ ).join('')||'<tr><td colspan="4" class="hint">No players yet — load a CSV or press “Add a player”.</td></tr>';
+ rowsEl.querySelectorAll('input,select').forEach(el=>{
+  el.onchange=()=>{players[+el.dataset.i][el.dataset.f]=el.value;sync();};});
+ rowsEl.querySelectorAll('.del').forEach(b=>b.onclick=()=>{
+  players.splice(+b.dataset.del,1);draw();});
+ sync();}
+function sync(){
+ dlBtn.disabled=!players.some(p=>p.name.trim());}
+function note(msg){statusEl.textContent=msg;}
+function parseCSV(text){
+ // Small CSV reader: quotes and commas inside quotes are honoured.
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; }
+   else cell+=c; }
+  else if(c==='"') q=true;
+  else if(c===','){ row.push(cell);cell=''; }
+  else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++;
+   row.push(cell);cell='';rows.push(row);row=[]; }
+  else cell+=c; }
+ row.push(cell);rows.push(row);
+ return rows.filter(r=>r.some(c=>String(c).trim()));}
+const NAME_KEYS=['name','player','player name','playername','full name','player_name'],
+ PHONE_KEYS=['phone','phone number','phonenumber','mobile','cell','telephone','phone #','contact','phone_number'],
+ TABLE_KEYS=['table','pool table','table label','assigned table','table assignment','table_label'];
+function loadCSV(text){
+ const rows=parseCSV(text);
+ if(!rows.length){alert('That CSV has no rows.');return;}
+ const header=rows[0].map(c=>String(c).trim().toLowerCase());
+ const find=keys=>header.findIndex(c=>keys.includes(c));
+ const ni=find(NAME_KEYS),pi=find(PHONE_KEYS),ti=find(TABLE_KEYS);
+ let body,map;
+ if(ni>=0||ti>=0){
+  if(ni<0||ti<0){alert('The header row must name a player-name column and a table column.');return;}
+  map={name:ni,phone:pi,table:ti};body=rows.slice(1);
+ } else { map={name:0,phone:1,table:2};body=rows; }
+ const cell=(r,j)=>(j>=0&&j<r.length)?String(r[j]).trim():'';
+ const out=body.map(r=>({name:cell(r,map.name),phone:cell(r,map.phone),
+  table:cell(r,map.table).toUpperCase()})).filter(p=>p.name);
+ if(!out.length){alert('No players with names were found in that CSV.');return;}
+ players=out;draw();
+ note(out.length+' player(s) loaded from the CSV — check the list, then download roster.json.');}
+document.getElementById('csvfile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(loadCSV).catch(err=>alert('Could not read that CSV: '+err.message));};
+document.getElementById('jsonfile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{try{const d=JSON.parse(txt);
+   const raw=Array.isArray(d)?d:(d.players||[]);
+   players=raw.map(p=>({name:String(p.name||p.player||''),
+    phone:String(p.phone||''),table:String(p.table||'').toUpperCase()}))
+    .filter(p=>p.name);
+   draw();note(players.length+' player(s) loaded from roster.json.');
+  }catch(err){alert('That file could not be read as roster.json: '+err.message);}});};
+document.getElementById('add').onclick=()=>{
+ players.push({name:'',phone:'',table:''});draw();};
+dlBtn.onclick=()=>{
+ const data={players:players
+  .filter(p=>p.name.trim())
+  .map(p=>({name:p.name.trim(),phone:p.phone.trim(),
+            table:p.table.trim().toUpperCase()}))};
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],
+  {type:'application/json'}));
+ a.download='roster.json';a.click();};
+draw();
+</script></body></html>

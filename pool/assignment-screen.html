@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paradise Tavern — Pre-Season Assignment — Jan–Apr Season</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#141414;color:#eee}
+ header{padding:14px 18px;background:#1e1e1e;border-bottom:3px solid #c8102e}
+ h1{font-size:19px;margin:0} p.sub{margin:4px 0 0;color:#bbb;font-size:13px;line-height:1.5;max-width:900px}
+ main{padding:14px 18px}
+ button{background:#c8102e;color:#fff;border:0;border-radius:7px;padding:9px 13px;font-size:14px;cursor:pointer;margin:3px 2px}
+ button.alt{background:#333} button:disabled{opacity:.45;cursor:default}
+ button.attn{box-shadow:0 0 0 2px #ffd34d}
+ button.small{padding:5px 9px;font-size:12.5px;border-radius:6px}
+ input[type=text],select{background:#111;color:#eee;border:1px solid #444;border-radius:6px;padding:7px;font-size:13.5px}
+ .toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin:12px 0 4px}
+ .toolbar label{font-size:12px;color:#bbb;display:flex;flex-direction:column;gap:4px}
+ #counts{font-size:12.5px;color:#bbb;line-height:1.6}
+ #counts b{color:#fff}
+ #showing{font-size:12.5px;color:#bbb}
+ #status{font-size:13px;margin:8px 0;color:#9fe8b1}
+ #dirty{font-size:12.5px;color:#ffd34d;margin-left:8px}
+ #loaderror{display:none;background:#2a1313;border:1px solid #8a2a2a;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.55;margin:10px 0}
+ #teams{display:none;background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:10px 12px;margin:12px 0;max-width:1060px}
+ #teams h2{font-size:14px;margin:0 0 6px}
+ #teams .trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #262626}
+ #teams .trow:last-child{border-bottom:0}
+ #teams .tname{font-weight:700;min-width:170px}
+ #teams .tcount{color:#bbb;font-size:12.5px;min-width:86px}
+ #teams .trow.active{background:#26200a;border-radius:6px}
+ #teams input[type=text]{padding:5px 7px;font-size:13px}
+ #teams select{padding:5px;font-size:13px}
+ .gridwrap{overflow:auto;max-height:calc(100vh - 330px);min-height:200px;border:1px solid #333;border-radius:8px;margin-top:8px;background:#161616}
+ table{border-collapse:collapse;width:100%}
+ thead th{position:sticky;top:0;background:#1e1e1e;z-index:2;font-size:11px;color:#bbb;text-align:left;padding:7px 6px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #c8102e;white-space:nowrap}
+ tbody td{padding:3px 6px;font-size:13px;border-bottom:1px solid #232323;white-space:nowrap}
+ tbody tr:nth-child(even){background:#181818}
+ tbody tr:hover{background:#202020}
+ td.name{font-weight:600}
+ td.num{text-align:right}
+ td.chipcell{text-align:center}
+ .chip{width:34px;height:26px;border-radius:13px;border:1px solid #555;background:#222;color:#999;font-size:13px;cursor:pointer;padding:0;margin:0}
+ .chip:hover{border-color:#c8102e;color:#eee}
+ .chip.on{background:#c8102e;border-color:#c8102e;color:#fff;font-weight:700}
+ td select{width:86px;padding:4px}
+ td input.teamfield{width:128px;padding:4px 6px;font-size:12.5px}
+ .teambtn{padding:3px 7px;font-size:12px;border-radius:6px;margin:0 4px 0 0}
+ .hint{font-size:12.5px;color:#aaa;line-height:1.55;max-width:900px}
+ .warn{background:#2a2113;border:1px solid #8a6d1a;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.55;margin:12px 0;max-width:900px}
+ code{background:#111;padding:1px 5px;border-radius:4px}
+</style></head><body>
+<header><h1>Pre-Season Assignment — Jan–Apr Season</h1>
+<p class="sub">Brandon's <b>team allocations</b> are the only pre-season input, and they are entered here <b>once</b>. Load <b>master-apa-session-list.csv</b>, create each team with its league night, place its players on it — a player's night follows from their team — then <b>Save CSV</b>. Tables are <b>not</b> decided here: team-to-table is a day-of call, made each league night on the team-to-table screen. Works offline; this file never leaves this computer.</p></header>
+<main>
+ <div>
+  <label style="font-size:13.5px">1. Load CSV — the Master APA Session List:
+   <input type="file" id="csvfile" accept=".csv,text/csv"></label>
+ </div>
+ <div id="loaderror"></div>
+ <div id="status"></div>
+ <div id="teams"></div>
+ <div class="toolbar">
+  <label>Search by name
+   <input type="text" id="search" placeholder="Type a name…" size="22"></label>
+  <label>Show
+   <select id="nightfilter">
+    <option value="all">All players</option>
+   </select></label>
+  <label>Team
+   <select id="teamfilter"><option value="all">All teams</option></select></label>
+  <label>Tier
+   <select id="tierfilter"><option value="all">All tiers</option></select></label>
+  <span><button id="download" disabled>2. Save CSV</button><span id="dirty" style="display:none">Unsaved changes</span></span>
+  <span id="showing"></span>
+ </div>
+ <div id="counts"></div>
+ <div class="gridwrap">
+  <table id="grid">
+   <thead><tr id="headrow"><th>Player</th><th>Phone</th><th>Toast Tier</th><th>Net Score</th><th>Team</th></tr></thead>
+   <tbody id="rows"><tr><td colspan="15" class="hint" style="padding:12px">No session list loaded yet — choose master-apa-session-list.csv above.</td></tr></tbody>
+  </table>
+ </div>
+ <div class="warn"><b>Phone numbers stay on this computer.</b> They are shown here only because they already live in the session-list CSV on this PC. The analyzer's public view carries roster <b>names only</b> — never numbers.</div>
+ <p class="hint"><b>How the teams panel works.</b> Create a team with its league night (a team plays on one night). Then place players: either type the team name in a player's <b>Team</b> field (the field suggests teams already created), or press <b>Make active</b> on a team and use the <b>+ / −</b> buttons in the Team column to place players into it quickly. Placing a player writes their Team <i>and</i> marks that team's night on their row. Taking a player off a team clears their Team; their night marks stay — the night chips remain yours to adjust by hand (a player can still be marked on extra nights, or none). Renaming a team in the panel renames it on every player. Deleting a team clears its players' Team and asks first. Changing a team's night marks the new night on its current players; it never clears a mark.</p>
+ <p class="hint"><b>Default Table (optional)</b> is only a fallback — the day's team-to-table assignment, made on <code>team-table-assignment.html</code> each league night, overrides it.</p>
+ <p class="hint">How a night gets its roster: the saved CSV sits next to <code>analyze.py</code>. A pool run reads the <b>date</b> and loads every player marked under that date's league night(s) — Monday loads Mon APA; Tuesday and Wednesday load APA + BCA together; Sunday loads Sun APA + Sun BCA; Saturday loads none. Any mark counts on the night; <b>Download writes an X</b> for each assigned night and clears the rest. Run command:<br>
+ <code>"%PY311%" analyze.py --video screen --mode pool --pool pool.json --dashboard --dashboard-port 8767 --duration 1800 --outdir out-pool</code></p>
+</main>
+<datalist id="teamnames"></datalist>
+<script>
+const NIGHTS=['Mon APA','Tue APA','Wed APA','Thu APA','Fri APA',
+ 'Sun APA','Tue BCA','Wed BCA','Sun BCA'];
+const TABLES=Array.from({length:18},(_,i)=>'P'+(i+1));
+function parseCSV(text){
+ // Robust CSV reader: quotes, commas inside quotes, doubled
+ // quotes and CRLF are all honoured. Lossless apart from
+ // dropping fully blank rows at the very end of the file.
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; }
+   else cell+=c; }
+  else if(c==='"') q=true;
+  else if(c===','){ row.push(cell);cell=''; }
+  else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++;
+   row.push(cell);cell='';rows.push(row);row=[]; }
+  else cell+=c; }
+ row.push(cell);rows.push(row);
+ while(rows.length&&rows[rows.length-1].every(c=>String(c)===''))rows.pop();
+ return rows;}
+function csvCell(v){
+ v=String(v==null?'':v);
+ return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function serializeCSV(rows){
+ return '\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n';}
+function resolveColumns(header){
+ // Same contract as the analyzer's load_session_list: First
+ // Name / Last Name, all nine league-night columns and
+ // Assigned Table, matched by header name (case-insensitive).
+ // Team is optional here - ensureTeamColumn adds it when the
+ // sheet predates the column.
+ const norm=header.map(h=>String(h).trim().toLowerCase());
+ const find=name=>norm.indexOf(name.toLowerCase());
+ const cols={nights:{}},missing=[];
+ cols.first=find('First Name'); if(cols.first<0)missing.push('First Name');
+ cols.last=find('Last Name'); if(cols.last<0)missing.push('Last Name');
+ for(const n of NIGHTS){ const j=find(n);
+  if(j<0)missing.push(n); else cols.nights[n]=j; }
+ cols.table=find('Assigned Table');
+ if(cols.table<0)missing.push('Assigned Table');
+ if(missing.length)
+  throw new Error('it is missing the '+missing.join(', ')+' column(s)');
+ cols.team=find('Team');
+ cols.phone=find('Phone');
+ let t=norm.findIndex(h=>h.startsWith('toast tier'));
+ if(t<0)t=find('Tier');
+ cols.tier=t;
+ cols.net=find('Net Score');
+ return cols;}
+function ensureTeamColumn(header,rows,cols){
+ // A sheet saved before the Team column existed gains one,
+ // inserted after Last Name; every other cell is untouched.
+ if(cols.team>=0) return cols;
+ const at=cols.last+1;
+ header.splice(at,0,'Team');
+ for(const r of rows) r.splice(at,0,'');
+ return resolveColumns(header);}
+function cellAt(r,j){return j>=0&&j<r.length?String(r[j]):'';}
+function teamOf(rows,cols,i){return cellAt(rows[i],cols.team).trim();}
+function deriveTeams(rows,cols){
+ // The teams that exist in the sheet, one entry per distinct
+ // Team value: player count, and the team's night = the night
+ // marked on the most of its players (ties break in NIGHTS
+ // order; a team whose players carry no marks yet has '').
+ const byName={};
+ for(let i=0;i<rows.length;i++){
+  const t=teamOf(rows,cols,i); if(!t)continue;
+  const e=byName[t]||(byName[t]={name:t,count:0,marks:{}});
+  e.count++;
+  for(const n of NIGHTS)
+   if(cellAt(rows[i],cols.nights[n]).trim()!=='')
+    e.marks[n]=(e.marks[n]||0)+1;}
+ return Object.values(byName).map(e=>{
+  let night='',best=0;
+  for(const n of NIGHTS)
+   if((e.marks[n]||0)>best){best=e.marks[n];night=n;}
+  return {name:e.name,count:e.count,night};});}
+function assignToTeam(rows,cols,i,teamName,night){
+ // Place player i on a team: write their Team, and when the
+ // team's night is known, mark that night on their row (a
+ // player's night follows from their team).
+ rows[i][cols.team]=teamName;
+ if(night&&cols.nights[night]!=null
+  &&cellAt(rows[i],cols.nights[night]).trim()==='')
+  rows[i][cols.nights[night]]='X';}
+function removeFromTeam(rows,cols,i){
+ rows[i][cols.team]='';}
+function setTeamNight(rows,cols,teamName,night){
+ // A team's night, once set (or changed), is marked on every
+ // current member. Marks are never cleared here - the night
+ // chips adjust individuals.
+ if(!night||cols.nights[night]==null)return;
+ for(let i=0;i<rows.length;i++)
+  if(teamOf(rows,cols,i)===teamName
+   &&cellAt(rows[i],cols.nights[night]).trim()==='')
+   rows[i][cols.nights[night]]='X';}
+function renameTeam(rows,cols,oldName,newName){
+ for(let i=0;i<rows.length;i++)
+  if(teamOf(rows,cols,i)===oldName)rows[i][cols.team]=newName;}
+function deleteTeam(rows,cols,teamName){
+ for(let i=0;i<rows.length;i++)
+  if(teamOf(rows,cols,i)===teamName)rows[i][cols.team]='';}
+if (typeof module!=='undefined'&&module.exports){
+ module.exports={parseCSV,serializeCSV,resolveColumns,
+  ensureTeamColumn,deriveTeams,assignToTeam,removeFromTeam,
+  setTeamNight,renameTeam,deleteTeam,NIGHTS,TABLES};}
+if (typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+const fileEl=$('csvfile'),statusEl=$('status'),errEl=$('loaderror'),
+ tbody=$('rows'),headRow=$('headrow'),searchEl=$('search'),
+ nightFilterEl=$('nightfilter'),teamFilterEl=$('teamfilter'),
+ tierFilterEl=$('tierfilter'),teamsEl=$('teams'),
+ countsEl=$('counts'),showingEl=$('showing'),dlBtn=$('download'),
+ dirtyEl=$('dirty'),teamListEl=$('teamnames');
+let S=null; // {header, rows, cols, name}
+let teams={}; // name -> night ('' until the team's night is set)
+let activeTeam='';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;')
+ .replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function cell(r,j){return j>=0&&j<r.length?String(r[j]):'';}
+function isOn(i,night){return cell(S.rows[i],S.cols.nights[night]).trim()!=='';}
+function anyOn(i){return NIGHTS.some(n=>isOn(i,n));}
+function setDirty(on){dirtyEl.style.display=on?'':'none';
+ dlBtn.classList.toggle('attn',on);}
+function showError(msg){errEl.textContent=msg;errEl.style.display='';}
+function hideError(){errEl.style.display='none';}
+function canonTeam(name){
+ const want=String(name||'').trim().toLowerCase();
+ for(const t of Object.keys(teams))
+  if(t.toLowerCase()===want)return t;
+ return '';}
+for(const n of NIGHTS){
+ const o=document.createElement('option');o.value=n;
+ o.textContent='Assigned to '+n;nightFilterEl.appendChild(o);}
+const oNone=document.createElement('option');oNone.value='__none';
+oNone.textContent='Not assigned to any night';
+nightFilterEl.appendChild(oNone);
+// Night + Table header cells (the first five are in the HTML).
+for(const n of NIGHTS){
+ const th=document.createElement('th');th.textContent=n;headRow.appendChild(th);}
+const thT=document.createElement('th');
+thT.textContent='Default Table (optional)';
+thT.title='A fallback only - the day\u2019s team-to-table assignment overrides it';
+headRow.appendChild(thT);
+function buildTierFilter(){
+ const seen=[],cur=tierFilterEl.value;
+ for(const r of S.rows){const v=cell(r,S.cols.tier);
+  if(!seen.includes(v))seen.push(v);}
+ tierFilterEl.innerHTML='<option value="all">All tiers</option>'
+  +seen.map(v=>'<option value="'+esc(v)+'">'
+   +(v===''?'(no tier recorded)':esc(v))+'</option>').join('');
+ if(cur&&[...tierFilterEl.options].some(o=>o.value===cur))
+  tierFilterEl.value=cur;}
+function buildTeamFilter(){
+ const cur=teamFilterEl.value;
+ const names=Object.keys(teams).sort();
+ teamFilterEl.innerHTML='<option value="all">All teams</option>'
+  +'<option value="__none">No team</option>'
+  +names.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
+ if(cur&&[...teamFilterEl.options].some(o=>o.value===cur))
+  teamFilterEl.value=cur;
+ teamListEl.innerHTML=names.map(t=>'<option value="'+esc(t)+'">').join('');}
+function teamCounts(){
+ const c={};
+ for(let i=0;i<S.rows.length;i++){
+  const t=teamOf(S.rows,S.cols,i); if(t)c[t]=(c[t]||0)+1;}
+ return c;}
+function drawTeams(){
+ if(!S){teamsEl.style.display='none';return;}
+ teamsEl.style.display='';
+ const countsNow=teamCounts();
+ let h='<h2>Teams — Brandon\u2019s allocations</h2>';
+ h+='<div class="trow"><span class="tname">New team</span>'
+  +'<input type="text" id="newteamname" placeholder="Team name" size="20">'
+  +'<select id="newteamnight"><option value="">League night…</option>'
+  +NIGHTS.map(n=>'<option value="'+n+'">'+n+'</option>').join('')
+  +'</select><button type="button" class="small" id="createteam">Create team</button></div>';
+ const names=Object.keys(teams).sort();
+ if(!names.length)
+  h+='<div class="trow"><span class="tcount">No teams yet — create the first one above.</span></div>';
+ for(const t of names){
+  const night=teams[t]||'';
+  h+='<div class="trow'+(activeTeam===t?' active':'')+'" data-team="'+esc(t)+'">'
+   +'<input type="text" class="teamname" data-team="'+esc(t)+'" value="'+esc(t)+'" size="20">'
+   +'<select class="teamnight" data-team="'+esc(t)+'">'
+   +'<option value=""'+(night===''?' selected':'')+'>League night…</option>'
+   +NIGHTS.map(n=>'<option value="'+n+'"'+(night===n?' selected':'')+'>'+n+'</option>').join('')
+   +'</select>'
+   +'<span class="tcount">'+(countsNow[t]||0)+' player(s)</span>'
+   +'<button type="button" class="small alt activeteam" data-team="'+esc(t)+'">'
+   +(activeTeam===t?'Active — placing players':'Make active')+'</button>'
+   +'<button type="button" class="small alt delteam" data-team="'+esc(t)+'">Delete</button>'
+   +'</div>';}
+ teamsEl.innerHTML=h;
+ $('createteam').onclick=()=>{
+  const name=$('newteamname').value.trim();
+  const night=$('newteamnight').value;
+  if(!name){showError('Give the new team a name first.');return;}
+  if(canonTeam(name)){showError('A team named \u201C'+name+'\u201D already exists.');return;}
+  hideError();
+  teams[name]=night; buildTeamFilter(); drawTeams(); setDirty(true);
+  statusEl.textContent='Team \u201C'+name+'\u201D created'
+   +(night?' on '+night:' — pick its league night in the Teams panel')
+   +'. Make it active, then place its players with the + buttons.';};}
+function refreshTeamCells(){
+ tbody.querySelectorAll('tr').forEach(tr=>{
+  const i=+tr.dataset.i;
+  const inp=tr.querySelector('.teamfield');
+  if(inp)inp.value=teamOf(S.rows,S.cols,i);
+  const b=tr.querySelector('.teambtn');
+  if(b&&activeTeam){
+   const on=teamOf(S.rows,S.cols,i)===activeTeam;
+   b.textContent=on?'\u2212':'+';
+   b.title=(on?'Remove from ':'Add to ')+activeTeam;}});
+ drawTeams();buildTeamFilter();counts();applyFilters();}
+function rowHtml(r,i){
+ const name=(cell(r,S.cols.first)+' '+cell(r,S.cols.last)).trim();
+ const myTeam=teamOf(S.rows,S.cols,i);
+ let h='<tr data-i="'+i+'"><td class="name">'+esc(name)+'</td>'
+  +'<td>'+esc(cell(r,S.cols.phone))+'</td>'
+  +'<td>'+esc(cell(r,S.cols.tier))+'</td>'
+  +'<td class="num">'+esc(cell(r,S.cols.net))+'</td><td>';
+ if(activeTeam){
+  const on=myTeam===activeTeam;
+  h+='<button type="button" class="teambtn alt" data-i="'+i+'" title="'
+   +(on?'Remove from ':'Add to ')+esc(activeTeam)+'">'+(on?'\u2212':'+')
+   +'</button>';}
+ h+='<input type="text" class="teamfield" data-i="'+i+'" list="teamnames" value="'
+  +esc(myTeam)+'" placeholder="No team"></td>';
+ for(const n of NIGHTS){
+  const on=cell(r,S.cols.nights[n]).trim()!=='';
+  h+='<td class="chipcell"><button type="button" class="chip'
+   +(on?' on':'')+'" data-i="'+i+'" data-night="'+n+'" title="'
+   +n+' — click to '+(on?'unassign':'assign')+'">'+(on?'X':'+')
+   +'</button></td>';}
+ const cur=cell(r,S.cols.table).trim().toUpperCase();
+ const opts=TABLES.slice(); if(cur&&!opts.includes(cur))opts.push(cur);
+ h+='<td><select data-i="'+i+'" class="tablesel"><option value="">—</option>'
+  +opts.map(t=>'<option value="'+t+'"'+(cur===t?' selected':'')+'>'
+   +t+'</option>').join('')+'</select></td></tr>';
+ return h;}
+function draw(){
+ tbody.innerHTML=S.rows.map((r,i)=>rowHtml(r,i)).join('');
+ counts();applyFilters();}
+function counts(){
+ if(!S){countsEl.textContent='';return;}
+ const parts=NIGHTS.map(n=>{
+  let c=0; for(let i=0;i<S.rows.length;i++) if(isOn(i,n))c++;
+  return n+' <b>'+c+'</b>';});
+ let any=0; for(let i=0;i<S.rows.length;i++) if(anyOn(i))any++;
+ countsEl.innerHTML='Assigned per night: '+parts.join(' · ')
+  +' · On any night <b>'+any+'</b> of '+S.rows.length;}
+function applyFilters(){
+ if(!S)return;
+ const q=searchEl.value.trim().toLowerCase(),
+  nf=nightFilterEl.value,tf=tierFilterEl.value,tmf=teamFilterEl.value;
+ let shown=0;
+ tbody.querySelectorAll('tr').forEach(tr=>{
+  const i=+tr.dataset.i,r=S.rows[i];
+  const name=(cell(r,S.cols.first)+' '+cell(r,S.cols.last)).toLowerCase();
+  let ok=!q||name.includes(q);
+  if(ok&&nf==='__none')ok=!anyOn(i);
+  else if(ok&&nf!=='all')ok=isOn(i,nf);
+  if(ok&&tmf==='__none')ok=teamOf(S.rows,S.cols,i)==='';
+  else if(ok&&tmf!=='all')ok=teamOf(S.rows,S.cols,i)===tmf;
+  if(ok&&tf!=='all')ok=cell(r,S.cols.tier)===tf;
+  tr.style.display=ok?'':'none'; if(ok)shown++;});
+ showingEl.textContent='Showing '+shown+' of '+S.rows.length+' players';}
+function load(text,fname){
+ hideError();
+ let parsed;
+ try{parsed=parseCSV(text);}
+ catch(e){showError('That file could not be read as a CSV: '+e.message);return;}
+ if(parsed.length<2){
+  showError('That file has no player rows in it. Load master-apa-session-list.csv instead.');return;}
+ const header=parsed[0].map(c=>String(c));
+ let cols;
+ try{cols=resolveColumns(header);}
+ catch(e){showError('That file is not a Master APA Session List — '
+  +e.message+'. Load master-apa-session-list.csv instead.');return;}
+ const hadTeam=cols.team>=0;
+ cols=ensureTeamColumn(header,parsed.slice(1),cols);
+ const width=header.length;
+ const rows=parsed.slice(1).map(r=>{
+  const row=r.slice(); while(row.length<width)row.push(''); return row;});
+ S={header,rows,cols,name:fname};
+ teams={}; activeTeam='';
+ for(const t of deriveTeams(rows,cols)) teams[t.name]=t.night;
+ buildTierFilter();buildTeamFilter();drawTeams();draw();setDirty(false);
+ dlBtn.disabled=false;
+ statusEl.textContent=rows.length+' players loaded from '+fname
+  +(hadTeam?'':' (a Team column was added — it is in the sheet from now on)')
+  +' — create Brandon\u2019s teams above, place their players, then Download.';}
+fileEl.onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>load(t,f.name))
+  .catch(err=>showError('Could not read that file: '+err.message));};
+tbody.addEventListener('click',e=>{
+ const b=e.target.closest('.chip');
+ if(b&&S){
+  const i=+b.dataset.i,n=b.dataset.night,j=S.cols.nights[n];
+  const on=cell(S.rows[i],j).trim()!=='';
+  S.rows[i][j]=on?'':'X';
+  b.classList.toggle('on',!on); b.textContent=!on?'X':'+';
+  b.title=n+' — click to '+(!on?'unassign':'assign');
+  counts();applyFilters();setDirty(true);return;}
+ const tb=e.target.closest('.teambtn');
+ if(tb&&S&&activeTeam){
+  const i=+tb.dataset.i;
+  if(teamOf(S.rows,S.cols,i)===activeTeam)removeFromTeam(S.rows,S.cols,i);
+  else assignToTeam(S.rows,S.cols,i,activeTeam,teams[activeTeam]);
+  refreshTeamCells();setDirty(true);}});
+tbody.addEventListener('change',e=>{
+ const s=e.target.closest('.tablesel');
+ if(s&&S){S.rows[+s.dataset.i][S.cols.table]=s.value;setDirty(true);return;}
+ const tf2=e.target.closest('.teamfield');
+ if(tf2&&S){
+  const i=+tf2.dataset.i,want=tf2.value.trim();
+  if(!want){removeFromTeam(S.rows,S.cols,i);}
+  else{
+   const canon=canonTeam(want);
+   if(canon){assignToTeam(S.rows,S.cols,i,canon,teams[canon]);}
+   else{teams[want]='';assignToTeam(S.rows,S.cols,i,want,'');}}
+  refreshTeamCells();setDirty(true);}});
+teamsEl.addEventListener('change',e=>{
+ const ns=e.target.closest('.teamnight');
+ if(ns&&S){
+  const t=ns.dataset.team; teams[t]=ns.value;
+  setTeamNight(S.rows,S.cols,t,ns.value);
+  draw();refreshTeamCells();setDirty(true);return;}
+ const nm=e.target.closest('.teamname');
+ if(nm&&S){
+  const oldName=nm.dataset.team,newName=nm.value.trim();
+  if(!newName||newName===oldName){nm.value=oldName;return;}
+  if(canonTeam(newName)){showError('A team named \u201C'+newName+'\u201D already exists.');nm.value=oldName;return;}
+  hideError();
+  renameTeam(S.rows,S.cols,oldName,newName);
+  teams[newName]=teams[oldName]; delete teams[oldName];
+  if(activeTeam===oldName)activeTeam=newName;
+  draw();refreshTeamCells();setDirty(true);}});
+teamsEl.addEventListener('click',e=>{
+ const ab=e.target.closest('.activeteam');
+ if(ab&&S){
+  activeTeam=activeTeam===ab.dataset.team?'':ab.dataset.team;
+  draw();drawTeams();applyFilters();return;}
+ const db=e.target.closest('.delteam');
+ if(db&&S){
+  const t=db.dataset.team;
+  if(!window.confirm('Delete team \u201C'+t+'\u201D? Its players keep their night marks; only their Team is cleared.'))return;
+  deleteTeam(S.rows,S.cols,t); delete teams[t];
+  if(activeTeam===t)activeTeam='';
+  draw();refreshTeamCells();setDirty(true);}});
+searchEl.addEventListener('input',applyFilters);
+nightFilterEl.addEventListener('change',applyFilters);
+teamFilterEl.addEventListener('change',applyFilters);
+tierFilterEl.addEventListener('change',applyFilters);
+dlBtn.onclick=()=>{
+ if(!S)return;
+ const out=serializeCSV([S.header].concat(S.rows));
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));
+ a.download='master-apa-session-list.csv';a.click();
+ setDirty(false);
+ statusEl.textContent='Saved master-apa-session-list.csv — put it next to analyze.py and every league night loads itself from the date.';};}
+</script></body></html>

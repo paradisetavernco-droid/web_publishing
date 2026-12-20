@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paradise Tavern — Team to Table — Day-Of Assignment</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#141414;color:#eee}
+ header{padding:14px 18px;background:#1e1e1e;border-bottom:3px solid #c8102e}
+ h1{font-size:19px;margin:0} p.sub{margin:4px 0 0;color:#bbb;font-size:13px;line-height:1.5;max-width:900px}
+ main{padding:14px 18px}
+ button{background:#c8102e;color:#fff;border:0;border-radius:7px;padding:9px 13px;font-size:14px;cursor:pointer;margin:3px 2px}
+ button:disabled{opacity:.45;cursor:default}
+ input[type=text],input[type=date],select{background:#111;color:#eee;border:1px solid #444;border-radius:6px;padding:7px;font-size:13.5px}
+ .toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin:12px 0 4px}
+ .toolbar label{font-size:12px;color:#bbb;display:flex;flex-direction:column;gap:4px}
+ #summary{font-size:13px;color:#bbb;line-height:1.6;margin:6px 0}
+ #summary b{color:#fff}
+ #status{font-size:13px;margin:8px 0;color:#9fe8b1}
+ #loaderror{display:none;background:#2a1313;border:1px solid #8a2a2a;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.55;margin:10px 0}
+ #empty{display:none;background:#1e1e1e;border:1px dashed #555;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin:12px 0;max-width:900px;color:#ccc}
+ .lgroup{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#ffb3ba;margin:16px 0 4px}
+ .tgroup{background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:8px 12px;margin:8px 0;max-width:1060px}
+ .tgroup .thead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:6px;border-bottom:1px solid #2c2c2c}
+ .tgroup .tname{font-weight:700;font-size:14.5px}
+ .tgroup .tcount{color:#bbb;font-size:12.5px}
+ .tgroup label{font-size:12px;color:#bbb}
+ .prow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:5px 0;border-bottom:1px solid #222}
+ .prow:last-child{border-bottom:0}
+ .prow .pname{font-weight:600;min-width:190px}
+ .prow .pphone{color:#bbb;font-size:12.5px;min-width:120px}
+ .prow .ptier{color:#bbb;font-size:12.5px}
+ .prow select{padding:4px;width:86px}
+ #tabready{display:none;background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:10px 14px;margin:16px 0;max-width:1060px}
+ #tabready h2{font-size:14px;margin:0 0 6px}
+ #tabready .tline{font-size:13.5px;line-height:1.7}
+ #tabready .tline b{color:#fff}
+ #tabready .notable{color:#ffd34d;font-size:13px;line-height:1.6;margin-top:6px}
+ .hint{font-size:12.5px;color:#aaa;line-height:1.55;max-width:900px}
+ .warn{background:#2a2113;border:1px solid #8a6d1a;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.55;margin:12px 0;max-width:900px}
+ code{background:#111;padding:1px 5px;border-radius:4px}
+</style></head><body>
+<header><h1>Team to Table — Day-Of Assignment</h1>
+<p class="sub">Tables are decided <b>on the day</b>, team by team. Load <b>master-apa-session-list.csv</b>, pick the date (today is filled in), give each of tonight's teams its table — every player on the team inherits it, and any player can still be moved on their own — then <b>Save tonight's roster</b>. The saved <code>roster-YYYY-MM-DD.json</code> goes next to <code>analyze.py</code> and the pool run picks it up. Works offline; this file never leaves this computer.</p></header>
+<main>
+ <div class="toolbar">
+  <label>1. Load CSV — the Master APA Session List
+   <input type="file" id="csvfile" accept=".csv,text/csv"></label>
+  <label>2. Date
+   <input type="date" id="datepick"></label>
+  <span><button id="download" disabled>3. Save tonight's roster</button></span>
+ </div>
+ <div id="loaderror"></div>
+ <div id="status"></div>
+ <div id="summary"></div>
+ <div id="empty"></div>
+ <div id="groups"></div>
+ <div id="tabready"></div>
+ <div class="warn"><b>Phone numbers stay on this computer.</b> They are shown here — and in tonight's roster file — only so staff can open each Toast tab under the player's number. The analyzer's public view carries roster <b>names only</b> — never numbers.</div>
+ <p class="hint">The date names the league night(s), the same way the analyzer reads them: Monday <b>Mon APA</b>; Tuesday <b>Tue APA + Tue BCA</b>; Wednesday <b>Wed APA + Wed BCA</b>; Thursday <b>Thu APA</b>; Friday <b>Fri APA</b>; Saturday none; Sunday <b>Sun APA + Sun BCA</b>. Tonight's players are everyone marked under any of those nights in the sheet, grouped by league, then by the team Brandon allocated them to. A team's table select sets <b>every</b> player on the team at once; adjust individuals afterwards — the last change wins. A player whose sheet row carries an Assigned Table starts there, until a team table or a hand move overrides it. To run the night from this file instead of the sheet:<br>
+ <code>"%PY311%" analyze.py --video screen --mode pool --pool pool.json --roster roster-YYYY-MM-DD.json --dashboard --dashboard-port 8767 --duration 1800 --outdir out-pool</code><br>
+ (with the sheet's CSV next to analyze.py and no <code>--roster</code>, the run derives the same roster from the date on its own — this file is the frozen, table-assigned version of the night.)</p>
+</main>
+<script>
+const NIGHTS=['Mon APA','Tue APA','Wed APA','Thu APA','Fri APA',
+ 'Sun APA','Tue BCA','Wed BCA','Sun BCA'];
+const TABLES=Array.from({length:18},(_,i)=>'P'+(i+1));
+// datetime weekday (Mon=0..Sun=6) -> that date's league nights.
+// The same mapping the analyzer uses.
+const WEEKDAY_NIGHTS={0:['Mon APA'],1:['Tue APA','Tue BCA'],
+ 2:['Wed APA','Wed BCA'],3:['Thu APA'],4:['Fri APA'],5:[],
+ 6:['Sun APA','Sun BCA']};
+function parseCSV(text){
+ // Robust CSV reader: quotes, commas inside quotes, doubled
+ // quotes and CRLF are all honoured.
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; }
+   else cell+=c; }
+  else if(c==='"') q=true;
+  else if(c===','){ row.push(cell);cell=''; }
+  else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++;
+   row.push(cell);cell='';rows.push(row);row=[]; }
+  else cell+=c; }
+ row.push(cell);rows.push(row);
+ while(rows.length&&rows[rows.length-1].every(c=>String(c)===''))rows.pop();
+ return rows;}
+function resolveColumns(header){
+ // The session-list contract this screen needs: First Name /
+ // Last Name and all nine league-night columns, matched by
+ // header name (case-insensitive). Phone, Team, Tier and
+ // Assigned Table are read when present.
+ const norm=header.map(h=>String(h).trim().toLowerCase());
+ const find=name=>norm.indexOf(name.toLowerCase());
+ const cols={nights:{}},missing=[];
+ cols.first=find('First Name'); if(cols.first<0)missing.push('First Name');
+ cols.last=find('Last Name'); if(cols.last<0)missing.push('Last Name');
+ for(const n of NIGHTS){ const j=find(n);
+  if(j<0)missing.push(n); else cols.nights[n]=j; }
+ if(missing.length)
+  throw new Error('it is missing the '+missing.join(', ')+' column(s)');
+ cols.team=find('Team');
+ cols.phone=find('Phone');
+ let t=norm.findIndex(h=>h.startsWith('toast tier'));
+ if(t<0)t=find('Tier');
+ cols.tier=t;
+ cols.table=find('Assigned Table');
+ return cols;}
+function leagueNightsForDate(dateStr){
+ // 'YYYY-MM-DD' -> the league night(s) that date plays. The
+ // date is read as a plain calendar date (no timezone shift).
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr||''));
+ if(!m) return [];
+ const d=new Date(+m[1],+m[2]-1,+m[3]);
+ const wd=(d.getDay()+6)%7; // JS Sun=0..Sat=6 -> Mon=0..Sun=6
+ return WEEKDAY_NIGHTS[wd].slice();}
+function cellAt(r,j){return j>=0&&j<r.length?String(r[j]):'';}
+function tonightsPlayers(header,rows,cols,dateStr){
+ // Tonight's roster, derived from the sheet: a player is on
+ // it when any of the date's league-night columns carries a
+ // mark in their row. Each player carries the league(s) they
+ // are marked under tonight (in tonight order), their team
+ // ('' when none), tier, phone, and their starting table -
+ // the sheet's Assigned Table cell, the day-of default.
+ const nights=leagueNightsForDate(dateStr);
+ const players=[];
+ for(const r of rows){
+  const first=cellAt(r,cols.first).trim(),
+   last=cellAt(r,cols.last).trim();
+  if(!first&&!last)continue;
+  const league=nights.filter(
+   n=>cellAt(r,cols.nights[n]).trim()!=='');
+  if(!league.length)continue;
+  players.push({
+   name:(first+' '+last).trim(),
+   phone:cellAt(r,cols.phone).trim(),
+   tier:cellAt(r,cols.tier).trim(),
+   team:cellAt(r,cols.team).trim(),
+   league:league,
+   table:cellAt(r,cols.table).trim().toUpperCase()});}
+ return {date:dateStr,nights:nights,players:players};}
+function buildRoster(dateStr,sourceName,players){
+ // The dated roster file, in exactly the shape the
+ // analyzer's roster loader (and --write-roster) uses:
+ // name / phone / table / league on every player, tier and
+ // team only when present.
+ const out=[];
+ for(const p of players){
+  const item={name:p.name,phone:p.phone,table:p.table,
+   league:p.league.slice()};
+  if(p.tier)item.tier=p.tier;
+  if(p.team)item.team=p.team;
+  out.push(item);}
+ return {date:dateStr,
+  nights:leagueNightsForDate(dateStr),
+  source:sourceName,players:out};}
+if (typeof module!=='undefined'&&module.exports){
+ module.exports={parseCSV,resolveColumns,leagueNightsForDate,
+  tonightsPlayers,buildRoster,NIGHTS,TABLES,WEEKDAY_NIGHTS};}
+if (typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+const fileEl=$('csvfile'),dateEl=$('datepick'),statusEl=$('status'),
+ errEl=$('loaderror'),summaryEl=$('summary'),emptyEl=$('empty'),
+ groupsEl=$('groups'),tabEl=$('tabready'),dlBtn=$('download');
+let S=null; // {header, rows, cols, name}
+let tonight=null; // {date, nights, players:[...with .table live]}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;')
+ .replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function showError(msg){errEl.textContent=msg;errEl.style.display='';}
+function hideError(){errEl.style.display='none';}
+function denverToday(){
+ // Today's date in America/Denver as YYYY-MM-DD, from the
+ // browser's timezone data - no server, no library.
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',
+  year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const g=k=>parts.find(p=>p.type===k).value;
+ return g('year')+'-'+g('month')+'-'+g('day');}
+dateEl.value=denverToday();
+function tableOptions(cur){
+ const opts=TABLES.slice(); if(cur&&!opts.includes(cur))opts.push(cur);
+ return '<option value="">—</option>'+opts.map(t=>'<option value="'
+  +t+'"'+(cur===t?' selected':'')+'>'+t+'</option>').join('');}
+function derive(){
+ if(!S){tonight=null;render();return;}
+ tonight=tonightsPlayers(S.header,S.rows,S.cols,dateEl.value);
+ tonight.players.forEach((p,i)=>{p._i=i;});
+ render();}
+function groups(){
+ // League sections in tonight order; a player sits under
+ // their FIRST of tonight's leagues (the dashboard groups
+ // the same way). Inside a league: team groups A-Z, the
+ // teamless under 'No team listed' last.
+ const out=[];
+ for(const night of tonight.nights){
+  const inNight=tonight.players.filter(p=>p.league[0]===night);
+  if(!inNight.length)continue;
+  const byTeam={};
+  for(const p of inNight){
+   const k=p.team||'';
+   (byTeam[k]||(byTeam[k]=[])).push(p);}
+  const keys=Object.keys(byTeam).sort((a,b)=>
+   a===''?(b==='' ? 0 : 1):(b==='' ? -1 : a.localeCompare(b)));
+  out.push({night:night,teams:keys.map(k=>({team:k,players:byTeam[k]}))});}
+ return out;}
+function render(){
+ groupsEl.innerHTML='';tabEl.style.display='none';tabEl.innerHTML='';
+ if(!S){summaryEl.textContent='';emptyEl.style.display='none';
+  dlBtn.disabled=true;return;}
+ const dstr=dateEl.value;
+ const nice=new Date(+dstr.slice(0,4),+dstr.slice(5,7)-1,
+  +dstr.slice(8,10)).toLocaleDateString('en-US',
+  {weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ if(!tonight.nights.length){
+  summaryEl.innerHTML='';
+  emptyEl.style.display='';
+  emptyEl.textContent=nice+' has no league night - Saturday is '
+   +'the league\u2019s night off. Pick a league date to build its roster.';
+  dlBtn.disabled=true;return;}
+ if(!tonight.players.length){
+  summaryEl.innerHTML='';
+  emptyEl.style.display='';
+  emptyEl.textContent='No players are assigned to '
+   +tonight.nights.join(' / ')+' on '+nice+' in this sheet yet. '
+   +'Assignments come from Brandon\u2019s team allocations, entered '
+   +'on the assignment screen - a player\u2019s night follows from '
+   +'their team.';
+  dlBtn.disabled=true;return;}
+ emptyEl.style.display='none';
+ const teamSet=new Set(tonight.players.map(p=>p.team).filter(Boolean));
+ const used=new Set(tonight.players.map(p=>p.table).filter(Boolean));
+ summaryEl.innerHTML='<b>'+esc(nice)+'</b> · '
+  +tonight.nights.map(esc).join(' + ')
+  +' · <b>'+tonight.players.length+'</b> players · <b>'
+  +teamSet.size+'</b> teams · <b>'+used.size+'</b> tables in use';
+ let h='';
+ for(const g of groups()){
+  h+='<div class="lgroup">'+esc(g.night)+'</div>';
+  for(const tg of g.teams){
+   h+='<div class="tgroup"><div class="thead"><span class="tname">'
+    +esc(tg.team||'No team listed')+'</span><span class="tcount">'
+    +tg.players.length+' player(s)</span>';
+   if(tg.team){
+    const tt=tg.players[0].table;
+    const allSame=tg.players.every(p=>p.table===tt);
+    h+='<label>Team table <select class="teamtable" data-night="'
+     +esc(g.night)+'" data-team="'+esc(tg.team)+'">'
+     +tableOptions(allSame?tt:'')+'</select></label>';}
+   h+='</div>';
+   for(const p of tg.players){
+    h+='<div class="prow"><span class="pname">'+esc(p.name)+'</span>'
+     +'<span class="pphone">'+esc(p.phone||'no phone on file')+'</span>'
+     +(p.tier?'<span class="ptier">'+esc(p.tier)+'</span>':'')
+     +'<label>Table <select class="ptable" data-idx="'
+     +p._i+'">'+tableOptions(p.table)+'</select></label></div>';}
+   h+='</div>';}
+  }
+ groupsEl.innerHTML=h;
+ renderTabReady();
+ dlBtn.disabled=false;}
+function renderTabReady(){
+ const withT=tonight.players.filter(p=>p.table);
+ const noT=tonight.players.filter(p=>!p.table);
+ let h='<h2>Tab-ready list — open each Toast tab under the player\u2019s number</h2>';
+ if(withT.length){
+  h+=withT.slice().sort((a,b)=>a.table.localeCompare(b.table)
+    ||a.name.localeCompare(b.name)).map(p=>'<div class="tline"><b>'
+    +esc(p.table)+'</b> · '+esc(p.name)+' · <b>'
+    +esc(p.phone||'no phone on file')+'</b>'
+    +(p.team?' · '+esc(p.team):'')+'</div>').join('');
+ } else h+='<div class="tline">No tables set yet — give a team its table above and its players land here.</div>';
+ if(noT.length)
+  h+='<div class="notable">No table yet: '
+   +noT.map(p=>esc(p.name)).join(', ')+'</div>';
+ tabEl.innerHTML=h;tabEl.style.display='';}
+groupsEl.addEventListener('change',e=>{
+ const ts=e.target.closest('.teamtable');
+ if(ts&&tonight){
+  const t=ts.value;
+  for(const p of tonight.players)
+   if(p.team===ts.dataset.team&&p.league[0]===ts.dataset.night)
+    p.table=t;
+  render();return;}
+ const ps=e.target.closest('.ptable');
+ if(ps&&tonight){
+  const p=tonight.players[+ps.dataset.idx];
+  if(p){p.table=ps.value;render();}}});
+dateEl.addEventListener('change',derive);
+fileEl.onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{
+  hideError();
+  let parsed;
+  try{parsed=parseCSV(t);}
+  catch(err){showError('That file could not be read as a CSV: '+err.message);return;}
+  if(parsed.length<2){
+   showError('That file has no player rows in it. Load master-apa-session-list.csv instead.');return;}
+  const header=parsed[0].map(c=>String(c));
+  let cols;
+  try{cols=resolveColumns(header);}
+  catch(err){showError('That file is not a Master APA Session List — '
+   +err.message+'. Load master-apa-session-list.csv instead.');return;}
+  const width=header.length;
+  const rows=parsed.slice(1).map(r=>{
+   const row=r.slice(); while(row.length<width)row.push(''); return row;});
+  S={header,rows,cols,name:f.name};
+  derive();
+  statusEl.textContent=rows.length+' players loaded from '+f.name
+   +' — tonight\u2019s teams are below; give each its table, then Save.';})
+  .catch(err=>showError('Could not read that file: '+err.message));};
+dlBtn.onclick=()=>{
+ if(!tonight||!tonight.players.length)return;
+ const payload=buildRoster(dateEl.value,S.name,tonight.players);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,1)+'\n'],
+  {type:'application/json'}));
+ a.download='roster-'+dateEl.value+'.json';a.click();
+ statusEl.textContent='Saved roster-'+dateEl.value+'.json — put it next '
+  +'to analyze.py and run the pool night with --roster roster-'
+  +dateEl.value+'.json.';};}
+</script></body></html>
