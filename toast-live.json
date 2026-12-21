@@ -1,26 +1,38 @@
 {
-  "avg_check": 52.26,
-  "avg_per_guest": 29.59,
+  "avg_check": 52.16,
+  "avg_per_guest": 29.68,
   "business_date": "2026-12-20",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-20T20:11:32-07:00",
-  "guests": 166,
-  "net_sales": 4912.59,
-  "orders": 94,
+  "generated_at": "2026-12-20T20:17:52-07:00",
+  "guests": 174,
+  "net_sales": 5164.09,
+  "orders": 99,
   "tables": {
     "APA": {
-      "avg_check": 27.0,
-      "avg_per_guest": 27.0,
-      "guests": 22,
-      "net_sales": 594.06,
-      "orders": 22,
+      "avg_check": 29.59,
+      "avg_per_guest": 29.59,
+      "guests": 24,
+      "net_sales": 710.06,
+      "orders": 24,
       "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "Deedar",
+          "tab_number": "110",
+          "total": 27.43
+        },
+        {
+          "discounts": [],
+          "tab_name": "Karthik",
+          "tab_number": "109",
+          "total": 52.67
+        },
         {
           "discounts": [],
           "tab_name": "LANTON, LOUIS E",
           "tab_number": "101",
-          "total": 33.86
+          "total": 78.48
         },
         {
           "discounts": [
@@ -67,18 +79,34 @@
       ]
     },
     "B3": {
-      "avg_check": 40.5,
-      "avg_per_guest": 18.41,
-      "guests": 11,
-      "net_sales": 202.5,
-      "orders": 5
+      "avg_check": 46.08,
+      "avg_per_guest": 19.75,
+      "guests": 14,
+      "net_sales": 276.5,
+      "orders": 6,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "107",
+          "total": 79.54
+        }
+      ]
     },
     "B4": {
-      "avg_check": 54.0,
-      "avg_per_guest": 21.6,
-      "guests": 5,
-      "net_sales": 108.0,
-      "orders": 2
+      "avg_check": 47.0,
+      "avg_per_guest": 20.14,
+      "guests": 7,
+      "net_sales": 141.0,
+      "orders": 3,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "108",
+          "total": 35.46
+        }
+      ]
     },
     "B5": {
       "avg_check": 72.7,
@@ -88,17 +116,17 @@
       "orders": 1
     },
     "B6": {
-      "avg_check": 56.42,
-      "avg_per_guest": 21.16,
+      "avg_check": 59.25,
+      "avg_per_guest": 22.22,
       "guests": 8,
-      "net_sales": 169.26,
+      "net_sales": 177.76,
       "orders": 3,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "96",
-          "total": 94.6
+          "total": 103.73
         }
       ]
     },
