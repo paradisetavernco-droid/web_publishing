@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradise Tavern — Sales Tax Co-Pilot · November 2026</title>
+<style>
+  :root{ --red:#b3202c; --dark:#16181d; --ink:#1c1e24; --mut:#6b7280; --line:#e5e7eb;
+         --bg:#f4f4f5; --card:#ffffff; --ok:#15803d; --amber:#b45309; --amberbg:#fef3c7; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        background:var(--bg); color:var(--ink); }
+  header{ background:var(--dark); color:#fff; padding:18px 16px 14px; }
+  header .brand{ color:#f3f4f6; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  header h1{ margin:4px 0 2px; font-size:24px; line-height:1.15; }
+  header h1 span{ color:#ff5a5f; }
+  header p{ margin:2px 0 0; color:#d1d5db; font-size:13.5px; }
+  .sticky{ position:sticky; top:0; z-index:10; background:var(--card); border-bottom:1px solid var(--line);
+           padding:10px 16px; display:flex; align-items:center; gap:12px; }
+  .sticky .tax{ margin-left:auto; text-align:right; }
+  .sticky .tax small{ display:block; color:var(--mut); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+  .sticky .tax b{ font-size:20px; }
+  .bar{ height:8px; background:var(--line); border-radius:99px; overflow:hidden; flex:1; min-width:70px; }
+  .bar i{ display:block; height:100%; background:var(--ok); width:0%; transition:width .25s; }
+  .prog{ font-size:13px; color:var(--mut); white-space:nowrap; }
+  main{ max-width:760px; margin:0 auto; padding:14px 12px 40px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:14px; margin:0 0 14px; overflow:hidden; }
+  section > h2{ margin:0; padding:13px 16px 11px; font-size:16px; border-bottom:1px solid var(--line);
+                display:flex; align-items:baseline; gap:8px; }
+  section > h2 .step{ background:var(--red); color:#fff; font-size:12px; font-weight:700; border-radius:99px;
+                      padding:2px 9px; letter-spacing:.04em; }
+  section > h2 .hint{ margin-left:auto; font-size:12px; color:var(--mut); font-weight:400; }
+  .row{ display:flex; gap:11px; padding:11px 16px; border-bottom:1px solid var(--line); align-items:flex-start; }
+  .row:last-child{ border-bottom:none; }
+  .row.done{ background:#f0fdf4; }
+  .tick{ flex:0 0 auto; width:30px; height:30px; border:2px solid #c8ccd4; border-radius:9px; margin-top:1px;
+         display:flex; align-items:center; justify-content:center; cursor:pointer; background:#fff; }
+  .tick svg{ width:18px; height:18px; stroke:var(--ok); stroke-width:3.4; fill:none; opacity:0; }
+  .row.done .tick{ border-color:var(--ok); background:#dcfce7; }
+  .row.done .tick svg{ opacity:1; }
+  .row .mid{ flex:1; min-width:0; }
+  .row .name{ font-size:15px; font-weight:600; }
+  .row .note{ font-size:12.5px; color:var(--mut); margin-top:1px; line-height:1.35; }
+  .amt{ flex:0 0 auto; text-align:right; }
+  .amt input{ width:118px; font-size:15.5px; font-weight:600; text-align:right; padding:6px 8px;
+              border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  .amt input:focus{ outline:2px solid var(--red); border-color:transparent; }
+  .amt .wb{ font-size:11px; color:var(--amber); margin-top:3px; display:none; }
+  .amt.edited .wb{ display:block; }
+  .amt .fixed{ font-size:15.5px; font-weight:600; padding:6px 2px; }
+  .neg input, .neg .fixed{ color:var(--red); }
+  .total{ display:flex; align-items:baseline; padding:13px 16px; background:#fafafa; border-top:2px solid var(--dark); }
+  .total .lbl{ font-size:15px; font-weight:700; }
+  .total .val{ margin-left:auto; font-size:21px; font-weight:800; }
+  .total.grand{ background:var(--dark); color:#fff; border-top:none; }
+  .total.grand .val{ font-size:25px; }
+  .note-row .name{ font-weight:600; }
+  .flag .name::before{ content:"⚑ "; color:var(--amber); }
+  .filecard{ padding:13px 16px; border-bottom:1px solid var(--line); }
+  .filecard:last-child{ border-bottom:none; }
+  .filecard h3{ margin:0 0 4px; font-size:15px; }
+  .filecard p{ margin:0 0 8px; font-size:13px; color:var(--mut); line-height:1.4; }
+  .filecard .fig{ font-size:13.5px; background:#f9fafb; border:1px dashed var(--line); border-radius:9px;
+                  padding:8px 11px; margin:0 0 9px; line-height:1.5; }
+  .banner{ display:none; margin:0 0 14px; padding:15px 16px; border-radius:14px; font-size:16px; font-weight:700;
+           background:#dcfce7; color:#14532d; border:1px solid #86efac; text-align:center; }
+  .banner.show{ display:block; }
+  .actions{ display:flex; gap:10px; margin:4px 0 0; }
+  button.reset{ flex:1; padding:12px; font-size:14.5px; font-weight:600; border-radius:11px; cursor:pointer;
+                border:1px solid var(--line); background:#fff; color:var(--ink); }
+  footer{ max-width:760px; margin:0 auto; padding:0 16px 34px; color:var(--mut); font-size:12.5px; line-height:1.5; }
+  @media (max-width:480px){ .amt input{ width:102px; } header h1{ font-size:21px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Paradise Tavern · Lone Tree, CO</div>
+  <h1>Sales Tax <span>Co-Pilot</span></h1>
+  <p>November 2026 — eyeball each line, tick it off, and watch it add up. Colorado return due <b>Mon Dec 21, 2026</b>. Lone Tree files separately.</p>
+</header>
+
+<div class="sticky">
+  <div class="prog" id="prog">0 / 0 checked</div>
+  <div class="bar"><i id="barfill"></i></div>
+  <div class="tax"><small>Taxable sales</small><b id="stickyTax">$0.00</b></div>
+</div>
+
+<main>
+  <div class="banner" id="banner">✓ Every line eyeballed — the figures below are ready to file.</div>
+  <div id="sections"></div>
+  <div class="actions"><button class="reset" id="resetBtn">Reset ticks &amp; figures to the workbook</button></div>
+</main>
+
+<footer>
+  Figures come from <b>November-2026-sales-tax-reconciliation.xlsx</b> (reworked Dec 20, 2026, on Toast reportable sales).
+  Method: POS = Toast reportable (own taxable base); marketplace channels on payouts received; facilitators that remit
+  tax themselves are deducted; Grubhub stays in taxable; gift card sales are deducted as deferred revenue.
+  Amounts on this page can be edited to test a change — an edited line is marked, and Reset restores the workbook figures.
+  Ticks and edits are saved in this browser only. This page adds up and tracks your checks — it does not file anything. Kanthi files.
+</footer>
+
+<script>
+"use strict";
+const MONEY = n => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
+
+/* kind: "in" adds to gross · "out" deducts after gross · "ref" reference-only sum · "note"/"flag"/"file" tick-only */
+const SECTIONS = [
+  { id:"sales", step:"Step 1", title:"Sales by channel", hint:"adds up to gross", rows:[
+    { id:"pos", name:"POS — Toast reportable sales", amount:154247.01, kind:"in",
+      note:"Toast Tax Summary, own taxable amount (state/city base). Excludes the $12,812.88 of marketplace-facilitator sales rung through Toast, so channel sales count once — in their own rows below." },
+    { id:"uber", name:"Uber Eats", amount:4468.07, kind:"in",
+      note:"Uber Eats Manager, Earnings tab — Total Payout, Nov 1–30 (payouts received, per the standing method)." },
+    { id:"doordash", name:"DoorDash", amount:3053.20, kind:"in",
+      note:"Wells Fargo payouts received: Nov 6 $899.73 · Nov 13 $690.33 · Nov 20 $756.80 · Nov 27 $706.34." },
+    { id:"grubhub", name:"Grubhub", amount:433.90, kind:"in",
+      note:"November statement total (account #2924704). Restaurant sales were $587.19; the statement total is what the method uses." },
+    { id:"fooda", name:"Fooda & FoodWorx", amount:4593.16, kind:"in",
+      note:"Wells Fargo Fooda deposits: Nov 5 $1,164.61 · Nov 12 $2,102.57 · Nov 19 $950.50 · Nov 25 $375.48." },
+    { id:"sharebite", name:"Sharebite", amount:282.51, kind:"in",
+      note:"November orders per Gmail: Nov 4 Roku $191.93 + Nov 24 Starz $90.58 (incl. $20.51 tax)." },
+    { id:"tgtg", name:"Too Good To Go", amount:229.55, kind:"in",
+      note:"Dec 1 invoice gross — 45 Surprise Bags. The one channel the method carries at gross, not payout." },
+    { id:"misc", name:"Misc / Events", amount:12883.00, kind:"in",
+      note:"Zelle $340 (4 cake/event payments) + Cheque $12,538 (incl. the $12,075 CoBank event deposit) + Gift card $5 (deducted again in Step 2)." },
+    { id:"godaddy", name:"GoDaddy", amount:0.00, kind:"in",
+      note:"$0 — account created Nov 15, 2026; no November deposits." },
+    { id:"chownow", name:"ChowNow / Owner (Stripe)", amount:0.00, kind:"in",
+      note:"$0 — no Stripe deposits in the November bank file." },
+  ], total:{ label:"Gross sales (all channels)", id:"gross" } },
+
+  { id:"deduct", step:"Step 2", title:"Deductions from taxable", hint:"subtracted from gross", rows:[
+    { id:"d-uber", name:"Uber Eats — facilitator remits the tax", amount:-4468.07, kind:"out",
+      note:"Marketplace facilitator collects and remits sales tax itself — out of Paradise's taxable sales." },
+    { id:"d-dd", name:"DoorDash — facilitator remits the tax", amount:-3053.20, kind:"out",
+      note:"Same treatment as Uber Eats." },
+    { id:"d-tgtg", name:"Too Good To Go — remits tax itself", amount:-229.55, kind:"out",
+      note:"TGTG collects and submits the tax on Surprise Bags." },
+    { id:"d-gift", name:"Gift card sales — deferred revenue", amount:-5.00, kind:"out",
+      note:"A gift card is taxed when it is redeemed for food and drink, not when it is sold. November: one $5.00 E-Gift Card (Toast #134, Nov 15)." },
+    { id:"n-grub", name:"Grubhub stays IN taxable", amount:null, kind:"note",
+      note:"Standing rule (Dec 20, 2026): Grubhub is NOT deducted, even though it collected $40.38 of tax itself. Tick to confirm you've eyeballed it." },
+  ], total:{ label:"Taxable sales", id:"taxable", grand:true } },
+
+  { id:"taxref", step:"Step 3", title:"Toast tax collected — reference", hint:"what Toast already collected", rows:[
+    { id:"t-state", name:"CO state tax", amount:4475.77, kind:"ref", note:"On a taxable base of $154,247.01." },
+    { id:"t-city", name:"CO city tax", amount:3855.70, kind:"ref", note:"On a taxable base of $154,247.01." },
+    { id:"t-special", name:"CO special tax", amount:1696.22, kind:"ref", note:"On a taxable base of $154,246.56 (Toast splits the base by $0.45 between rate groups)." },
+    { id:"t-county", name:"CO county tax", amount:1544.18, kind:"ref", note:"On a taxable base of $154,246.56." },
+    { id:"t-fac3", name:"Facilitator tax — remitted by 3rd party", amount:821.53, kind:"ref", note:"On $12,180.53 of facilitator-rung sales. Not Paradise's to remit." },
+    { id:"t-fact", name:"Facilitator tax — remitted by Toast", amount:47.09, kind:"ref", note:"On $632.35 of Toast-facilitator sales. Not Paradise's to remit." },
+  ], total:{ label:"Total tax collected per Toast", id:"taxref" } },
+
+  { id:"flags", step:"Step 4", title:"Eyeball flags — known & accepted", hint:"tick each one you've seen", rows:[
+    { id:"f-gap", name:"$58.87 residual inside Toast's own numbers", amount:null, kind:"flag",
+      note:"Toast net $167,118.78 vs the sum of its Tax Summary bases $167,059.91. 0.04% of net; Toast defines its taxable amount as net sales plus gratuities eligible for the rate, so the base is not a pure split of net. Flagged in the workbook — cause not established." },
+    { id:"f-falkner", name:"Falkner Zelle $3,575 — excluded, not sales", amount:null, kind:"flag",
+      note:"Nov 9 Zelle from John Falkner Revocable Trust, memo 'OCT TREES AND TRIM' — property maintenance, confirmed not restaurant revenue (Dec 7, 2026)." },
+    { id:"f-zero", name:"13 catering orders at $0 — estimates, not sales", amount:null, kind:"flag",
+      note:"Fully discounted quotes that never became sales ($13,135.50 of discounts). $0 amount, $0 tax — nothing to file." },
+    { id:"f-exempt", name:"Tax-exempt sales: none in November", amount:null, kind:"flag",
+      note:"Toast Tax Exempt report: 'No tax-exempt checks exist for this time period.' Nothing to call out of taxable." },
+    { id:"f-orders", name:"Toast order counts differ by 31", amount:null, kind:"flag",
+      note:"Orders report lists 3,659 orders vs Sales summary 3,628. Unexplained by Toast on either page; does not change any dollar figure used here." },
+  ]},
+
+  { id:"file", step:"Step 5", title:"File it", hint:"two filings", file:true },
+];
+
+const KEY = "taxcopilot-2026-11-v1";
+let state = { ticks:{}, amounts:{} };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ticks) state = s; } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
+
+const allRows = [];
+SECTIONS.forEach(s => (s.rows||[]).forEach(r => allRows.push(r)));
+const amt = r => (r.id in state.amounts) ? state.amounts[r.id] : r.amount;
+const sum = kind => allRows.filter(r => r.kind === kind).reduce((a,r) => a + (amt(r)||0), 0);
+
+function totals(){
+  const gross = sum("in"), out = sum("out");
+  return { gross, taxable: gross + out, taxref: sum("ref") };
+}
+
+function render(){
+  const wrap = document.getElementById("sections");
+  wrap.innerHTML = "";
+  const T = totals();
+  SECTIONS.forEach(sec => {
+    const el = document.createElement("section");
+    let h = `<h2><span class="step">${sec.step}</span> ${sec.title}<span class="hint">${sec.hint||""}</span></h2>`;
+    if (sec.file){
+      h += `<div class="filecard"><h3>Colorado — monthly sales tax return</h3>
+              <p>Due <b>Monday, Dec 21, 2026</b> (the 20th is a Sunday). Enter the live figures from this page:</p>
+              <div class="fig">Gross sales: <b>${MONEY(T.gross)}</b><br>Taxable sales: <b>${MONEY(T.taxable)}</b></div>
+            </div>
+            <div class="row" data-row="file-co"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg></div>
+              <div class="mid"><div class="name">Colorado return submitted with these figures</div>
+              <div class="note">Save the confirmation with the November records.</div></div></div>
+            <div class="filecard"><h3>City of Lone Tree — home rule</h3>
+              <p>Files separately from the state, through Xpress Bill Pay, on the same taxable sales of <b>${MONEY(T.taxable)}</b>.</p></div>
+            <div class="row" data-row="file-lt"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg></div>
+              <div class="mid"><div class="name">Lone Tree return submitted (Xpress Bill Pay)</div>
+              <div class="note">Save the confirmation with the November records.</div></div></div>`;
+    } else {
+      (sec.rows||[]).forEach(r => {
+        const hasAmt = typeof r.amount === "number";
+        const edited = hasAmt && r.id in state.amounts && state.amounts[r.id] !== r.amount;
+        h += `<div class="row ${r.kind==="flag"?"flag":""} ${r.kind==="note"?"note-row":""}" data-row="${r.id}">
+          <div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg></div>
+          <div class="mid"><div class="name">${r.name}</div><div class="note">${r.note||""}</div></div>
+          ${hasAmt ? `<div class="amt ${r.kind==="out"?"neg":""} ${edited?"edited":""}">
+              <input inputmode="decimal" data-amt="${r.id}" value="${amt(r).toFixed(2)}">
+              <div class="wb">workbook: ${MONEY(r.amount)}</div></div>` : ""}
+        </div>`;
+      });
+      if (sec.total){
+        const v = sec.total.id === "gross" ? T.gross : sec.total.id === "taxable" ? T.taxable : T.taxref;
+        h += `<div class="total ${sec.total.grand?"grand":""}"><div class="lbl">${sec.total.label}</div><div class="val">${MONEY(v)}</div></div>`;
+      }
+    }
+    el.innerHTML = h;
+    wrap.appendChild(el);
+  });
+  applyTicks();
+  document.getElementById("stickyTax").textContent = MONEY(T.taxable);
+}
+
+function applyTicks(){
+  let total = 0, done = 0;
+  document.querySelectorAll("[data-row]").forEach(row => {
+    const id = row.getAttribute("data-row");
+    total++;
+    const on = !!state.ticks[id];
+    if (on) done++;
+    row.classList.toggle("done", on);
+  });
+  document.getElementById("prog").textContent = done + " / " + total + " checked";
+  document.getElementById("barfill").style.width = (total ? (done/total*100) : 0) + "%";
+  document.getElementById("banner").classList.toggle("show", total > 0 && done === total);
+}
+
+document.addEventListener("click", e => {
+  const row = e.target.closest("[data-row]");
+  if (row && !e.target.closest("input")){
+    const id = row.getAttribute("data-row");
+    state.ticks[id] = !state.ticks[id];
+    save(); applyTicks();
+  }
+});
+document.addEventListener("change", e => {
+  const inp = e.target.closest("[data-amt]");
+  if (!inp) return;
+  const id = inp.getAttribute("data-amt");
+  const v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g,""));
+  if (isNaN(v)) { render(); return; }
+  const r = allRows.find(x => x.id === id);
+  if (v === r.amount) delete state.amounts[id]; else state.amounts[id] = v;
+  save(); render();
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  state = { ticks:{}, amounts:{} }; save(); render();
+});
+render();
+</script>
+</body>
+</html>
