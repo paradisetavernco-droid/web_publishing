@@ -1,21 +1,29 @@
 {
-  "avg_check": 47.57,
-  "avg_per_guest": 30.67,
+  "avg_check": 50.68,
+  "avg_per_guest": 29.93,
   "business_date": "2026-12-20",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-20T18:06:19-07:00",
-  "guests": 76,
-  "net_sales": 2330.81,
-  "orders": 49,
+  "generated_at": "2026-12-20T18:39:49-07:00",
+  "guests": 127,
+  "net_sales": 3801.37,
+  "orders": 75,
   "tables": {
     "APA": {
-      "avg_check": 34.66,
-      "avg_per_guest": 34.66,
-      "guests": 17,
-      "net_sales": 589.24,
-      "orders": 17,
+      "avg_check": 26.79,
+      "avg_per_guest": 26.79,
+      "guests": 21,
+      "net_sales": 562.56,
+      "orders": 21,
       "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "Abhi",
+          "tab_number": "77",
+          "total": 6.98
+        },
         {
           "discounts": [],
           "tab_name": "Collin",
@@ -24,121 +32,48 @@
         },
         {
           "discounts": [],
-          "tab_name": "Sandeep",
-          "tab_number": "35",
-          "total": 3.23
-        },
-        {
-          "discounts": [],
-          "tab_name": "Jim Brown",
-          "tab_number": "34",
-          "total": 31.17
-        },
-        {
-          "discounts": [],
-          "tab_name": "Andrew Benita",
-          "tab_number": "33",
-          "total": 19.36
-        },
-        {
-          "discounts": [],
-          "tab_name": "William Dick",
-          "tab_number": "30",
-          "total": 3.23
-        },
-        {
-          "discounts": [],
-          "tab_name": "Mathew Turner",
-          "tab_number": "29",
-          "total": 6.45
-        },
-        {
-          "discounts": [],
-          "tab_name": "Katthey West",
-          "tab_number": "27",
-          "total": 36.55
-        },
-        {
-          "discounts": [],
-          "tab_name": "Karrie",
-          "tab_number": "26",
-          "total": 21.5
-        },
-        {
-          "discounts": [
-            "Open $ Item"
-          ],
-          "tab_name": "Rachelle",
-          "tab_number": "22",
-          "total": 28.21
-        },
-        {
-          "discounts": [],
           "tab_name": "Mitchelle",
           "tab_number": "15",
           "total": 23.12
-        },
-        {
-          "discounts": [],
-          "tab_name": "Sarah",
-          "tab_number": "13",
-          "total": 11.83
-        },
-        {
-          "discounts": [],
-          "tab_name": "Ryan Hustek East",
-          "tab_number": "12",
-          "total": 21.5
-        },
-        {
-          "discounts": [],
-          "tab_name": "Terrie",
-          "tab_number": "11",
-          "total": 104.82
-        },
-        {
-          "discounts": [
-            "Open $ Item",
-            "Open $ Item"
-          ],
-          "tab_name": "Emily",
-          "tab_number": "10",
-          "total": 88.43
-        },
-        {
-          "discounts": [],
-          "tab_name": "Jennifer",
-          "tab_number": "6",
-          "total": 94.6
         }
       ]
     },
     "B1": {
-      "avg_check": 56.0,
-      "avg_per_guest": 56.0,
-      "guests": 1,
-      "net_sales": 56.0,
-      "orders": 1
+      "avg_check": 55.67,
+      "avg_per_guest": 27.83,
+      "guests": 6,
+      "net_sales": 167.0,
+      "orders": 3
     },
     "B2": {
-      "avg_check": 47.5,
-      "avg_per_guest": 23.75,
-      "guests": 4,
-      "net_sales": 94.99,
-      "orders": 2
+      "avg_check": 52.44,
+      "avg_per_guest": 20.97,
+      "guests": 10,
+      "net_sales": 209.74,
+      "orders": 4,
+      "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "",
+          "tab_number": "79",
+          "total": 42.76
+        }
+      ]
     },
     "B3": {
-      "avg_check": 48.0,
-      "avg_per_guest": 24.0,
-      "guests": 2,
-      "net_sales": 48.0,
-      "orders": 1,
+      "avg_check": 39.5,
+      "avg_per_guest": 17.56,
+      "guests": 9,
+      "net_sales": 158.0,
+      "orders": 4,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
-          "tab_number": "50",
-          "total": 51.6
+          "tab_number": "84",
+          "total": 80.08
         }
       ]
     },
@@ -149,6 +84,23 @@
       "net_sales": 40.0,
       "orders": 1
     },
+    "B6": {
+      "avg_check": 41.25,
+      "avg_per_guest": 13.75,
+      "guests": 6,
+      "net_sales": 82.5,
+      "orders": 2,
+      "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "",
+          "tab_number": "81",
+          "total": 31.72
+        }
+      ]
+    },
     "BC3": {
       "avg_check": 53.0,
       "avg_per_guest": 53.0,
@@ -156,50 +108,19 @@
       "net_sales": 53.0,
       "orders": 1
     },
+    "BC4": {
+      "avg_check": 45.99,
+      "avg_per_guest": 23.0,
+      "guests": 2,
+      "net_sales": 45.99,
+      "orders": 1
+    },
     "BCA": {
-      "avg_check": 39.83,
-      "avg_per_guest": 39.83,
+      "avg_check": 40.83,
+      "avg_per_guest": 40.83,
       "guests": 6,
-      "net_sales": 239.0,
-      "orders": 6,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "Mark Turner",
-          "tab_number": "47",
-          "total": 21.5
-        },
-        {
-          "discounts": [],
-          "tab_name": "Elijah Hall",
-          "tab_number": "25",
-          "total": 25.8
-        },
-        {
-          "discounts": [],
-          "tab_name": "Brandon Voth",
-          "tab_number": "24",
-          "total": 19.35
-        },
-        {
-          "discounts": [],
-          "tab_name": "Brette",
-          "tab_number": "21",
-          "total": 40.85
-        },
-        {
-          "discounts": [],
-          "tab_name": "Thomas Scott Lessard",
-          "tab_number": "17",
-          "total": 108.57
-        },
-        {
-          "discounts": [],
-          "tab_name": "HALL, ISAIAH T",
-          "tab_number": "5",
-          "total": 40.87
-        }
-      ]
+      "net_sales": 245.0,
+      "orders": 6
     },
     "L6": {
       "avg_check": 199.56,
@@ -209,41 +130,39 @@
       "orders": 1
     },
     "S2": {
-      "avg_check": 104.5,
-      "avg_per_guest": 34.83,
+      "avg_check": 227.5,
+      "avg_per_guest": 75.83,
       "guests": 3,
-      "net_sales": 104.5,
-      "orders": 1,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "38",
-          "total": 112.34
-        }
-      ]
+      "net_sales": 227.5,
+      "orders": 1
+    },
+    "S3": {
+      "avg_check": 42.5,
+      "avg_per_guest": 42.5,
+      "guests": 1,
+      "net_sales": 42.5,
+      "orders": 1
+    },
+    "S5": {
+      "avg_check": 68.03,
+      "avg_per_guest": 17.01,
+      "guests": 4,
+      "net_sales": 68.03,
+      "orders": 1
     },
     "WB1": {
-      "avg_check": 120.25,
-      "avg_per_guest": 24.05,
-      "guests": 10,
-      "net_sales": 240.5,
-      "orders": 2,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "51",
-          "total": 96.77
-        }
-      ]
+      "avg_check": 131.33,
+      "avg_per_guest": 32.83,
+      "guests": 12,
+      "net_sales": 393.98,
+      "orders": 3
     },
     "WB2": {
-      "avg_check": 101.5,
-      "avg_per_guest": 33.83,
-      "guests": 6,
-      "net_sales": 203.0,
-      "orders": 2
+      "avg_check": 91.83,
+      "avg_per_guest": 22.96,
+      "guests": 12,
+      "net_sales": 275.5,
+      "orders": 3
     }
   }
 }
