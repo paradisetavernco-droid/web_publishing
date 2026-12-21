@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradise Tavern — Health Dashboard (Owner)</title>
+<style>
+  :root { --red:#c8102e; --black:#141414; --grey:#666; --line:#e3e3e3; --bg:#f7f5f2; --card:#fff; --ok:#1d7a3a; --bad:#b00020; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--black); }
+  header { background:var(--black); color:#fff; padding:18px 16px 14px; }
+  header h1 { margin:0; font-size:21px; letter-spacing:.2px; }
+  header h1 span { color:var(--red); }
+  header p { margin:4px 0 0; font-size:13px; color:#cfcfcf; }
+  main { max-width:860px; margin:0 auto; padding:14px 12px 40px; }
+  .day { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+  .day > button { all:unset; display:flex; width:100%; cursor:pointer; padding:14px 16px; align-items:center; gap:10px; }
+  .day > button:focus-visible { outline:2px solid var(--red); }
+  .dlabel { font-weight:700; font-size:16px; }
+  .dcount { margin-left:auto; font-weight:700; font-size:15px; white-space:nowrap; }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; letter-spacing:.4px; }
+  .badge.sub { background:#e5f3ea; color:var(--ok); }
+  .badge.open { background:#fdeef0; color:var(--bad); }
+  .chev { color:var(--grey); font-size:13px; }
+  .detail { display:none; border-top:1px solid var(--line); padding:6px 16px 14px; }
+  .day.open .detail { display:block; }
+  .meta { font-size:13px; color:var(--grey); margin:8px 0 2px; }
+  .meta b { color:var(--black); }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.6px; margin:16px 0 6px; color:var(--grey); }
+  ul.items { list-style:none; margin:0; padding:0; font-size:14px; }
+  ul.items li { padding:3px 0; display:flex; gap:8px; }
+  .ok { color:var(--ok); font-weight:700; }
+  .no { color:var(--bad); font-weight:700; }
+  .missed li { color:#7a1220; }
+  .entry { font-size:14px; padding:6px 0; border-bottom:1px dashed var(--line); }
+  .entry:last-child { border-bottom:none; }
+  .noday { background:#fff8e6; border:1px solid #ecd9a0; color:#6b5510; border-radius:10px; padding:10px 14px; font-size:14px; margin-bottom:10px; }
+  .err { background:#fdeef0; border:1px solid #f0b7c0; color:#7a1220; border-radius:10px; padding:12px 14px; font-size:14px; }
+  footer { text-align:center; color:var(--grey); font-size:12px; padding:0 12px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PARADISE <span>TAVERN</span> — Health Dashboard</h1>
+  <p>Owner view · every daily submission from the kitchen team · <span id="stamp">loading…</span></p>
+</header>
+<main id="app"><p>Loading submissions…</p></main>
+<footer>Submissions sync from the team checklist every few minutes. This page refreshes itself every minute.</footer>
+<script>
+var SECTIONS = [
+  ["1 · Person-in-charge daily controls", [["pic-cooling","Verify all cooling foods are cooling correctly"],["pic-sanitizer","Test and log dish machine sanitizer PPM"],["pic-staging","Check room-temperature food staging for time compliance"],["pic-fridges","Walk all refrigerators — verify at or below 41°F"],["pic-sign","Sign the daily food safety log"]]],
+  ["2 · Hand sinks", [["hs-empty","Zero storage in hand sinks — clear of all objects"],["hs-supplies","Every hand sink supplied with soap and paper towels"],["hs-hot","Hand sinks reach 85°F hot water"]]],
+  ["3 · Dented / compromised cans", [["cans-inspect","Every can inspected on receipt — no seam dents, bulging or rust"],["cans-discard","Compromised cans discarded immediately"]]],
+  ["4 · Dish machine sanitizer", [["san-open","OPEN check — sanitizer at or above 50 PPM chlorine"],["san-mid","Mid-shift check — sanitizer at or above 50 PPM chlorine"],["san-close","CLOSE check — sanitizer at or above 50 PPM chlorine"],["san-strips","Test strips present at the machine"],["san-bottles","Soap and sanitizer containers not empty"],["san-log","Machine log initialed"]]],
+  ["5 · Cooling — the 6-hour rule", [["cool-rule","Cooling follows the 6-hour rule (135→70°F in 2 hrs; 70→41°F in 4 more)"],["cool-depth","Food depth 2 inches or less"],["cool-method","Ice bath or ice wand used"],["cool-stir","Frequent stirring logged"],["cool-split","Large batches split into small containers"],["cool-lids","No lids until food is below 41°F"]]],
+  ["6 · Cold holding", [["cold-41","All TCS food at or below 41°F"],["cold-room","No food at room temperature unless actively cooking or under time-as-control"],["cold-expo","Expo and dessert coolers checked every 2 hours"]]],
+  ["7 · Date marking & 7-day discard", [["date-labels","Every item labeled: prep date, discard date (day 7), prepper initials"],["date-pastry","Date marking — pastry (FOH)"],["date-cookies","Date marking — cookies (FOH)"],["date-foodrun","Date marking — food run"],["date-walk","All coolers walked at OPEN"],["date-discard","Anything past 7 days discarded"]]],
+  ["8 · Chemical labeling & storage", [["chem-labels","Every working container labeled with the chemical name"],["chem-store","Chemicals stored away from food and below food level only"]]],
+  ["9 · Thawing", [["thaw-ok","Thawing only under refrigeration, cold water, or as part of cooking"],["thaw-never","No counter thawing; no overnight room-temperature thawing"]]],
+  ["10 · In-use utensil storage", [["uten-handles","Ladle and scoop handles above the food surface"],["uten-holder","Utensils rest handle-up, on a clean surface, or in their holder"],["uten-ice","Ice scoop stored outside the ice"]]],
+  ["11 · Bar (FOH)", [["bar-nipples","Bar nipples check"],["bar-napkin","Bar napkin roll near the sink"],["bar-soap","Bar soap dispenser working"]]],
+  ["Daily operations", [["op-fry","No bulk frying before 2:30 PM"],["op-hairnet","Hair nets on at all times"],["op-gloves","Gloves on at all times"],["op-barehand","No bare-hand contact with food or containers"],["op-towels","Kitchen towels near the kitchen sink"],["op-hotwater","Hot water running at the kitchen sink"],["op-linecooler","Line cooler temperature checked"],["op-icespatula","Ice spatula stored outside the ice"],["op-thawbulk","No bulk thawing before 2:30 PM"],["op-thawsmall","After 2:30 PM: thawing in small quantities only, container on the table"],["op-bins","Bins (flour, rice, lentils) on racks, covered with lids"],["op-napkin","Napkin roll near the sink"],["op-soup","Soup dispensing near the wash sink working properly"],["op-walkinqty","Walk-in items brought out in small quantities only"],["op-floor","No food or edible stuff on the floor at all"]]],
+  ["Walk-in cooler nightly", [["wi-stack","Stacking order: raw meat separated from cooked; ordered by cooking temperature"],["wi-cooling","Rapid cooling process followed"],["wi-thawing","Thawing process followed"],["wi-floor","No tubs on the floor"],["wi-speed","Speed rack rules followed — labeling times; storage or disposal by time"]]]
+];
+var TOTAL = 0; SECTIONS.forEach(function(s){ TOTAL += s[1].length; });
+var FIELDS = [["hsTemp","Hand sink hot water (°F)"],["sanOpen","Sanitizer — open (PPM)"],["sanMid","Sanitizer — mid-shift (PPM)"],["sanClose","Sanitizer — close (PPM)"],["lineCooler","Line cooler temp (°F)"]];
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+function dayLabel(iso){
+  var p = iso.split("-"); var dt = new Date(+p[0], +p[1]-1, +p[2]);
+  return dt.toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" });
+}
+function timeLabel(ms){
+  if (!ms) return "";
+  return new Date(ms).toLocaleString("en-US", { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+}
+function render(state){
+  var app = document.getElementById("app");
+  document.getElementById("stamp").textContent = "updated " + (state.generatedAt ? new Date(state.generatedAt).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) : "—");
+  var days = state.days || {};
+  var keys = Object.keys(days).sort().reverse();
+  if (!keys.length) { app.innerHTML = '<div class="err">No submissions found yet.</div>'; return; }
+  var html = "";
+  // gaps in the last 14 days
+  var gaps = [];
+  var today = new Date(); today.setHours(0,0,0,0);
+  for (var i = 1; i <= 14; i++) {
+    var dt = new Date(today); dt.setDate(dt.getDate() - i);
+    var iso = dt.getFullYear() + "-" + String(dt.getMonth()+1).padStart(2,"0") + "-" + String(dt.getDate()).padStart(2,"0");
+    if (!days[iso]) gaps.push(dayLabel(iso));
+  }
+  if (gaps.length) html += '<div class="noday"><b>No log submitted</b> for: ' + esc(gaps.join(" · ")) + '</div>';
+  keys.forEach(function(iso, idx){
+    var d = days[iso] || {};
+    var checks = d.checks || {};
+    var done = 0, missed = [];
+    SECTIONS.forEach(function(s){ s[1].forEach(function(it){ if (checks[it[0]] === true) done++; else missed.push([s[0], it[1]]); }); });
+    var sub = d.submittedAt ? '<span class="badge sub">SUBMITTED</span>' : '<span class="badge open">NOT SUBMITTED</span>';
+    html += '<div class="day' + (idx === 0 ? ' open' : '') + '">';
+    html += '<button type="button" data-day="' + iso + '"><span class="dlabel">' + esc(dayLabel(iso)) + '</span>' + sub + '<span class="dcount">' + done + ' of ' + TOTAL + '</span><span class="chev">▾</span></button>';
+    html += '<div class="detail">';
+    var meta = [];
+    if (d.signoff) meta.push('Manager sign-off: <b>' + esc(d.signoff.name) + '</b> at ' + esc(d.signoff.time));
+    if (d.wiSignoff) meta.push('Walk-in sign-off: <b>' + esc(d.wiSignoff.name) + '</b> at ' + esc(d.wiSignoff.time));
+    if (d.submittedAt) meta.push('Submitted: <b>' + esc(timeLabel(d.submittedAt)) + '</b>');
+    if (meta.length) html += '<p class="meta">' + meta.join(' · ') + '</p>';
+    var flds = d.fields || {};
+    var fhtml = "";
+    FIELDS.forEach(function(f){ if (flds[f[0]] !== undefined && flds[f[0]] !== "") fhtml += '<li><span class="ok">●</span><span>' + esc(f[1]) + ': <b>' + esc(flds[f[0]]) + '</b></span></li>'; });
+    if (fhtml) html += '<h3>Readings</h3><ul class="items">' + fhtml + '</ul>';
+    if (missed.length) {
+      html += '<h3>Missed — ' + missed.length + '</h3><ul class="items missed">';
+      missed.forEach(function(m){ html += '<li><span class="no">✗</span><span>' + esc(m[1]) + ' <span style="color:#999">(' + esc(m[0]) + ')</span></span></li>'; });
+      html += '</ul>';
+    } else {
+      html += '<h3>Missed</h3><ul class="items"><li><span class="ok">✓</span><span>Nothing missed — full checklist.</span></li></ul>';
+    }
+    html += '<h3>Checked — ' + done + '</h3><ul class="items">';
+    SECTIONS.forEach(function(s){ s[1].forEach(function(it){ if (checks[it[0]] === true) html += '<li><span class="ok">✓</span><span>' + esc(it[1]) + '</span></li>'; }); });
+    html += '</ul>';
+    var entries = d.entries || [];
+    if (entries.length) {
+      html += '<h3>Log entries</h3>';
+      entries.forEach(function(e){
+        var parts = [];
+        if (e.data) Object.keys(e.data).forEach(function(k){ if (e.data[k] !== "") parts.push(k + ": " + e.data[k]); });
+        html += '<div class="entry"><b>' + esc(e.label || e.type || "Entry") + '</b>' + (e.by ? ' — ' + esc(e.by) : '') + (parts.length ? '<br><span style="color:#666">' + esc(parts.join(" · ")) + '</span>' : '') + '</div>';
+      });
+    }
+    html += '</div></div>';
+  });
+  app.innerHTML = html;
+  app.querySelectorAll(".day > button").forEach(function(b){
+    b.addEventListener("click", function(){ b.parentElement.classList.toggle("open"); });
+  });
+}
+function load(){
+  fetch("state.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error("state " + r.status); return r.json(); })
+    .then(render)
+    .catch(function(e){ document.getElementById("app").innerHTML = '<div class="err">Could not load the submissions file (' + esc(e.message) + '). It publishes with the next team sync.</div>'; });
+}
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
