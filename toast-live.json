@@ -1,13 +1,13 @@
 {
-  "avg_check": 50.68,
-  "avg_per_guest": 29.93,
+  "avg_check": 51.78,
+  "avg_per_guest": 29.92,
   "business_date": "2026-12-20",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-20T18:39:49-07:00",
-  "guests": 127,
-  "net_sales": 3801.37,
-  "orders": 75,
+  "generated_at": "2026-12-20T18:48:14-07:00",
+  "guests": 135,
+  "net_sales": 4039.13,
+  "orders": 78,
   "tables": {
     "APA": {
       "avg_check": 26.79,
@@ -46,10 +46,10 @@
       "orders": 3
     },
     "B2": {
-      "avg_check": 52.44,
-      "avg_per_guest": 20.97,
+      "avg_check": 62.44,
+      "avg_per_guest": 24.97,
       "guests": 10,
-      "net_sales": 209.74,
+      "net_sales": 249.74,
       "orders": 4,
       "tabs": [
         {
@@ -58,7 +58,7 @@
           ],
           "tab_name": "",
           "tab_number": "79",
-          "total": 42.76
+          "total": 85.76
         }
       ]
     },
@@ -67,15 +67,7 @@
       "avg_per_guest": 17.56,
       "guests": 9,
       "net_sales": 158.0,
-      "orders": 4,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "84",
-          "total": 80.08
-        }
-      ]
+      "orders": 4
     },
     "B4": {
       "avg_check": 40.0,
@@ -84,22 +76,27 @@
       "net_sales": 40.0,
       "orders": 1
     },
-    "B6": {
-      "avg_check": 41.25,
-      "avg_per_guest": 13.75,
-      "guests": 6,
-      "net_sales": 82.5,
-      "orders": 2,
+    "B5": {
+      "avg_check": 74.0,
+      "avg_per_guest": 18.5,
+      "guests": 4,
+      "net_sales": 74.0,
+      "orders": 1,
       "tabs": [
         {
-          "discounts": [
-            "Paradise Daily Happy Hour Discount (50.00%)"
-          ],
+          "discounts": [],
           "tab_name": "",
-          "tab_number": "81",
-          "total": 31.72
+          "tab_number": "88",
+          "total": 79.54
         }
       ]
+    },
+    "B6": {
+      "avg_check": 40.63,
+      "avg_per_guest": 13.54,
+      "guests": 6,
+      "net_sales": 81.26,
+      "orders": 2
     },
     "BC3": {
       "avg_check": 53.0,
@@ -137,11 +134,19 @@
       "orders": 1
     },
     "S3": {
-      "avg_check": 42.5,
-      "avg_per_guest": 42.5,
-      "guests": 1,
-      "net_sales": 42.5,
-      "orders": 1
+      "avg_check": 66.75,
+      "avg_per_guest": 33.38,
+      "guests": 4,
+      "net_sales": 133.5,
+      "orders": 2,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "86",
+          "total": 97.83
+        }
+      ]
     },
     "S5": {
       "avg_check": 68.03,
