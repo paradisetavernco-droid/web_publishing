@@ -1,1 +1,193 @@
-{"avg_check":31.96,"avg_per_guest":22.83,"business_date":"2026-12-21","contract":3,"currency":"USD","generated_at":"2026-12-21T17:05:01-07:00","guests":35,"net_sales":798.98,"orders":25,"tables":{"APA":{"avg_check":12.2,"avg_per_guest":12.2,"guests":5,"net_sales":61.0,"orders":5,"tabs":[{"discounts":[],"tab_name":"Nate West","tab_number":"25","total":27.96},{"discounts":["Paradise Daily Happy Hour Discount (50.00%)"],"tab_name":"Richard West","tab_number":"27","total":23.38},{"discounts":["Paradise Daily Happy Hour Discount (50.00%)"],"tab_name":"Dan West","tab_number":"28","total":8.08},{"discounts":["Paradise Daily Happy Hour Discount (50.00%)"],"tab_name":"Jason West","tab_number":"29","total":4.03}]},"B1":{"avg_check":18.25,"avg_per_guest":12.17,"guests":6,"net_sales":73.0,"orders":4,"tabs":[{"discounts":["Paradise Daily Happy Hour Discount (50.00%)"],"tab_name":"","tab_number":"32","total":19.91}]},"B2":{"avg_check":49.17,"avg_per_guest":21.07,"guests":7,"net_sales":147.5,"orders":3,"tabs":[{"discounts":["Paradise Daily Happy Hour Discount (50.00%)"],"tab_name":"","tab_number":"31","total":9.13}]},"B3":{"avg_check":80.5,"avg_per_guest":40.25,"guests":2,"net_sales":80.5,"orders":1},"BC3":{"avg_check":17.0,"avg_per_guest":8.5,"guests":2,"net_sales":17.0,"orders":1},"WB5":{"avg_check":107.0,"avg_per_guest":35.67,"guests":3,"net_sales":107.0,"orders":1},"WB6":{"avg_check":0.0,"avg_per_guest":0.0,"guests":1,"net_sales":0.0,"orders":1}}}
+{
+  "avg_check": 31.37,
+  "avg_per_guest": 23.53,
+  "business_date": "2026-12-21",
+  "contract": 3,
+  "currency": "USD",
+  "generated_at": "2026-12-21T17:27:29-07:00",
+  "guests": 44,
+  "net_sales": 1035.23,
+  "orders": 33,
+  "tables": {
+    "APA": {
+      "avg_check": 9.86,
+      "avg_per_guest": 9.86,
+      "guests": 9,
+      "net_sales": 88.75,
+      "orders": 9,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "Nate West",
+          "tab_number": "25",
+          "total": 27.96
+        },
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "Richard West",
+          "tab_number": "27",
+          "total": 23.38
+        },
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "Gimmison East",
+          "tab_number": "38",
+          "total": 11.27
+        },
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "Jaime West",
+          "tab_number": "34",
+          "total": 11.27
+        },
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "Dan West",
+          "tab_number": "28",
+          "total": 8.08
+        },
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "Tad",
+          "tab_number": "40",
+          "total": 4.03
+        },
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "Jason West",
+          "tab_number": "29",
+          "total": 4.03
+        },
+        {
+          "discounts": [],
+          "tab_name": "Brette",
+          "tab_number": "41",
+          "total": 3.23
+        }
+      ]
+    },
+    "B1": {
+      "avg_check": 18.63,
+      "avg_per_guest": 12.42,
+      "guests": 6,
+      "net_sales": 74.5,
+      "orders": 4,
+      "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "",
+          "tab_number": "32",
+          "total": 21.53
+        }
+      ]
+    },
+    "B2": {
+      "avg_check": 51.83,
+      "avg_per_guest": 22.21,
+      "guests": 7,
+      "net_sales": 155.5,
+      "orders": 3,
+      "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "",
+          "tab_number": "31",
+          "total": 17.73
+        }
+      ]
+    },
+    "B3": {
+      "avg_check": 80.5,
+      "avg_per_guest": 40.25,
+      "guests": 2,
+      "net_sales": 80.5,
+      "orders": 1
+    },
+    "B4": {
+      "avg_check": 27.0,
+      "avg_per_guest": 13.5,
+      "guests": 2,
+      "net_sales": 27.0,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "",
+          "tab_number": "37",
+          "total": 29.04
+        }
+      ]
+    },
+    "BC3": {
+      "avg_check": 17.0,
+      "avg_per_guest": 8.5,
+      "guests": 2,
+      "net_sales": 17.0,
+      "orders": 1
+    },
+    "BC4": {
+      "avg_check": 79.75,
+      "avg_per_guest": 79.75,
+      "guests": 1,
+      "net_sales": 79.75,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "",
+          "tab_number": "36",
+          "total": 85.72
+        }
+      ]
+    },
+    "S4": {
+      "avg_check": 73.5,
+      "avg_per_guest": 73.5,
+      "guests": 1,
+      "net_sales": 73.5,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "39",
+          "total": 79.02
+        }
+      ]
+    },
+    "WB5": {
+      "avg_check": 107.0,
+      "avg_per_guest": 35.67,
+      "guests": 3,
+      "net_sales": 107.0,
+      "orders": 1
+    },
+    "WB6": {
+      "avg_check": 0.0,
+      "avg_per_guest": 0.0,
+      "guests": 1,
+      "net_sales": 0.0,
+      "orders": 1
+    }
+  }
+}
