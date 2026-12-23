@@ -1,13 +1,13 @@
 {
-  "avg_check": 49.27,
-  "avg_per_guest": 30.32,
+  "avg_check": 49.22,
+  "avg_per_guest": 30.77,
   "business_date": "2026-12-23",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-23T16:34:21-07:00",
-  "guests": 39,
-  "net_sales": 1182.49,
-  "orders": 24,
+  "generated_at": "2026-12-23T16:46:06-07:00",
+  "guests": 40,
+  "net_sales": 1230.61,
+  "orders": 25,
   "tables": {
     "APA": {
       "avg_check": 33.0,
