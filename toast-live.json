@@ -1,12 +1,12 @@
 {
-  "avg_check": 47.3,
-  "avg_per_guest": 23.01,
+  "avg_check": 47.5,
+  "avg_per_guest": 23.11,
   "business_date": "2026-12-23",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-23T22:54:51-07:00",
+  "generated_at": "2026-12-23T23:03:17-07:00",
   "guests": 148,
-  "net_sales": 3405.27,
+  "net_sales": 3420.27,
   "orders": 72,
   "tables": {
     "APA": {
@@ -41,7 +41,7 @@
           "discounts": [],
           "tab_name": "",
           "tab_number": "80",
-          "total": 32.28
+          "total": 48.42
         }
       ]
     },
