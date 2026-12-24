@@ -4,7 +4,7 @@
   "business_date": "2026-12-23",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-23T20:33:56-07:00",
+  "generated_at": "2026-12-23T20:45:25-07:00",
   "guests": 125,
   "net_sales": 2711.7,
   "orders": 56,
@@ -43,15 +43,7 @@
       "avg_per_guest": 32.0,
       "guests": 3,
       "net_sales": 96.0,
-      "orders": 1,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "59",
-          "total": 103.19
-        }
-      ]
+      "orders": 1
     },
     "B5": {
       "avg_check": 34.83,
