@@ -1,13 +1,13 @@
 {
-  "avg_check": 46.64,
-  "avg_per_guest": 29.77,
+  "avg_check": 48.58,
+  "avg_per_guest": 26.72,
   "business_date": "2026-12-23",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-23T17:19:49-07:00",
-  "guests": 47,
-  "net_sales": 1399.11,
-  "orders": 30,
+  "generated_at": "2026-12-23T17:29:10-07:00",
+  "guests": 60,
+  "net_sales": 1603.11,
+  "orders": 33,
   "tables": {
     "APA": {
       "avg_check": 29.5,
@@ -18,7 +18,7 @@
       "tabs": [
         {
           "discounts": [
-            "Paradise Daily Happy Hour Discount"
+            "Paradise Daily Happy Hour Discount (50.00%)"
           ],
           "tab_name": "Brette",
           "tab_number": "32",
@@ -50,7 +50,7 @@
       "tabs": [
         {
           "discounts": [
-            "Paradise Daily Happy Hour Discount"
+            "Paradise Daily Happy Hour Discount (50.00%)"
           ],
           "tab_name": "",
           "tab_number": "35",
@@ -65,6 +65,23 @@
       "net_sales": 0.0,
       "orders": 1
     },
+    "L2": {
+      "avg_check": 156.5,
+      "avg_per_guest": 15.65,
+      "guests": 10,
+      "net_sales": 156.5,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "",
+          "tab_number": "36",
+          "total": 211.25
+        }
+      ]
+    },
     "L5": {
       "avg_check": 124.0,
       "avg_per_guest": 24.8,
@@ -73,11 +90,21 @@
       "orders": 1
     },
     "S2": {
-      "avg_check": 45.0,
-      "avg_per_guest": 22.5,
-      "guests": 2,
-      "net_sales": 45.0,
-      "orders": 1
+      "avg_check": 26.25,
+      "avg_per_guest": 13.12,
+      "guests": 4,
+      "net_sales": 52.5,
+      "orders": 2,
+      "tabs": [
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "",
+          "tab_number": "37",
+          "total": 8.08
+        }
+      ]
     },
     "S3": {
       "avg_check": 77.0,
