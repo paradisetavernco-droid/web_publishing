@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:03:48-07:00",
+  "generatedAt": "2026-12-24T12:43:55-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -307,7 +307,27 @@
   "today": {
     "date": "2026-12-24",
     "label": "Today — Thursday, December 24",
-    "reservations": []
+    "reservations": [
+      {
+        "date": "2026-12-24",
+        "enteredBy": "WhatsApp agent",
+        "guestName": "Srini Boddeda",
+        "guestPhone": "+15103756287",
+        "id": "phone-2026-12-24-srini-boddeda-my1yyn1m-fh7c",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Booked via WhatsApp",
+        "occasion": "",
+        "partySize": 13,
+        "resyStatus": "booked",
+        "source": "phone",
+        "tableLabel": "",
+        "teamStatus": "unmarked",
+        "timeLabel": "6:00 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      }
+    ]
   },
   "tomorrow": {
     "date": "2026-12-25",
