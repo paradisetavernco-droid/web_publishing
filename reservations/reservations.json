@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T14:33:48-07:00",
+  "generatedAt": "2026-12-24T15:09:31-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -344,6 +344,25 @@
         "notes": "Birthday ,",
         "occasion": "",
         "partySize": 4,
+        "resyStatus": "booked",
+        "source": "phone",
+        "tableLabel": "",
+        "teamStatus": "unmarked",
+        "timeLabel": "1:00 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
+      {
+        "date": "2026-12-25",
+        "enteredBy": "WhatsApp agent",
+        "guestName": "Srini Boddeda",
+        "guestPhone": "+15103756287",
+        "id": "phone-2026-12-25-srini-boddeda-my245qy2-cniq",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Booked via WhatsApp",
+        "occasion": "Birthday",
+        "partySize": 6,
         "resyStatus": "booked",
         "source": "phone",
         "tableLabel": "",
