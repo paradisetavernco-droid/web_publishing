@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-21",
+  "date": "2026-12-24",
   "dates": [
-    "2026-12-21"
+    "2026-12-24"
   ],
   "timezone": "America/Denver",
   "status": "approved",
@@ -10,200 +10,67 @@
   "source_file": "approved_schedule.json",
   "sports": [
     "NCAA Football",
-    "NCAA Basketball",
-    "NHL",
-    "NBA",
     "NFL"
   ],
   "schedule": [
     {
-      "id": "event-20261221-1",
-      "name": "NCAAF Myrtle Beach Bowl: Appalachian State Mountaineers vs Middle Tennessee Blue Raiders",
-      "time": "Mon • 8:55 AM",
+      "id": "event-20261224-1",
+      "name": "NCAAF Isleta New Mexico Bowl: Wyoming Cowboys vs Tulane Green Wave",
+      "time": "Thu • 12:25 PM",
       "tag": "NCAA Football",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
+      "day": "2026-12-24",
+      "day_label": "Thursday, December 24, 2026"
     },
     {
-      "id": "event-20261221-2",
-      "name": "NCAA Men's Basketball: Merrimack Warriors at Maine Black Bears",
-      "time": "Mon • 11:55 AM",
-      "tag": "NCAA Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-3",
-      "name": "NCAAF Famous Idaho Potato Bowl: Western Michigan Broncos vs Texas State Bobcats",
-      "time": "Mon • 11:55 AM",
+      "id": "event-20261224-2",
+      "name": "NCAAF Sheraton Hawai'i Bowl: San Diego State Aztecs vs UNLV Rebels",
+      "time": "Thu • 4:55 PM",
       "tag": "NCAA Football",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
+      "day": "2026-12-24",
+      "day_label": "Thursday, December 24, 2026"
     },
     {
-      "id": "event-20261221-4",
-      "name": "NHL: Washington Capitals at Toronto Maple Leafs",
-      "time": "Mon • 11:55 AM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-5",
-      "name": "NCAA Men's Basketball: Tulsa Golden Hurricane vs San Francisco Dons",
-      "time": "Mon • 12:55 PM",
-      "tag": "NCAA Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-6",
-      "name": "NCAA Men's Basketball: Utah State Aggies vs George Washington Revolutionaries",
-      "time": "Mon • 2:55 PM",
-      "tag": "NCAA Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-7",
-      "name": "NBA: Chicago Bulls at Miami Heat",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-8",
-      "name": "NBA: New York Knicks at Cleveland Cavaliers",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-9",
-      "name": "NBA: Portland Trail Blazers at Brooklyn Nets",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-10",
-      "name": "NBA: Sacramento Kings at Orlando Magic",
-      "time": "Mon • 4:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-11",
-      "name": "NCAA Men's Basketball: Bucknell Bison at Hofstra Pride",
-      "time": "Mon • 4:55 PM",
-      "tag": "NCAA Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-12",
-      "name": "NCAA Men's Basketball: Northern Illinois Huskies at Arizona Wildcats",
-      "time": "Mon • 6:10 PM",
-      "tag": "NCAA Basketball",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-13",
-      "name": "NFL: New England Patriots at Kansas City Chiefs (Monday Night Football)",
-      "time": "Mon • 6:10 PM",
+      "id": "event-20261224-3",
+      "name": "NFL: Houston Texans at Philadelphia Eagles (Thursday Night Football)",
+      "time": "Thu • 6:10 PM",
       "tag": "NFL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-14",
-      "name": "NBA: Denver Nuggets at LA Clippers",
-      "time": "Mon • 7:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
-    },
-    {
-      "id": "event-20261221-15",
-      "name": "NBA: Indiana Pacers at Los Angeles Lakers",
-      "time": "Mon • 7:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-21",
-      "day_label": "Monday, December 21, 2026"
+      "day": "2026-12-24",
+      "day_label": "Thursday, December 24, 2026"
     }
   ],
   "days": [
     {
-      "date": "2026-12-21",
-      "label": "Monday, December 21, 2026",
-      "events": 15
+      "date": "2026-12-24",
+      "label": "Thursday, December 24, 2026",
+      "events": 3
     }
   ],
   "featured": {
-    "id": "event-20261221-1",
-    "name": "NCAAF Myrtle Beach Bowl: Appalachian State Mountaineers vs Middle Tennessee Blue Raiders",
-    "detail": "Mon • 8:55 AM · NCAA Football"
+    "id": "event-20261224-1",
+    "name": "NCAAF Isleta New Mexico Bowl: Wyoming Cowboys vs Tulane Green Wave",
+    "detail": "Thu • 12:25 PM · NCAA Football"
   },
   "featured_list": [
     {
-      "id": "event-20261221-1",
-      "name": "NCAAF Myrtle Beach Bowl: Appalachian State Mountaineers vs Middle Tennessee Blue Raiders",
-      "detail": "Mon • 8:55 AM · NCAA Football"
+      "id": "event-20261224-1",
+      "name": "NCAAF Isleta New Mexico Bowl: Wyoming Cowboys vs Tulane Green Wave",
+      "detail": "Thu • 12:25 PM · NCAA Football"
     },
     {
-      "id": "event-20261221-14",
-      "name": "NBA: Denver Nuggets at LA Clippers",
-      "detail": "Mon • 7:55 PM · NBA"
+      "id": "event-20261224-3",
+      "name": "NFL: Houston Texans at Philadelphia Eagles (Thursday Night Football)",
+      "detail": "Thu • 6:10 PM · NFL"
     },
     {
-      "id": "event-20261221-3",
-      "name": "NCAAF Famous Idaho Potato Bowl: Western Michigan Broncos vs Texas State Bobcats",
-      "detail": "Mon • 11:55 AM · NCAA Football"
-    },
-    {
-      "id": "event-20261221-13",
-      "name": "NFL: New England Patriots at Kansas City Chiefs (Monday Night Football)",
-      "detail": "Mon • 6:10 PM · NFL"
-    },
-    {
-      "id": "event-20261221-8",
-      "name": "NBA: New York Knicks at Cleveland Cavaliers",
-      "detail": "Mon • 4:55 PM · NBA"
+      "id": "event-20261224-2",
+      "name": "NCAAF Sheraton Hawai'i Bowl: San Diego State Aztecs vs UNLV Rebels",
+      "detail": "Thu • 4:55 PM · NCAA Football"
     }
   ],
   "features": [
@@ -258,7 +125,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "15 games on the screens for Monday, December 21, 2026.",
+      "subtitle": "3 games on the screens for Thursday, December 24, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "Games \"On the Tap\" Today"
@@ -271,7 +138,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Monday, December 21, 2026 · Mountain Time"
+      "subtitle": "Thursday, December 24, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",

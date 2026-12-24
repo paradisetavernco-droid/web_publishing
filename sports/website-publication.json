@@ -2,160 +2,40 @@
   "schema_version": "1.0",
   "publication_status": "approved",
   "approval_scope": "daily_plan",
-  "target_date": "2026-12-21",
+  "target_date": "2026-12-24",
   "target_dates": [
-    "2026-12-21"
+    "2026-12-24"
   ],
   "timezone": "America/Denver",
   "source_file": "approved_schedule.json",
   "payload": {
     "sports": [
       {
-        "id": "event-20261221-1",
-        "title": "NCAAF Myrtle Beach Bowl: Appalachian State Mountaineers vs Middle Tennessee Blue Raiders",
+        "id": "event-20261224-1",
+        "title": "NCAAF Isleta New Mexico Bowl: Wyoming Cowboys vs Tulane Green Wave",
         "sport": "NCAA Football",
-        "start_at": "2026-12-21T08:55:00-07:00",
-        "end_at": "2026-12-21T13:00:00-07:00",
+        "start_at": "2026-12-24T12:25:00-07:00",
+        "end_at": "2026-12-24T16:55:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261221-2",
-        "title": "NCAA Men's Basketball: Merrimack Warriors at Maine Black Bears",
-        "sport": "NCAA Basketball",
-        "start_at": "2026-12-21T11:55:00-07:00",
-        "end_at": "2026-12-21T15:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-3",
-        "title": "NCAAF Famous Idaho Potato Bowl: Western Michigan Broncos vs Texas State Bobcats",
+        "id": "event-20261224-2",
+        "title": "NCAAF Sheraton Hawai'i Bowl: San Diego State Aztecs vs UNLV Rebels",
         "sport": "NCAA Football",
-        "start_at": "2026-12-21T11:55:00-07:00",
-        "end_at": "2026-12-21T17:00:00-07:00",
+        "start_at": "2026-12-24T16:55:00-07:00",
+        "end_at": "2026-12-24T20:25:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261221-4",
-        "title": "NHL: Washington Capitals at Toronto Maple Leafs",
-        "sport": "NHL",
-        "start_at": "2026-12-21T11:55:00-07:00",
-        "end_at": "2026-12-21T15:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-5",
-        "title": "NCAA Men's Basketball: Tulsa Golden Hurricane vs San Francisco Dons",
-        "sport": "NCAA Basketball",
-        "start_at": "2026-12-21T12:55:00-07:00",
-        "end_at": "2026-12-21T17:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-6",
-        "title": "NCAA Men's Basketball: Utah State Aggies vs George Washington Revolutionaries",
-        "sport": "NCAA Basketball",
-        "start_at": "2026-12-21T14:55:00-07:00",
-        "end_at": "2026-12-21T17:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-7",
-        "title": "NBA: Chicago Bulls at Miami Heat",
-        "sport": "NBA",
-        "start_at": "2026-12-21T16:55:00-07:00",
-        "end_at": "2026-12-21T20:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-8",
-        "title": "NBA: New York Knicks at Cleveland Cavaliers",
-        "sport": "NBA",
-        "start_at": "2026-12-21T16:55:00-07:00",
-        "end_at": "2026-12-21T20:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-9",
-        "title": "NBA: Portland Trail Blazers at Brooklyn Nets",
-        "sport": "NBA",
-        "start_at": "2026-12-21T16:55:00-07:00",
-        "end_at": "2026-12-21T18:15:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-10",
-        "title": "NBA: Sacramento Kings at Orlando Magic",
-        "sport": "NBA",
-        "start_at": "2026-12-21T16:55:00-07:00",
-        "end_at": "2026-12-21T18:15:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-11",
-        "title": "NCAA Men's Basketball: Bucknell Bison at Hofstra Pride",
-        "sport": "NCAA Basketball",
-        "start_at": "2026-12-21T16:55:00-07:00",
-        "end_at": "2026-12-21T18:15:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-12",
-        "title": "NCAA Men's Basketball: Northern Illinois Huskies at Arizona Wildcats",
-        "sport": "NCAA Basketball",
-        "start_at": "2026-12-21T18:10:00-07:00",
-        "end_at": "2026-12-21T22:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-13",
-        "title": "NFL: New England Patriots at Kansas City Chiefs (Monday Night Football)",
+        "id": "event-20261224-3",
+        "title": "NFL: Houston Texans at Philadelphia Eagles (Thursday Night Football)",
         "sport": "NFL",
-        "start_at": "2026-12-21T18:10:00-07:00",
-        "end_at": "2026-12-21T22:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-14",
-        "title": "NBA: Denver Nuggets at LA Clippers",
-        "sport": "NBA",
-        "start_at": "2026-12-21T19:55:00-07:00",
-        "end_at": "2026-12-21T23:59:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261221-15",
-        "title": "NBA: Indiana Pacers at Los Angeles Lakers",
-        "sport": "NBA",
-        "start_at": "2026-12-21T19:55:00-07:00",
-        "end_at": "2026-12-21T22:00:00-07:00",
+        "start_at": "2026-12-24T18:10:00-07:00",
+        "end_at": "2026-12-24T21:30:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
@@ -165,21 +45,9 @@
       {
         "path": "/sports",
         "allowed_sports": [
-          "event-20261221-1",
-          "event-20261221-2",
-          "event-20261221-3",
-          "event-20261221-4",
-          "event-20261221-5",
-          "event-20261221-6",
-          "event-20261221-7",
-          "event-20261221-8",
-          "event-20261221-9",
-          "event-20261221-10",
-          "event-20261221-11",
-          "event-20261221-12",
-          "event-20261221-13",
-          "event-20261221-14",
-          "event-20261221-15"
+          "event-20261224-1",
+          "event-20261224-2",
+          "event-20261224-3"
         ]
       }
     ]
