@@ -1,14 +1,29 @@
 {
-    "avg_check": 54.04,
-    "avg_per_guest": 36.02,
+    "avg_check": 51.55,
+    "avg_per_guest": 34.83,
     "business_date": "2026-12-24",
     "contract": 3,
     "currency": "USD",
-    "generated_at": "2026-12-24T15:04:39-07:00",
-    "guests": 33,
-    "net_sales": 1188.81,
-    "orders": 22,
+    "generated_at": "2026-12-24T15:13:38-07:00",
+    "guests": 37,
+    "net_sales": 1288.81,
+    "orders": 25,
     "tables": {
+        "APA": {
+            "avg_check": 24.0,
+            "avg_per_guest": 24.0,
+            "guests": 1,
+            "net_sales": 24.0,
+            "orders": 1,
+            "tabs": [
+                {
+                    "discounts": [],
+                    "tab_name": "BLANDIN, KARA",
+                    "tab_number": "28",
+                    "total": 25.8
+                }
+            ]
+        },
         "B1": {
             "avg_check": 74.75,
             "avg_per_guest": 37.38,
@@ -32,11 +47,19 @@
             "orders": 2
         },
         "B3": {
-            "avg_check": 65.0,
-            "avg_per_guest": 65.0,
-            "guests": 1,
-            "net_sales": 65.0,
-            "orders": 1
+            "avg_check": 52.0,
+            "avg_per_guest": 34.67,
+            "guests": 3,
+            "net_sales": 104.0,
+            "orders": 2,
+            "tabs": [
+                {
+                    "discounts": [],
+                    "tab_name": "",
+                    "tab_number": "26",
+                    "total": 41.93
+                }
+            ]
         },
         "B5": {
             "avg_check": 133.0,
