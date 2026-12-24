@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T13:23:06-07:00",
+  "generated_at": "2026-12-24T13:30:47-07:00",
   "business_date": "2026-12-24",
   "contract": 3,
-  "net_sales": 491.24,
-  "orders": 9,
-  "guests": 15,
-  "avg_check": 54.58,
-  "avg_per_guest": 32.75,
+  "net_sales": 644.24,
+  "orders": 10,
+  "guests": 17,
+  "avg_check": 64.42,
+  "avg_per_guest": 37.9,
   "currency": "USD",
   "tables": {
     "B1": {
@@ -41,15 +41,32 @@
     "B5": {
       "orders": 1,
       "guests": 2,
-      "net_sales": 41.0,
-      "avg_check": 41.0,
-      "avg_per_guest": 20.5,
+      "net_sales": 133.0,
+      "avg_check": 133.0,
+      "avg_per_guest": 66.5,
       "tabs": [
         {
           "tab_number": "11",
           "tab_name": "",
-          "total": 44.08,
+          "total": 142.96,
           "discounts": []
+        }
+      ]
+    },
+    "B6": {
+      "orders": 1,
+      "guests": 2,
+      "net_sales": 61.0,
+      "avg_check": 61.0,
+      "avg_per_guest": 30.5,
+      "tabs": [
+        {
+          "tab_number": "12",
+          "tab_name": "",
+          "total": 65.57,
+          "discounts": [
+            "Paradise Lunch Happy Hour Discount"
+          ]
         }
       ]
     },
