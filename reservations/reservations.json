@@ -1,11 +1,17 @@
 {
-  "generatedAt": "2026-12-24T15:09:31-07:00",
+  "generatedAt": "2026-12-24T17:09:30-07:00",
   "alerts": [
     {
       "kind": "checklist",
       "level": "warn",
       "text": "Opening checklist incomplete — 0 of 28 checks done",
       "detail": "28 checks still to go"
+    },
+    {
+      "kind": "late-reservation",
+      "level": "warn",
+      "text": "1 reservation past its seating time with no arrival mark",
+      "detail": "Srini Boddeda (11:30 AM)"
     }
   ],
   "opening": {
@@ -308,6 +314,25 @@
     "date": "2026-12-24",
     "label": "Today — Thursday, December 24",
     "reservations": [
+      {
+        "date": "2026-12-24",
+        "enteredBy": "WhatsApp agent",
+        "guestName": "Srini Boddeda",
+        "guestPhone": "+15103756287",
+        "id": "phone-2026-12-24-srini-boddeda-my28fl2b-7eol",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Booked via WhatsApp",
+        "occasion": "Birthday",
+        "partySize": 2,
+        "resyStatus": "booked",
+        "source": "phone",
+        "tableLabel": "",
+        "teamStatus": "unmarked",
+        "timeLabel": "11:30 AM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
       {
         "date": "2026-12-24",
         "enteredBy": "WhatsApp agent",
