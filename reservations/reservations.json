@@ -1,21 +1,15 @@
 {
-  "generatedAt": "2026-12-24T18:53:50-07:00",
+  "generatedAt": "2026-12-25T00:04:09-07:00",
   "alerts": [
     {
       "kind": "checklist",
       "level": "warn",
       "text": "Opening checklist incomplete — 0 of 28 checks done",
       "detail": "28 checks still to go"
-    },
-    {
-      "kind": "late-reservation",
-      "level": "warn",
-      "text": "3 reservations past their seating time with no arrival mark",
-      "detail": "Srini Boddeda (11:30 AM), Krishna Anantharaju (3:00 PM), Srini Boddeda (6:00 PM)"
     }
   ],
   "opening": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "openingTime": "",
     "manager": "",
     "checksDone": 0,
@@ -311,71 +305,8 @@
     "notes": ""
   },
   "today": {
-    "date": "2026-12-24",
-    "label": "Today — Thursday, December 24",
-    "reservations": [
-      {
-        "date": "2026-12-24",
-        "enteredBy": "WhatsApp agent",
-        "guestName": "Srini Boddeda",
-        "guestPhone": "+15103756287",
-        "id": "phone-2026-12-24-srini-boddeda-my28fl2b-7eol",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Booked via WhatsApp",
-        "occasion": "Birthday",
-        "partySize": 2,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "11:30 AM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      },
-      {
-        "date": "2026-12-24",
-        "enteredBy": "WhatsApp agent",
-        "guestName": "Krishna Anantharaju",
-        "guestPhone": "+16318894904",
-        "id": "phone-2026-12-24-krishna-anantharaju-my2c6j49-d9ao",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Booked via WhatsApp",
-        "occasion": "Happy Hour",
-        "partySize": 4,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "3:00 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      },
-      {
-        "date": "2026-12-24",
-        "enteredBy": "WhatsApp agent",
-        "guestName": "Srini Boddeda",
-        "guestPhone": "+15103756287",
-        "id": "phone-2026-12-24-srini-boddeda-my1yyn1m-fh7c",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Booked via WhatsApp",
-        "occasion": "",
-        "partySize": 13,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "6:00 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      }
-    ]
-  },
-  "tomorrow": {
     "date": "2026-12-25",
-    "label": "Tomorrow — Friday, December 25",
+    "label": "Today — Friday, December 25",
     "reservations": [
       {
         "date": "2026-12-25",
@@ -436,10 +367,15 @@
       }
     ]
   },
+  "tomorrow": {
+    "date": "2026-12-26",
+    "label": "Tomorrow — Saturday, December 26",
+    "reservations": []
+  },
   "openTabs": {
-    "reviewDate": "2026-12-24",
-    "businessDate": "2026-12-23",
-    "businessLabel": "Left open at the Wednesday, December 23 close",
+    "reviewDate": "2026-12-25",
+    "businessDate": "2026-12-24",
+    "businessLabel": "Left open at the Thursday, December 24 close",
     "tabs": []
   }
 }
