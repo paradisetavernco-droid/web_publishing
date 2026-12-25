@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T17:09:30-07:00",
+  "generatedAt": "2026-12-24T17:44:26-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -393,6 +393,25 @@
         "tableLabel": "",
         "teamStatus": "unmarked",
         "timeLabel": "1:00 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
+      {
+        "date": "2026-12-25",
+        "enteredBy": "WhatsApp agent",
+        "guestName": "Kanthi Boddeda",
+        "guestPhone": "+13038824316",
+        "id": "phone-2026-12-25-kanthi-boddeda-my29ol9n-7jm7",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Booked via WhatsApp",
+        "occasion": "Birthday",
+        "partySize": 4,
+        "resyStatus": "booked",
+        "source": "phone",
+        "tableLabel": "",
+        "teamStatus": "unmarked",
+        "timeLabel": "1:30 PM",
         "writeBack": "none",
         "writeBackNote": ""
       }
