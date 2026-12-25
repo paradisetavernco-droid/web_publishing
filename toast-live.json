@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-24T20:48:12-07:00",
+  "generated_at": "2026-12-24T22:23:14-07:00",
   "business_date": "2026-12-24",
   "contract": 3,
-  "net_sales": 4974.81,
-  "orders": 86,
-  "guests": 145,
-  "avg_check": 57.85,
-  "avg_per_guest": 34.31,
+  "net_sales": 5219.31,
+  "orders": 91,
+  "guests": 153,
+  "avg_check": 57.36,
+  "avg_per_guest": 34.11,
   "currency": "USD",
   "tables": {
     "APA": {
       "orders": 2,
       "guests": 2,
-      "net_sales": 50.5,
-      "avg_check": 25.25,
-      "avg_per_guest": 25.25,
+      "net_sales": 55.5,
+      "avg_check": 27.75,
+      "avg_per_guest": 27.75,
       "tabs": [
         {
           "tab_number": "57",
           "tab_name": "Brett West",
-          "total": 11.83,
+          "total": 17.19,
           "discounts": [
             "Paradise Daily Happy Hour Discount (50.00%)"
           ]
@@ -27,11 +27,19 @@
       ]
     },
     "B1": {
-      "orders": 4,
-      "guests": 10,
-      "net_sales": 364.99,
-      "avg_check": 91.25,
-      "avg_per_guest": 36.5
+      "orders": 5,
+      "guests": 13,
+      "net_sales": 470.99,
+      "avg_check": 94.2,
+      "avg_per_guest": 36.23,
+      "tabs": [
+        {
+          "tab_number": "102",
+          "tab_name": "",
+          "total": 113.94,
+          "discounts": []
+        }
+      ]
     },
     "B2": {
       "orders": 6,
@@ -41,11 +49,19 @@
       "avg_per_guest": 20.38
     },
     "B3": {
-      "orders": 5,
-      "guests": 10,
-      "net_sales": 253.52,
-      "avg_check": 50.7,
-      "avg_per_guest": 25.35
+      "orders": 6,
+      "guests": 12,
+      "net_sales": 278.02,
+      "avg_check": 46.34,
+      "avg_per_guest": 23.17,
+      "tabs": [
+        {
+          "tab_number": "98",
+          "tab_name": "",
+          "total": 26.32,
+          "discounts": []
+        }
+      ]
     },
     "B4": {
       "orders": 1,
@@ -71,9 +87,9 @@
     "BC1": {
       "orders": 1,
       "guests": 7,
-      "net_sales": 439.0,
-      "avg_check": 439.0,
-      "avg_per_guest": 62.71,
+      "net_sales": 512.0,
+      "avg_check": 512.0,
+      "avg_per_guest": 73.14,
       "tabs": [
         {
           "tab_number": "71",
@@ -84,7 +100,7 @@
         {
           "tab_number": "83",
           "tab_name": "",
-          "total": 253.73,
+          "total": 346.81,
           "discounts": []
         }
       ]
