@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:03:58-07:00",
+  "generatedAt": "2026-12-24T18:53:50-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -10,8 +10,8 @@
     {
       "kind": "late-reservation",
       "level": "warn",
-      "text": "2 reservations past their seating time with no arrival mark",
-      "detail": "Srini Boddeda (11:30 AM), Srini Boddeda (6:00 PM)"
+      "text": "3 reservations past their seating time with no arrival mark",
+      "detail": "Srini Boddeda (11:30 AM), Krishna Anantharaju (3:00 PM), Srini Boddeda (6:00 PM)"
     }
   ],
   "opening": {
@@ -330,6 +330,25 @@
         "tableLabel": "",
         "teamStatus": "unmarked",
         "timeLabel": "11:30 AM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
+      {
+        "date": "2026-12-24",
+        "enteredBy": "WhatsApp agent",
+        "guestName": "Krishna Anantharaju",
+        "guestPhone": "+16318894904",
+        "id": "phone-2026-12-24-krishna-anantharaju-my2c6j49-d9ao",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Booked via WhatsApp",
+        "occasion": "Happy Hour",
+        "partySize": 4,
+        "resyStatus": "booked",
+        "source": "phone",
+        "tableLabel": "",
+        "teamStatus": "unmarked",
+        "timeLabel": "3:00 PM",
         "writeBack": "none",
         "writeBackNote": ""
       },
