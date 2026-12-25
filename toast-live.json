@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T19:19:23-07:00",
+  "generated_at": "2026-12-24T19:24:42-07:00",
   "business_date": "2026-12-24",
   "contract": 3,
-  "net_sales": 4079.95,
-  "orders": 71,
-  "guests": 116,
-  "avg_check": 57.46,
-  "avg_per_guest": 35.17,
+  "net_sales": 4107.85,
+  "orders": 72,
+  "guests": 118,
+  "avg_check": 57.05,
+  "avg_per_guest": 34.81,
   "currency": "USD",
   "tables": {
     "APA": {
@@ -36,7 +36,7 @@
         {
           "tab_number": "73",
           "tab_name": "",
-          "total": 135.43,
+          "total": 0.0,
           "discounts": []
         }
       ]
@@ -49,11 +49,19 @@
       "avg_per_guest": 20.28
     },
     "B3": {
-      "orders": 4,
-      "guests": 8,
-      "net_sales": 217.52,
-      "avg_check": 54.38,
-      "avg_per_guest": 27.19
+      "orders": 5,
+      "guests": 10,
+      "net_sales": 232.52,
+      "avg_check": 46.5,
+      "avg_per_guest": 23.25,
+      "tabs": [
+        {
+          "tab_number": "78",
+          "tab_name": "",
+          "total": 16.14,
+          "discounts": []
+        }
+      ]
     },
     "B4": {
       "orders": 1,
@@ -65,14 +73,14 @@
     "B5": {
       "orders": 2,
       "guests": 5,
-      "net_sales": 232.0,
-      "avg_check": 116.0,
-      "avg_per_guest": 46.4,
+      "net_sales": 248.0,
+      "avg_check": 124.0,
+      "avg_per_guest": 49.6,
       "tabs": [
         {
           "tab_number": "74",
           "tab_name": "",
-          "total": 106.39,
+          "total": 123.59,
           "discounts": []
         }
       ]
@@ -82,15 +90,7 @@
       "guests": 4,
       "net_sales": 167.0,
       "avg_check": 83.5,
-      "avg_per_guest": 41.75,
-      "tabs": [
-        {
-          "tab_number": "68",
-          "tab_name": "",
-          "total": 82.77,
-          "discounts": []
-        }
-      ]
+      "avg_per_guest": 41.75
     },
     "BC1": {
       "orders": 1,
@@ -102,7 +102,7 @@
         {
           "tab_number": "71",
           "tab_name": "",
-          "total": 141.9,
+          "total": 169.85,
           "discounts": []
         }
       ]
