@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T00:04:09-07:00",
+  "generatedAt": "2026-12-27T14:00:16-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -9,7 +9,7 @@
     }
   ],
   "opening": {
-    "date": "2026-12-25",
+    "date": "2026-12-27",
     "openingTime": "",
     "manager": "",
     "checksDone": 0,
@@ -305,77 +305,19 @@
     "notes": ""
   },
   "today": {
-    "date": "2026-12-25",
-    "label": "Today — Friday, December 25",
-    "reservations": [
-      {
-        "date": "2026-12-25",
-        "enteredBy": "WhatsApp agent",
-        "guestName": "Srini Boddeda",
-        "guestPhone": "+15103756287",
-        "id": "phone-2026-12-25-srini-boddeda-my22w76q-9rd5",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Birthday ,",
-        "occasion": "",
-        "partySize": 4,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "1:00 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      },
-      {
-        "date": "2026-12-25",
-        "enteredBy": "WhatsApp agent",
-        "guestName": "Srini Boddeda",
-        "guestPhone": "+15103756287",
-        "id": "phone-2026-12-25-srini-boddeda-my245qy2-cniq",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Booked via WhatsApp",
-        "occasion": "Birthday",
-        "partySize": 6,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "1:00 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      },
-      {
-        "date": "2026-12-25",
-        "enteredBy": "WhatsApp agent",
-        "guestName": "Kanthi Boddeda",
-        "guestPhone": "+13038824316",
-        "id": "phone-2026-12-25-kanthi-boddeda-my29ol9n-7jm7",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Booked via WhatsApp",
-        "occasion": "Birthday",
-        "partySize": 4,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "1:30 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      }
-    ]
+    "date": "2026-12-27",
+    "label": "Today — Sunday, December 27",
+    "reservations": []
   },
   "tomorrow": {
-    "date": "2026-12-26",
-    "label": "Tomorrow — Saturday, December 26",
+    "date": "2026-12-28",
+    "label": "Tomorrow — Monday, December 28",
     "reservations": []
   },
   "openTabs": {
-    "reviewDate": "2026-12-25",
-    "businessDate": "2026-12-24",
-    "businessLabel": "Left open at the Thursday, December 24 close",
+    "reviewDate": "2026-12-27",
+    "businessDate": "2026-12-26",
+    "businessLabel": "Left open at the Saturday, December 26 close",
     "tabs": []
   }
 }
