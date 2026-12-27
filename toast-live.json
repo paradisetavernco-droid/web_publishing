@@ -1,32 +1,38 @@
 {
-  "avg_check": 42.13,
-  "avg_per_guest": 32.67,
+  "avg_check": 40.87,
+  "avg_per_guest": 32.06,
   "business_date": "2026-12-27",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-27T16:17:57-07:00",
-  "guests": 49,
-  "net_sales": 1600.99,
-  "orders": 38,
+  "generated_at": "2026-12-27T16:27:07-07:00",
+  "guests": 51,
+  "net_sales": 1634.99,
+  "orders": 40,
   "tables": {
     "APA": {
-      "avg_check": 18.58,
-      "avg_per_guest": 18.58,
-      "guests": 13,
-      "net_sales": 241.5,
-      "orders": 13,
+      "avg_check": 18.37,
+      "avg_per_guest": 18.37,
+      "guests": 15,
+      "net_sales": 275.5,
+      "orders": 15,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "Andrew Martinez East",
           "tab_number": "31",
-          "total": 30.1
+          "total": 43.0
         },
         {
           "discounts": [],
           "tab_name": "Jim Brown",
           "tab_number": "16",
           "total": 29.56
+        },
+        {
+          "discounts": [],
+          "tab_name": "Elijah Hall",
+          "tab_number": "47",
+          "total": 21.5
         },
         {
           "discounts": [
@@ -47,6 +53,14 @@
           "tab_name": "Sandeep East",
           "tab_number": "3",
           "total": 11.83
+        },
+        {
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ],
+          "tab_name": "Deedar",
+          "tab_number": "48",
+          "total": 2.15
         }
       ]
     },
