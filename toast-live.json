@@ -1,12 +1,12 @@
 {
-  "avg_check": 43.84,
-  "avg_per_guest": 31.4,
+  "avg_check": 43.82,
+  "avg_per_guest": 31.38,
   "business_date": "2026-12-27",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-27T18:06:54-07:00",
+  "generated_at": "2026-12-27T18:12:01-07:00",
   "guests": 74,
-  "net_sales": 2323.74,
+  "net_sales": 2322.26,
   "orders": 53,
   "tables": {
     "APA": {
@@ -89,21 +89,11 @@
       "orders": 1
     },
     "B5": {
-      "avg_check": 39.75,
-      "avg_per_guest": 13.25,
+      "avg_check": 38.27,
+      "avg_per_guest": 12.76,
       "guests": 3,
-      "net_sales": 39.75,
-      "orders": 1,
-      "tabs": [
-        {
-          "discounts": [
-            "Paradise Daily Happy Hour Discount"
-          ],
-          "tab_name": "",
-          "tab_number": "59",
-          "total": 42.73
-        }
-      ]
+      "net_sales": 38.27,
+      "orders": 1
     },
     "BC3": {
       "avg_check": 11.99,
