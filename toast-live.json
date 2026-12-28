@@ -1,27 +1,21 @@
 {
-  "avg_check": 41.28,
-  "avg_per_guest": 29.28,
+  "avg_check": 41.27,
+  "avg_per_guest": 28.1,
   "business_date": "2026-12-27",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-27T18:48:53-07:00",
-  "guests": 86,
-  "net_sales": 2518.26,
-  "orders": 61,
+  "generated_at": "2026-12-27T19:03:45-07:00",
+  "guests": 94,
+  "net_sales": 2641.26,
+  "orders": 64,
   "tables": {
     "APA": {
-      "avg_check": 23.14,
-      "avg_per_guest": 23.14,
-      "guests": 18,
-      "net_sales": 416.5,
-      "orders": 18,
+      "avg_check": 27.97,
+      "avg_per_guest": 27.97,
+      "guests": 16,
+      "net_sales": 447.5,
+      "orders": 16,
       "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "BOKROS, STEPHEN",
-          "tab_number": "54",
-          "total": 87.06
-        },
         {
           "discounts": [
             "Paradise Daily Happy Hour Discount (50.00%)"
@@ -51,77 +45,125 @@
       ]
     },
     "B1": {
-      "avg_check": 54.0,
-      "avg_per_guest": 36.0,
-      "guests": 3,
-      "net_sales": 108.0,
+      "avg_check": 54.5,
+      "avg_per_guest": 27.25,
+      "guests": 4,
+      "net_sales": 109.0,
       "orders": 2
     },
     "B2": {
-      "avg_check": 75.31,
-      "avg_per_guest": 33.47,
-      "guests": 9,
-      "net_sales": 301.25,
-      "orders": 4
-    },
-    "B3": {
-      "avg_check": 59.0,
-      "avg_per_guest": 29.5,
-      "guests": 4,
-      "net_sales": 118.0,
+      "avg_check": 56.75,
+      "avg_per_guest": 18.92,
+      "guests": 6,
+      "net_sales": 113.5,
       "orders": 2,
       "tabs": [
         {
-          "discounts": [
-            "Paradise Daily Happy Hour Discount (50.00%)"
-          ],
+          "discounts": [],
           "tab_name": "",
-          "tab_number": "61",
-          "total": 59.11
+          "tab_number": "78",
+          "total": 66.13
         }
       ]
     },
-    "B4": {
-      "avg_check": 72.0,
-      "avg_per_guest": 24.0,
-      "guests": 3,
-      "net_sales": 72.0,
+    "B3": {
+      "avg_check": 88.0,
+      "avg_per_guest": 44.0,
+      "guests": 2,
+      "net_sales": 88.0,
       "orders": 1
     },
-    "B5": {
-      "avg_check": 38.27,
-      "avg_per_guest": 12.76,
-      "guests": 3,
-      "net_sales": 38.27,
-      "orders": 1
+    "B4": {
+      "avg_check": 41.5,
+      "avg_per_guest": 16.6,
+      "guests": 5,
+      "net_sales": 83.0,
+      "orders": 2
     },
     "BC3": {
-      "avg_check": 11.99,
-      "avg_per_guest": 11.99,
-      "guests": 1,
-      "net_sales": 11.99,
+      "avg_check": 55.0,
+      "avg_per_guest": 18.33,
+      "guests": 3,
+      "net_sales": 55.0,
+      "orders": 1
+    },
+    "H1": {
+      "avg_check": 90.0,
+      "avg_per_guest": 45.0,
+      "guests": 6,
+      "net_sales": 270.0,
+      "orders": 3
+    },
+    "H2": {
+      "avg_check": 65.5,
+      "avg_per_guest": 43.67,
+      "guests": 3,
+      "net_sales": 131.0,
+      "orders": 2
+    },
+    "H3": {
+      "avg_check": 67.0,
+      "avg_per_guest": 67.0,
+      "guests": 2,
+      "net_sales": 134.0,
+      "orders": 2
+    },
+    "S1": {
+      "avg_check": 29.0,
+      "avg_per_guest": 7.25,
+      "guests": 4,
+      "net_sales": 29.0,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "77",
+          "total": 31.19
+        }
+      ]
+    },
+    "S2": {
+      "avg_check": 56.5,
+      "avg_per_guest": 14.13,
+      "guests": 4,
+      "net_sales": 56.5,
       "orders": 1
     },
     "S3": {
-      "avg_check": 105.5,
-      "avg_per_guest": 52.75,
-      "guests": 2,
-      "net_sales": 105.5,
+      "avg_check": 37.51,
+      "avg_per_guest": 12.5,
+      "guests": 3,
+      "net_sales": 37.51,
       "orders": 1
     },
-    "S5": {
-      "avg_check": 26.5,
-      "avg_per_guest": 13.25,
+    "W1": {
+      "avg_check": 56.0,
+      "avg_per_guest": 28.0,
       "guests": 2,
-      "net_sales": 26.5,
+      "net_sales": 56.0,
+      "orders": 1
+    },
+    "W3": {
+      "avg_check": 44.0,
+      "avg_per_guest": 22.0,
+      "guests": 2,
+      "net_sales": 44.0,
+      "orders": 1
+    },
+    "W6": {
+      "avg_check": 176.01,
+      "avg_per_guest": 29.34,
+      "guests": 6,
+      "net_sales": 176.01,
       "orders": 1
     },
     "WB1": {
-      "avg_check": 51.25,
-      "avg_per_guest": 14.64,
-      "guests": 7,
-      "net_sales": 102.5,
-      "orders": 2,
+      "avg_check": 40.0,
+      "avg_per_guest": 8.0,
+      "guests": 5,
+      "net_sales": 40.0,
+      "orders": 1,
       "tabs": [
         {
           "discounts": [],
@@ -132,17 +174,17 @@
       ]
     },
     "WB2": {
-      "avg_check": 106.75,
-      "avg_per_guest": 26.69,
-      "guests": 8,
-      "net_sales": 213.5,
-      "orders": 2
+      "avg_check": 123.0,
+      "avg_per_guest": 30.75,
+      "guests": 4,
+      "net_sales": 123.0,
+      "orders": 1
     },
-    "WB6": {
-      "avg_check": 28.5,
-      "avg_per_guest": 28.5,
-      "guests": 1,
-      "net_sales": 28.5,
+    "WB3": {
+      "avg_check": 124.0,
+      "avg_per_guest": 62.0,
+      "guests": 2,
+      "net_sales": 124.0,
       "orders": 1
     }
   }
