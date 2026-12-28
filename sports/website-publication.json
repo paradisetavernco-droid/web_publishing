@@ -2,40 +2,90 @@
   "schema_version": "1.0",
   "publication_status": "approved",
   "approval_scope": "daily_plan",
-  "target_date": "2026-12-24",
+  "target_date": "2026-12-28",
   "target_dates": [
-    "2026-12-24"
+    "2026-12-28"
   ],
   "timezone": "America/Denver",
   "source_file": "approved_schedule.json",
   "payload": {
     "sports": [
       {
-        "id": "event-20261224-1",
-        "title": "NCAAF Isleta New Mexico Bowl: Wyoming Cowboys vs Tulane Green Wave",
-        "sport": "NCAA Football",
-        "start_at": "2026-12-24T12:25:00-07:00",
-        "end_at": "2026-12-24T16:55:00-07:00",
+        "id": "event-20261228-1",
+        "title": "NCAAF Military Bowl: Army vs Virginia Tech",
+        "sport": "College Football",
+        "start_at": "2026-12-28T11:55:00-07:00",
+        "end_at": "2026-12-28T16:55:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261224-2",
-        "title": "NCAAF Sheraton Hawai'i Bowl: San Diego State Aztecs vs UNLV Rebels",
-        "sport": "NCAA Football",
-        "start_at": "2026-12-24T16:55:00-07:00",
-        "end_at": "2026-12-24T20:25:00-07:00",
+        "id": "event-20261228-2",
+        "title": "NHL: Edmonton Oilers at Washington Capitals",
+        "sport": "NHL",
+        "start_at": "2026-12-28T16:55:00-07:00",
+        "end_at": "2026-12-28T18:55:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261224-3",
-        "title": "NFL: Houston Texans at Philadelphia Eagles (Thursday Night Football)",
+        "id": "event-20261228-3",
+        "title": "NHL: San Jose Sharks at Winnipeg Jets",
+        "sport": "NHL",
+        "start_at": "2026-12-28T16:55:00-07:00",
+        "end_at": "2026-12-28T18:55:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261228-4",
+        "title": "Monday Night Countdown — Giants at Lions pregame",
         "sport": "NFL",
-        "start_at": "2026-12-24T18:10:00-07:00",
-        "end_at": "2026-12-24T21:30:00-07:00",
+        "start_at": "2026-12-28T17:55:00-07:00",
+        "end_at": "2026-12-28T18:10:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261228-5",
+        "title": "NBA: Cleveland Cavaliers at Boston Celtics",
+        "sport": "NBA",
+        "start_at": "2026-12-28T17:55:00-07:00",
+        "end_at": "2026-12-28T20:25:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261228-6",
+        "title": "NFL: New York Giants at Detroit Lions (Monday Night Football)",
+        "sport": "NFL",
+        "start_at": "2026-12-28T18:10:00-07:00",
+        "end_at": "2026-12-28T21:25:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261228-7",
+        "title": "NBA: Golden State Warriors at Phoenix Suns",
+        "sport": "NBA",
+        "start_at": "2026-12-28T18:55:00-07:00",
+        "end_at": "2026-12-28T22:55:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261228-8",
+        "title": "NBA: Minnesota Timberwolves at Denver Nuggets",
+        "sport": "NBA",
+        "start_at": "2026-12-28T20:25:00-07:00",
+        "end_at": "2026-12-28T22:55:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
@@ -45,9 +95,14 @@
       {
         "path": "/sports",
         "allowed_sports": [
-          "event-20261224-1",
-          "event-20261224-2",
-          "event-20261224-3"
+          "event-20261228-1",
+          "event-20261228-2",
+          "event-20261228-3",
+          "event-20261228-4",
+          "event-20261228-5",
+          "event-20261228-6",
+          "event-20261228-7",
+          "event-20261228-8"
         ]
       }
     ]

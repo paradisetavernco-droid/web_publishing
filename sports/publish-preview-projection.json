@@ -1,76 +1,138 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "dates": [
-    "2026-12-24"
+    "2026-12-28"
   ],
   "timezone": "America/Denver",
   "status": "approved",
   "approval_scope": "daily_plan",
   "source_file": "approved_schedule.json",
   "sports": [
-    "NCAA Football",
-    "NFL"
+    "College Football",
+    "NHL",
+    "NFL",
+    "NBA"
   ],
   "schedule": [
     {
-      "id": "event-20261224-1",
-      "name": "NCAAF Isleta New Mexico Bowl: Wyoming Cowboys vs Tulane Green Wave",
-      "time": "Thu • 12:25 PM",
-      "tag": "NCAA Football",
+      "id": "event-20261228-1",
+      "name": "NCAAF Military Bowl: Army vs Virginia Tech",
+      "time": "Mon • 11:55 AM",
+      "tag": "College Football",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-24",
-      "day_label": "Thursday, December 24, 2026"
+      "day": "2026-12-28",
+      "day_label": "Monday, December 28, 2026"
     },
     {
-      "id": "event-20261224-2",
-      "name": "NCAAF Sheraton Hawai'i Bowl: San Diego State Aztecs vs UNLV Rebels",
-      "time": "Thu • 4:55 PM",
-      "tag": "NCAA Football",
+      "id": "event-20261228-2",
+      "name": "NHL: Edmonton Oilers at Washington Capitals",
+      "time": "Mon • 4:55 PM",
+      "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-24",
-      "day_label": "Thursday, December 24, 2026"
+      "day": "2026-12-28",
+      "day_label": "Monday, December 28, 2026"
     },
     {
-      "id": "event-20261224-3",
-      "name": "NFL: Houston Texans at Philadelphia Eagles (Thursday Night Football)",
-      "time": "Thu • 6:10 PM",
+      "id": "event-20261228-3",
+      "name": "NHL: San Jose Sharks at Winnipeg Jets",
+      "time": "Mon • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-28",
+      "day_label": "Monday, December 28, 2026"
+    },
+    {
+      "id": "event-20261228-4",
+      "name": "Monday Night Countdown — Giants at Lions pregame",
+      "time": "Mon • 5:55 PM",
       "tag": "NFL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-24",
-      "day_label": "Thursday, December 24, 2026"
+      "day": "2026-12-28",
+      "day_label": "Monday, December 28, 2026"
+    },
+    {
+      "id": "event-20261228-5",
+      "name": "NBA: Cleveland Cavaliers at Boston Celtics",
+      "time": "Mon • 5:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-28",
+      "day_label": "Monday, December 28, 2026"
+    },
+    {
+      "id": "event-20261228-6",
+      "name": "NFL: New York Giants at Detroit Lions (Monday Night Football)",
+      "time": "Mon • 6:10 PM",
+      "tag": "NFL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-28",
+      "day_label": "Monday, December 28, 2026"
+    },
+    {
+      "id": "event-20261228-7",
+      "name": "NBA: Golden State Warriors at Phoenix Suns",
+      "time": "Mon • 6:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-28",
+      "day_label": "Monday, December 28, 2026"
+    },
+    {
+      "id": "event-20261228-8",
+      "name": "NBA: Minnesota Timberwolves at Denver Nuggets",
+      "time": "Mon • 8:25 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-28",
+      "day_label": "Monday, December 28, 2026"
     }
   ],
   "days": [
     {
-      "date": "2026-12-24",
-      "label": "Thursday, December 24, 2026",
-      "events": 3
+      "date": "2026-12-28",
+      "label": "Monday, December 28, 2026",
+      "events": 8
     }
   ],
   "featured": {
-    "id": "event-20261224-1",
-    "name": "NCAAF Isleta New Mexico Bowl: Wyoming Cowboys vs Tulane Green Wave",
-    "detail": "Thu • 12:25 PM · NCAA Football"
+    "id": "event-20261228-1",
+    "name": "NCAAF Military Bowl: Army vs Virginia Tech",
+    "detail": "Mon • 11:55 AM · College Football"
   },
   "featured_list": [
     {
-      "id": "event-20261224-1",
-      "name": "NCAAF Isleta New Mexico Bowl: Wyoming Cowboys vs Tulane Green Wave",
-      "detail": "Thu • 12:25 PM · NCAA Football"
+      "id": "event-20261228-1",
+      "name": "NCAAF Military Bowl: Army vs Virginia Tech",
+      "detail": "Mon • 11:55 AM · College Football"
     },
     {
-      "id": "event-20261224-3",
-      "name": "NFL: Houston Texans at Philadelphia Eagles (Thursday Night Football)",
-      "detail": "Thu • 6:10 PM · NFL"
+      "id": "event-20261228-8",
+      "name": "NBA: Minnesota Timberwolves at Denver Nuggets",
+      "detail": "Mon • 8:25 PM · NBA"
     },
     {
-      "id": "event-20261224-2",
-      "name": "NCAAF Sheraton Hawai'i Bowl: San Diego State Aztecs vs UNLV Rebels",
-      "detail": "Thu • 4:55 PM · NCAA Football"
+      "id": "event-20261228-6",
+      "name": "NFL: New York Giants at Detroit Lions (Monday Night Football)",
+      "detail": "Mon • 6:10 PM · NFL"
+    },
+    {
+      "id": "event-20261228-4",
+      "name": "Monday Night Countdown — Giants at Lions pregame",
+      "detail": "Mon • 5:55 PM · NFL"
+    },
+    {
+      "id": "event-20261228-5",
+      "name": "NBA: Cleveland Cavaliers at Boston Celtics",
+      "detail": "Mon • 5:55 PM · NBA"
     }
   ],
   "features": [
@@ -125,7 +187,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "3 games on the screens for Thursday, December 24, 2026.",
+      "subtitle": "8 games on the screens for Monday, December 28, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "Games \"On the Tap\" Today"
@@ -138,7 +200,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Thursday, December 24, 2026 · Mountain Time"
+      "subtitle": "Monday, December 28, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",
