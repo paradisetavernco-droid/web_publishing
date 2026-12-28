@@ -1,13 +1,13 @@
 {
-  "avg_check": 43.82,
-  "avg_per_guest": 31.38,
+  "avg_check": 48.05,
+  "avg_per_guest": 34.77,
   "business_date": "2026-12-27",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-27T18:12:01-07:00",
-  "guests": 74,
-  "net_sales": 2322.26,
-  "orders": 53,
+  "generated_at": "2026-12-27T18:20:04-07:00",
+  "guests": 76,
+  "net_sales": 2642.76,
+  "orders": 55,
   "tables": {
     "APA": {
       "avg_check": 24.09,
@@ -24,7 +24,7 @@
         },
         {
           "discounts": [
-            "Paradise Daily Happy Hour Discount"
+            "Paradise Daily Happy Hour Discount (50.00%)"
           ],
           "tab_name": "Deedar East",
           "tab_number": "58",
@@ -65,19 +65,19 @@
       "orders": 4
     },
     "B3": {
-      "avg_check": 57.5,
-      "avg_per_guest": 28.75,
+      "avg_check": 59.0,
+      "avg_per_guest": 29.5,
       "guests": 4,
-      "net_sales": 115.0,
+      "net_sales": 118.0,
       "orders": 2,
       "tabs": [
         {
           "discounts": [
-            "Paradise Daily Happy Hour Discount"
+            "Paradise Daily Happy Hour Discount (50.00%)"
           ],
           "tab_name": "",
           "tab_number": "61",
-          "total": 55.88
+          "total": 59.11
         }
       ]
     },
@@ -118,7 +118,7 @@
       "tabs": [
         {
           "discounts": [
-            "Paradise Daily Happy Hour Discount"
+            "Paradise Daily Happy Hour Discount (50.00%)"
           ],
           "tab_name": "",
           "tab_number": "64",
