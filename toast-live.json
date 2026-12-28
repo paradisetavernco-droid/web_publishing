@@ -1,11 +1,11 @@
 {
   "avg_check": 46.01,
-  "avg_per_guest": 29.1,
+  "avg_per_guest": 29.31,
   "business_date": "2026-12-27",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-27T21:58:44-07:00",
-  "guests": 136,
+  "generated_at": "2026-12-27T23:54:53-07:00",
+  "guests": 135,
   "net_sales": 3957.05,
   "orders": 86,
   "tables": {
@@ -16,18 +16,6 @@
       "net_sales": 509.8,
       "orders": 22,
       "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "HUME, DECLAN",
-          "tab_number": "105",
-          "total": 12.9
-        },
-        {
-          "discounts": [],
-          "tab_name": "POWERS, LUKE D",
-          "tab_number": "99",
-          "total": 0.0
-        },
         {
           "discounts": [],
           "tab_name": "Jim Brown",
@@ -136,14 +124,14 @@
           "discounts": [],
           "tab_name": "",
           "tab_number": "106",
-          "total": 151.06
+          "total": 0.0
         }
       ]
     },
     "WB2": {
       "avg_check": 100.0,
-      "avg_per_guest": 21.43,
-      "guests": 14,
+      "avg_per_guest": 23.08,
+      "guests": 13,
       "net_sales": 300.0,
       "orders": 3
     },
