@@ -1,1 +1,125 @@
-{"generated_at": "2026-12-30T14:45:32-07:00","business_date": "2026-12-30","contract": 3,"net_sales": 995.0,"orders": 21,"guests": 40,"avg_check": 47.38,"avg_per_guest": 24.88,"currency": "USD","tables": {"APA": {"orders": 2,"guests": 2,"net_sales": 74.0,"avg_check": 37.0,"avg_per_guest": 37.0,"tabs": [{"tab_number": "22","tab_name": "FENSTERMAKER, JAMES East","total": 25.81,"discounts": []},{"tab_number": "28","tab_name": "PALASZ, OWEN East","total": 53.75,"discounts": []}]},"B1": {"orders": 2,"guests": 3,"net_sales": 75.0,"avg_check": 37.5,"avg_per_guest": 25.0},"B2": {"orders": 2,"guests": 4,"net_sales": 78.0,"avg_check": 39.0,"avg_per_guest": 19.5},"B3": {"orders": 1,"guests": 2,"net_sales": 64.0,"avg_check": 64.0,"avg_per_guest": 32.0},"B4": {"orders": 2,"guests": 4,"net_sales": 105.0,"avg_check": 52.5,"avg_per_guest": 26.25,"tabs": [{"tab_number": "31","tab_name": "","total": 35.47,"discounts": []}]},"B5": {"orders": 1,"guests": 3,"net_sales": 78.0,"avg_check": 78.0,"avg_per_guest": 26.0},"B6": {"orders": 1,"guests": 2,"net_sales": 0.0,"avg_check": 0.0,"avg_per_guest": 0.0},"L3": {"orders": 1,"guests": 5,"net_sales": 105.0,"avg_check": 105.0,"avg_per_guest": 21.0},"S4": {"orders": 1,"guests": 4,"net_sales": 85.0,"avg_check": 85.0,"avg_per_guest": 21.25},"S6": {"orders": 1,"guests": 3,"net_sales": 34.0,"avg_check": 34.0,"avg_per_guest": 11.33},"WB6": {"orders": 1,"guests": 2,"net_sales": 62.0,"avg_check": 62.0,"avg_per_guest": 31.0,"tabs": [{"tab_number": "26","tab_name": "","total": 66.64,"discounts": []}]}}}
+{
+  "generated_at": "2026-12-30T15:38:05-07:00",
+  "business_date": "2026-12-30",
+  "contract": 3,
+  "net_sales": 1257.45,
+  "orders": 29,
+  "guests": 51,
+  "avg_check": 43.36,
+  "avg_per_guest": 24.66,
+  "currency": "USD",
+  "tables": {
+    "APA": {
+      "orders": 2,
+      "guests": 2,
+      "net_sales": 84.0,
+      "avg_check": 42.0,
+      "avg_per_guest": 42.0
+    },
+    "B1": {
+      "orders": 2,
+      "guests": 3,
+      "net_sales": 75.0,
+      "avg_check": 37.5,
+      "avg_per_guest": 25.0
+    },
+    "B2": {
+      "orders": 3,
+      "guests": 6,
+      "net_sales": 142.0,
+      "avg_check": 47.33,
+      "avg_per_guest": 23.67,
+      "tabs": [
+        {
+          "tab_number": "39",
+          "tab_name": "",
+          "total": 68.8,
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ]
+        }
+      ]
+    },
+    "B3": {
+      "orders": 2,
+      "guests": 4,
+      "net_sales": 92.0,
+      "avg_check": 46.0,
+      "avg_per_guest": 23.0,
+      "tabs": [
+        {
+          "tab_number": "41",
+          "tab_name": "",
+          "total": 30.1,
+          "discounts": [
+            "Paradise Daily Happy Hour Discount (50.00%)"
+          ]
+        }
+      ]
+    },
+    "B4": {
+      "orders": 2,
+      "guests": 4,
+      "net_sales": 105.0,
+      "avg_check": 52.5,
+      "avg_per_guest": 26.25,
+      "tabs": [
+        {
+          "tab_number": "31",
+          "tab_name": "",
+          "total": 35.47,
+          "discounts": []
+        }
+      ]
+    },
+    "B5": {
+      "orders": 1,
+      "guests": 3,
+      "net_sales": 78.0,
+      "avg_check": 78.0,
+      "avg_per_guest": 26.0
+    },
+    "B6": {
+      "orders": 1,
+      "guests": 2,
+      "net_sales": 0.0,
+      "avg_check": 0.0,
+      "avg_per_guest": 0.0
+    },
+    "BC3": {
+      "orders": 1,
+      "guests": 2,
+      "net_sales": 4.0,
+      "avg_check": 4.0,
+      "avg_per_guest": 2.0
+    },
+    "L3": {
+      "orders": 1,
+      "guests": 5,
+      "net_sales": 105.0,
+      "avg_check": 105.0,
+      "avg_per_guest": 21.0
+    },
+    "S4": {
+      "orders": 1,
+      "guests": 4,
+      "net_sales": 85.0,
+      "avg_check": 85.0,
+      "avg_per_guest": 21.25
+    },
+    "S6": {
+      "orders": 1,
+      "guests": 3,
+      "net_sales": 34.0,
+      "avg_check": 34.0,
+      "avg_per_guest": 11.33
+    },
+    "WB6": {
+      "orders": 1,
+      "guests": 2,
+      "net_sales": 58.2,
+      "avg_check": 58.2,
+      "avg_per_guest": 29.1
+    }
+  }
+}
