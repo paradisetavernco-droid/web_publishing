@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:03:43-07:00",
+  "generatedAt": "2026-12-30T00:23:18-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -9,7 +9,7 @@
     }
   ],
   "opening": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "openingTime": "",
     "manager": "",
     "checksDone": 0,
@@ -305,19 +305,19 @@
     "notes": ""
   },
   "today": {
-    "date": "2026-12-29",
-    "label": "Today — Tuesday, December 29",
+    "date": "2026-12-30",
+    "label": "Today — Wednesday, December 30",
     "reservations": []
   },
   "tomorrow": {
-    "date": "2026-12-30",
-    "label": "Tomorrow — Wednesday, December 30",
+    "date": "2026-12-31",
+    "label": "Tomorrow — Thursday, December 31",
     "reservations": []
   },
   "openTabs": {
-    "reviewDate": "2026-12-29",
-    "businessDate": "2026-12-28",
-    "businessLabel": "Left open at the Monday, December 28 close",
+    "reviewDate": "2026-12-30",
+    "businessDate": "2026-12-29",
+    "businessLabel": "Left open at the Tuesday, December 29 close",
     "tabs": []
   }
 }
