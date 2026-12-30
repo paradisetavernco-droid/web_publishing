@@ -1,138 +1,179 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-28",
+  "date": "2026-12-30",
   "dates": [
-    "2026-12-28"
+    "2026-12-30"
   ],
   "timezone": "America/Denver",
   "status": "approved",
   "approval_scope": "daily_plan",
   "source_file": "approved_schedule.json",
   "sports": [
-    "College Football",
+    "NCAAF",
+    "Cricket",
     "NHL",
-    "NFL",
+    "NCAAM",
     "NBA"
   ],
   "schedule": [
     {
-      "id": "event-20261228-1",
-      "name": "NCAAF Military Bowl: Army vs Virginia Tech",
-      "time": "Mon • 11:55 AM",
-      "tag": "College Football",
+      "id": "event-20261230-1",
+      "name": "NCAAF: Louisville Cardinals at Auburn Tigers",
+      "time": "Wed • 9:25 AM",
+      "tag": "NCAAF",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-28",
-      "day_label": "Monday, December 28, 2026"
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
     },
     {
-      "id": "event-20261228-2",
-      "name": "NHL: Edmonton Oilers at Washington Capitals",
-      "time": "Mon • 4:55 PM",
+      "id": "event-20261230-2",
+      "name": "Willow TV cricket programming",
+      "time": "Wed • 9:25 AM",
+      "tag": "Cricket",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
+    },
+    {
+      "id": "event-20261230-3",
+      "name": "NCAAF: Penn State Nittany Lions at Kentucky Wildcats",
+      "time": "Wed • 12:55 PM",
+      "tag": "NCAAF",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
+    },
+    {
+      "id": "event-20261230-4",
+      "name": "NHL: Washington Capitals at New York Islanders",
+      "time": "Wed • 1:55 PM",
       "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-28",
-      "day_label": "Monday, December 28, 2026"
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
     },
     {
-      "id": "event-20261228-3",
-      "name": "NHL: San Jose Sharks at Winnipeg Jets",
-      "time": "Mon • 4:55 PM",
+      "id": "event-20261230-5",
+      "name": "NCAAM: Northern Illinois Huskies at Youngstown State Penguins",
+      "time": "Wed • 3:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
+    },
+    {
+      "id": "event-20261230-6",
+      "name": "NCAAM: St. John's Red Storm at Providence Friars",
+      "time": "Wed • 3:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
+    },
+    {
+      "id": "event-20261230-7",
+      "name": "NBA: Washington Wizards at Toronto Raptors",
+      "time": "Wed • 5:25 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
+    },
+    {
+      "id": "event-20261230-8",
+      "name": "NCAAF: Miami Hurricanes at Utah Utes",
+      "time": "Wed • 5:25 PM",
+      "tag": "NCAAF",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
+    },
+    {
+      "id": "event-20261230-9",
+      "name": "NHL: Edmonton Oilers at Boston Bruins",
+      "time": "Wed • 5:25 PM",
       "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-28",
-      "day_label": "Monday, December 28, 2026"
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
     },
     {
-      "id": "event-20261228-4",
-      "name": "Monday Night Countdown — Giants at Lions pregame",
-      "time": "Mon • 5:55 PM",
-      "tag": "NFL",
+      "id": "event-20261230-10",
+      "name": "NCAAM: East Carolina Pirates at Memphis Tigers",
+      "time": "Wed • 7:25 PM",
+      "tag": "NCAAM",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-28",
-      "day_label": "Monday, December 28, 2026"
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
     },
     {
-      "id": "event-20261228-5",
-      "name": "NBA: Cleveland Cavaliers at Boston Celtics",
-      "time": "Mon • 5:55 PM",
+      "id": "event-20261230-11",
+      "name": "NBA: Houston Rockets at Golden State Warriors",
+      "time": "Wed • 7:55 PM",
       "tag": "NBA",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-28",
-      "day_label": "Monday, December 28, 2026"
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
     },
     {
-      "id": "event-20261228-6",
-      "name": "NFL: New York Giants at Detroit Lions (Monday Night Football)",
-      "time": "Mon • 6:10 PM",
-      "tag": "NFL",
+      "id": "event-20261230-12",
+      "name": "Willow TV cricket programming",
+      "time": "Wed • 7:55 PM",
+      "tag": "Cricket",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-28",
-      "day_label": "Monday, December 28, 2026"
-    },
-    {
-      "id": "event-20261228-7",
-      "name": "NBA: Golden State Warriors at Phoenix Suns",
-      "time": "Mon • 6:55 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-28",
-      "day_label": "Monday, December 28, 2026"
-    },
-    {
-      "id": "event-20261228-8",
-      "name": "NBA: Minnesota Timberwolves at Denver Nuggets",
-      "time": "Mon • 8:25 PM",
-      "tag": "NBA",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-28",
-      "day_label": "Monday, December 28, 2026"
+      "day": "2026-12-30",
+      "day_label": "Wednesday, December 30, 2026"
     }
   ],
   "days": [
     {
-      "date": "2026-12-28",
-      "label": "Monday, December 28, 2026",
-      "events": 8
+      "date": "2026-12-30",
+      "label": "Wednesday, December 30, 2026",
+      "events": 12
     }
   ],
   "featured": {
-    "id": "event-20261228-1",
-    "name": "NCAAF Military Bowl: Army vs Virginia Tech",
-    "detail": "Mon • 11:55 AM · College Football"
+    "id": "event-20261230-1",
+    "name": "NCAAF: Louisville Cardinals at Auburn Tigers",
+    "detail": "Wed • 9:25 AM · NCAAF"
   },
   "featured_list": [
     {
-      "id": "event-20261228-1",
-      "name": "NCAAF Military Bowl: Army vs Virginia Tech",
-      "detail": "Mon • 11:55 AM · College Football"
+      "id": "event-20261230-1",
+      "name": "NCAAF: Louisville Cardinals at Auburn Tigers",
+      "detail": "Wed • 9:25 AM · NCAAF"
     },
     {
-      "id": "event-20261228-8",
-      "name": "NBA: Minnesota Timberwolves at Denver Nuggets",
-      "detail": "Mon • 8:25 PM · NBA"
+      "id": "event-20261230-11",
+      "name": "NBA: Houston Rockets at Golden State Warriors",
+      "detail": "Wed • 7:55 PM · NBA"
     },
     {
-      "id": "event-20261228-6",
-      "name": "NFL: New York Giants at Detroit Lions (Monday Night Football)",
-      "detail": "Mon • 6:10 PM · NFL"
+      "id": "event-20261230-7",
+      "name": "NBA: Washington Wizards at Toronto Raptors",
+      "detail": "Wed • 5:25 PM · NBA"
     },
     {
-      "id": "event-20261228-4",
-      "name": "Monday Night Countdown — Giants at Lions pregame",
-      "detail": "Mon • 5:55 PM · NFL"
+      "id": "event-20261230-9",
+      "name": "NHL: Edmonton Oilers at Boston Bruins",
+      "detail": "Wed • 5:25 PM · NHL"
     },
     {
-      "id": "event-20261228-5",
-      "name": "NBA: Cleveland Cavaliers at Boston Celtics",
-      "detail": "Mon • 5:55 PM · NBA"
+      "id": "event-20261230-4",
+      "name": "NHL: Washington Capitals at New York Islanders",
+      "detail": "Wed • 1:55 PM · NHL"
     }
   ],
   "features": [
@@ -187,7 +228,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "8 games on the screens for Monday, December 28, 2026.",
+      "subtitle": "12 games on the screens for Wednesday, December 30, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "Games \"On the Tap\" Today"
@@ -200,7 +241,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Monday, December 28, 2026 · Mountain Time"
+      "subtitle": "Wednesday, December 30, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",
