@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:49:00-07:00",
+  "generatedAt": "2026-12-31T14:28:49-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -349,6 +349,25 @@
         "tableLabel": "B1",
         "teamStatus": "unmarked",
         "timeLabel": "3:15 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
+      {
+        "date": "2026-12-31",
+        "enteredBy": "Sam",
+        "guestName": "Jennifer",
+        "guestPhone": "(720) 256-5834",
+        "id": "phone-2026-12-31-jennifer-myc2smda-e91o",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Jennifer; Reservation for 3 for Avalanche game; Jennifer; Reservation for 3 for Avalanche game",
+        "occasion": "",
+        "partySize": 3,
+        "resyStatus": "booked",
+        "source": "phone",
+        "tableLabel": "",
+        "teamStatus": "unmarked",
+        "timeLabel": "4:00 PM",
         "writeBack": "none",
         "writeBackNote": ""
       },
