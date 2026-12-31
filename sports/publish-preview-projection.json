@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "dates": [
-    "2026-12-30"
+    "2026-12-31"
   ],
   "timezone": "America/Denver",
   "status": "approved",
@@ -10,170 +10,220 @@
   "source_file": "approved_schedule.json",
   "sports": [
     "NCAAF",
-    "Cricket",
-    "NHL",
+    "NBA",
     "NCAAM",
-    "NBA"
+    "NHL",
+    "NFL"
   ],
   "schedule": [
     {
-      "id": "event-20261230-1",
-      "name": "NCAAF: Louisville Cardinals at Auburn Tigers",
-      "time": "Wed • 9:25 AM",
+      "id": "event-20261231-1",
+      "name": "NCAAF: Florida Gators at Nebraska Cornhuskers",
+      "time": "Thu • 9:55 AM",
       "tag": "NCAAF",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
     },
     {
-      "id": "event-20261230-2",
-      "name": "Willow TV cricket programming",
-      "time": "Wed • 9:25 AM",
-      "tag": "Cricket",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
-    },
-    {
-      "id": "event-20261230-3",
-      "name": "NCAAF: Penn State Nittany Lions at Kentucky Wildcats",
-      "time": "Wed • 12:55 PM",
-      "tag": "NCAAF",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
-    },
-    {
-      "id": "event-20261230-4",
-      "name": "NHL: Washington Capitals at New York Islanders",
-      "time": "Wed • 1:55 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
-    },
-    {
-      "id": "event-20261230-5",
-      "name": "NCAAM: Northern Illinois Huskies at Youngstown State Penguins",
-      "time": "Wed • 3:55 PM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
-    },
-    {
-      "id": "event-20261230-6",
-      "name": "NCAAM: St. John's Red Storm at Providence Friars",
-      "time": "Wed • 3:55 PM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
-    },
-    {
-      "id": "event-20261230-7",
-      "name": "NBA: Washington Wizards at Toronto Raptors",
-      "time": "Wed • 5:25 PM",
+      "id": "event-20261231-2",
+      "name": "NBA: San Antonio Spurs at Charlotte Hornets",
+      "time": "Thu • 10:55 AM",
       "tag": "NBA",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
     },
     {
-      "id": "event-20261230-8",
-      "name": "NCAAF: Miami Hurricanes at Utah Utes",
-      "time": "Wed • 5:25 PM",
-      "tag": "NCAAF",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
-    },
-    {
-      "id": "event-20261230-9",
-      "name": "NHL: Edmonton Oilers at Boston Bruins",
-      "time": "Wed • 5:25 PM",
-      "tag": "NHL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
-    },
-    {
-      "id": "event-20261230-10",
-      "name": "NCAAM: East Carolina Pirates at Memphis Tigers",
-      "time": "Wed • 7:25 PM",
+      "id": "event-20261231-3",
+      "name": "NCAAM: Monmouth Hawks at Stony Brook Seawolves",
+      "time": "Thu • 10:55 AM",
       "tag": "NCAAM",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
     },
     {
-      "id": "event-20261230-11",
-      "name": "NBA: Houston Rockets at Golden State Warriors",
-      "time": "Wed • 7:55 PM",
+      "id": "event-20261231-4",
+      "name": "NCAAF: SMU Mustangs at UCLA Bruins",
+      "time": "Thu • 11:55 AM",
+      "tag": "NCAAF",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-5",
+      "name": "NCAAM: Drexel Dragons at William & Mary Tribe",
+      "time": "Thu • 11:55 AM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-6",
+      "name": "NHL: Washington Capitals at Columbus Blue Jackets",
+      "time": "Thu • 11:55 AM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-7",
+      "name": "NCAAF: USC Trojans at Ole Miss Rebels",
+      "time": "Thu • 1:40 PM",
+      "tag": "NCAAF",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-8",
+      "name": "NCAAM: Northeastern Huskies at Charleston Cougars",
+      "time": "Thu • 1:40 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-9",
+      "name": "NCAAM: Charlotte 49ers at Florida Atlantic Owls",
+      "time": "Thu • 3:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-10",
+      "name": "NCAAM: Western Kentucky Hilltoppers at Kennesaw State Owls",
+      "time": "Thu • 3:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-11",
+      "name": "NHL: Colorado Avalanche at Utah Mammoth",
+      "time": "Thu • 3:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-12",
+      "name": "NCAAM: UConn Huskies at Butler Bulldogs",
+      "time": "Thu • 4:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-13",
+      "name": "NCAAF: Baylor Bears at Missouri Tigers",
+      "time": "Thu • 5:25 PM",
+      "tag": "NCAAF",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-14",
+      "name": "NCAAM: North Texas Mean Green at Wichita State Shockers",
+      "time": "Thu • 6:10 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-15",
+      "name": "NFL: Baltimore Ravens at Cincinnati Bengals",
+      "time": "Thu • 6:10 PM",
+      "tag": "NFL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
+    },
+    {
+      "id": "event-20261231-16",
+      "name": "NBA: New York Knicks at Phoenix Suns",
+      "time": "Thu • 6:55 PM",
       "tag": "NBA",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
     },
     {
-      "id": "event-20261230-12",
-      "name": "Willow TV cricket programming",
-      "time": "Wed • 7:55 PM",
-      "tag": "Cricket",
+      "id": "event-20261231-17",
+      "name": "NCAAF: Baylor Bears at Missouri Tigers",
+      "time": "Thu • 6:55 PM",
+      "tag": "NCAAF",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-30",
-      "day_label": "Wednesday, December 30, 2026"
+      "day": "2026-12-31",
+      "day_label": "Thursday, December 31, 2026"
     }
   ],
   "days": [
     {
-      "date": "2026-12-30",
-      "label": "Wednesday, December 30, 2026",
-      "events": 12
+      "date": "2026-12-31",
+      "label": "Thursday, December 31, 2026",
+      "events": 17
     }
   ],
   "featured": {
-    "id": "event-20261230-1",
-    "name": "NCAAF: Louisville Cardinals at Auburn Tigers",
-    "detail": "Wed • 9:25 AM · NCAAF"
+    "id": "event-20261231-1",
+    "name": "NCAAF: Florida Gators at Nebraska Cornhuskers",
+    "detail": "Thu • 9:55 AM · NCAAF"
   },
   "featured_list": [
     {
-      "id": "event-20261230-1",
-      "name": "NCAAF: Louisville Cardinals at Auburn Tigers",
-      "detail": "Wed • 9:25 AM · NCAAF"
+      "id": "event-20261231-1",
+      "name": "NCAAF: Florida Gators at Nebraska Cornhuskers",
+      "detail": "Thu • 9:55 AM · NCAAF"
     },
     {
-      "id": "event-20261230-11",
-      "name": "NBA: Houston Rockets at Golden State Warriors",
-      "detail": "Wed • 7:55 PM · NBA"
+      "id": "event-20261231-11",
+      "name": "NHL: Colorado Avalanche at Utah Mammoth",
+      "detail": "Thu • 3:55 PM · NHL"
     },
     {
-      "id": "event-20261230-7",
-      "name": "NBA: Washington Wizards at Toronto Raptors",
-      "detail": "Wed • 5:25 PM · NBA"
+      "id": "event-20261231-15",
+      "name": "NFL: Baltimore Ravens at Cincinnati Bengals",
+      "detail": "Thu • 6:10 PM · NFL"
     },
     {
-      "id": "event-20261230-9",
-      "name": "NHL: Edmonton Oilers at Boston Bruins",
-      "detail": "Wed • 5:25 PM · NHL"
+      "id": "event-20261231-2",
+      "name": "NBA: San Antonio Spurs at Charlotte Hornets",
+      "detail": "Thu • 10:55 AM · NBA"
     },
     {
-      "id": "event-20261230-4",
-      "name": "NHL: Washington Capitals at New York Islanders",
-      "detail": "Wed • 1:55 PM · NHL"
+      "id": "event-20261231-16",
+      "name": "NBA: New York Knicks at Phoenix Suns",
+      "detail": "Thu • 6:55 PM · NBA"
     }
   ],
   "features": [
@@ -228,7 +278,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "12 games on the screens for Wednesday, December 30, 2026.",
+      "subtitle": "17 games on the screens for Thursday, December 31, 2026.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "Games \"On the Tap\" Today"
@@ -241,7 +291,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Wednesday, December 30, 2026 · Mountain Time"
+      "subtitle": "Thursday, December 31, 2026 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",

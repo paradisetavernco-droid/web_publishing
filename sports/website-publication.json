@@ -2,130 +2,180 @@
   "schema_version": "1.0",
   "publication_status": "approved",
   "approval_scope": "daily_plan",
-  "target_date": "2026-12-30",
+  "target_date": "2026-12-31",
   "target_dates": [
-    "2026-12-30"
+    "2026-12-31"
   ],
   "timezone": "America/Denver",
   "source_file": "approved_schedule.json",
   "payload": {
     "sports": [
       {
-        "id": "event-20261230-1",
-        "title": "NCAAF: Louisville Cardinals at Auburn Tigers",
+        "id": "event-20261231-1",
+        "title": "NCAAF: Florida Gators at Nebraska Cornhuskers",
         "sport": "NCAAF",
-        "start_at": "2026-12-30T09:25:00-07:00",
-        "end_at": "2026-12-30T13:00:00-07:00",
+        "start_at": "2026-12-31T09:55:00-07:00",
+        "end_at": "2026-12-31T13:40:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261230-2",
-        "title": "Willow TV cricket programming",
-        "sport": "Cricket",
-        "start_at": "2026-12-30T09:25:00-07:00",
-        "end_at": "2026-12-30T18:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261230-3",
-        "title": "NCAAF: Penn State Nittany Lions at Kentucky Wildcats",
-        "sport": "NCAAF",
-        "start_at": "2026-12-30T12:55:00-07:00",
-        "end_at": "2026-12-30T16:30:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261230-4",
-        "title": "NHL: Washington Capitals at New York Islanders",
-        "sport": "NHL",
-        "start_at": "2026-12-30T13:55:00-07:00",
-        "end_at": "2026-12-30T16:45:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261230-5",
-        "title": "NCAAM: Northern Illinois Huskies at Youngstown State Penguins",
-        "sport": "NCAAM",
-        "start_at": "2026-12-30T15:55:00-07:00",
-        "end_at": "2026-12-30T18:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261230-6",
-        "title": "NCAAM: St. John's Red Storm at Providence Friars",
-        "sport": "NCAAM",
-        "start_at": "2026-12-30T15:55:00-07:00",
-        "end_at": "2026-12-30T18:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261230-7",
-        "title": "NBA: Washington Wizards at Toronto Raptors",
+        "id": "event-20261231-2",
+        "title": "NBA: San Antonio Spurs at Charlotte Hornets",
         "sport": "NBA",
-        "start_at": "2026-12-30T17:25:00-07:00",
-        "end_at": "2026-12-30T20:00:00-07:00",
+        "start_at": "2026-12-31T10:55:00-07:00",
+        "end_at": "2026-12-31T11:55:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261230-8",
-        "title": "NCAAF: Miami Hurricanes at Utah Utes",
-        "sport": "NCAAF",
-        "start_at": "2026-12-30T17:25:00-07:00",
-        "end_at": "2026-12-30T21:00:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261230-9",
-        "title": "NHL: Edmonton Oilers at Boston Bruins",
-        "sport": "NHL",
-        "start_at": "2026-12-30T17:25:00-07:00",
-        "end_at": "2026-12-30T20:15:00-07:00",
-        "time_kind": "scheduled_tune_time",
-        "status": "approved",
-        "approval_scope": "daily_plan"
-      },
-      {
-        "id": "event-20261230-10",
-        "title": "NCAAM: East Carolina Pirates at Memphis Tigers",
+        "id": "event-20261231-3",
+        "title": "NCAAM: Monmouth Hawks at Stony Brook Seawolves",
         "sport": "NCAAM",
-        "start_at": "2026-12-30T19:25:00-07:00",
-        "end_at": "2026-12-30T21:30:00-07:00",
+        "start_at": "2026-12-31T10:55:00-07:00",
+        "end_at": "2026-12-31T11:55:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261230-11",
-        "title": "NBA: Houston Rockets at Golden State Warriors",
+        "id": "event-20261231-4",
+        "title": "NCAAF: SMU Mustangs at UCLA Bruins",
+        "sport": "NCAAF",
+        "start_at": "2026-12-31T11:55:00-07:00",
+        "end_at": "2026-12-31T15:55:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-5",
+        "title": "NCAAM: Drexel Dragons at William & Mary Tribe",
+        "sport": "NCAAM",
+        "start_at": "2026-12-31T11:55:00-07:00",
+        "end_at": "2026-12-31T13:40:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-6",
+        "title": "NHL: Washington Capitals at Columbus Blue Jackets",
+        "sport": "NHL",
+        "start_at": "2026-12-31T11:55:00-07:00",
+        "end_at": "2026-12-31T15:55:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-7",
+        "title": "NCAAF: USC Trojans at Ole Miss Rebels",
+        "sport": "NCAAF",
+        "start_at": "2026-12-31T13:40:00-07:00",
+        "end_at": "2026-12-31T17:25:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-8",
+        "title": "NCAAM: Northeastern Huskies at Charleston Cougars",
+        "sport": "NCAAM",
+        "start_at": "2026-12-31T13:40:00-07:00",
+        "end_at": "2026-12-31T15:55:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-9",
+        "title": "NCAAM: Charlotte 49ers at Florida Atlantic Owls",
+        "sport": "NCAAM",
+        "start_at": "2026-12-31T15:55:00-07:00",
+        "end_at": "2026-12-31T16:55:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-10",
+        "title": "NCAAM: Western Kentucky Hilltoppers at Kennesaw State Owls",
+        "sport": "NCAAM",
+        "start_at": "2026-12-31T15:55:00-07:00",
+        "end_at": "2026-12-31T18:10:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-11",
+        "title": "NHL: Colorado Avalanche at Utah Mammoth",
+        "sport": "NHL",
+        "start_at": "2026-12-31T15:55:00-07:00",
+        "end_at": "2026-12-31T18:55:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-12",
+        "title": "NCAAM: UConn Huskies at Butler Bulldogs",
+        "sport": "NCAAM",
+        "start_at": "2026-12-31T16:55:00-07:00",
+        "end_at": "2026-12-31T18:55:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-13",
+        "title": "NCAAF: Baylor Bears at Missouri Tigers",
+        "sport": "NCAAF",
+        "start_at": "2026-12-31T17:25:00-07:00",
+        "end_at": "2026-12-31T18:10:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-14",
+        "title": "NCAAM: North Texas Mean Green at Wichita State Shockers",
+        "sport": "NCAAM",
+        "start_at": "2026-12-31T18:10:00-07:00",
+        "end_at": "2026-12-31T20:00:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-15",
+        "title": "NFL: Baltimore Ravens at Cincinnati Bengals",
+        "sport": "NFL",
+        "start_at": "2026-12-31T18:10:00-07:00",
+        "end_at": "2026-12-31T21:45:00-07:00",
+        "time_kind": "scheduled_tune_time",
+        "status": "approved",
+        "approval_scope": "daily_plan"
+      },
+      {
+        "id": "event-20261231-16",
+        "title": "NBA: New York Knicks at Phoenix Suns",
         "sport": "NBA",
-        "start_at": "2026-12-30T19:55:00-07:00",
-        "end_at": "2026-12-30T22:30:00-07:00",
+        "start_at": "2026-12-31T18:55:00-07:00",
+        "end_at": "2026-12-31T21:45:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
       },
       {
-        "id": "event-20261230-12",
-        "title": "Willow TV cricket programming",
-        "sport": "Cricket",
-        "start_at": "2026-12-30T19:55:00-07:00",
-        "end_at": "2026-12-30T22:30:00-07:00",
+        "id": "event-20261231-17",
+        "title": "NCAAF: Baylor Bears at Missouri Tigers",
+        "sport": "NCAAF",
+        "start_at": "2026-12-31T18:55:00-07:00",
+        "end_at": "2026-12-31T21:45:00-07:00",
         "time_kind": "scheduled_tune_time",
         "status": "approved",
         "approval_scope": "daily_plan"
@@ -135,18 +185,23 @@
       {
         "path": "/sports",
         "allowed_sports": [
-          "event-20261230-1",
-          "event-20261230-2",
-          "event-20261230-3",
-          "event-20261230-4",
-          "event-20261230-5",
-          "event-20261230-6",
-          "event-20261230-7",
-          "event-20261230-8",
-          "event-20261230-9",
-          "event-20261230-10",
-          "event-20261230-11",
-          "event-20261230-12"
+          "event-20261231-1",
+          "event-20261231-2",
+          "event-20261231-3",
+          "event-20261231-4",
+          "event-20261231-5",
+          "event-20261231-6",
+          "event-20261231-7",
+          "event-20261231-8",
+          "event-20261231-9",
+          "event-20261231-10",
+          "event-20261231-11",
+          "event-20261231-12",
+          "event-20261231-13",
+          "event-20261231-14",
+          "event-20261231-15",
+          "event-20261231-16",
+          "event-20261231-17"
         ]
       }
     ]
