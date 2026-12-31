@@ -1,11 +1,17 @@
 {
-  "generatedAt": "2026-12-31T00:04:12-07:00",
+  "generatedAt": "2026-12-31T13:49:00-07:00",
   "alerts": [
     {
       "kind": "checklist",
       "level": "warn",
       "text": "Opening checklist incomplete — 0 of 28 checks done",
       "detail": "28 checks still to go"
+    },
+    {
+      "kind": "late-reservation",
+      "level": "warn",
+      "text": "1 reservation past its seating time with no arrival mark",
+      "detail": "Raymond Krehn (12:00 PM)"
     }
   ],
   "opening": {
@@ -307,7 +313,65 @@
   "today": {
     "date": "2026-12-31",
     "label": "Today — Thursday, December 31",
-    "reservations": []
+    "reservations": [
+      {
+        "date": "2026-12-31",
+        "enteredBy": null,
+        "guestName": "Raymond Krehn",
+        "guestPhone": "",
+        "id": "970675446",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "Guest Notes: Avocado",
+        "occasion": "",
+        "partySize": 4,
+        "resyStatus": "booked",
+        "source": "resy",
+        "tableLabel": "B1",
+        "teamStatus": "unmarked",
+        "timeLabel": "12:00 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
+      {
+        "date": "2026-12-31",
+        "enteredBy": null,
+        "guestName": "Tracy Zinn",
+        "guestPhone": "",
+        "id": "970916832",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "",
+        "occasion": "",
+        "partySize": 3,
+        "resyStatus": "booked",
+        "source": "resy",
+        "tableLabel": "B1",
+        "teamStatus": "unmarked",
+        "timeLabel": "3:15 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      },
+      {
+        "date": "2026-12-31",
+        "enteredBy": null,
+        "guestName": "Saichand Guduru",
+        "guestPhone": "",
+        "id": "970916298",
+        "markedAt": null,
+        "markedBy": null,
+        "notes": "",
+        "occasion": "",
+        "partySize": 5,
+        "resyStatus": "booked",
+        "source": "resy",
+        "tableLabel": "L1",
+        "teamStatus": "unmarked",
+        "timeLabel": "6:30 PM",
+        "writeBack": "none",
+        "writeBackNote": ""
+      }
+    ]
   },
   "tomorrow": {
     "date": "2027-01-01",
