@@ -1,12 +1,12 @@
 {
-  "avg_check": 59.28,
-  "avg_per_guest": 37.84,
+  "avg_check": 59.73,
+  "avg_per_guest": 38.12,
   "business_date": "2026-12-31",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-31T22:44:44-07:00",
+  "generated_at": "2026-12-31T22:52:01-07:00",
   "guests": 246,
-  "net_sales": 9307.57,
+  "net_sales": 9377.53,
   "orders": 157,
   "tables": {
     "APA": {
@@ -27,12 +27,6 @@
           "tab_name": "WOOD, MCKENZIE P",
           "tab_number": "166",
           "total": 169.82
-        },
-        {
-          "discounts": [],
-          "tab_name": "L5",
-          "tab_number": "161",
-          "total": 178.55
         },
         {
           "discounts": [],
@@ -70,10 +64,10 @@
       ]
     },
     "B2": {
-      "avg_check": 81.79,
-      "avg_per_guest": 37.75,
+      "avg_check": 88.13,
+      "avg_per_guest": 40.67,
       "guests": 13,
-      "net_sales": 490.75,
+      "net_sales": 528.75,
       "orders": 6,
       "tabs": [
         {
@@ -235,19 +229,11 @@
       "orders": 1
     },
     "WB2": {
-      "avg_check": 121.5,
-      "avg_per_guest": 24.3,
+      "avg_check": 138.98,
+      "avg_per_guest": 27.8,
       "guests": 10,
-      "net_sales": 243.0,
-      "orders": 2,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "174",
-          "total": 125.22
-        }
-      ]
+      "net_sales": 277.96,
+      "orders": 2
     },
     "WB4": {
       "avg_check": 44.0,
