@@ -1,26 +1,26 @@
 {
-  "avg_check": 58.57,
-  "avg_per_guest": 37.78,
+  "avg_check": 59.1,
+  "avg_per_guest": 38.12,
   "business_date": "2026-12-31",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-31T20:34:52-07:00",
+  "generated_at": "2026-12-31T20:43:02-07:00",
   "guests": 200,
-  "net_sales": 7555.17,
+  "net_sales": 7624.17,
   "orders": 129,
   "tables": {
     "APA": {
-      "avg_check": 35.14,
-      "avg_per_guest": 35.14,
+      "avg_check": 41.51,
+      "avg_per_guest": 41.51,
       "guests": 8,
-      "net_sales": 281.1,
+      "net_sales": 332.1,
       "orders": 8,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "GARNER, MATTHEW J",
           "tab_number": "149",
-          "total": 21.5
+          "total": 63.41
         },
         {
           "discounts": [],
@@ -32,7 +32,7 @@
           "discounts": [],
           "tab_name": "HINTON, KEANAN T",
           "tab_number": "127",
-          "total": 29.03
+          "total": 50.53
         },
         {
           "discounts": [],
@@ -44,7 +44,7 @@
           "discounts": [],
           "tab_name": "Cj Shawn",
           "tab_number": "89",
-          "total": 141.37
+          "total": 154.27
         }
       ]
     },
@@ -162,7 +162,7 @@
           "discounts": [],
           "tab_name": "",
           "tab_number": "142",
-          "total": 87.07
+          "total": 0.0
         }
       ]
     },
@@ -174,32 +174,32 @@
       "orders": 1
     },
     "S1": {
-      "avg_check": 61.5,
-      "avg_per_guest": 30.75,
+      "avg_check": 76.5,
+      "avg_per_guest": 38.25,
       "guests": 4,
-      "net_sales": 123.0,
+      "net_sales": 153.0,
       "orders": 2,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "152",
-          "total": 25.8
+          "total": 58.04
         }
       ]
     },
     "S2": {
-      "avg_check": 58.0,
-      "avg_per_guest": 38.67,
+      "avg_check": 62.0,
+      "avg_per_guest": 41.33,
       "guests": 3,
-      "net_sales": 116.0,
+      "net_sales": 124.0,
       "orders": 2,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "144",
-          "total": 13.44
+          "total": 22.04
         }
       ]
     },
@@ -240,17 +240,17 @@
       "orders": 1
     },
     "WB1": {
-      "avg_check": 198.5,
-      "avg_per_guest": 24.81,
+      "avg_check": 208.5,
+      "avg_per_guest": 26.06,
       "guests": 8,
-      "net_sales": 198.5,
+      "net_sales": 208.5,
       "orders": 1,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "140",
-          "total": 253.11
+          "total": 265.86
         }
       ]
     },
