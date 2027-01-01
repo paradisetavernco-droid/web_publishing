@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "dates": [
-    "2026-12-31"
+    "2027-01-01"
   ],
   "timezone": "America/Denver",
   "status": "approved",
@@ -10,220 +10,139 @@
   "source_file": "approved_schedule.json",
   "sports": [
     "NCAAF",
-    "NBA",
-    "NCAAM",
+    "Cricket",
     "NHL",
-    "NFL"
+    "NBA"
   ],
   "schedule": [
     {
-      "id": "event-20261231-1",
-      "name": "NCAAF: Florida Gators at Nebraska Cornhuskers",
-      "time": "Thu • 9:55 AM",
+      "id": "event-20270101-1",
+      "name": "NCAAF: Iowa Hawkeyes at Notre Dame Fighting Irish",
+      "time": "Fri • 9:55 AM",
       "tag": "NCAAF",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
     },
     {
-      "id": "event-20261231-2",
-      "name": "NBA: San Antonio Spurs at Charlotte Hornets",
-      "time": "Thu • 10:55 AM",
-      "tag": "NBA",
+      "id": "event-20270101-2",
+      "name": "Willow TV cricket programming",
+      "time": "Fri • 9:55 AM",
+      "tag": "Cricket",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
     },
     {
-      "id": "event-20261231-3",
-      "name": "NCAAM: Monmouth Hawks at Stony Brook Seawolves",
-      "time": "Thu • 10:55 AM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-4",
-      "name": "NCAAF: SMU Mustangs at UCLA Bruins",
-      "time": "Thu • 11:55 AM",
-      "tag": "NCAAF",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-5",
-      "name": "NCAAM: Drexel Dragons at William & Mary Tribe",
-      "time": "Thu • 11:55 AM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-6",
-      "name": "NHL: Washington Capitals at Columbus Blue Jackets",
-      "time": "Thu • 11:55 AM",
+      "id": "event-20270101-3",
+      "name": "NHL: Boston Bruins at Chicago Blackhawks",
+      "time": "Fri • 12:55 PM",
       "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
     },
     {
-      "id": "event-20261231-7",
-      "name": "NCAAF: USC Trojans at Ole Miss Rebels",
-      "time": "Thu • 1:40 PM",
+      "id": "event-20270101-4",
+      "name": "NCAAF: BYU Cougars at Georgia Bulldogs",
+      "time": "Fri • 1:55 PM",
       "tag": "NCAAF",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
     },
     {
-      "id": "event-20261231-8",
-      "name": "NCAAM: Northeastern Huskies at Charleston Cougars",
-      "time": "Thu • 1:40 PM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-9",
-      "name": "NCAAM: Charlotte 49ers at Florida Atlantic Owls",
-      "time": "Thu • 3:55 PM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-10",
-      "name": "NCAAM: Western Kentucky Hilltoppers at Kennesaw State Owls",
-      "time": "Thu • 3:55 PM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-11",
-      "name": "NHL: Colorado Avalanche at Utah Mammoth",
-      "time": "Thu • 3:55 PM",
+      "id": "event-20270101-5",
+      "name": "NHL: Philadelphia Flyers at San Jose Sharks",
+      "time": "Fri • 1:55 PM",
       "tag": "NHL",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
     },
     {
-      "id": "event-20261231-12",
-      "name": "NCAAM: UConn Huskies at Butler Bulldogs",
-      "time": "Thu • 4:55 PM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-13",
-      "name": "NCAAF: Baylor Bears at Missouri Tigers",
-      "time": "Thu • 5:25 PM",
-      "tag": "NCAAF",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-14",
-      "name": "NCAAM: North Texas Mean Green at Wichita State Shockers",
-      "time": "Thu • 6:10 PM",
-      "tag": "NCAAM",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-15",
-      "name": "NFL: Baltimore Ravens at Cincinnati Bengals",
-      "time": "Thu • 6:10 PM",
-      "tag": "NFL",
-      "status": "approved",
-      "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
-    },
-    {
-      "id": "event-20261231-16",
-      "name": "NBA: New York Knicks at Phoenix Suns",
-      "time": "Thu • 6:55 PM",
+      "id": "event-20270101-6",
+      "name": "NBA: San Antonio Spurs at Washington Wizards",
+      "time": "Fri • 2:55 PM",
       "tag": "NBA",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
     },
     {
-      "id": "event-20261231-17",
-      "name": "NCAAF: Baylor Bears at Missouri Tigers",
-      "time": "Thu • 6:55 PM",
+      "id": "event-20270101-7",
+      "name": "Willow TV cricket programming",
+      "time": "Fri • 3:40 PM",
+      "tag": "Cricket",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
+    },
+    {
+      "id": "event-20270101-8",
+      "name": "NCAAF: Texas Longhorns at Wake Forest Demon Deacons",
+      "time": "Fri • 5:55 PM",
       "tag": "NCAAF",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2026-12-31",
-      "day_label": "Thursday, December 31, 2026"
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
+    },
+    {
+      "id": "event-20270101-9",
+      "name": "NBA: Dallas Mavericks at Houston Rockets",
+      "time": "Fri • 6:25 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-01",
+      "day_label": "Friday, January 1, 2027"
     }
   ],
   "days": [
     {
-      "date": "2026-12-31",
-      "label": "Thursday, December 31, 2026",
-      "events": 17
+      "date": "2027-01-01",
+      "label": "Friday, January 1, 2027",
+      "events": 9
     }
   ],
   "featured": {
-    "id": "event-20261231-1",
-    "name": "NCAAF: Florida Gators at Nebraska Cornhuskers",
-    "detail": "Thu • 9:55 AM · NCAAF"
+    "id": "event-20270101-1",
+    "name": "NCAAF: Iowa Hawkeyes at Notre Dame Fighting Irish",
+    "detail": "Fri • 9:55 AM · NCAAF"
   },
   "featured_list": [
     {
-      "id": "event-20261231-1",
-      "name": "NCAAF: Florida Gators at Nebraska Cornhuskers",
-      "detail": "Thu • 9:55 AM · NCAAF"
+      "id": "event-20270101-1",
+      "name": "NCAAF: Iowa Hawkeyes at Notre Dame Fighting Irish",
+      "detail": "Fri • 9:55 AM · NCAAF"
     },
     {
-      "id": "event-20261231-11",
-      "name": "NHL: Colorado Avalanche at Utah Mammoth",
-      "detail": "Thu • 3:55 PM · NHL"
+      "id": "event-20270101-9",
+      "name": "NBA: Dallas Mavericks at Houston Rockets",
+      "detail": "Fri • 6:25 PM · NBA"
     },
     {
-      "id": "event-20261231-15",
-      "name": "NFL: Baltimore Ravens at Cincinnati Bengals",
-      "detail": "Thu • 6:10 PM · NFL"
+      "id": "event-20270101-6",
+      "name": "NBA: San Antonio Spurs at Washington Wizards",
+      "detail": "Fri • 2:55 PM · NBA"
     },
     {
-      "id": "event-20261231-2",
-      "name": "NBA: San Antonio Spurs at Charlotte Hornets",
-      "detail": "Thu • 10:55 AM · NBA"
+      "id": "event-20270101-3",
+      "name": "NHL: Boston Bruins at Chicago Blackhawks",
+      "detail": "Fri • 12:55 PM · NHL"
     },
     {
-      "id": "event-20261231-16",
-      "name": "NBA: New York Knicks at Phoenix Suns",
-      "detail": "Thu • 6:55 PM · NBA"
+      "id": "event-20270101-5",
+      "name": "NHL: Philadelphia Flyers at San Jose Sharks",
+      "detail": "Fri • 1:55 PM · NHL"
     }
   ],
   "features": [
@@ -278,7 +197,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "17 games on the screens for Thursday, December 31, 2026.",
+      "subtitle": "9 games on the screens for Friday, January 1, 2027.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "Games \"On the Tap\" Today"
@@ -291,7 +210,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Thursday, December 31, 2026 · Mountain Time"
+      "subtitle": "Friday, January 1, 2027 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",
@@ -328,7 +247,7 @@
     "footer": {
       "tagline": "Sports, food and good company in Lone Tree.",
       "address": "9239 Park Meadows Dr, Lone Tree, CO 80124",
-      "copyright": "© 2026 Paradise Tavern"
+      "copyright": "© 2027 Paradise Tavern"
     }
   },
   "enabledWidgets": [
