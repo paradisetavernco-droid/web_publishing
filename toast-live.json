@@ -1,13 +1,13 @@
 {
-  "avg_check": 58.66,
-  "avg_per_guest": 37.6,
+  "avg_check": 58.64,
+  "avg_per_guest": 37.68,
   "business_date": "2026-12-31",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-31T22:09:14-07:00",
-  "guests": 234,
-  "net_sales": 8798.57,
-  "orders": 150,
+  "generated_at": "2026-12-31T22:18:59-07:00",
+  "guests": 235,
+  "net_sales": 8854.57,
+  "orders": 151,
   "tables": {
     "APA": {
       "avg_check": 58.56,
@@ -16,12 +16,6 @@
       "net_sales": 761.24,
       "orders": 13,
       "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "Q",
-          "tab_number": "175",
-          "total": 0.0
-        },
         {
           "discounts": [],
           "tab_name": "WOOD, MCKENZIE P",
@@ -68,17 +62,17 @@
       "orders": 7
     },
     "B2": {
-      "avg_check": 87.55,
-      "avg_per_guest": 39.8,
-      "guests": 11,
-      "net_sales": 437.75,
-      "orders": 5,
+      "avg_check": 81.79,
+      "avg_per_guest": 37.75,
+      "guests": 13,
+      "net_sales": 490.75,
+      "orders": 6,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "172",
-          "total": 47.29
+          "total": 80.61
         }
       ]
     },
@@ -97,17 +91,17 @@
       "orders": 1
     },
     "B5": {
-      "avg_check": 93.0,
-      "avg_per_guest": 46.5,
+      "avg_check": 98.0,
+      "avg_per_guest": 49.0,
       "guests": 8,
-      "net_sales": 372.0,
+      "net_sales": 392.0,
       "orders": 4,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "122",
-          "total": 190.26
+          "total": 211.76
         }
       ]
     },
@@ -126,11 +120,19 @@
       "orders": 1
     },
     "BC2": {
-      "avg_check": 0.0,
-      "avg_per_guest": 0.0,
-      "guests": 1,
-      "net_sales": 0.0,
-      "orders": 1
+      "avg_check": 10.25,
+      "avg_per_guest": 10.25,
+      "guests": 2,
+      "net_sales": 20.5,
+      "orders": 2,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "176",
+          "total": 22.03
+        }
+      ]
     },
     "BC3": {
       "avg_check": 53.5,
@@ -147,21 +149,11 @@
       "orders": 1
     },
     "BC5": {
-      "avg_check": 15.5,
-      "avg_per_guest": 15.5,
+      "avg_check": 0.0,
+      "avg_per_guest": 0.0,
       "guests": 1,
-      "net_sales": 15.5,
-      "orders": 1,
-      "tabs": [
-        {
-          "discounts": [
-            "Paradise Daily Happy Hour Discount (50.00%)"
-          ],
-          "tab_name": "",
-          "tab_number": "61",
-          "total": 16.68
-        }
-      ]
+      "net_sales": 0.0,
+      "orders": 1
     },
     "L1": {
       "avg_check": 81.0,
@@ -235,11 +227,19 @@
       "orders": 1
     },
     "WB2": {
-      "avg_check": 143.5,
-      "avg_per_guest": 28.7,
-      "guests": 5,
-      "net_sales": 143.5,
-      "orders": 1
+      "avg_check": 121.5,
+      "avg_per_guest": 24.3,
+      "guests": 10,
+      "net_sales": 243.0,
+      "orders": 2,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "174",
+          "total": 106.96
+        }
+      ]
     },
     "WB4": {
       "avg_check": 44.0,
