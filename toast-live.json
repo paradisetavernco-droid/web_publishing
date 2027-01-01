@@ -1,26 +1,26 @@
 {
-  "avg_check": 59.1,
-  "avg_per_guest": 38.12,
+  "avg_check": 59.35,
+  "avg_per_guest": 38.38,
   "business_date": "2026-12-31",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-31T20:43:02-07:00",
-  "guests": 200,
-  "net_sales": 7624.17,
-  "orders": 129,
+  "generated_at": "2026-12-31T20:51:25-07:00",
+  "guests": 201,
+  "net_sales": 7715.17,
+  "orders": 130,
   "tables": {
     "APA": {
-      "avg_check": 41.51,
-      "avg_per_guest": 41.51,
+      "avg_check": 46.64,
+      "avg_per_guest": 46.64,
       "guests": 8,
-      "net_sales": 332.1,
+      "net_sales": 373.1,
       "orders": 8,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "GARNER, MATTHEW J",
           "tab_number": "149",
-          "total": 63.41
+          "total": 85.98
         },
         {
           "discounts": [],
@@ -156,15 +156,7 @@
       "avg_per_guest": 16.2,
       "guests": 5,
       "net_sales": 81.0,
-      "orders": 1,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "142",
-          "total": 0.0
-        }
-      ]
+      "orders": 1
     },
     "L4": {
       "avg_check": 50.0,
@@ -222,15 +214,7 @@
       "avg_per_guest": 19.47,
       "guests": 8,
       "net_sales": 155.75,
-      "orders": 3,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "125",
-          "total": 69.89
-        }
-      ]
+      "orders": 3
     },
     "S7": {
       "avg_check": 54.0,
