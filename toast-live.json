@@ -1,26 +1,26 @@
 {
-  "avg_check": 58.73,
-  "avg_per_guest": 38.4,
+  "avg_check": 59.46,
+  "avg_per_guest": 38.16,
   "business_date": "2026-12-31",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2026-12-31T20:01:16-07:00",
-  "guests": 182,
-  "net_sales": 6988.79,
-  "orders": 119,
+  "generated_at": "2026-12-31T20:27:42-07:00",
+  "guests": 187,
+  "net_sales": 7135.79,
+  "orders": 120,
   "tables": {
     "APA": {
-      "avg_check": 37.27,
-      "avg_per_guest": 37.27,
+      "avg_check": 39.52,
+      "avg_per_guest": 39.52,
       "guests": 6,
-      "net_sales": 223.6,
+      "net_sales": 237.1,
       "orders": 6,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "Cj Shawn",
           "tab_number": "89",
-          "total": 126.85
+          "total": 141.37
         },
         {
           "discounts": [],
@@ -84,17 +84,17 @@
       ]
     },
     "B4": {
-      "avg_check": 62.5,
-      "avg_per_guest": 31.25,
+      "avg_check": 82.5,
+      "avg_per_guest": 41.25,
       "guests": 2,
-      "net_sales": 62.5,
+      "net_sales": 82.5,
       "orders": 1,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "126",
-          "total": 67.19
+          "total": 88.69
         }
       ]
     },
@@ -165,6 +165,21 @@
         }
       ]
     },
+    "L1": {
+      "avg_check": 81.0,
+      "avg_per_guest": 16.2,
+      "guests": 5,
+      "net_sales": 81.0,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "142",
+          "total": 87.07
+        }
+      ]
+    },
     "L4": {
       "avg_check": 50.0,
       "avg_per_guest": 10.0,
@@ -223,17 +238,17 @@
       "orders": 1
     },
     "WB1": {
-      "avg_check": 146.0,
-      "avg_per_guest": 18.25,
+      "avg_check": 178.5,
+      "avg_per_guest": 22.31,
       "guests": 8,
-      "net_sales": 146.0,
+      "net_sales": 178.5,
       "orders": 1,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "140",
-          "total": 186.16
+          "total": 227.61
         }
       ]
     },
