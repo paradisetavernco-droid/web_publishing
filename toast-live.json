@@ -1,20 +1,20 @@
 {
-  "avg_check": 55.6,
-  "avg_per_guest": 25.51,
+  "avg_check": 59.0,
+  "avg_per_guest": 27.64,
   "business_date": "2027-01-01",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2027-01-01T16:30:03-07:00",
-  "guests": 109,
-  "net_sales": 2780.21,
-  "orders": 50,
+  "generated_at": "2027-01-01T16:43:29-07:00",
+  "guests": 111,
+  "net_sales": 3067.94,
+  "orders": 52,
   "tables": {
     "APA": {
-      "avg_check": 19.92,
-      "avg_per_guest": 19.92,
-      "guests": 13,
-      "net_sales": 259.0,
-      "orders": 13,
+      "avg_check": 20.39,
+      "avg_per_guest": 20.39,
+      "guests": 14,
+      "net_sales": 285.5,
+      "orders": 14,
       "tabs": [
         {
           "discounts": [],
@@ -130,23 +130,13 @@
       "avg_per_guest": 15.3,
       "guests": 10,
       "net_sales": 153.0,
-      "orders": 1,
-      "tabs": [
-        {
-          "discounts": [
-            "Paradise Daily Happy Hour Discount (50.00%)"
-          ],
-          "tab_name": "",
-          "tab_number": "36",
-          "total": 201.73
-        }
-      ]
+      "orders": 1
     },
     "L5": {
-      "avg_check": 88.38,
-      "avg_per_guest": 29.46,
+      "avg_check": 92.87,
+      "avg_per_guest": 30.96,
       "guests": 6,
-      "net_sales": 176.75,
+      "net_sales": 185.73,
       "orders": 2,
       "tabs": [
         {
@@ -167,10 +157,10 @@
       "orders": 1
     },
     "L7": {
-      "avg_check": 288.0,
-      "avg_per_guest": 36.0,
+      "avg_check": 320.0,
+      "avg_per_guest": 40.0,
       "guests": 8,
-      "net_sales": 288.0,
+      "net_sales": 320.0,
       "orders": 1,
       "tabs": [
         {
@@ -179,7 +169,7 @@
           ],
           "tab_name": "",
           "tab_number": "35",
-          "total": 371.9
+          "total": 412.7
         }
       ]
     },
@@ -205,10 +195,10 @@
       "orders": 1
     },
     "WB1": {
-      "avg_check": 184.25,
-      "avg_per_guest": 36.85,
+      "avg_check": 195.0,
+      "avg_per_guest": 39.0,
       "guests": 10,
-      "net_sales": 368.49,
+      "net_sales": 389.99,
       "orders": 2,
       "tabs": [
         {
@@ -217,7 +207,7 @@
           ],
           "tab_name": "",
           "tab_number": "48",
-          "total": 141.35
+          "total": 164.47
         }
       ]
     },
