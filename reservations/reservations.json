@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T19:28:04.950378-07:00",
+  "generatedAt": "2027-01-01T11:30:37.284638-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -8,20 +8,14 @@
       "detail": "28 checks still to go"
     },
     {
-      "kind": "late-reservation",
-      "level": "warn",
-      "text": "4 reservations past their seating time with no arrival mark",
-      "detail": "Raymond Krehn (12:00 PM), Tracy Zinn (3:15 PM), Jennifer (4:00 PM), Saichand Guduru (6:30 PM)"
-    },
-    {
       "kind": "open-tabs",
       "level": "warn",
-      "text": "5 open tabs from the previous close awaiting resolution",
-      "detail": "$100.53 still owed across those tabs"
+      "text": "6 open tabs from the previous close awaiting resolution",
+      "detail": "$170.40 still owed across those tabs"
     }
   ],
   "opening": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "openingTime": "",
     "manager": "",
     "checksDone": 0,
@@ -317,97 +311,42 @@
     "notes": ""
   },
   "today": {
-    "date": "2026-12-31",
-    "label": "Today — Thursday, December 31",
-    "reservations": [
-      {
-        "date": "2026-12-31",
-        "enteredBy": null,
-        "guestName": "Raymond Krehn",
-        "guestPhone": "",
-        "id": "970675446",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Guest Notes: Avocado",
-        "occasion": "",
-        "partySize": 4,
-        "resyStatus": "booked",
-        "source": "resy",
-        "tableLabel": "B1",
-        "teamStatus": "unmarked",
-        "timeLabel": "12:00 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      },
-      {
-        "date": "2026-12-31",
-        "enteredBy": null,
-        "guestName": "Tracy Zinn",
-        "guestPhone": "",
-        "id": "970916832",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "",
-        "occasion": "",
-        "partySize": 3,
-        "resyStatus": "booked",
-        "source": "resy",
-        "tableLabel": "B1",
-        "teamStatus": "unmarked",
-        "timeLabel": "3:15 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      },
-      {
-        "date": "2026-12-31",
-        "enteredBy": "Sam",
-        "guestName": "Jennifer",
-        "guestPhone": "(720) 256-5834",
-        "id": "phone-2026-12-31-jennifer-myc2smda-e91o",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "Jennifer; Reservation for 3 for Avalanche game; Jennifer; Reservation for 3 for Avalanche game",
-        "occasion": "",
-        "partySize": 3,
-        "resyStatus": "booked",
-        "source": "phone",
-        "tableLabel": "",
-        "teamStatus": "unmarked",
-        "timeLabel": "4:00 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      },
-      {
-        "date": "2026-12-31",
-        "enteredBy": null,
-        "guestName": "Saichand Guduru",
-        "guestPhone": "",
-        "id": "970916298",
-        "markedAt": null,
-        "markedBy": null,
-        "notes": "",
-        "occasion": "",
-        "partySize": 5,
-        "resyStatus": "booked",
-        "source": "resy",
-        "tableLabel": "L1",
-        "teamStatus": "unmarked",
-        "timeLabel": "6:30 PM",
-        "writeBack": "none",
-        "writeBackNote": ""
-      }
-    ]
+    "date": "2027-01-01",
+    "label": "Today — Friday, January 1",
+    "reservations": []
   },
   "tomorrow": {
-    "date": "2027-01-01",
-    "label": "Tomorrow — Friday, January 1",
+    "date": "2027-01-02",
+    "label": "Tomorrow — Saturday, January 2",
     "reservations": []
   },
   "openTabs": {
-    "reviewDate": "2026-12-31",
-    "businessDate": "2026-12-30",
-    "businessLabel": "Left open at the Wednesday, December 30 close",
+    "reviewDate": "2027-01-01",
+    "businessDate": "2026-12-31",
+    "businessLabel": "Left open at the Thursday, December 31 close",
     "tabs": [
+      {
+        "amountCents": 6987,
+        "amountDueCents": null,
+        "businessDate": "2026-12-31",
+        "checkNumber": "179",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-31-179",
+        "notes": "Take Out, In Store. No payments. Check detail Time Opened: 12/31/26, 10:33 PM. Items: Family Pack - Goat (Mutton) Dum Biryani $48.00, Street Style Chicken $17.00. Subtotal $65.00, Tax $4.87.",
+        "openedTimeLabel": "12/31/26 10:16 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2027-01-01",
+        "serverName": "Sam DMonte",
+        "source": "toast",
+        "tabName": "Sumit",
+        "tabType": "dine_in",
+        "tableLabel": ""
+      },
       {
         "amountCents": 3280,
         "amountDueCents": null,
