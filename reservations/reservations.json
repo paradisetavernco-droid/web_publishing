@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T14:28:49-07:00",
+  "generatedAt": "2026-12-31T16:59:07.327481-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -10,8 +10,14 @@
     {
       "kind": "late-reservation",
       "level": "warn",
-      "text": "1 reservation past its seating time with no arrival mark",
-      "detail": "Raymond Krehn (12:00 PM)"
+      "text": "3 reservations past their seating time with no arrival mark",
+      "detail": "Raymond Krehn (12:00 PM), Tracy Zinn (3:15 PM), Jennifer (4:00 PM)"
+    },
+    {
+      "kind": "open-tabs",
+      "level": "warn",
+      "text": "5 open tabs from the previous close awaiting resolution",
+      "detail": "$100.53 still owed across those tabs"
     }
   ],
   "opening": {
@@ -401,6 +407,117 @@
     "reviewDate": "2026-12-31",
     "businessDate": "2026-12-30",
     "businessLabel": "Left open at the Wednesday, December 30 close",
-    "tabs": []
+    "tabs": [
+      {
+        "amountCents": 3280,
+        "amountDueCents": null,
+        "businessDate": "2026-12-30",
+        "checkNumber": "98",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-30-98",
+        "notes": "Dining option: APA. No payments. Items: Shrimp 777 (VERY MILD), Butter Naan, Sprite.",
+        "openedTimeLabel": "12/30/26, 7:23 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-31",
+        "serverName": "Sumit Thota",
+        "source": "toast",
+        "tabName": "Amy East",
+        "tabType": "apa",
+        "tableLabel": ""
+      },
+      {
+        "amountCents": 0,
+        "amountDueCents": null,
+        "businessDate": "2026-12-30",
+        "checkNumber": "79",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-30-79",
+        "notes": "Take Out, tomorrow 1:30pm pickup. List opened 6:21 PM, detail 6:29 PM. Discount: Order Estimates (100%) $183.00, approver Ishwar Pai. Gross $183.00: Noodles Veg Half Tray, Aloo Gobi Masala, Paneer Makhani Half Tray, Plain Naan x7. No payments.",
+        "openedTimeLabel": "12/30/26, 6:29 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-31",
+        "serverName": "Ishwar Pai",
+        "source": "toast",
+        "tabName": "Rachna Tommorow 1:30pm Pickup",
+        "tabType": "catering",
+        "tableLabel": ""
+      },
+      {
+        "amountCents": 0,
+        "amountDueCents": null,
+        "businessDate": "2026-12-30",
+        "checkNumber": "87",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-30-87",
+        "notes": "Catering / order estimate. List opened 6:40 PM, detail 6:45 PM. Discounts: Open % Check (15%) $128.25 and Order Estimates (100%) $726.75, approver Ishwar Pai. Gross $855.00: Paneer Butter Masala Full Tray, Full Tray Chole, Full Tray Beans And Carrot Porial, Chapathi 150pcs. No payments.",
+        "openedTimeLabel": "12/30/26, 6:45 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-31",
+        "serverName": "Ishwar Pai",
+        "source": "toast",
+        "tabName": "Uma Jan 3rd 11:30 Am",
+        "tabType": "catering",
+        "tableLabel": ""
+      },
+      {
+        "amountCents": 6773,
+        "amountDueCents": null,
+        "businessDate": "2026-12-30",
+        "checkNumber": "57",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-30-57",
+        "notes": "Loman AI - Pick Up; Revenue Center: Loman AI; Source: API; Prep Time: 35 minutes. Payment CREDIT Amex 1012 $67.73 on 12/30/26 5:36 PM Status: VOIDED. Items: Chicken Tikka Masala, Garlic Naan, Veg Samosa (4), Chicken Tikka Pizza, Mango Lassi.",
+        "openedTimeLabel": "12/30/26, 5:06 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-31",
+        "serverName": "Default Online Ordering",
+        "source": "toast",
+        "tabName": "Loman AI - #ea6e - Caitlin",
+        "tabType": "dine_in",
+        "tableLabel": ""
+      },
+      {
+        "amountCents": 0,
+        "amountDueCents": null,
+        "businessDate": "2026-12-30",
+        "checkNumber": "69",
+        "discountPushNote": "",
+        "discountPushStatus": "none",
+        "discountPushedAt": null,
+        "id": "toast-2026-12-30-69",
+        "notes": "Take Out; tab name blank in list, detail Take Out name shown as Bar. List opened 6:07 PM, detail 6:09 PM. Discount: SKKS Promotions (100%) $23.00, approver Ishwar Pai. Gross $23.00: Chicken Tikka Masala, Garlic Naan. No payments.",
+        "openedTimeLabel": "12/30/26, 6:09 PM",
+        "resolution": "unresolved",
+        "resolutionNote": "",
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "reviewDate": "2026-12-31",
+        "serverName": "Sumit Thota",
+        "source": "toast",
+        "tabName": "Bar",
+        "tabType": "dine_in",
+        "tableLabel": ""
+      }
+    ]
   }
 }
