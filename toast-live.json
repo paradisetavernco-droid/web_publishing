@@ -1,13 +1,13 @@
 {
-  "avg_check": 46.34,
-  "avg_per_guest": 19.43,
+  "avg_check": 63.59,
+  "avg_per_guest": 24.22,
   "business_date": "2027-01-01",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2027-01-01T13:43:33-07:00",
-  "guests": 31,
-  "net_sales": 602.44,
-  "orders": 13,
+  "generated_at": "2027-01-01T14:05:26-07:00",
+  "guests": 42,
+  "net_sales": 1017.44,
+  "orders": 16,
   "tables": {
     "APA": {
       "avg_check": 25.0,
@@ -45,6 +45,21 @@
         }
       ]
     },
+    "B4": {
+      "avg_check": 66.0,
+      "avg_per_guest": 16.5,
+      "guests": 4,
+      "net_sales": 66.0,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "15",
+          "total": 70.96
+        }
+      ]
+    },
     "B5": {
       "avg_check": 76.0,
       "avg_per_guest": 25.33,
@@ -60,18 +75,33 @@
         }
       ]
     },
+    "L5": {
+      "avg_check": 117.0,
+      "avg_per_guest": 29.25,
+      "guests": 4,
+      "net_sales": 117.0,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "16",
+          "total": 125.78
+        }
+      ]
+    },
     "L6": {
-      "avg_check": 9.0,
-      "avg_per_guest": 1.29,
+      "avg_check": 194.0,
+      "avg_per_guest": 27.71,
       "guests": 7,
-      "net_sales": 9.0,
+      "net_sales": 194.0,
       "orders": 1,
       "tabs": [
         {
           "discounts": [],
           "tab_name": "",
           "tab_number": "11",
-          "total": 11.47
+          "total": 247.33
         }
       ]
     },
@@ -80,15 +110,7 @@
       "avg_per_guest": 13.5,
       "guests": 2,
       "net_sales": 27.0,
-      "orders": 1,
-      "tabs": [
-        {
-          "discounts": [],
-          "tab_name": "",
-          "tab_number": "10",
-          "total": 29.03
-        }
-      ]
+      "orders": 1
     },
     "WB1": {
       "avg_check": 153.0,
@@ -102,6 +124,21 @@
           "tab_name": "",
           "tab_number": "14",
           "total": 164.47
+        }
+      ]
+    },
+    "WB5": {
+      "avg_check": 47.0,
+      "avg_per_guest": 15.67,
+      "guests": 3,
+      "net_sales": 47.0,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "17",
+          "total": 50.51
         }
       ]
     }
