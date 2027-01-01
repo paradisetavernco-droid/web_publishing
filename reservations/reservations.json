@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:59:07.327481-07:00",
+  "generatedAt": "2026-12-31T19:28:04.950378-07:00",
   "alerts": [
     {
       "kind": "checklist",
@@ -10,8 +10,8 @@
     {
       "kind": "late-reservation",
       "level": "warn",
-      "text": "3 reservations past their seating time with no arrival mark",
-      "detail": "Raymond Krehn (12:00 PM), Tracy Zinn (3:15 PM), Jennifer (4:00 PM)"
+      "text": "4 reservations past their seating time with no arrival mark",
+      "detail": "Raymond Krehn (12:00 PM), Tracy Zinn (3:15 PM), Jennifer (4:00 PM), Saichand Guduru (6:30 PM)"
     },
     {
       "kind": "open-tabs",
