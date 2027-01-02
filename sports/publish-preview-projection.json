@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "dates": [
-    "2027-01-01"
+    "2027-01-02"
   ],
   "timezone": "America/Denver",
   "status": "approved",
@@ -10,139 +10,351 @@
   "source_file": "approved_schedule.json",
   "sports": [
     "NCAAF",
-    "Cricket",
-    "NHL",
-    "NBA"
+    "NCAAM",
+    "Soccer",
+    "NFL",
+    "NBA",
+    "NHL"
   ],
   "schedule": [
     {
-      "id": "event-20270101-1",
-      "name": "NCAAF: Iowa Hawkeyes at Notre Dame Fighting Irish",
-      "time": "Fri • 9:55 AM",
+      "id": "event-20270102-1",
+      "name": "NCAAF: Oklahoma Sooners at Wisconsin Badgers",
+      "time": "Sat • 9:55 AM",
       "tag": "NCAAF",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     },
     {
-      "id": "event-20270101-2",
-      "name": "Willow TV cricket programming",
-      "time": "Fri • 9:55 AM",
-      "tag": "Cricket",
+      "id": "event-20270102-2",
+      "name": "NCAAM: Arizona Wildcats at Iowa State Cyclones",
+      "time": "Sat • 9:55 AM",
+      "tag": "NCAAM",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     },
     {
-      "id": "event-20270101-3",
-      "name": "NHL: Boston Bruins at Chicago Blackhawks",
-      "time": "Fri • 12:55 PM",
-      "tag": "NHL",
+      "id": "event-20270102-3",
+      "name": "NCAAM: Kansas State Wildcats at Baylor Bears",
+      "time": "Sat • 9:55 AM",
+      "tag": "NCAAM",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     },
     {
-      "id": "event-20270101-4",
-      "name": "NCAAF: BYU Cougars at Georgia Bulldogs",
-      "time": "Fri • 1:55 PM",
-      "tag": "NCAAF",
+      "id": "event-20270102-4",
+      "name": "NCAAM: Texas Tech Red Raiders at Cincinnati Bearcats",
+      "time": "Sat • 9:55 AM",
+      "tag": "NCAAM",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     },
     {
-      "id": "event-20270101-5",
-      "name": "NHL: Philadelphia Flyers at San Jose Sharks",
-      "time": "Fri • 1:55 PM",
-      "tag": "NHL",
+      "id": "event-20270102-5",
+      "name": "Soccer: Aston Villa at AFC Bournemouth",
+      "time": "Sat • 10:25 AM",
+      "tag": "Soccer",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     },
     {
-      "id": "event-20270101-6",
-      "name": "NBA: San Antonio Spurs at Washington Wizards",
-      "time": "Fri • 2:55 PM",
-      "tag": "NBA",
+      "id": "event-20270102-6",
+      "name": "NCAAM: West Virginia Mountaineers at Kansas Jayhawks",
+      "time": "Sat • 11:25 AM",
+      "tag": "NCAAM",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     },
     {
-      "id": "event-20270101-7",
-      "name": "Willow TV cricket programming",
-      "time": "Fri • 3:40 PM",
-      "tag": "Cricket",
+      "id": "event-20270102-7",
+      "name": "NCAAM: Miami Hurricanes at Pittsburgh Panthers",
+      "time": "Sat • 11:55 AM",
+      "tag": "NCAAM",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     },
     {
-      "id": "event-20270101-8",
+      "id": "event-20270102-8",
+      "name": "NCAAM: Washington Huskies at Michigan Wolverines",
+      "time": "Sat • 11:55 AM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-9",
+      "name": "NCAAM: Michigan State Spartans at Nebraska Cornhuskers",
+      "time": "Sat • 1:40 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-10",
+      "name": "NCAAM: Providence Friars at DePaul Blue Demons",
+      "time": "Sat • 1:40 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-11",
       "name": "NCAAF: Texas Longhorns at Wake Forest Demon Deacons",
-      "time": "Fri • 5:55 PM",
+      "time": "Sat • 1:55 PM",
       "tag": "NCAAF",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     },
     {
-      "id": "event-20270101-9",
-      "name": "NBA: Dallas Mavericks at Houston Rockets",
-      "time": "Fri • 6:25 PM",
+      "id": "event-20270102-12",
+      "name": "NCAAM: Kentucky Wildcats at Oklahoma Sooners",
+      "time": "Sat • 1:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-13",
+      "name": "NCAAM: North Carolina Tar Heels at Boston College Eagles",
+      "time": "Sat • 1:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-14",
+      "name": "NFL: Washington Commanders at Jacksonville Jaguars",
+      "time": "Sat • 2:25 PM",
+      "tag": "NFL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-15",
+      "name": "NBA: New York Knicks at Denver Nuggets",
+      "time": "Sat • 2:55 PM",
       "tag": "NBA",
       "status": "approved",
       "approval_scope": "daily_plan",
-      "day": "2027-01-01",
-      "day_label": "Friday, January 1, 2027"
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-16",
+      "name": "NCAAM: Florida Gators at Texas Longhorns",
+      "time": "Sat • 3:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-17",
+      "name": "NCAAM: UCLA Bruins at Maryland Terrapins",
+      "time": "Sat • 3:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-18",
+      "name": "NHL: Boston Bruins at Columbus Blue Jackets",
+      "time": "Sat • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-19",
+      "name": "NHL: Ottawa Senators at Washington Capitals",
+      "time": "Sat • 4:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-20",
+      "name": "NBA: Dallas Mavericks at Atlanta Hawks",
+      "time": "Sat • 5:25 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-21",
+      "name": "NCAAF: Iowa State Cyclones at LSU Tigers",
+      "time": "Sat • 5:25 PM",
+      "tag": "NCAAF",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-22",
+      "name": "NCAAM: Colorado Buffaloes at Oklahoma State Cowboys",
+      "time": "Sat • 5:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-23",
+      "name": "NCAAM: Illinois Fighting Illini at Wisconsin Badgers",
+      "time": "Sat • 5:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-24",
+      "name": "NCAAM: Vanderbilt Commodores at Tennessee Volunteers",
+      "time": "Sat • 5:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-25",
+      "name": "NBA: Dallas Mavericks at Atlanta Hawks",
+      "time": "Sat • 6:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-26",
+      "name": "NHL: New Jersey Devils at Los Angeles Kings",
+      "time": "Sat • 6:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-27",
+      "name": "NBA: Boston Celtics at Portland Trail Blazers",
+      "time": "Sat • 7:55 PM",
+      "tag": "NBA",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-28",
+      "name": "NCAAM: BYU Cougars at Arizona State Sun Devils",
+      "time": "Sat • 7:55 PM",
+      "tag": "NCAAM",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-29",
+      "name": "NHL: Colorado Avalanche at Vegas Golden Knights",
+      "time": "Sat • 7:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
+    },
+    {
+      "id": "event-20270102-30",
+      "name": "NHL: New Jersey Devils at Los Angeles Kings",
+      "time": "Sat • 8:55 PM",
+      "tag": "NHL",
+      "status": "approved",
+      "approval_scope": "daily_plan",
+      "day": "2027-01-02",
+      "day_label": "Saturday, January 2, 2027"
     }
   ],
   "days": [
     {
-      "date": "2027-01-01",
-      "label": "Friday, January 1, 2027",
-      "events": 9
+      "date": "2027-01-02",
+      "label": "Saturday, January 2, 2027",
+      "events": 30
     }
   ],
   "featured": {
-    "id": "event-20270101-1",
-    "name": "NCAAF: Iowa Hawkeyes at Notre Dame Fighting Irish",
-    "detail": "Fri • 9:55 AM · NCAAF"
+    "id": "event-20270102-1",
+    "name": "NCAAF: Oklahoma Sooners at Wisconsin Badgers",
+    "detail": "Sat • 9:55 AM · NCAAF"
   },
   "featured_list": [
     {
-      "id": "event-20270101-1",
-      "name": "NCAAF: Iowa Hawkeyes at Notre Dame Fighting Irish",
-      "detail": "Fri • 9:55 AM · NCAAF"
+      "id": "event-20270102-1",
+      "name": "NCAAF: Oklahoma Sooners at Wisconsin Badgers",
+      "detail": "Sat • 9:55 AM · NCAAF"
     },
     {
-      "id": "event-20270101-9",
-      "name": "NBA: Dallas Mavericks at Houston Rockets",
-      "detail": "Fri • 6:25 PM · NBA"
+      "id": "event-20270102-15",
+      "name": "NBA: New York Knicks at Denver Nuggets",
+      "detail": "Sat • 2:55 PM · NBA"
     },
     {
-      "id": "event-20270101-6",
-      "name": "NBA: San Antonio Spurs at Washington Wizards",
-      "detail": "Fri • 2:55 PM · NBA"
+      "id": "event-20270102-29",
+      "name": "NHL: Colorado Avalanche at Vegas Golden Knights",
+      "detail": "Sat • 7:55 PM · NHL"
     },
     {
-      "id": "event-20270101-3",
-      "name": "NHL: Boston Bruins at Chicago Blackhawks",
-      "detail": "Fri • 12:55 PM · NHL"
+      "id": "event-20270102-22",
+      "name": "NCAAM: Colorado Buffaloes at Oklahoma State Cowboys",
+      "detail": "Sat • 5:55 PM · NCAAM"
     },
     {
-      "id": "event-20270101-5",
-      "name": "NHL: Philadelphia Flyers at San Jose Sharks",
-      "detail": "Fri • 1:55 PM · NHL"
+      "id": "event-20270102-14",
+      "name": "NFL: Washington Commanders at Jacksonville Jaguars",
+      "detail": "Sat • 2:25 PM · NFL"
     }
   ],
   "features": [
@@ -197,7 +409,7 @@
     "hero": {
       "kicker": "SPORTS AT PARADISE TAVERN",
       "title": "GAME DAY AT PARADISE",
-      "subtitle": "9 games on the screens for Friday, January 1, 2027.",
+      "subtitle": "30 games on the screens for Saturday, January 2, 2027.",
       "primaryCtaLabel": "VIEW SCHEDULE",
       "secondaryCtaLabel": "THE EXPERIENCE",
       "cardLabel": "Games \"On the Tap\" Today"
@@ -210,7 +422,7 @@
     "schedule": {
       "kicker": "ON THE SCREENS",
       "title": "SPORTS SCHEDULE",
-      "subtitle": "Friday, January 1, 2027 · Mountain Time"
+      "subtitle": "Saturday, January 2, 2027 · Mountain Time"
     },
     "experience": {
       "kicker": "PARADISE TAVERN",
