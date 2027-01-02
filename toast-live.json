@@ -1,12 +1,1 @@
-{
-  "generated_at": "2027-01-02T11:05:04-07:00",
-  "business_date": "2027-01-02",
-  "contract": 3,
-  "net_sales": 0.0,
-  "orders": 0,
-  "guests": 0,
-  "avg_check": 0.0,
-  "avg_per_guest": 0.0,
-  "currency": "USD",
-  "tables": {}
-}
+{"avg_check":32.5,"avg_per_guest":32.5,"business_date":"2027-01-02","contract":3,"currency":"USD","generated_at":"2027-01-02T11:14:11-07:00","guests":1,"net_sales":32.5,"orders":1,"tables":{}}
