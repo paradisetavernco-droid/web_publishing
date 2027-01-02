@@ -1,19 +1,19 @@
 {
-  "avg_check": 58.77,
-  "avg_per_guest": 28.39,
+  "avg_check": 57.41,
+  "avg_per_guest": 27.78,
   "business_date": "2027-01-01",
   "contract": 3,
   "currency": "USD",
-  "generated_at": "2027-01-01T17:16:32-07:00",
-  "guests": 118,
-  "net_sales": 3350.15,
-  "orders": 57,
+  "generated_at": "2027-01-01T17:28:04-07:00",
+  "guests": 124,
+  "net_sales": 3444.65,
+  "orders": 60,
   "tables": {
     "APA": {
-      "avg_check": 20.2,
-      "avg_per_guest": 20.2,
+      "avg_check": 20.44,
+      "avg_per_guest": 20.44,
       "guests": 16,
-      "net_sales": 323.25,
+      "net_sales": 327.0,
       "orders": 16,
       "tabs": [
         {
@@ -78,7 +78,7 @@
           ],
           "tab_name": "Collin",
           "tab_number": "58",
-          "total": 4.03
+          "total": 8.06
         }
       ]
     },
@@ -90,17 +90,25 @@
       "orders": 3
     },
     "B2": {
-      "avg_check": 71.25,
-      "avg_per_guest": 28.5,
-      "guests": 5,
-      "net_sales": 142.5,
-      "orders": 2
+      "avg_check": 66.0,
+      "avg_per_guest": 28.29,
+      "guests": 7,
+      "net_sales": 198.0,
+      "orders": 3,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "68",
+          "total": 59.65
+        }
+      ]
     },
     "B3": {
-      "avg_check": 74.03,
-      "avg_per_guest": 31.73,
+      "avg_check": 75.19,
+      "avg_per_guest": 32.23,
       "guests": 7,
-      "net_sales": 222.08,
+      "net_sales": 225.58,
       "orders": 3,
       "tabs": [
         {
@@ -123,7 +131,7 @@
           "discounts": [],
           "tab_name": "",
           "tab_number": "62",
-          "total": 25.79
+          "total": 29.56
         }
       ]
     },
@@ -140,6 +148,28 @@
       "guests": 5,
       "net_sales": 138.0,
       "orders": 2
+    },
+    "B6": {
+      "avg_check": 28.0,
+      "avg_per_guest": 14.0,
+      "guests": 2,
+      "net_sales": 28.0,
+      "orders": 1,
+      "tabs": [
+        {
+          "discounts": [],
+          "tab_name": "",
+          "tab_number": "69",
+          "total": 30.1
+        }
+      ]
+    },
+    "BC3": {
+      "avg_check": 3.75,
+      "avg_per_guest": 1.88,
+      "guests": 2,
+      "net_sales": 3.75,
+      "orders": 1
     },
     "L2": {
       "avg_check": 153.0,
