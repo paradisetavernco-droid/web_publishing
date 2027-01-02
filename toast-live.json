@@ -1,27 +1,21 @@
 {
-  "generated_at": "2027-01-01T21:57:39-07:00",
+  "generated_at": "2027-01-01T22:08:50-07:00",
   "business_date": "2027-01-01",
   "contract": 3,
-  "net_sales": 7198.19,
-  "orders": 115,
-  "guests": 235,
-  "avg_check": 62.59,
-  "avg_per_guest": 30.63,
+  "net_sales": 7239.19,
+  "orders": 116,
+  "guests": 236,
+  "avg_check": 62.41,
+  "avg_per_guest": 30.67,
   "currency": "USD",
   "tables": {
     "APA": {
       "orders": 20,
       "guests": 20,
-      "net_sales": 690.9,
-      "avg_check": 34.55,
-      "avg_per_guest": 34.55,
+      "net_sales": 710.9,
+      "avg_check": 35.55,
+      "avg_per_guest": 35.55,
       "tabs": [
-        {
-          "tab_number": "110",
-          "tab_name": "VEERAPPAN, RAJA West",
-          "total": 223.59,
-          "discounts": []
-        },
         {
           "tab_number": "21",
           "tab_name": "Brandon Ash East",
@@ -108,15 +102,7 @@
       "guests": 6,
       "net_sales": 281.18,
       "avg_check": 93.73,
-      "avg_per_guest": 46.86,
-      "tabs": [
-        {
-          "tab_number": "128",
-          "tab_name": "",
-          "total": 111.26,
-          "discounts": []
-        }
-      ]
+      "avg_per_guest": 46.86
     },
     "BC1": {
       "orders": 1,
