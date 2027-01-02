@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T23:09:29-07:00",
+  "generated_at": "2027-01-01T23:16:32-07:00",
   "business_date": "2027-01-01",
   "contract": 3,
   "net_sales": 7765.07,
@@ -66,15 +66,7 @@
       "guests": 13,
       "net_sales": 446.99,
       "avg_check": 89.4,
-      "avg_per_guest": 34.38,
-      "tabs": [
-        {
-          "tab_number": "109",
-          "tab_name": "",
-          "total": 197.75,
-          "discounts": []
-        }
-      ]
+      "avg_per_guest": 34.38
     },
     "B3": {
       "orders": 6,
