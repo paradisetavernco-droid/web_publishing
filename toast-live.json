@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T22:08:50-07:00",
+  "generated_at": "2027-01-01T22:16:40-07:00",
   "business_date": "2027-01-01",
   "contract": 3,
-  "net_sales": 7239.19,
-  "orders": 116,
-  "guests": 236,
-  "avg_check": 62.41,
-  "avg_per_guest": 30.67,
+  "net_sales": 7369.19,
+  "orders": 118,
+  "guests": 243,
+  "avg_check": 62.45,
+  "avg_per_guest": 30.33,
   "currency": "USD",
   "tables": {
     "APA": {
@@ -119,11 +119,19 @@
       "avg_per_guest": 9.81
     },
     "L2": {
-      "orders": 1,
-      "guests": 10,
-      "net_sales": 153.0,
-      "avg_check": 153.0,
-      "avg_per_guest": 15.3
+      "orders": 2,
+      "guests": 16,
+      "net_sales": 260.0,
+      "avg_check": 130.0,
+      "avg_per_guest": 16.25,
+      "tabs": [
+        {
+          "tab_number": "138",
+          "tab_name": "",
+          "total": 136.44,
+          "discounts": []
+        }
+      ]
     },
     "L3": {
       "orders": 1,
